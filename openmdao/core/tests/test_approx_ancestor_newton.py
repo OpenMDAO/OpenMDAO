@@ -41,6 +41,17 @@ class _Scale(om.ExplicitComponent):
         outputs['y'] = 3.0 * inputs['w']
 
 
+class _NoPartials(om.ExplicitComponent):
+    """y = 0.5 x with NO declared partials: the enclosing group's approx_totals supplies them."""
+
+    def setup(self):
+        self.add_input('x', 1.0)
+        self.add_output('y', 1.0)
+
+    def compute(self, inputs, outputs):
+        outputs['y'] = 0.5 * inputs['x']
+
+
 class _FailingState(_State):
     """Raise after suspension has begun, while component partials are linearized."""
 
@@ -160,6 +171,37 @@ class TestApproxAncestorNewton(unittest.TestCase):
         self.assertIs(model.linear_solver._assembled_jac, totals_jac)
         self.assertIs(model._subjacs_info, info)
         self.assertTrue(model.outer.child._owns_approx_jac)
+
+    def test_solve_subsystems_keeps_descendant_approx_without_partials(self):
+        # approx_totals is commonly used because a group's components declare no partials.
+        # With solve_subsystems=True the descendant semi-total block is the exact reduced
+        # Jacobian, so it must stay active; suspending it linearizes with zero partials and the
+        # coupled loop below (gain 1.25) silently diverges instead of converging in 1 iteration.
+        for linear in ('direct', 'assembled', 'krylov'):
+            for method in ('fd', 'cs'):
+                with self.subTest(linear=linear, method=method):
+                    p = om.Problem(reports=False)
+                    m = p.model
+                    m.add_subsystem('c', om.ExecComp('x = 3.0 - 2.5 * y'))
+                    g = m.add_subsystem('g', om.Group())
+                    g.add_subsystem('comp', _NoPartials())
+                    g.approx_totals(method=method)
+                    m.connect('c.x', 'g.comp.x')
+                    m.connect('g.comp.y', 'c.y')
+                    m.nonlinear_solver = om.NewtonSolver(solve_subsystems=True, max_sub_solves=10,
+                                                         maxiter=3, atol=1e-12, rtol=1e-12,
+                                                         iprint=-1, err_on_non_converge=True)
+                    if linear == 'krylov':
+                        m.linear_solver = om.ScipyKrylov(atol=1e-12, rtol=1e-12, iprint=-1,
+                                                         err_on_non_converge=True)
+                    else:
+                        m.linear_solver = om.DirectSolver(assemble_jac=linear == 'assembled')
+                    p.setup(force_alloc_complex=True)
+                    p.run_model()
+                    # x = 3 - 2.5 * 0.5 x  ->  x = 3 / 2.25
+                    assert_near_equal(p.get_val('c.x'), [3.0 / 2.25], 1e-10)
+                    self.assertLessEqual(m.nonlinear_solver._iter_count, 2)
+                    self.assertTrue(g._owns_approx_jac)
 
     def test_resetup(self):
         p = _build('assembled', 'cs', nested=True)

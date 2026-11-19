@@ -212,8 +212,11 @@ class NewtonSolver(NonlinearSolver):
             (self._iter_count < self.options['max_sub_solves'])
         do_sub_ln = self.linear_solver._linearize_children()
 
-        # Solve the residual equations, not descendants' explicit semi-total blocks.
-        with system._residual_jacobian_context():
+        # Solve the residual equations, not descendants' explicit semi-total blocks, unless the
+        # subsystems were just re-solved (same condition as _linearize_children).  On that
+        # manifold the semi-total blocks are exact, and approx_totals groups commonly contain
+        # components with no declared partials.
+        with system._residual_jacobian_context(descendants=not self._linearize_children()):
             system._dresiduals.set_vec(system._residuals)
             system._dresiduals *= -1.0
             system._linearize(sub_do_ln=do_sub_ln)
