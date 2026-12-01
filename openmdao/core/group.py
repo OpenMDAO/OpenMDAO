@@ -3405,9 +3405,15 @@ class Group(System):
         not be written by anything other than the approximation.  The component partials found
         in _subjacs_info at this point share their 'val' array with the component, whose
         compute_partials may run again during the approximation (for example under a Newton
-        solver inside this group).  So each holder is a dense subjac that belongs to this group
-        only, and each component partial of a linked input is replaced in this group's
-        _subjacs_info by a private copy that stays zero.  The component keeps its own partials.
+        solver inside this group). So each holder is a subjac that belongs to this group only,
+        and each component partial of a linked input is replaced in this group's _subjacs_info
+        by a private copy that stays zero. The component keeps its own partials.
+
+        The holder uses the same storage the copies would have used if they were perturbed
+        separately. If one of the connected copies has no subjac for the output, the
+        approximation would create a dense one for it, so that copy is the holder and is dense.
+        Otherwise the holder gets the union of the sparsity patterns of the connected copies'
+        partials, which holds the sum of their columns.
 
         This must run before the jacobians of this group or any assembling ancestor are built.
 
@@ -3458,11 +3464,18 @@ class Group(System):
                     continue
 
                 # Prefer an input that has no subjac for this output yet, since the approximation
-                # would create a dense one for it anyway.
-                holder = next((n for n in connected if (of, n) not in info), connected[0])
+                # would create a dense one for it anyway. Otherwise every connected copy has a
+                # partial, and the holder gets the union of their sparsity patterns. That is
+                # the same storage the copies would have used if perturbed separately.
+                holder = next((n for n in connected if (of, n) not in info), None)
+                if holder is None:
+                    holder = connected[0]
+                    pattern = _union_subjac_pattern([info[of, n] for n in connected])
+                else:
+                    pattern = SUBJAC_META_DEFAULTS.copy()
                 key = (of, holder)
                 info[key] = Subjac.get_instance_metadata(
-                    SUBJAC_META_DEFAULTS.copy(), None,
+                    pattern, None,
                     (abs2meta_out[of]['size'], abs2meta_in[holder]['size']), self, key)
                 holders.setdefault(holder, []).append(of)
 
@@ -4441,3 +4454,37 @@ def _zeroed_subjac_meta(meta):
         val = np.zeros_like(val)
     meta['val'] = val
     return meta
+
+
+def _union_subjac_pattern(metas):
+    """
+    Return pattern metadata for the union of the sparsity patterns of the given subjacs.
+
+    Parameters
+    ----------
+    metas : list of dict
+        Subjac instance metadata, all with the same shape.
+
+    Returns
+    -------
+    dict
+        Pattern metadata, sparse (rows/cols) unless one of the subjacs is dense.
+    """
+    pattern = SUBJAC_META_DEFAULTS.copy()
+    shape = metas[0]['shape']
+    flat = []
+    for meta in metas:
+        if meta['diagonal']:
+            rows = cols = np.arange(shape[0])
+        elif meta['rows'] is not None:
+            rows, cols = meta['rows'], meta['cols']
+        elif issparse(meta['val']):
+            coo = meta['val'].tocoo()
+            rows, cols = coo.row, coo.col
+        else:
+            return pattern  # dense
+        flat.append(np.asarray(rows) * shape[1] + np.asarray(cols))
+
+    flat = np.unique(np.concatenate(flat))
+    pattern['rows'], pattern['cols'] = np.divmod(flat, shape[1])
+    return pattern

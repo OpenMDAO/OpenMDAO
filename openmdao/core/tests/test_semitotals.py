@@ -675,6 +675,89 @@ class TestSemiTotalsSharedInputs(unittest.TestCase):
                 # the components keep their own analytic partials
                 assert_near_equal(inner.c1._jacobian['y', 'x'], 3.0 * np.eye(n), 1e-15)
 
+    def test_holder_keeps_sparse_pattern(self):
+        # Each output depends on only one copy of x, so the summed column fits the sparse
+        # partial of that copy and the holder must not be dense.
+        n, ncomps = 50, 3
+        for pattern, mode in product(['diagonal', 'rows'], ['fwd', 'rev']):
+            with self.subTest(pattern=pattern, mode=mode):
+                prob = om.Problem()
+                model = prob.model
+                model.add_subsystem('ivc', om.IndepVarComp('x', np.linspace(0.2, 0.8, n)))
+                sub = model.add_subsystem('sub', om.Group())
+                for i in range(ncomps):
+                    sub.add_subsystem(f'c{i}', DoubleComp(n=n, pattern=pattern),
+                                      promotes_inputs=['x'])
+                model.connect('ivc.x', 'sub.x')
+                model.add_subsystem('obj', om.ExecComp('f = sum(y0) + sum(y1) + sum(y2)',
+                                                       y0=np.ones(n), y1=np.ones(n),
+                                                       y2=np.ones(n)))
+                for i in range(ncomps):
+                    model.connect(f'sub.c{i}.y', f'obj.y{i}')
+                model.add_design_var('ivc.x')
+                model.add_objective('obj.f')
+                sub.approx_totals(method='cs')
+                prob.setup(mode=mode, force_alloc_complex=True)
+                prob.run_model()
+
+                for i in range(ncomps):
+                    sub._get_subsystem(f'c{i}')._counter = 0
+                J = prob.compute_totals()
+                assert_near_equal(J['obj.f', 'ivc.x'], np.full((1, n), 2.0 * ncomps), 1e-12)
+                for i in range(ncomps):
+                    self.assertEqual(sub._get_subsystem(f'c{i}')._counter, n)
+
+                for i in range(ncomps):
+                    meta = sub._subjacs_info[f'sub.c{i}.y', f'sub.c{i}.x']
+                    self.assertIsNotNone(meta['rows'])
+                    self.assertEqual(len(meta['rows']), n)
+
+    def test_holder_union_of_patterns(self):
+        # Two inputs of one component are connected to the same source. The holder gets the
+        # union of the diagonal and superdiagonal patterns of the two partials.
+        n = 4
+
+        class TwoInputComp(om.ExplicitComponent):
+            def setup(self):
+                self.add_input('a', np.ones(n))
+                self.add_input('b', np.ones(n))
+                self.add_output('z', np.ones(n))
+                self.declare_partials('z', 'a', diagonal=True)
+                r = np.arange(n - 1)
+                self.declare_partials('z', 'b', rows=r, cols=r + 1)
+
+            def compute(self, inputs, outputs):
+                outputs['z'] = 3.0 * inputs['a'] ** 2
+                outputs['z'][:-1] += 5.0 * inputs['b'][1:] ** 3
+
+        x = np.linspace(0.5, 1.5, n)
+        w = np.arange(1.0, n + 1)
+        expected = 6.0 * x * w
+        expected[1:] += 15.0 * x[1:] ** 2 * w[:-1]
+
+        for mode in ('fwd', 'rev'):
+            with self.subTest(mode=mode):
+                prob = om.Problem()
+                model = prob.model
+                model.add_subsystem('ivc', om.IndepVarComp('x', x))
+                sub = model.add_subsystem('sub', om.Group())
+                sub.add_subsystem('c', TwoInputComp())
+                model.connect('ivc.x', ['sub.c.a', 'sub.c.b'])
+                model.add_subsystem('obj', om.ExecComp('f = sum(z * w)', z=np.ones(n), w=w))
+                model.connect('sub.c.z', 'obj.z')
+                model.add_design_var('ivc.x')
+                model.add_objective('obj.f')
+                sub.approx_totals(method='cs')
+                prob.setup(mode=mode, force_alloc_complex=True)
+                prob.run_model()
+
+                J = prob.compute_totals()
+                assert_near_equal(J['obj.f', 'ivc.x'], expected[np.newaxis, :], 1e-12)
+                self.assertEqual(sub._approx_schemes['cs']._nruns_uncolored, n)
+
+                holder = sub._subjacs_info['sub.c.z', 'sub.c.a']
+                self.assertEqual(len(holder['rows']), 2 * n - 1)
+
     def test_issue_3426(self):
         # y = f1(x; alpha), z = f2(x, y; beta), q = f3(z) with f1 and f2 in an approximated group.
         nx, ny = 3, 50
