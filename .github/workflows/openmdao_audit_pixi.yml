@@ -1,13 +1,22 @@
 # Audit the pixi.lock file for known vulnerabilities.
 #
-# This workflow is informational and is never part of a pull request or a merge: it runs
-# on a timer and on demand only. (The audit needs the PIXI_AUDIT_TOKEN secret, which
-# GitHub does not provide to pull requests from forks, so a PR trigger would mostly just
-# skip.) Findings at or above FAIL_ON_SEVERITY make the job fail loudly (red check, error
-# annotation, step summary banner and a Slack message) so they are noticed.
+# This workflow is informational and must not hold up a merge: keep it out of the branch
+# protection "required status checks" list. It runs weekly, on demand, and on pull
+# requests that come from a branch of OpenMDAO/OpenMDAO itself and change pixi.lock or this
+# workflow (for example the pull request opened by the lockfile update workflow). Pull
+# requests from forks are skipped: GitHub does not give them the PIXI_AUDIT_TOKEN secret.
+# Findings at or above FAIL_ON_SEVERITY make the job fail loudly (red check, error
+# annotation, step summary banner and, outside of pull requests, a Slack message).
 name: OpenMDAO Pixi Audit
 
 on:
+
+  # Only worth running on a pull request when the lockfile or this workflow changes.
+  pull_request:
+    branches: [ master ]
+    paths:
+      - pixi.lock
+      - .github/workflows/openmdao_audit_pixi.yml
 
   # Run on a timer, since new advisories are published against unchanged lockfiles.
   # Weekly, on Mondays at 0320 UTC.
@@ -78,10 +87,15 @@ jobs:
 
   audit:
 
-    # The schedule only runs in the main repository, since forks have neither the audit
-    # token nor a reason to run the scheduled scan. Manual runs and calls from other
-    # workflows work anywhere.
-    if: github.event_name != 'schedule' || github.repository == 'OpenMDAO/OpenMDAO'
+    # Draft pull requests are skipped, and so are pull requests from forks (they get no
+    # secrets, so the audit could not run). The schedule only runs in the main repository,
+    # since forks have neither the audit token nor a reason to run the weekly scan.
+    # Manual runs and calls from other workflows work anywhere.
+    if: >-
+      (github.event_name != 'schedule' || github.repository == 'OpenMDAO/OpenMDAO')
+      && (github.event_name != 'pull_request'
+          || (github.event.pull_request.head.repo.full_name == 'OpenMDAO/OpenMDAO'
+              && github.event.pull_request.draft == false))
 
     timeout-minutes: 10
 
@@ -170,10 +184,11 @@ jobs:
         if: steps.audit.outputs.status == '1'
         run: echo "::error title=Pixi audit::pixi.lock has vulnerabilities at or above ${FAIL_ON_SEVERITY} severity. See the job summary for the full report."
 
-      # Nobody is watching a run that starts on a timer, so also use Slack, as the pip
-      # audit workflow does. Skipped when the webhook is not configured.
+      # Nobody is watching a run that starts on a timer, so also use Slack. Pull requests
+      # already show the failed check, so they are left out. Skipped when the webhook is
+      # not configured.
       - name: Notify slack
-        if: steps.audit.outputs.status == '1' && env.SLACK_WEBHOOK_URL != ''
+        if: steps.audit.outputs.status == '1' && github.event_name != 'pull_request' && env.SLACK_WEBHOOK_URL != ''
         uses: act10ns/slack@v2.2.0
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
