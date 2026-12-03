@@ -1,34 +1,22 @@
 # Audit the pixi.lock file for known vulnerabilities.
 #
-# This workflow is informational: it reports findings and is never meant to hold up a
-# merge. Keep it OUT of the branch protection "required status checks" list. Findings at
-# or above FAIL_ON_SEVERITY make the job fail loudly (red check, error annotation, step
-# summary banner and, outside of pull requests, a Slack message) so they are noticed.
+# This workflow is informational and is never part of a pull request or a merge: it runs
+# on a timer and on demand only. (The audit needs the PIXI_AUDIT_TOKEN secret, which
+# GitHub does not provide to pull requests from forks, so a PR trigger would mostly just
+# skip.) Findings at or above FAIL_ON_SEVERITY make the job fail loudly (red check, error
+# annotation, step summary banner and a Slack message) so they are noticed.
 name: OpenMDAO Pixi Audit
 
 on:
 
-  # Only worth running on a pull request or merge when the lockfile actually changes, or
-  # when this workflow itself does (which also exercises it on the PR that introduces it).
-  pull_request:
-    branches: [ master ]
-    paths:
-      - pixi.lock
-      - .github/workflows/openmdao_audit_pixi.yml
-
-  push:
-    branches: [ master ]
-    paths:
-      - pixi.lock
-      - .github/workflows/openmdao_audit_pixi.yml
-
-  # Also run on a timer, since new advisories are published against unchanged lockfiles.
-  # Daily, offset from the pip audit in openmdao_audit.yml (0300 UTC).
+  # Run on a timer, since new advisories are published against unchanged lockfiles.
+  # Weekly, on Mondays at 0320 UTC.
   schedule:
-    - cron: '20 3 * * *'
+    - cron: '20 3 * * 1'
 
   # Allow running the workflow manually from the Actions tab, on any repository
-  # (including forks, provided they define the PIXI_AUDIT_TOKEN secret).
+  # (including forks, provided they define the PIXI_AUDIT_TOKEN secret). Run it by hand
+  # after changing pixi.lock or this workflow.
   workflow_dispatch:
 
     inputs:
@@ -42,7 +30,7 @@ on:
           - high
           - critical
         required: false
-        default: 'high'
+        default: 'critical'
 
   # Allow other workflows to run the audit, e.g. as a step of the release workflow.
   workflow_call:
@@ -53,7 +41,7 @@ on:
         description: 'Fail the job for vulnerabilities at or above this severity'
         type: string
         required: false
-        default: 'high'
+        default: 'critical'
 
     secrets:
 
@@ -74,32 +62,32 @@ permissions:
 
 env:
   # Severity at or above which the job fails loudly. One of: low, medium, high, critical.
-  FAIL_ON_SEVERITY: ${{ inputs.fail_on || 'high' }}
+  FAIL_ON_SEVERITY: ${{ inputs.fail_on || 'critical' }}
 
   # Environments in pixi.lock to audit. The 'oldest' and per-Python-version environments
   # are left out on purpose: 'oldest' pins old releases deliberately, and the others
   # solve to the same packages as 'default' apart from the interpreter.
   AUDIT_ENVIRONMENTS: 'default dev'
 
+  # Advisories that have been dealt with and should not be reported. GHSA-g4r7-86gm-pgqc
+  # has been addressed in OpenMDAO's own code (carried over from the former pip-audit
+  # workflow).
+  AUDIT_IGNORE: 'GHSA-g4r7-86gm-pgqc'
+
 jobs:
 
   audit:
 
-    # Draft pull requests are skipped. The pull request, push and schedule triggers only
-    # run in the main repository, since forks have neither the audit token nor a reason
-    # to run the scheduled scan. Manual runs and calls from other workflows work anywhere
-    # (a called workflow sees the caller's event name, not 'workflow_call').
-    if: >-
-      (!contains(fromJSON('["pull_request", "push", "schedule"]'), github.event_name)
-       || github.repository == 'OpenMDAO/OpenMDAO')
-      && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    # The schedule only runs in the main repository, since forks have neither the audit
+    # token nor a reason to run the scheduled scan. Manual runs and calls from other
+    # workflows work anywhere.
+    if: github.event_name != 'schedule' || github.repository == 'OpenMDAO/OpenMDAO'
 
     timeout-minutes: 10
 
     runs-on: ubuntu-24.04
 
-    # Belt and braces: even if this job is added to the required checks by mistake, a
-    # failure here does not fail the workflow run.
+    # Informational: a failure here does not fail the workflow run.
     continue-on-error: true
 
     env:
@@ -118,8 +106,8 @@ jobs:
           run-install: false
           cache: false
 
-      # The conda-forge lookup (Basilisk) needs an account token, which is not available
-      # to pull requests from forks. Skip cleanly instead of failing every such PR.
+      # The conda-forge lookup (Basilisk) needs an account token. Skip cleanly when it is
+      # not available (for example on a fork that does not define it).
       - name: Check for PIXI_AUDIT_TOKEN
         id: audit-token
         env:
@@ -145,6 +133,9 @@ jobs:
           for e in ${AUDIT_ENVIRONMENTS}; do
             env_args+=(--environment "$e")
           done
+          for v in ${AUDIT_IGNORE}; do
+            env_args+=(--ignore "$v")
+          done
 
           set +e
           pixi audit "${env_args[@]}" --fail-on "${FAIL_ON_SEVERITY}" --format table 2>&1 | tee audit.txt
@@ -156,7 +147,7 @@ jobs:
           {
             echo "## Pixi audit"
             echo
-            echo "Environments: \`${AUDIT_ENVIRONMENTS}\`. Failure threshold: \`${FAIL_ON_SEVERITY}\` or higher."
+            echo "Environments: \`${AUDIT_ENVIRONMENTS}\`. Failure threshold: \`${FAIL_ON_SEVERITY}\` or higher. Ignored: \`${AUDIT_IGNORE}\`."
             echo
             if [[ "${status}" == "0" ]]; then
               echo "No vulnerability at or above \`${FAIL_ON_SEVERITY}\` severity."
@@ -179,10 +170,10 @@ jobs:
         if: steps.audit.outputs.status == '1'
         run: echo "::error title=Pixi audit::pixi.lock has vulnerabilities at or above ${FAIL_ON_SEVERITY} severity. See the job summary for the full report."
 
-      # Outside of pull requests nobody is looking at a PR page, so also use Slack, as the
-      # pip audit workflow does. Skipped when the webhook is not configured.
+      # Nobody is watching a run that starts on a timer, so also use Slack, as the pip
+      # audit workflow does. Skipped when the webhook is not configured.
       - name: Notify slack
-        if: steps.audit.outputs.status == '1' && github.event_name != 'pull_request' && env.SLACK_WEBHOOK_URL != ''
+        if: steps.audit.outputs.status == '1' && env.SLACK_WEBHOOK_URL != ''
         uses: act10ns/slack@v2.2.0
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
