@@ -1,0 +1,1233 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>vector.py &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_srcdocs/packages/vectors/vector';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.0/_srcdocs/packages/vectors/vector.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_srcdocs/packages/vectors/vector.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="vector-py">
+<h1><a class="reference external" href="http://vector.py">vector.py</a><a class="headerlink" href="#vector-py" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p>Define the base Vector and Transfer classes.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">openmdao.vectors.vector.</span></span><span class="sig-name descname"><span class="pre">Vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_vector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alloc_complex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L45-L831"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base Vector class.</p>
+<p>This class is instantiated for inputs, outputs, and residuals.
+It provides a dictionary interface and an arithmetic operations interface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>The name of the vector: ‘nonlinear’ or ‘linear’.</p>
+</dd>
+<dt><strong>kind</strong><span class="classifier">str</span></dt><dd><p>The kind of vector, ‘input’, ‘output’, or ‘residual’.</p>
+</dd>
+<dt><strong>system</strong><span class="classifier">&lt;System&gt;</span></dt><dd><p>The owning system.</p>
+</dd>
+<dt><strong>parent_vector</strong><span class="classifier">Vector</span></dt><dd><p>Parent vector.</p>
+</dd>
+<dt><strong>alloc_complex</strong><span class="classifier">bool</span></dt><dd><p>Whether to allocate any imaginary storage to perform complex step. Default is False.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>_resolver</strong><span class="classifier">&lt;NameResolver&gt;</span></dt><dd><p>Name resolver for the owning system.</p>
+</dd>
+<dt><strong>_lookup</strong><span class="classifier">function</span></dt><dd><p>Function to lookup a name in the name resolver.</p>
+</dd>
+<dt><strong>_name</strong><span class="classifier">str</span></dt><dd><p>The name of the vector: ‘nonlinear’ or ‘linear’.</p>
+</dd>
+<dt><strong>_iotype</strong><span class="classifier">str</span></dt><dd><p>Type: ‘input’ for input vectors; ‘output’ for output/residual vectors.</p>
+</dd>
+<dt><strong>_kind</strong><span class="classifier">str</span></dt><dd><p>Specific kind of vector, either ‘input’, ‘output’, or ‘residual’.</p>
+</dd>
+<dt><strong>_views</strong><span class="classifier">dict</span></dt><dd><p>Dictionary mapping absolute variable names to the ndarray views.</p>
+</dd>
+<dt><strong>_isroot</strong><span class="classifier">bool</span></dt><dd><p>Whether this vector is the root vector.</p>
+</dd>
+<dt><strong>_names</strong><span class="classifier">set([str, …])</span></dt><dd><p>Set of variables that are relevant in the current context.</p>
+</dd>
+<dt><strong>_alloc_complex</strong><span class="classifier">bool</span></dt><dd><p>If True, then space for the complex vector is also allocated.</p>
+</dd>
+<dt><strong>_data</strong><span class="classifier">ndarray</span></dt><dd><p>Actual allocated data.</p>
+</dd>
+<dt><strong>_parent_slice</strong><span class="classifier">slice</span></dt><dd><p>Slice of the parent vector that this vector represents.</p>
+</dd>
+<dt><strong>_under_complex_step</strong><span class="classifier">bool</span></dt><dd><p>When True, this vector is under complex step, and data is swapped with the complex data.</p>
+</dd>
+<dt><strong>_scaling</strong><span class="classifier">tuple</span></dt><dd><p>If scaling is active, this is a tuple of (scale_factor, adder) for _data.</p>
+</dd>
+<dt><strong>_has_solver_ref</strong><span class="classifier">bool</span></dt><dd><p>This is set to True only when a ref is defined on a solver.</p>
+</dd>
+<dt><strong>_nlvec</strong><span class="classifier">Vector or None</span></dt><dd><p>Nonlinear vector.</p>
+</dd>
+<dt><strong>read_only</strong><span class="classifier">bool</span></dt><dd><p>When True, values in the vector cannot be changed via the user __setitem__ API.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_scal_vec</span></code>(val, vec)</p></td>
+<td><p>Perform in-place addition of a vector times a scalar.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_to_slice</span></code>(slc, val)</p></td>
+<td><p>Add a value to a slice of the vector.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">asarray</span></code>([copy])</p></td>
+<td><p>Return a flat array representation of this vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dot</span></code>(vec)</p></td>
+<td><p>Compute the dot product of the current vec and the incoming vec.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_hash</span></code>([alg])</p></td>
+<td><p>Return a hash string for the array contained in this Vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_info</span></code>(name)</p></td>
+<td><p>Get the info object for the given variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_mask</span></code>()</p></td>
+<td><p>Return a mask for the vector based on the current matvec context.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_norm</span></code>()</p></td>
+<td><p>Return the norm of this vector.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_slice</span></code>(slc)</p></td>
+<td><p>Get a slice of the vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_val</span></code>(name[, flat])</p></td>
+<td><p>Get the variable value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">iscomplex</span></code>()</p></td>
+<td><p>Return True if this vector contains complex values.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">items</span></code>([relative_to])</p></td>
+<td><p>Return (name, value) for variables contained in this vector.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">keys</span></code>()</p></td>
+<td><p>Return variable names of variables contained in this vector (relative names).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">nvars</span></code>()</p></td>
+<td><p>Return the number of variables in this Vector.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">ranges</span></code>()</p></td>
+<td><p>Yield (name, start, stop) for variables contained in this vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_complex_step_mode</span></code>(active)</p></td>
+<td><p>Turn on or off complex stepping mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_val</span></code>(val[, idxs])</p></td>
+<td><p>Set the data array of this vector to a scalar or array value, with optional indices.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_vals</span></code>(vals)</p></td>
+<td><p>Set the data array of this vector using a value or iter of values, one for each variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_var</span></code>(name, val[, idxs, flat, var_name])</p></td>
+<td><p>Set the array view corresponding to the named variable, with optional indexing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_vec</span></code>(vec)</p></td>
+<td><p>Set the value of this vector to that of the incoming vector.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">values</span></code>()</p></td>
+<td><p>Return values of variables contained in this vector.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__contains__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L344-L358"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check if the variable is found in this vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the owning system’s namespace.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>bool</dt><dd><p>True or False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L376-L390"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the variable value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the owning system’s namespace.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or ndarray</dt><dd><p>variable value.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_vector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alloc_complex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L106-L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Initialize all attributes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__iter__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L285-L295"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return an iterator over variables involved in the current mat-vec product (relative names).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>listiterator</dt><dd><p>iterator over the variable names.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__setitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L489-L500"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the variable value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the owning system’s namespace.</p>
+</dd>
+<dt><strong>value</strong><span class="classifier">float or list or tuple or ndarray</span></dt><dd><p>variable value to set</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">add_scal_vec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L557-L571"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Perform in-place addition of a vector times a scalar.</p>
+<p>Must be implemented by the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>val</strong><span class="classifier">int or float</span></dt><dd><p>Scalar.</p>
+</dd>
+<dt><strong>vec</strong><span class="classifier">&lt;Vector&gt;</span></dt><dd><p>This vector times val is added to self.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">add_to_slice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L408-L419"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Add a value to a slice of the vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>slc</strong><span class="classifier">slice</span></dt><dd><p>Slice of the vector.</p>
+</dd>
+<dt><strong>val</strong><span class="classifier">float or ndarray</span></dt><dd><p>Value to add.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">asarray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L573-L590"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a flat array representation of this vector.</p>
+<p>If copy is True, return a copy.  Otherwise, try to avoid it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>copy</strong><span class="classifier">bool</span></dt><dd><p>If True, return a copy of the array.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ndarray</dt><dd><p>Array representation of this vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cite</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">distributed</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L736-L747"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Compute the dot product of the current vec and the incoming vec.</p>
+<p>Must be implemented by the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>vec</strong><span class="classifier">&lt;Vector&gt;</span></dt><dd><p>The incoming vector being dotted with self.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dtype</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L592-L602"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the dtype of this vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>dtype</dt><dd><p>The dtype of this vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alg=&lt;built-in</span> <span class="pre">function</span> <span class="pre">openssl_sha1&gt;</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L781-L796"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a hash string for the array contained in this Vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>alg</strong><span class="classifier">function</span></dt><dd><p>Algorithm used to generate the hash.  Default is hashlib.sha1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>The hash string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L269-L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the info object for the given variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the variable.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>_VecData</dt><dd><p>Info object for the variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_mask</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L604-L625"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a mask for the vector based on the current matvec context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>slice or index array</dt><dd><p>Values at this index will be zeroed out.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_norm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L749-L761"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the norm of this vector.</p>
+<p>Must be implemented by the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Norm of this vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_slice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slc</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L392-L406"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get a slice of the vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>slc</strong><span class="classifier">slice</span></dt><dd><p>Slice of the vector.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ndarray</dt><dd><p>Slice of the vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_val</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L421-L437"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the variable value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the owning system’s namespace.</p>
+</dd>
+<dt><strong>flat</strong><span class="classifier">bool</span></dt><dd><p>If True, return the flat value.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or ndarray</dt><dd><p>Variable value.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">iscomplex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L627-L639"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return True if this vector contains complex values.</p>
+<p>This checks the type of the values, not whether they have a nonzero imaginary part.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>bool</dt><dd><p>True if this vector contains complex values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L217-L250"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return (name, value) for variables contained in this vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>relative_to</strong><span class="classifier">str or None</span></dt><dd><p>If not None, return names relative to this pathname.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>Relative name of each variable.</p>
+</dd>
+<dt>ndarray or float</dt><dd><p>Value of each variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L184-L193"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return variable names of variables contained in this vector (relative names).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>listiterator (Python 3.x) or list (Python 2.x)</dt><dd><p>The variable names.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">nvars</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L161-L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the number of variables in this Vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>Number of variables in this Vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ranges</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L252-L267"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Yield (name, start, stop) for variables contained in this vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Name of each variable.</p>
+</dd>
+<dt>int</dt><dd><p>Start index of the variable.</p>
+</dd>
+<dt>int</dt><dd><p>Stop index of the variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_complex_step_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">active</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L770-L779"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Turn on or off complex stepping mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>active</strong><span class="classifier">bool</span></dt><dd><p>Complex mode flag; set to True prior to commencing complex step.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_val</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idxs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L654-L667"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the data array of this vector to a scalar or array value, with optional indices.</p>
+<p>Must be implemented by the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>val</strong><span class="classifier">float or ndarray</span></dt><dd><p>Scalar or array to set data array to.</p>
+</dd>
+<dt><strong>idxs</strong><span class="classifier">int or slice or tuple of ints and/or slices</span></dt><dd><p>The locations where the data array should be updated.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_vals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vals</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L669-L681"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the data array of this vector using a value or iter of values, one for each variable.</p>
+<p>The values must be in the same order and size as the variables appear in this Vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>vals</strong><span class="classifier">iter of ndarrays</span></dt><dd><p>Values for each variable contained in this vector, in the proper order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idxs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L683-L734"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the array view corresponding to the named variable, with optional indexing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>The name of the variable.</p>
+</dd>
+<dt><strong>val</strong><span class="classifier">float or ndarray</span></dt><dd><p>Scalar or array to set data array to.</p>
+</dd>
+<dt><strong>idxs</strong><span class="classifier">int or slice or tuple of ints and/or slices</span></dt><dd><p>The locations where the data array should be updated.</p>
+</dd>
+<dt><strong>flat</strong><span class="classifier">bool</span></dt><dd><p>If True, set into flattened variable.</p>
+</dd>
+<dt><strong>var_name</strong><span class="classifier">str or None</span></dt><dd><p>If specified, the variable name to use when reporting errors. This is useful
+when setting an AutoIVC value that the user only knows by a connected input name.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_vec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L641-L652"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the value of this vector to that of the incoming vector.</p>
+<p>Must be implemented by the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>vec</strong><span class="classifier">&lt;Vector&gt;</span></dt><dd><p>The vector whose values self is set to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/74c7bbf1f0273b645f78fe1291e1af5bd25dbf33/openmdao/vectors/vector.py#L195-L215"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return values of variables contained in this vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ndarray or float</dt><dd><p>Value of each variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</div></blockquote>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

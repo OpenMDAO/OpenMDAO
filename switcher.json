@@ -5,6 +5,10 @@
     "url": "https://openmdao.github.io/OpenMDAO/latest/"
   },
   {
+    "version": "3.45.0",
+    "url": "https://openmdao.github.io/OpenMDAO/3.45.0/"
+  },
+  {
     "name": "3.45.2 (archived)",
     "version": "3.45.2",
     "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.2"
@@ -13,11 +17,6 @@
     "name": "3.45.1 (archived)",
     "version": "3.45.1",
     "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.1"
-  },
-  {
-    "name": "3.45.0 (archived)",
-    "version": "3.45.0",
-    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.0"
   },
   {
     "name": "3.44.0 (archived)",

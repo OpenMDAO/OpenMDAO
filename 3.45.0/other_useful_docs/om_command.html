@@ -1,0 +1,1664 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Command Line Tools &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'other_useful_docs/om_command';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.0/other_useful_docs/om_command.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="How to Cite OpenMDAO" href="../other/citing.html" />
+    <link rel="prev" title="Simple Optimization using Simultaneous Derivatives" href="../examples/simul_deriv_example.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/other_useful_docs/om_command.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="command-line-tools">
+<h1>Command Line Tools<a class="headerlink" href="#command-line-tools" title="Link to this heading">#</a></h1>
+<p>OpenMDAO has a number of command line tools that are available at your operating system command prompt via the <code class="docutils literal notranslate"><span class="pre">openmdao</span></code> command.
+These can also be accessed using the more pythonic <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">openmdao</span></code> command.
+These two commands are equivalent and will be used interchangably in this documentation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span></code> sub-commands, as well as any other console scripts associated with OpenMDAO, will
+only be available if you have installed OpenMDAO using <em>pip</em>. See <a class="reference internal" href="../getting_started/getting_started.html"><span class="std std-doc">Getting Started</span></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using a command line tool on a script that takes its own command line arguments, those
+arguments must be placed after a <code class="docutils literal notranslate"><span class="pre">--</span></code> on the command line.  Anything to the right of the
+<code class="docutils literal notranslate"><span class="pre">--</span></code> will be ignored by the openmdao command line parser and passed on to the user script.
+For example: <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">n2</span> <span class="pre">-o</span> <span class="pre">foo.html</span> <span class="pre">myscript.py</span> <span class="pre">--</span> <span class="pre">-x</span> <span class="pre">--myarg=bar</span></code> would pass
+<code class="docutils literal notranslate"><span class="pre">-x</span></code> and <code class="docutils literal notranslate"><span class="pre">--myarg=bar</span></code> as args to <code class="docutils literal notranslate"><span class="pre">myscript.py</span></code>.</p>
+</div>
+<p>All available <code class="docutils literal notranslate"><span class="pre">openmdao</span></code> sub-commands can be shown using the following command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">openmdao</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: __main__.py [-h] [--version | --dependency_versions | --view_reports]
+                    ...
+
+OpenMDAO Command Line Tools
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program&#39;s version number and exit
+  --dependency_versions
+                        show versions of OpenMDAO and all dependencies, then
+                        exit
+  --view_reports        after running an OpenMDAO script, display any
+                        generated reports
+
+Tools:
+  
+    call_tree           Display the call tree for the specified class method
+                        and all &#39;self&#39; class methods it calls.
+    check               Perform a number of configuration checks on the
+                        problem.
+    cite                Print citations referenced by the problem.
+    clean               Remove OpenMDAO output directories.
+    comm_info           Print MPI communicator info for systems.
+    compute_entry_points
+                        Compute entry point declarations to add to the
+                        setup.py file.
+    conn_graph          Generate a graph for a group.
+    dist_conns          Display connection information for variables across
+                        multiple MPI processes.
+    find_repos          Find repos on github having openmdao topics.
+    graph               Generate a graph for a group.
+    iprof               Profile calls to particular object instances.
+    iprof_totals        Generate total timings of calls to particular object
+                        instances.
+    list_installed      List installed types recognized by OpenMDAO.
+    list_pre_post       Show pre and post setup systems.
+    list_reports        List available reports.
+    mem                 Profile memory used by OpenMDAO related functions.
+    mempost             Post-process memory profile output.
+    n2                  Display an interactive N2 diagram of the problem.
+    partial_coloring    Compute coloring(s) for specified partial jacobians.
+    realtime_plot       Run the realtime optimization progress plot tool
+    rtplot              Run the realtime optimization progress plot tool once
+                        the driver recorder file is started
+    scaffold            Generate a simple scaffold for a component.
+    scaling             View driver scaling report.
+    summary             Print a short top-level summary of the problem.
+    timing              Collect timing information for all systems.
+    to_compute_primal   Convert a component to use compute_primal instead of
+                        compute or apply_nonlinear.
+    total_coloring      Compute a coloring for the total jacobian.
+    trace               Dump trace output.
+    tree                Print the system tree.
+    view_cases          View a case recorder file.
+    view_coloring       View a colored jacobian.
+    view_connections    View connections showing values and source/target
+                        units.
+    view_dyn_shapes     View the dynamic shape dependency graph.
+    view_dyn_units      View the dynamic units dependency graph.
+    view_mm             View a metamodel.
+    view_reports        View existing reports.
+
+Use -h after any sub-command for sub-command help, for example, &quot;openmdao tree
+-h&quot; for help on the &quot;tree&quot; command. If using a tool on a script that takes its
+own command line arguments, place those arguments after a &quot;--&quot;. For example:
+&quot;openmdao n2 -o foo.html myscript.py -- -x --myarg=bar&quot;
+</pre></div>
+</div>
+</div>
+</div>
+<p>To get further info on any sub-command, follow the command with a <em>-h</em>.  For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">openmdao</span> <span class="n">n2</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: __main__.py n2 [-h] [-o OUTFILE] [--no_values] [--no_browser] [--embed]
+                      [--title TITLE] [--path PATH] [--problem PROBLEM_NAME]
+                      file
+
+positional arguments:
+  file                  Python script or recording containing the model. If
+                        metadata from a parallel run was recorded in a
+                        separate file, specify both database filenames
+                        delimited with a comma.
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTFILE            html output file.
+  --no_values           don&#39;t display variable values.
+  --no_browser          don&#39;t display in a browser.
+  --embed               create embeddable version.
+  --title TITLE         diagram title.
+  --path PATH           initial system path to zoom into.
+  --problem PROBLEM_NAME
+                        name of sub-problem, if target is a sub-problem
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Several of the example commands below make use of the files <code class="docutils literal notranslate"><span class="pre">circuit.py</span></code> and <code class="docutils literal notranslate"><span class="pre">circle_opt.py</span></code>. These files are located in the openmdao/test_suite/scripts directory.</p>
+</div>
+<section id="running-an-openmdao-script">
+<h2>Running an OpenMDAO Script<a class="headerlink" href="#running-an-openmdao-script" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span></code> command can be used without any sub-commands to run an OpenMDAO script.  Currently, the only advantage to using it this way versus just using the <code class="docutils literal notranslate"><span class="pre">python</span></code> command is the ability to specify the <code class="docutils literal notranslate"><span class="pre">--view_reports</span></code> option, which will open a browser window after script execution is complete that lists all the OpenMDAO <a class="reference internal" href="../features/reports/reports_system.html#reports-system"><span class="std std-ref">reports</span></a> generated during the run for easy viewing.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="o">--</span><span class="n">view_reports</span> <span class="n">circle_opt</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+</section>
+<section id="viewing-and-checking-commands">
+<h2>Viewing and Checking Commands<a class="headerlink" href="#viewing-and-checking-commands" title="Link to this heading">#</a></h2>
+<p>Usually these commands will exit after executing, rather than continuing to the end of the user’s
+run script. This makes it convenient to view or check the configuration of a model in any
+run script without having to wait around for the entire script to run.</p>
+<section id="openmdao-check">
+<h3>openmdao check<a class="headerlink" href="#openmdao-check" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">check</span></code> command will perform a number of checks on a model and display
+errors, warnings, or informational messages describing what it finds. Some of the available
+checks are <em>unconnected_inputs</em>, which lists any input variables that are not connected, and
+<em>out_of_order</em>, which displays any systems that are being executed out-of-order.
+You can supply individual checks on the command line using <em>-c</em> args.  For example:</p>
+<p>If you are in Colab or Binder, the shell command will not find the file because it is a single notebook without the included file.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">check</span> <span class="o">-</span><span class="n">c</span> <span class="n">cycles</span> <span class="n">circuit</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/relevance.py:1296: OpenMDAOWarning:The following groups have a nonlinear solver that computes gradients and will be treated as atomic for the purposes of determining which systems are included in the optimization iteration: 
+circuit
+
+INFO: checking cycles...
+INFO: The following groups contain cycles:
+INFO:    Group &#39;circuit&#39; has the following cycles:
+INFO:       [&#39;n1&#39;, &#39;n2&#39;, &#39;R1&#39;, &#39;R2&#39;, &#39;D1&#39;]
+INFO: 
+INFO:     cycles check complete (0.000105 sec).
+</pre></div>
+</div>
+</div>
+</div>
+<p>Otherwise, a set of default checks will be done. To see lists of the available and default checks, run the following command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">check</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao check [-h] [-o OUTFILE] [-p PROBLEM] [-c CHECKS] file
+
+positional arguments:
+  file                  Python file containing the model
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTFILE            output file
+  -p, --problem PROBLEM
+                        Problem name
+  -c CHECKS             Only perform specific check(s). Default checks are:
+                        [&#39;comp_has_no_outputs&#39;, &#39;dup_inputs&#39;,
+                        &#39;missing_recorders&#39;, &#39;out_of_order&#39;, &#39;solvers&#39;,
+                        &#39;system&#39;, &#39;unserializable_options&#39;]. Other available
+                        checks are: [&#39;all_unserializable_options&#39;, &#39;cycles&#39;,
+                        &#39;promotions&#39;, &#39;sparsity&#39;, &#39;unconnected_inputs&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="openmdao-clean">
+<span id="om-command-clean"></span><h3>openmdao clean<a class="headerlink" href="#openmdao-clean" title="Link to this heading">#</a></h3>
+<p>OpenMDAO creates an output directory for each problem it runs. This directory contains recording files, optimizer output files, derivative coloring information (if generated), and reports (if generated).
+The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">clean</span></code> command recurses through the given path and remove any OpenMDAO output directories found.</p>
+<p>OpenMDAO output directories are identified by the presence of an <code class="docutils literal notranslate"><span class="pre">.openmdao_out</span></code> file, which is automatically added upon their creation.</p>
+<p>One note regarding the <code class="docutils literal notranslate"><span class="pre">pattern</span></code> argument. This pattern provides the glob pattern which the directory names must match to be cleaned.
+By default, this is <code class="docutils literal notranslate"><span class="pre">'*_out'</span></code>. This pattern will be applied regardless of the depth of recursion. On the other hand, providing a glob
+pattern to the command such as <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">clean</span> <span class="pre">*_out</span></code> will only clean directories whose name matches <code class="docutils literal notranslate"><span class="pre">'*_out'</span></code> in the current working directory.
+To prevent expansion of the wildcard pattern, surround the argument of pattern with quotes: <code class="docutils literal notranslate"><span class="pre">--pattern=&quot;foo*_out&quot;</span></code>.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao clean [-h] [-f] [-n] [-d] [-p PATTERN] [path ...]
+
+positional arguments:
+  path                  Path(s) from which OpenMDAO output directories should
+                        be removed.
+
+options:
+  -h, --help            show this help message and exit
+  -f, --noprompt        Remove output directories without confirmation.
+  -n, --norecurse       Do not recurse into subdirectories to find directories
+                        to remove.
+  -d, --dryrun          Highlight directories to be removed but do not
+                        actually remove them.
+  -p, --pattern PATTERN
+                        Only directories whose name matches this glob pattern
+                        will be removed. This glob pattern applies to
+                        directory names found when recursing through the given
+                        paths. Surround this argument with quotation marks to
+                        prevent the OS from interpreting the glob pattern.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="openmdao-n2">
+<span id="om-command-n2"></span><h3>openmdao n2<a class="headerlink" href="#openmdao-n2" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">n2</span></code> command will generate an <span class="math notranslate nohighlight">\(N^2\)</span> diagram of the model that is
+viewable in a browser, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">n2</span> <span class="n">circuit</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>will generate an <span class="math notranslate nohighlight">\(N^2\)</span> diagram like the one below.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Circuit</span></code> class definition</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Circuit</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;n1&#39;</span><span class="p">,</span> <span class="n">Node</span><span class="p">(</span><span class="n">n_in</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_out</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;I_in:0&#39;</span><span class="p">,</span> <span class="s1">&#39;I_in&#39;</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;n2&#39;</span><span class="p">,</span> <span class="n">Node</span><span class="p">())</span>  <span class="c1"># leaving defaults</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;R1&#39;</span><span class="p">,</span> <span class="n">Resistor</span><span class="p">(</span><span class="n">R</span><span class="o">=</span><span class="mf">100.</span><span class="p">),</span> <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;V_out&#39;</span><span class="p">,</span> <span class="s1">&#39;Vg&#39;</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;R2&#39;</span><span class="p">,</span> <span class="n">Resistor</span><span class="p">(</span><span class="n">R</span><span class="o">=</span><span class="mf">10000.</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;D1&#39;</span><span class="p">,</span> <span class="n">Diode</span><span class="p">(),</span> <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;V_out&#39;</span><span class="p">,</span> <span class="s1">&#39;Vg&#39;</span><span class="p">)])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;n1.V&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;R1.V_in&#39;</span><span class="p">,</span> <span class="s1">&#39;R2.V_in&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;R1.I&#39;</span><span class="p">,</span> <span class="s1">&#39;n1.I_out:0&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;R2.I&#39;</span><span class="p">,</span> <span class="s1">&#39;n1.I_out:1&#39;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;n2.V&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;R2.V_out&#39;</span><span class="p">,</span> <span class="s1">&#39;D1.V_in&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;R2.I&#39;</span><span class="p">,</span> <span class="s1">&#39;n2.I_in:0&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">&#39;D1.I&#39;</span><span class="p">,</span> <span class="s1">&#39;n2.I_out:0&#39;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">nonlinear_solver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">NewtonSolver</span><span class="p">(</span><span class="n">solve_subsystems</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nonlinear_solver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;iprint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nonlinear_solver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;maxiter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">20</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_solver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">DirectSolver</span><span class="p">()</span>
+</pre></div>
+</span></p>
+</div>
+</details><div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html">
+        <iframe
+            width="100%"
+            height="700"
+            src="n2.html"
+            frameborder="0"
+            allowfullscreen
+            
+        ></iframe>
+        </div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To make use of the <code class="docutils literal notranslate"><span class="pre">--problem</span></code> argument, it is helpful to give your subproblem a meaningful name when it is instantiated, which you can use to identify it on the command line.</p>
+<p>For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>subprob = om.Problem(name=&#39;subproblem1&#39;)
+
+subcomp = om.SubmodelComp(problem=subprob)
+</pre></div>
+</div>
+<p>Then:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openmdao n2 --problem subproblem1
+</pre></div>
+</div>
+</div>
+<p>If the test module happens to be part of a python package, then you can also use the dotted
+module pathname of the test module instead of the filename.</p>
+<p>A number of other openmdao commands, includng <code class="docutils literal notranslate"><span class="pre">view_connections</span></code> and <code class="docutils literal notranslate"><span class="pre">tree</span></code>, also support this
+functionality</p>
+</section>
+<section id="openmdao-view-connections">
+<span id="om-command-view-connections"></span><h3>openmdao view_connections<a class="headerlink" href="#openmdao-view-connections" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">view_connections</span></code> command generates a table of connection information for all input and
+output variables in the model. Each row represents a connection between an output and a single input. The viewer’s primary purpose is to help debug a model by making the following things easier:</p>
+<ul class="simple">
+<li><p>Identifying unconnected inputs</p></li>
+<li><p>Highlighting unit conversions or missing units</p></li>
+<li><p>Identifying missing or unwanted implicit connections</p></li>
+</ul>
+<p>The table can be sorted by any column by clicking on the
+column header, and a column can be filtered by typing text into the ‘filter column’ field found
+at the top of each column.  Also, any column can be shown or hidden using the toggle buttons at
+the bottom of the table.  When input and output units differ, they are highlighted in
+red.  In the promoted input and output columns, variables that are promoted at some level in
+the model are shown in blue, while variables that are never promoted are shown in black.</p>
+<p>Below is an example of a connection viewer for a pycycle propulsor model obtained using the command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">view_connections</span> <span class="o">-</span><span class="n">v</span> <span class="n">propulsor</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p><img alt="An example of a connection viewer" src="../_images/view_connections.png" /></p>
+<div align="center"><b>An example of a connection viewer</b></div>
+<br>
+<p>By default the promoted names columns of both inputs and outputs are shown and their absolute
+names are hidden.</p>
+<p>When showing promoted output and promoted input columns, if the promoted output name equals the
+promoted input name, that means the connection is an implicit connection.  Otherwise the
+connection is explicit, meaning somewhere in the model there is an explicit call to <code class="docutils literal notranslate"><span class="pre">connect</span></code>
+that produced the connection.</p>
+<p>In OpenMDAO, multiple inputs can be promoted to the same name, and by sorting the promoted inputs
+column, all such inputs will be grouped together.  This can make it much easier to spot either
+missing or unwanted implicit connections.</p>
+</section>
+<section id="openmdao-scaling">
+<span id="om-command-scaling"></span><h3>openmdao scaling<a class="headerlink" href="#openmdao-scaling" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">scaling</span></code> command generates tables of information for design variables, objectives,
+and constraints, as well as a viewer that shows magnitudes of subjacobians of the total jacobian.</p>
+<section id="design-variable-objective-constraint-tables">
+<h4>Design variable/objective/constraint tables<a class="headerlink" href="#design-variable-objective-constraint-tables" title="Link to this heading">#</a></h4>
+<p>Any of the columns in the design variable, objective, and constraint tables can be sorted by clicking on
+the header of the desired column.  Each row in a table corresponds to an individual design variable,
+objective, or constraint, and if that variable happens to be an array then the row can be expanded
+vertically using the “+” button on the far left to show a row for each entry in that array.  In
+the constraints table, if a constraint is linear it will have a green check mark in the “linear”
+column.</p>
+</section>
+<section id="jacobian-viewer">
+<h4>Jacobian viewer<a class="headerlink" href="#jacobian-viewer" title="Link to this heading">#</a></h4>
+<p>The jacobian viewer displays magnitude information for each subjacobian of the total jacobian. It
+contains one column for each design variable and one row for each objective and constraint.  If there
+are linear constraints, the part of the total jacobian that depends on them will be displayed in
+a separate tab.  A detailed view of a given sub-jacobian can be see by left clicking on the corresponding
+cell in the total jacobian view.  It will open a new tab containing the detailed sub-jacobian view.
+The detailed sub-jacobian view can be closed by right clicking on the tab.</p>
+<p>Cells in both the top level and detailed sub-jacobian views will be colored based on the maximum
+absolute value found in that location.  If the location is known to be zero because a total coloring
+has been computed, it will be dark gray in color.  If the location happens to have a value of zero
+for some other reason, it will be colored light gray.  All other values will be displayed using a color
+map that goes from red at large values down to blue for small values.</p>
+<p>Below is an example of what the driver scaling tables and the jacobian view look like:</p>
+<p><img alt="An example of driver scaling report tables" src="../_images/scaling_report_tables.png" /></p>
+<div align="center"><b>An example of driver scaling report tables.</b></div>
+<br>
+<p><img alt="An example of driver scaling report jacobian view" src="../_images/scaling_report_jac.png" /></p>
+<div align="center"><b>An example of driver scaling report jacobian view.</b></div>
+<br>
+</section>
+<section id="openmdao-tree">
+<h4>openmdao tree<a class="headerlink" href="#openmdao-tree" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">tree</span></code> command prints an indented list of all systems in the model tree.  Each system’s
+type and name are shown, along with their linear and nonlinear solvers if
+they differ from the defaults, which are LinearRunOnce and NonlinearRunOnce respectively.
+If the <code class="docutils literal notranslate"><span class="pre">-c</span></code> option is used, the tree will print in color if the terminal supports it and
+the <em>colorama</em> package is installed. If colors are used, implicit and explicit components will be
+displayed using different colors.</p>
+<p>The input and output sizes can also be displayed using the <code class="docutils literal notranslate"><span class="pre">--sizes</span></code> arg, and the <code class="docutils literal notranslate"><span class="pre">--approx</span></code> arg
+will display the approximation method and the number of approximated partials for systems that use
+approximated derivatives.</p>
+<p>The tree command also allows specific attributes and/or vector variables to be printed out along with their
+corresponding system in the tree using the <code class="docutils literal notranslate"><span class="pre">--attr</span></code> and <code class="docutils literal notranslate"><span class="pre">--var</span></code> args respectively.</p>
+<p>Here’s an example of the tree output for a simple circuit model:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">tree</span> <span class="o">--</span><span class="n">sizes</span> <span class="o">--</span><span class="n">approx</span> <span class="n">circuit</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/relevance.py:1296: OpenMDAOWarning:The following groups have a nonlinear solver that computes gradients and will be treated as atomic for the purposes of determining which systems are included in the optimization iteration: 
+circuit
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Driver: Driver
+    Group  (11 / 7)
+        IndepVarComp ground (0 / 1)
+        IndepVarComp source (0 / 1)
+        Circuit circuit (11 / 5)  LN: DirectSolver  NL: NewtonSolver
+            Node n1 (3 / 1)  APPROX: [&#39;cs&#39;] (3 of 3)
+            Node n2 (2 / 1)  APPROX: [&#39;cs&#39;] (2 of 2)
+            Resistor R1 (2 / 1)  APPROX: [&#39;cs&#39;] (2 of 3)
+            Resistor R2 (2 / 1)  APPROX: [&#39;cs&#39;] (2 of 3)
+            Diode D1 (2 / 1)  APPROX: [&#39;cs&#39;] (2 of 3)
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="openmdao-summary">
+<h3>openmdao summary<a class="headerlink" href="#openmdao-summary" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">summary</span></code> command prints a high level summary of the model.  For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">summary</span> <span class="n">circle_opt</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>============== Problem Summary ============
+Groups:               1
+Components:           8
+Max tree depth:       1
+
+Design variables:            3   Total size:       21
+
+Nonlinear Constraints:       4   Total size:       21
+    equality:                2                     11
+    inequality:              2                     10
+
+Linear Constraints:          1   Total size:        1
+    equality:                1                      1
+    inequality:              0                      0
+
+Objectives:                  1   Total size:        1
+
+Input variables:            11   Total size:       82
+Output variables:           10   Total size:       77
+
+Total connections: 11   Total transfer data size: 82
+
+Driver type: ScipyOptimizeDriver
+Linear Solvers: [LinearRunOnce]
+Nonlinear Solvers: [NonlinearRunOnce]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="openmdao-cite">
+<h3>openmdao cite<a class="headerlink" href="#openmdao-cite" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">cite</span></code> command prints citations for any classes in the model that have them.
+It supports optional <code class="docutils literal notranslate"><span class="pre">-c</span></code> arguments to allow you to limit displayed citations to
+only those belonging to a particular class or group of classes.  By default, all citations for
+any class used in the problem will be displayed. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">cite</span> <span class="n">circuit</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/relevance.py:1296: OpenMDAOWarning:The following groups have a nonlinear solver that computes gradients and will be treated as atomic for the purposes of determining which systems are included in the optimization iteration: 
+circuit
+
+Class: &lt;class &#39;openmdao.core.problem.Problem&#39;&gt;
+    @article{openmdao_2019,
+        Author={Justin S. Gray and John T. Hwang and Joaquim R. R. A.
+                Martins and Kenneth T. Moore and Bret A. Naylor},
+        Title=&quot;{OpenMDAO: An Open-Source Framework for Multidisciplinary
+                Design, Analysis, and Optimization}&quot;,
+        Journal=&quot;{Structural and Multidisciplinary Optimization}&quot;,
+        Year={2019},
+        Publisher={Springer},
+        pdf={http://openmdao.org/pubs/openmdao_overview_2019.pdf},
+        note= {In Press}
+        }
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="profiling-and-tracing-commands">
+<h2>Profiling and Tracing Commands<a class="headerlink" href="#profiling-and-tracing-commands" title="Link to this heading">#</a></h2>
+<p>The following commands perform profiling or tracing on a run script, filtering their target
+functions based on pre-defined groups of functions that can be specified using the <code class="docutils literal notranslate"><span class="pre">-g</span></code> command line option. The available group will be displayed using the <code class="docutils literal notranslate"><span class="pre">-h</span></code> command line option.  For example, here’s the usage output for the <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">trace</span></code> command, which includes the function groups available at the time of this writing:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">openmdao</span> <span class="n">trace</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">g</span> <span class="n">METHODS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span><span class="p">]</span> <span class="n">file</span>
+
+<span class="n">positional</span> <span class="n">arguments</span><span class="p">:</span>
+  <span class="n">file</span>                  <span class="n">Python</span> <span class="n">file</span> <span class="n">to</span> <span class="n">be</span> <span class="n">traced</span><span class="o">.</span>
+
+<span class="n">optional</span> <span class="n">arguments</span><span class="p">:</span>
+  <span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>            <span class="n">show</span> <span class="n">this</span> <span class="n">help</span> <span class="n">message</span> <span class="ow">and</span> <span class="n">exit</span>
+  <span class="o">-</span><span class="n">g</span> <span class="n">METHODS</span><span class="p">,</span> <span class="o">--</span><span class="n">group</span> <span class="n">METHODS</span>
+                        <span class="n">Determines</span> <span class="n">which</span> <span class="n">group</span> <span class="n">of</span> <span class="n">methods</span> <span class="n">will</span> <span class="n">be</span> <span class="n">traced</span><span class="o">.</span>
+                        <span class="n">Default</span> <span class="ow">is</span> <span class="s2">&quot;openmdao&quot;</span><span class="o">.</span> <span class="n">Options</span> <span class="n">are</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;dataflow&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="s1">&#39;mpi&#39;</span><span class="p">,</span> <span class="s1">&#39;openmdao&#39;</span><span class="p">,</span> <span class="s1">&#39;openmdao_all&#39;</span><span class="p">,</span> <span class="s1">&#39;setup&#39;</span><span class="p">]</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">verbose</span>         <span class="n">Show</span> <span class="n">function</span> <span class="nb">locals</span> <span class="ow">and</span> <span class="k">return</span> <span class="n">values</span><span class="o">.</span>
+
+</pre></div>
+</div>
+<section id="openmdao-iprof">
+<h3>openmdao iprof<a class="headerlink" href="#openmdao-iprof" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof</span></code> command will display an icicle plot showing the time elapsed in all of the target
+methods corresponding to each object instance that they were called on.  For more details, see
+<a class="reference internal" href="../features/debugging/profiling/inst_profile.html"><span class="std std-doc">Instance-based Profiling</span></a>.</p>
+</section>
+<section id="openmdao-iprof-totals">
+<h3>openmdao iprof_totals<a class="headerlink" href="#openmdao-iprof-totals" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof_totals</span></code> command performs the same profiling as <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof</span></code>, but it outputs a simple,
+text-based summary of the total time spent in each method.  The <a class="reference internal" href="../features/debugging/profiling/inst_profile.html"><span class="std std-doc">Instance-based Profiling</span></a> section contains more details.</p>
+</section>
+<section id="openmdao-trace">
+<h3>openmdao trace<a class="headerlink" href="#openmdao-trace" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">trace</span></code> command prints a call trace for a specified set of functions.  Optionally it can
+display values of function locals and return values.  For more detail, see <a class="reference internal" href="../features/debugging/profiling/inst_call_tracing.html"><span class="std std-doc">Instance-based Call Tracing</span></a>.</p>
+</section>
+<section id="openmdao-timing">
+<h3>openmdao timing<a class="headerlink" href="#openmdao-timing" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">timing</span></code> command, like the <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof</span></code> command, is meant to show how much time is being spent in methods of particular instances under MPI.  The <code class="docutils literal notranslate"><span class="pre">timing</span></code> command focuses specifically on methods of openmdao components and groups, and it also has features to make it easier to understand how an openmdao model is performing when running under MPI.  Aside from the addition of MPI related information, it has the added advantage over <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof</span></code> that its overhead is much lower so it shouldn’t increase run time very much, and it shouldn’t distort the timing results as can happen with <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">iprof</span></code>. For more details, see
+<a class="reference internal" href="../features/debugging/profiling/timing.html"><span class="std std-doc">Timing Systems under MPI</span></a>.</p>
+<p>Memory Profiling</p>
+</section>
+<section id="openmdao-mem">
+<h3>openmdao mem<a class="headerlink" href="#openmdao-mem" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">mem</span></code> command profiles the memory usage of python functions.  For more detail,
+see <a class="reference internal" href="../features/debugging/profiling/inst_mem_profile.html"><span class="std std-doc">Memory Profiling</span></a>.</p>
+</section>
+<section id="openmdao-mempost">
+<h3>openmdao mempost<a class="headerlink" href="#openmdao-mempost" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">mempost</span></code> command postprocesses the raw memory dump file generated by <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">mem</span></code>.
+For more detail, see <a class="reference internal" href="../features/debugging/profiling/inst_mem_profile.html"><span class="std std-doc">Memory Profiling</span></a>.</p>
+</section>
+</section>
+<section id="other-commands">
+<h2>Other Commands<a class="headerlink" href="#other-commands" title="Link to this heading">#</a></h2>
+<section id="openmdao-call-tree">
+<h3>openmdao call_tree<a class="headerlink" href="#openmdao-call-tree" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">call_tree</span></code> command takes the full module path of a class method and displays the
+call tree for that method.  It’s purpose is to show which class ‘owns’ the specified method
+call and any other ‘self.*’ methods that it calls. Note that it shows all of the methods called,
+regardless of the result of conditionals within any function, so the displayed tree does not
+necessarily represent a trace of the function as it executes.  The functions are ordered top to
+bottom as they are encountered in the source code, and a given subfunction is only displayed
+once within a given function, even if it is actually called in multiple places within the function.
+Here’s an example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">call_tree</span> <span class="n">openmdao</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">LinearBlockGS</span><span class="o">.</span><span class="n">solve</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BlockLinearSolver.solve
+  LinearSolver._solve
+    Solver._mpi_print_header
+    LinearBlockGS._iter_initialize
+      BlockLinearSolver._iter_initialize
+        BlockLinearSolver._update_rhs_vec
+          BlockLinearSolver._create_rhs_vec
+        BlockLinearSolver._run_apply
+          BlockLinearSolver._union_matvec_scope
+        BlockLinearSolver._iter_get_norm
+    Solver._mpi_print
+    LinearBlockGS._single_iteration
+      BlockLinearSolver._union_matvec_scope
+    BlockLinearSolver._run_apply
+    BlockLinearSolver._iter_get_norm
+    Solver._inf_nan_failure
+      Solver.report_failure
+    Solver._convergence_failure
+      Solver.report_failure
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="openmdao-scaffold">
+<span id="ref-scaffold"></span><h3>openmdao scaffold<a class="headerlink" href="#openmdao-scaffold" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">scaffold</span></code> command generates simple scaffolding, or ‘skeleton’ code for
+a class that inherits from an allowed OpenMDAO base class.  The allowed base classes are shown as
+part of the description of the <code class="docutils literal notranslate"><span class="pre">--base</span></code> arg below:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">scaffold</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao scaffold [-h] [-c CLASS_NAME] [-b BASE] [-p PACKAGE]
+                         [--cmd COMMAND_NAME]
+
+options:
+  -h, --help            show this help message and exit
+  -c, --class CLASS_NAME
+                        Name of the new class. If an output file is not
+                        provided, this name will be used to generate the
+                        output file name.
+  -b, --base BASE       Name of the base class for the new class. Allowed base
+                        classes are: [&#39;BaseCaseReader&#39;, &#39;CaseRecorder&#39;,
+                        &#39;Driver&#39;, &#39;ExplicitComponent&#39;, &#39;Group&#39;,
+                        &#39;ImplicitComponent&#39;, &#39;LinearSolver&#39;,
+                        &#39;NonlinearSolver&#39;, &#39;SurrogateModel&#39;]
+  -p, --package PACKAGE
+                        Specify name of python package. If this is specified,
+                        the directory structure for a python package will be
+                        created.
+  --cmd COMMAND_NAME    Create scaffolding for an OpenMDAO command line tool.
+</pre></div>
+</div>
+</div>
+</div>
+<p>In addition, the command will generate the scaffolding for a simple
+test file for that class, and if the <code class="docutils literal notranslate"><span class="pre">--package</span></code> option is used, it will generate the directory
+structure for a simple installable python package and will declare an entry point in the
+<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> file so that the given class can be discoverable as an OpenMDAO plugin when installed.</p>
+<p>To build scaffolding for an OpenMDAO command line tool plugin, use the <code class="docutils literal notranslate"><span class="pre">--cmd</span></code> option.</p>
+</section>
+<section id="openmdao-list-installed">
+<span id="list-installed"></span><h3>openmdao list_installed<a class="headerlink" href="#openmdao-list-installed" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">list_installed</span></code> command lists installed classes of the specified type(s).
+Its options are shown below:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">list_installed</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao list_installed [-h] [-d] [-x EXCLUDES] [-i INCLUDES]
+                               [types ...]
+
+positional arguments:
+  types                 List these types of installed classes. Allowed types
+                        are [&#39;case_reader&#39;, &#39;case_recorder&#39;, &#39;command&#39;,
+                        &#39;component&#39;, &#39;driver&#39;, &#39;group&#39;, &#39;lin_solver&#39;,
+                        &#39;nl_solver&#39;, &#39;report&#39;, &#39;surrogate_model&#39;].
+
+options:
+  -h, --help            show this help message and exit
+  -d, --docs            Display the class docstrings.
+  -x, --exclude EXCLUDES
+                        Package to exclude.
+  -i, --include INCLUDES
+                        Package to include.
+</pre></div>
+</div>
+</div>
+</div>
+<p>By default, installed types from all installed packages are shown, but the output can be filtered
+by the use of the <code class="docutils literal notranslate"><span class="pre">-i</span></code> option to include only specified packages, or the <code class="docutils literal notranslate"><span class="pre">-x</span></code> option
+to exclude specified packages.</p>
+<p>For example, to show only those linear and nonlinear solver types that are part of the <code class="docutils literal notranslate"><span class="pre">openmdao</span></code>
+package, do the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">list_installed</span> <span class="n">lin_solver</span> <span class="n">nl_solver</span> <span class="o">-</span><span class="n">i</span> <span class="n">openmdao</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Installed lin_solvers:
+
+  Package: openmdao  Version: 3.45.0 
+
+    Class or Function  Module  
+    -----------------  ------  
+    DirectSolver       openmdao.solvers.linear.direct
+    LinearBlockGS      openmdao.solvers.linear.linear_block_gs
+    LinearBlockJac     openmdao.solvers.linear.linear_block_jac
+    LinearRunOnce      openmdao.solvers.linear.linear_runonce
+    PETScDirectSolver  openmdao.solvers.linear.petsc_direct_solver
+    PETScKrylov        openmdao.solvers.linear.petsc_ksp
+    ScipyKrylov        openmdao.solvers.linear.scipy_iter_solver
+    LinearUserDefined  openmdao.solvers.linear.user_defined
+
+Installed nl_solvers:
+
+  Package: openmdao  Version: 3.45.0 
+
+    Class or Function  Module  
+    -----------------  ------  
+    ArmijoGoldsteinLS  openmdao.solvers.linesearch.backtracking
+    BoundsEnforceLS    openmdao.solvers.linesearch.backtracking
+    BrentSolver        openmdao.solvers.nonlinear.brent
+    BroydenSolver      openmdao.solvers.nonlinear.broyden
+    NewtonSolver       openmdao.solvers.nonlinear.newton
+    NonlinearBlockGS   openmdao.solvers.nonlinear.nonlinear_block_gs
+    NonlinearBlockJac  openmdao.solvers.nonlinear.nonlinear_block_jac
+    NonlinearRunOnce   openmdao.solvers.nonlinear.nonlinear_runonce
+</pre></div>
+</div>
+</div>
+</div>
+<p>Similarly, to hide all of the built-in (openmdao) solver types and only see installed plugin
+solver types, do the following.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">list_installed</span> <span class="n">lin_solver</span> <span class="n">nl_solver</span> <span class="o">-</span><span class="n">x</span> <span class="n">openmdao</span>
+</pre></div>
+</div>
+</section>
+<section id="openmdao-find-repos">
+<h3>openmdao find_repos<a class="headerlink" href="#openmdao-find-repos" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">find_repos</span></code> command finds github repositories with <code class="docutils literal notranslate"><span class="pre">openmdao</span></code> or openmdao plugin specific
+strings registered as topics.</p>
+<p>Its options are shown below:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">find_repos</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao find_repos [-h] [--format TABLEFMT] [topics ...]
+
+positional arguments:
+  topics             Find github repos with these topics. Allowed topics are
+                     [&#39;case_reader&#39;, &#39;case_recorder&#39;, &#39;command&#39;, &#39;component&#39;,
+                     &#39;driver&#39;, &#39;group&#39;, &#39;lin_solver&#39;, &#39;nl_solver&#39;, &#39;openmdao&#39;,
+                     &#39;report&#39;, &#39;surrogate_model&#39;].
+
+options:
+  -h, --help         show this help message and exit
+  --format TABLEFMT  Format for generated table. Defaults to &#39;tabulator&#39; which
+                     generates a sortable, filterable web-based table. Other
+                     options include &#39;html&#39;, &#39;text&#39;, &#39;rst&#39; and &#39;grid&#39;.
+</pre></div>
+</div>
+</div>
+</div>
+<p>One example of its use would be to display any github repositories claiming to contain openmdao command
+line tools.  At the time this documentation was created, the following repositories were found:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">find_repos</span> <span class="n">command</span> <span class="o">--</span><span class="nb">format</span> <span class="n">text</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>| ----------------------------------------------------------------------------------------------------------------------------------- |
+| Pkg Name      | URL                                     | Topics           | Last Update | Description                              |
+| ------------- | --------------------------------------- | ---------------- | ----------- | ---------------------------------------- |
+| OpenMDAO-XDSM | https://github.com/onodip/OpenMDAO-XDSM | openmdao-command | 2024-02-10  | XDSM viewer plugin for OpenMDAO          |
+| om_devtools   | https://github.com/naylor-b/om_devtools | openmdao-command | 2022-04-28  | Some low level OpenMDAO developer tools. |
+| ----------------------------------------------------------------------------------------------------------------------------------- |
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="openmdao-compute-entry-points">
+<span id="compute-entry-points"></span><h3>openmdao compute_entry_points<a class="headerlink" href="#openmdao-compute-entry-points" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">compute_entry_points</span></code> command lists entry point groups and entry points for
+any openmdao compatible classes, e.g., Component, Group, etc., that it finds within a given
+python package. Its options are shown below:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">compute_entry_points</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>usage: openmdao compute_entry_points [-h] [-o OUTFILE] package
+
+positional arguments:
+  package     Compute entry points for this package.
+
+options:
+  -h, --help  show this help message and exit
+  -o OUTFILE  output file.
+</pre></div>
+</div>
+</div>
+</div>
+<p>For example, to show all of the potential openmdao entry point groups and entry points for an
+installed python package called <code class="docutils literal notranslate"><span class="pre">mypackage</span></code>, you would do the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openmdao</span> <span class="n">compute_entry_points</span> <span class="n">mypackage</span>
+</pre></div>
+</div>
+<p>The entry point information will be printed in a form that can easily be pasted into the
+<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> file for the specified package.</p>
+</section>
+</section>
+<section id="using-commands-under-mpi">
+<h2>Using Commands under MPI<a class="headerlink" href="#using-commands-under-mpi" title="Link to this heading">#</a></h2>
+<p>In general, usage of openmdao subcommands under MPI is the same as usual, except the command will
+be preceded by <code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-n</span> <span class="pre">&lt;num_procs&gt;</span></code>.  For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mpirun</span> <span class="o">-</span><span class="n">n</span> <span class="mi">2</span> <span class="n">openmdao</span> <span class="n">summary</span> <span class="n">multipoint_beam_opt</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>============== Problem Summary ============
+Groups:               4
+Components:          10
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/.pixi/envs/dev/bin/openmdao&quot;</span>, line <span class=" -Color -Color-Magenta">6</span>, in <span class=" -Color -Color-Magenta">&lt;module&gt;</span>
+    sys.exit(<span class=" -Color -Color-Red">openmdao_cmd</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>)
+             <span class=" -Color -Color-Red">~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/om.py&quot;</span>, line <span class=" -Color -Color-Magenta">852</span>, in <span class=" -Color -Color-Magenta">openmdao_cmd</span>
+    <span class=" -Color -Color-Red">options.executor</span><span class=" -Color -Color-Bold -Color-Bold-Red">(options, user_args)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/.pixi/envs/dev/bin/openmdao&quot;</span>, line <span class=" -Color -Color-Magenta">6</span>, in <span class=" -Color -Color-Magenta">&lt;module&gt;</span>
+    sys.exit(<span class=" -Color -Color-Red">openmdao_cmd</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>)
+             <span class=" -Color -Color-Red">~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/om.py&quot;</span>, line <span class=" -Color -Color-Magenta">852</span>, in <span class=" -Color -Color-Magenta">openmdao_cmd</span>
+    <span class=" -Color -Color-Red">options.executor</span><span class=" -Color -Color-Bold -Color-Bold-Red">(options, user_args)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/om.py&quot;</span>, line <span class=" -Color -Color-Magenta">252</span>, in <span class=" -Color -Color-Magenta">_config_summary_cmd</span>
+    <span class=" -Color -Color-Red">_load_and_exec</span><span class=" -Color -Color-Bold -Color-Bold-Red">(options.file[0], user_args)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/file_utils.py&quot;</span>, line <span class=" -Color -Color-Magenta">208</span>, in <span class=" -Color -Color-Magenta">_load_and_exec</span>
+    <span class=" -Color -Color-Red">exec</span><span class=" -Color -Color-Bold -Color-Bold-Red">(code, globals_dict)</span>  # nosec: private, internal use only
+    <span class=" -Color -Color-Red">~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/om.py&quot;</span>, line <span class=" -Color -Color-Magenta">252</span>, in <span class=" -Color -Color-Magenta">_config_summary_cmd</span>
+    <span class=" -Color -Color-Red">_load_and_exec</span><span class=" -Color -Color-Bold -Color-Bold-Red">(options.file[0], user_args)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/file_utils.py&quot;</span>, line <span class=" -Color -Color-Magenta">208</span>, in <span class=" -Color -Color-Magenta">_load_and_exec</span>
+    <span class=" -Color -Color-Red">exec</span><span class=" -Color -Color-Bold -Color-Bold-Red">(code, globals_dict)</span>  # nosec: private, internal use only
+    <span class=" -Color -Color-Red">~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;multipoint_beam_opt.py&quot;</span>, line <span class=" -Color -Color-Magenta">36</span>, in <span class=" -Color -Color-Magenta">&lt;module&gt;</span>
+    <span class=" -Color -Color-Red">prob.run_driver</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/core/problem.py&quot;</span>, line <span class=" -Color -Color-Magenta">702</span>, in <span class=" -Color -Color-Magenta">run_driver</span>
+    <span class=" -Color -Color-Red">self.final_setup</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;multipoint_beam_opt.py&quot;</span>, line <span class=" -Color -Color-Magenta">36</span>, in <span class=" -Color -Color-Magenta">&lt;module&gt;</span>
+    <span class=" -Color -Color-Red">prob.run_driver</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/core/problem.py&quot;</span>, line <span class=" -Color -Color-Magenta">702</span>, in <span class=" -Color -Color-Magenta">run_driver</span>
+    <span class=" -Color -Color-Red">self.final_setup</span><span class=" -Color -Color-Bold -Color-Bold-Red">()</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">370</span>, in <span class=" -Color -Color-Magenta">__call__</span>
+    <span class=" -Color -Color-Red">self._run_hooks</span><span class=" -Color -Color-Bold -Color-Bold-Red">(self.post_hooks, args, kwargs, ret)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">370</span>, in <span class=" -Color -Color-Magenta">__call__</span>
+    <span class=" -Color -Color-Red">self._run_hooks</span><span class=" -Color -Color-Bold -Color-Bold-Red">(self.post_hooks, args, kwargs, ret)</span>
+    <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">350</span>, in <span class=" -Color -Color-Magenta">_run_hooks</span>
+    <span class=" -Color -Color-Red">hook</span><span class=" -Color -Color-Bold -Color-Bold-Red">(inst, args, kwargs, ret)</span>
+    <span class=" -Color -Color-Red">~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">162</span>, in <span class=" -Color -Color-Magenta">__call__</span>
+    ret = self._call_hook(inst, args, kwargs, ret)
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">194</span>, in <span class=" -Color -Color-Magenta">_call_hook</span>
+    return <span class=" -Color -Color-Red">self.hook</span><span class=" -Color -Color-Bold -Color-Bold-Red">(inst, **self.reg_kwargs)</span>
+           <span class=" -Color -Color-Red">~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/devtools/debug.py&quot;</span>, line <span class=" -Color -Color-Magenta">270</span>, in <span class=" -Color -Color-Magenta">config_summary</span>
+    printer(<span class=" -Color -Color-Red">&quot;Max tree depth:   %5d&quot; </span><span class=" -Color -Color-Bold -Color-Bold-Red">%</span><span class=" -Color -Color-Red"> global_max_depth</span>)
+            <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^</span><span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~~</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">350</span>, in <span class=" -Color -Color-Magenta">_run_hooks</span>
+    <span class=" -Color -Color-Red">hook</span><span class=" -Color -Color-Bold -Color-Bold-Red">(inst, args, kwargs, ret)</span>
+    <span class=" -Color -Color-Red">~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">162</span>, in <span class=" -Color -Color-Magenta">__call__</span>
+    ret = self._call_hook(inst, args, kwargs, ret)
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/utils/hooks.py&quot;</span>, line <span class=" -Color -Color-Magenta">194</span>, in <span class=" -Color -Color-Magenta">_call_hook</span>
+    return <span class=" -Color -Color-Red">self.hook</span><span class=" -Color -Color-Bold -Color-Bold-Red">(inst, **self.reg_kwargs)</span>
+           <span class=" -Color -Color-Red">~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  File <span class=" -Color -Color-Magenta">&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.0-qowhidt4/3.45.0/openmdao/devtools/debug.py&quot;</span>, line <span class=" -Color -Color-Magenta">270</span>, in <span class=" -Color -Color-Magenta">config_summary</span>
+    printer(<span class=" -Color -Color-Red">&quot;Max tree depth:   %5d&quot; </span><span class=" -Color -Color-Bold -Color-Bold-Red">%</span><span class=" -Color -Color-Red"> global_max_depth</span>)
+            <span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~~~~~~~~~</span><span class=" -Color -Color-Bold -Color-Bold-Red">^</span><span class=" -Color -Color-Red">~~~~~~~~~~~~~~~~~</span>
+<span class=" -Color -Color-Bold -Color-Bold-Magenta">TypeError</span>: <span class=" -Color -Color-Magenta">%d format: a real number is required, not numpy.ndarray</span>
+<span class=" -Color -Color-Bold -Color-Bold-Magenta">TypeError</span>: <span class=" -Color -Color-Magenta">%d format: a real number is required, not numpy.ndarray</span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-GRLAL0225110003-90777@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------
+</pre></div>
+</div>
+</div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">==============</span> <span class="n">Problem</span> <span class="n">Summary</span> <span class="o">============</span>
+<span class="n">Groups</span><span class="p">:</span>               <span class="mi">4</span>
+<span class="n">Components</span><span class="p">:</span>          <span class="mi">10</span>
+<span class="n">Max</span> <span class="n">tree</span> <span class="n">depth</span><span class="p">:</span>       <span class="mi">3</span>
+
+<span class="n">Design</span> <span class="n">variables</span><span class="p">:</span>            <span class="mi">1</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>        <span class="mi">5</span>
+
+<span class="n">Nonlinear</span> <span class="n">Constraints</span><span class="p">:</span>       <span class="mi">1</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>        <span class="mi">1</span>
+    <span class="n">equality</span><span class="p">:</span>                <span class="mi">1</span>                      <span class="mi">1</span>
+    <span class="n">inequality</span><span class="p">:</span>              <span class="mi">0</span>                      <span class="mi">0</span>
+
+<span class="n">Linear</span> <span class="n">Constraints</span><span class="p">:</span>          <span class="mi">0</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>        <span class="mi">0</span>
+    <span class="n">equality</span><span class="p">:</span>                <span class="mi">0</span>                      <span class="mi">0</span>
+    <span class="n">inequality</span><span class="p">:</span>              <span class="mi">0</span>                      <span class="mi">0</span>
+
+<span class="n">Objectives</span><span class="p">:</span>                  <span class="mi">1</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>        <span class="mi">1</span>
+
+<span class="n">Input</span> <span class="n">variables</span><span class="p">:</span>            <span class="mi">10</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>     <span class="mi">1961</span>
+<span class="n">Output</span> <span class="n">variables</span><span class="p">:</span>           <span class="mi">10</span>   <span class="n">Total</span> <span class="n">size</span><span class="p">:</span>     <span class="mi">1117</span>
+
+<span class="n">Total</span> <span class="n">connections</span><span class="p">:</span> <span class="mi">10</span>   <span class="n">Total</span> <span class="n">transfer</span> <span class="n">data</span> <span class="n">size</span><span class="p">:</span> <span class="mi">1961</span>
+
+<span class="n">Driver</span> <span class="nb">type</span><span class="p">:</span> <span class="n">ScipyOptimizeDriver</span>
+<span class="n">Linear</span> <span class="n">Solvers</span><span class="p">:</span> <span class="p">[</span><span class="n">LinearRunOnce</span> <span class="n">x</span> <span class="mi">4</span><span class="p">]</span>
+<span class="n">Nonlinear</span> <span class="n">Solvers</span><span class="p">:</span> <span class="p">[</span><span class="n">NonlinearRunOnce</span> <span class="n">x</span> <span class="mi">4</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../examples/simul_deriv_example.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Simple Optimization using Simultaneous Derivatives</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../other/citing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">How to Cite OpenMDAO</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-an-openmdao-script">Running an OpenMDAO Script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-and-checking-commands">Viewing and Checking Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-check">openmdao check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-clean">openmdao clean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-n2">openmdao n2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-view-connections">openmdao view_connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-scaling">openmdao scaling</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#design-variable-objective-constraint-tables">Design variable/objective/constraint tables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jacobian-viewer">Jacobian viewer</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-tree">openmdao tree</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-summary">openmdao summary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-cite">openmdao cite</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiling-and-tracing-commands">Profiling and Tracing Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-iprof">openmdao iprof</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-iprof-totals">openmdao iprof_totals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-trace">openmdao trace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-timing">openmdao timing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-mem">openmdao mem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-mempost">openmdao mempost</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-commands">Other Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-call-tree">openmdao call_tree</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-scaffold">openmdao scaffold</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-list-installed">openmdao list_installed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-find-repos">openmdao find_repos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmdao-compute-entry-points">openmdao compute_entry_points</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-commands-under-mpi">Using Commands under MPI</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
