@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>options_feature_array.py &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_srcdocs/packages/test_suite.components/options_feature_array';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.1/_srcdocs/packages/test_suite.components/options_feature_array.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_srcdocs/packages/test_suite.components/options_feature_array.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="options-feature-array-py">
+<h1>options_feature_array.py<a class="headerlink" href="#options-feature-array-py" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p>A component that multiplies an array by an input value, where
+the array is given as an option of type ‘numpy.ndarray’.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">openmdao.test_suite.components.options_feature_array.</span></span><span class="sig-name descname"><span class="pre">ArrayMultiplyComp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/test_suite/components/options_feature_array.py#L10-L25"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ExplicitComponent</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">checking</span></code></dt><dd><p>Return True if check_partials or check_totals is executing.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">comm</span></code></dt><dd><p>Return the MPI communicator object for the system.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">linear_solver</span></code></dt><dd><p>Get the linear solver for this system.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">msginfo</span></code></dt><dd><p>Our instance pathname, if available, or our class name.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">nonlinear_solver</span></code></dt><dd><p>Get the nonlinear solver for this system.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">under_approx</span></code></dt><dd><p>Return True if under complex step or finite difference.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">abs_meta_iter</span></code>(iotype[, local, cont, discrete])</p></td>
+<td><p>Iterate over absolute variable names and their metadata for this System.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_constraint</span></code>(name[, lower, upper, equals, ...])</p></td>
+<td><p>Add a constraint variable to this system.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_design_var</span></code>(name[, lower, upper, ref, ...])</p></td>
+<td><p>Add a design variable to this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_discrete_input</span></code>(name, val[, desc, tags, ...])</p></td>
+<td><p>Add a discrete input variable to the component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_discrete_output</span></code>(name, val[, desc, tags, ...])</p></td>
+<td><p>Add an output variable to the component.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_input</span></code>(name[, val, shape, units, desc, ...])</p></td>
+<td><p>Add an input variable to the component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_objective</span></code>(name[, ref, ref0, index, ...])</p></td>
+<td><p>Add a response variable to this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_output</span></code>(name[, val, shape, units, ...])</p></td>
+<td><p>Add an output variable to the component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_recorder</span></code>(recorder[, recurse])</p></td>
+<td><p>Add a recorder to the system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_response</span></code>(name, type_[, lower, upper, ...])</p></td>
+<td><p>Add a response variable to this system.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">best_partial_deriv_direction</span></code>()</p></td>
+<td><p>Return the best direction for partial deriv calculations based on input and output sizes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_config</span></code>(logger)</p></td>
+<td><p>Perform optional error checks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_partials</span></code>([out_stream, compact_print, ...])</p></td>
+<td><p>Check partial derivatives comprehensively for this component.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_sparsity</span></code>([method, max_nz, out_stream])</p></td>
+<td><p>Check the sparsity of the computed jacobian against the declared sparsity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleanup</span></code>()</p></td>
+<td><p>Clean up resources prior to exit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">comm_info_iter</span></code>()</p></td>
+<td><p>Yield comm size for this system and all subsystems.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute</span></code>(inputs, outputs)</p></td>
+<td><p>Compute outputs given inputs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_fd_jac</span></code>(jac[, method])</p></td>
+<td><p>Force the use of finite difference to compute a jacobian.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_fd_sparsity</span></code>([method, num_full_jacs, ...])</p></td>
+<td><p>Use finite difference to compute a sparsity matrix.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_jacvec_product</span></code>(inputs, d_inputs, ...)</p></td>
+<td><p>Compute jac-vector product.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_partials</span></code>(inputs, partials[, ...])</p></td>
+<td><p>Compute sub-jacobian parts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_sparsity</span></code>([direction, num_iters, ...])</p></td>
+<td><p>Compute the sparsity of the partial jacobian.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert2units</span></code>(name, val, units)</p></td>
+<td><p>Convert the given value to the specified units.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert_from_units</span></code>(name, val, units)</p></td>
+<td><p>Convert the given value from the specified units to those of the named variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert_units</span></code>(name, val, units_from, units_to)</p></td>
+<td><p>Wrap the utility convert_units and give a good error message.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">declare_coloring</span></code>([wrt, method, form, step, ...])</p></td>
+<td><p>Set options for deriv coloring of a set of wrt vars matching the given pattern(s).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">declare_partials</span></code>(of, wrt[, dependent, rows, ...])</p></td>
+<td><p>Declare information about this component's subjacobians.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dist_size_iter</span></code>(io, top_comm)</p></td>
+<td><p>Yield names and distributed ranges of all local and remote variables in this system.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_coloring_fname</span></code>(mode)</p></td>
+<td><p>Return the full pathname to a coloring file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_conn_graph</span></code>()</p></td>
+<td><p>Return the model connection graph.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_constraints</span></code>([recurse, get_sizes, ...])</p></td>
+<td><p>Get the Constraint settings from this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_declare_partials_calls</span></code>([sparsity])</p></td>
+<td><p>Return a string containing declare_partials() calls based on the subjac sparsity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_design_vars</span></code>([recurse, get_sizes, ...])</p></td>
+<td><p>Get the DesignVariable settings from this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_io_metadata</span></code>([iotypes, metadata_keys, ...])</p></td>
+<td><p>Retrieve metadata for a filtered list of variables.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_linear_vectors</span></code>()</p></td>
+<td><p>Return the linear inputs, outputs, and residuals vectors.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_nonlinear_vectors</span></code>()</p></td>
+<td><p>Return the inputs, outputs, and residuals vectors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_objectives</span></code>([recurse, get_sizes, ...])</p></td>
+<td><p>Get the Objective settings from this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_outputs_dir</span></code>(*subdirs[, mkdir])</p></td>
+<td><p>Get the path under which all output files of this system are to be placed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_promotions</span></code>([inprom, outprom])</p></td>
+<td><p>Return all promotions for the given promoted variable(s).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_reports_dir</span></code>()</p></td>
+<td><p>Get the path to the directory where the report files should go.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_responses</span></code>([recurse, get_sizes, use_prom_ivc])</p></td>
+<td><p>Get the response variable settings from this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_self_statics</span></code>()</p></td>
+<td><p>Override this in derived classes if compute_primal references static values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_source</span></code>(name)</p></td>
+<td><p>Return the source variable connected to the given named variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_val</span></code>(name[, units, indices, get_remote, ...])</p></td>
+<td><p>Get an output/input/residual variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_var_dup_info</span></code>(name, io)</p></td>
+<td><p>Return information about how the given variable is duplicated across MPI processes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_var_sizes</span></code>(name, io)</p></td>
+<td><p>Return the sizes of the given variable on all procs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_vectors</span></code>()</p></td>
+<td><p>Check if the system vectors have been initialized.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize</span></code>()</p></td>
+<td><p>Perform any one-time initialization run at instantiation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_explicit</span></code>([is_comp])</p></td>
+<td><p>Return True if this is an explicit component.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_inputs</span></code>([val, prom_name, units, shape, ...])</p></td>
+<td><p>Write a list of input names and other optional information to a specified stream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_options</span></code>([include_default, ...])</p></td>
+<td><p>Write a list of output names and other optional information to a specified stream.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_outputs</span></code>([explicit, implicit, val, ...])</p></td>
+<td><p>Write a list of output names and other optional information to a specified stream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_vars</span></code>([val, prom_name, residuals, ...])</p></td>
+<td><p>Write a list of inputs and outputs sorted by component in execution order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_case</span></code>(case)</p></td>
+<td><p>Pull all input and output variables from a Case into this System.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_model_options</span></code>()</p></td>
+<td><p>Load the relevant model options from <cite>Problem._metadata['model_options']</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">override_method</span></code>(name, method)</p></td>
+<td><p>Dynamically add a method to this component instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_iteration</span></code>()</p></td>
+<td><p>Record an iteration of the current System.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_apply_linear</span></code>(mode[, scope_out, scope_in])</p></td>
+<td><p>Compute jac-vec product.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_apply_nonlinear</span></code>()</p></td>
+<td><p>Compute residuals.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_linearize</span></code>([sub_do_ln])</p></td>
+<td><p>Compute jacobian / factorization.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_solve_linear</span></code>(mode)</p></td>
+<td><p>Apply inverse jac product.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_solve_nonlinear</span></code>()</p></td>
+<td><p>Compute outputs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_validation</span></code>()</p></td>
+<td><p>Run validate method on all systems below this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_check_partial_options</span></code>(wrt[, method, ...])</p></td>
+<td><p>Set options that will be used for checking partial derivatives.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_constraint_options</span></code>(name[, ref, ref0, ...])</p></td>
+<td><p>Set options for constraints in the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_design_var_options</span></code>(name[, lower, upper, ...])</p></td>
+<td><p>Set options for design vars in the model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_objective_options</span></code>(name[, ref, ref0, ...])</p></td>
+<td><p>Set options for objectives in the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_output_solver_options</span></code>(name[, lower, ...])</p></td>
+<td><p>Set solver output options.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_solver_print</span></code>([level, depth, type_, ...])</p></td>
+<td><p>Control printing for solvers and subsolvers in the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_val</span></code>(name, val[, units, indices])</p></td>
+<td><p>Set an input or output variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup</span></code>()</p></td>
+<td><p>Declare inputs and outputs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_partials</span></code>()</p></td>
+<td><p>Declare partials.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sparsity_matches_fd</span></code>([direction, outstream])</p></td>
+<td><p>Compare the sparsity computed by this system vs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">subjac_sparsity_iter</span></code>(sparsity[, wrt_matches])</p></td>
+<td><p>Iterate over sparsity for each subjac in the jacobian.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">system_iter</span></code>([include_self, recurse, typ, ...])</p></td>
+<td><p>Yield a generator of local subsystems of this system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">total_local_size</span></code>(io)</p></td>
+<td><p>Return the total local size of the given variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">use_fixed_coloring</span></code>([coloring, recurse])</p></td>
+<td><p>Use a precomputed coloring for this System.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">uses_approx</span></code>()</p></td>
+<td><p>Return True if the system uses approximations to compute derivatives.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate</span></code>(inputs, outputs[, discrete_inputs, ...])</p></td>
+<td><p>Check any final input / output values after a run.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">compute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/test_suite/components/options_feature_array.py#L24-L25"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Compute outputs given inputs. The model is assumed to be in an unscaled state.</p>
+<p>An inherited component may choose to either override this function or to define a
+compute_primal function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs</strong><span class="classifier">Vector</span></dt><dd><p>Unscaled, dimensional input variables read via inputs[key].</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">Vector</span></dt><dd><p>Unscaled, dimensional output variables read via outputs[key].</p>
+</dd>
+<dt><strong>discrete_inputs</strong><span class="classifier">dict-like or None</span></dt><dd><p>If not None, dict-like object containing discrete input values.</p>
+</dd>
+<dt><strong>discrete_outputs</strong><span class="classifier">dict-like or None</span></dt><dd><p>If not None, dict-like object containing discrete output values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/test_suite/components/options_feature_array.py#L12-L13"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Perform any one-time initialization run at instantiation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/test_suite/components/options_feature_array.py#L15-L19"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Declare inputs and outputs.</p>
+<dl class="simple">
+<dt>Available attributes:</dt><dd><p>name
+pathname
+comm
+options</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setup_partials</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/test_suite/components/options_feature_array.py#L21-L22"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Declare partials.</p>
+<p>This is meant to be overridden by component classes.  All partials should be
+declared here since this is called after all size/shape information is known for
+all variables.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div></blockquote>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

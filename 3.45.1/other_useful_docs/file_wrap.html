@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>File Wrapping &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'other_useful_docs/file_wrap';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.1/other_useful_docs/file_wrap.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Source Docs" href="../_srcdocs/index.html" />
+    <link rel="prev" title="Quick Reference: OpenMDAO-Related Environment Variables" href="environment_vars.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/other_useful_docs/file_wrap.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="file-wrapping">
+<h1>File Wrapping<a class="headerlink" href="#file-wrapping" title="Link to this heading">#</a></h1>
+<section id="communicating-with-external-codes-in-openmdao">
+<h2>Communicating with External Codes in OpenMDAO<a class="headerlink" href="#communicating-with-external-codes-in-openmdao" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="../features/building_blocks/components/external_code_comp.html"><span class="std std-doc">ExternalCodeComp</span></a> example describes how to
+define a component that calls an external program to perform its computation,
+passing input and output values via files.</p>
+<p>The input and output files were very simple in that basic example, containing only
+the values of interest.  In the general case however, you will probably need to
+generate an input file (with a specific format of rows and fields), and you’ll also need to parse a
+similarly-formatted output file to get the output values. To facilitate working
+with these more complex input and output files, OpenMDAO provides a couple of utility
+classes: <code class="docutils literal notranslate"><span class="pre">InputFileGenerator</span></code> and <code class="docutils literal notranslate"><span class="pre">FileParser</span></code>.</p>
+</section>
+<section id="generating-the-input-file">
+<h2>Generating the Input File<a class="headerlink" href="#generating-the-input-file" title="Link to this heading">#</a></h2>
+<p>You can generate an input file for an external application in a few different ways.
+One way is to write the file completely from scratch using the new values that are
+contained in the component’s variables. Not much can be done to aid with this task, as
+it requires knowledge of the file format and can be completed using Python’s standard
+formatted output.</p>
+<p>A second way to generate an input file is by templating. A <em>template</em> file is
+a sample input file which can be processed by a templating engine to insert
+new values in the appropriate locations. Often the template file is a valid
+input file before being processed, although other times it contains directives
+or conditional logic to guide the generation. Obviously this method works well
+for cases where only a small number of the possible variables and settings are
+being manipulated.</p>
+<p>OpenMDAO includes a basic templating capability that allows a template file to
+be read, fields to be replaced with new values, and an input file to be
+generated so that the external application can read it. Suppose you have an
+input file that contains some integer, floating point, and string inputs:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">INPUT</span>
+    <span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span>
+    <span class="n">INPUT</span>
+    <span class="mf">10.1</span> <span class="mf">20.2</span> <span class="mf">30.3</span>
+    <span class="n">A</span> <span class="n">B</span> <span class="n">C</span>
+</pre></div>
+</div>
+<p>This is a valid input file for your application, and it can also be used as a
+template file. The templating object is called <code class="docutils literal notranslate"><span class="pre">InputFileGenerator</span></code>, and it
+includes methods that can replace specific fields as measured by their row
+and field numbers.</p>
+<p>To use the InputFileGenerator, first instantiate it and give it the name of
+the template file and the name of the output file that you want to produce. (Note
+that this code must be placed in the <code class="docutils literal notranslate"><span class="pre">compute</span></code> method of your component <em>before</em>
+the external code is run.) The code will generally look like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.file_wrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputFileGenerator</span>
+
+<span class="n">parser</span> <span class="o">=</span> <span class="n">InputFileGenerator</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">set_template_file</span><span class="p">(</span><span class="s1">&#39;mytemplate.txt&#39;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">set_generated_file</span><span class="p">(</span><span class="s1">&#39;myinput.txt&#39;</span><span class="p">)</span>
+
+<span class="c1"># (Call functions to poke new values here)</span>
+
+<span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>When the template file is set, it is read into memory so that all subsequent
+replacements are done without writing the intermediate file to the disk. Once
+all replacements have been made, the <code class="docutils literal notranslate"><span class="pre">generate</span></code> method is called to create the
+input file.  If you have not provided the name of an output file, then the
+generated file data will be returned as a string.  We will use this feature in
+the following examples.</p>
+<p>Let’s say you want to replace the second integer in the input file above
+with a 7. The code would look like this.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;INPUT&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span>
+    <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INPUT
+1 7 3
+INPUT
+10.1 20.2 30.3
+A B C
+</pre></div>
+</div>
+</div>
+</div>
+<p>The method <code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> is used to define an anchor, which becomes the
+starting point for the <code class="docutils literal notranslate"><span class="pre">transfer_var</span></code> method. Here you find the first line
+down from the anchor, then the second field on that line and replace it with
+the new value.</p>
+<p>Now, if you want to replace the third value of the floating point numbers
+after the second <code class="docutils literal notranslate"><span class="pre">INPUT</span></code> statement. An additional argument can be passed to the
+<code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> method to tell it to start at the second instance of the text
+fragment <code class="docutils literal notranslate"><span class="pre">&quot;INPUT&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;INPUT&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">my_var</span> <span class="o">=</span> <span class="mf">3.1415926535897932</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="n">my_var</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INPUT
+1 7 3
+INPUT
+10.1 20.2 3.141592653589793
+A B C
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that you are able to pass a floating point value to <code class="docutils literal notranslate"><span class="pre">transfer_var</span></code> and still
+keep 15 digits of precision. See <code class="docutils literal notranslate"><span class="pre">&quot;A</span> <span class="pre">Note</span> <span class="pre">on</span> <span class="pre">Precision&quot;</span></code> below for a discussion of why this is important.</p>
+<p>Note also that we used the method <code class="docutils literal notranslate"><span class="pre">reset_anchor</span></code> to return the anchor to the
+beginning of the file before marking our new anchor. Subsequent calls to
+<code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> start at the previous anchor and find the next instance of the
+anchor text. It is a good practice to reset your anchor unless you are looking for
+an instance of “B” that follows an instance of “A”.</p>
+<p>You can also count backwards from the bottom of the file by passing a negative
+number. Here, the second instance of <code class="docutils literal notranslate"><span class="pre">&quot;INPUT&quot;</span></code> from the bottom brings you
+back to the first one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span> <span class="o">=</span> <span class="n">parser_setup</span><span class="p">(</span><span class="s2">&quot;test_transfer_minus2&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;INPUT&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="s2">&quot;99999&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INPUT
+99999 7 3
+INPUT
+10.1 20.2 3.141592653589793
+A B C
+</pre></div>
+</div>
+</div>
+</div>
+<p>There is also a method for replacing an entire array of values. Try
+replacing the set of three integers as follows:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+
+<span class="n">array_val</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">123</span><span class="p">,</span> <span class="mi">456</span><span class="p">,</span> <span class="mi">789</span><span class="p">])</span>
+
+<span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;INPUT&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">transfer_array</span><span class="p">(</span><span class="n">array_val</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INPUT
+123 456 789
+INPUT
+10.1 20.2 3.141592653589793
+A B C
+</pre></div>
+</div>
+</div>
+</div>
+<p>The method <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> takes four required inputs. The first is an array
+of values that will become the new values in the file. The second is the
+starting row after the anchor. The third is the starting field that will be
+replaced, and the fourth is the ending field. The new array replaces the
+block of fields spanned by the starting field and the ending field.</p>
+<p>You can also use the <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> method to <code class="docutils literal notranslate"><span class="pre">stretch</span></code> an existing
+array in a template to add more terms.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+
+<span class="n">array_val</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">11</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">66</span><span class="p">])</span>
+
+<span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;INPUT&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">transfer_array</span><span class="p">(</span><span class="n">array_val</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">generate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INPUT
+11 22 33 44 55 66 44 55 66
+INPUT
+10.1 20.2 3.141592653589793
+A B C
+</pre></div>
+</div>
+</div>
+</div>
+<p>The named argument <code class="docutils literal notranslate"><span class="pre">sep</span></code> defines which separator to include between the
+additional terms of the array.</p>
+<p>The input file templating capability that comes with OpenMDAO is basic, but quite
+functional. If you need a more powerful templating engine, particularly one that
+allows the inclusion of logic in your template files, then you may want to consider
+one of the community-developed <a class="reference external" href="https://wiki.python.org/moin/Templating">templating</a> engines.</p>
+<p>Parsing the Output File</p>
+<p>When an external code is executed, it typically outputs the results into a
+file. OpenMDAO includes a utility called <code class="docutils literal notranslate"><span class="pre">FileParser</span></code>, which contains functions
+for parsing a file, extracting the fields you specify, and converting them to the
+appropriate data type.</p>
+<section id="basic-extraction">
+<h3><em>Basic Extraction</em><a class="headerlink" href="#basic-extraction" title="Link to this heading">#</a></h3>
+<p>Consider an application that produces the following as part of its
+text file output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">LOAD</span> <span class="n">CASE</span> <span class="mi">1</span>
+    <span class="n">STRESS</span> <span class="mf">1.3334e7</span> <span class="mf">3.9342e7</span> <span class="n">NaN</span> <span class="mf">2.654e5</span>
+    <span class="n">DISPLACEMENT</span> <span class="mf">2.1</span> <span class="mf">4.6</span> <span class="mf">3.1</span> <span class="mf">2.22234</span>
+    <span class="n">LOAD</span> <span class="n">CASE</span> <span class="mi">2</span>
+    <span class="n">STRESS</span> <span class="mi">11</span> <span class="mi">22</span> <span class="mi">33</span> <span class="mi">44</span> <span class="mi">55</span> <span class="mi">66</span>
+    <span class="n">DISPLACEMENT</span> <span class="mf">1.0</span> <span class="mf">2.0</span> <span class="mf">3.0</span> <span class="mf">4.0</span> <span class="mf">5.0</span>
+</pre></div>
+</div>
+<p>As part of the file wrap, you need to extract the information from this file
+that is needed by downstream components in the model. For this to
+work, the file must have some general format that would allow you to locate the
+piece of data you need relative to some constant feature in the file. In other
+words, the main capability of the FileParser is to locate and extract a set of
+characters that is some number of lines and some number of fields away from an
+<code class="docutils literal notranslate"><span class="pre">anchor</span></code> point.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.file_wrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileParser</span>
+
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">FileParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">set_file</span><span class="p">(</span><span class="s1">&#39;output.txt&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To use the FileParser object, first instantiate it and give it the name of the
+output file. (Note that this code must be placed in your component’s
+<code class="docutils literal notranslate"><span class="pre">compute</span></code> function <em>after</em> the external code has been run.</p>
+<p>Say you want to extract the first <code class="docutils literal notranslate"><span class="pre">STRESS</span></code> value from each load case in the file
+snippet shown above. The code would look like this.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The method <code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> is used to define an anchor, which becomes the
+starting point for the <code class="docutils literal notranslate"><span class="pre">transfer_var</span></code> method. Here, you extract the value from the
+second field in the first line down from the anchor. The parser is smart enough to
+recognize the number as floating point and to create a Python float variable.</p>
+<p>The third value of <code class="docutils literal notranslate"><span class="pre">STRESS</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Python has built-in values for <code class="docutils literal notranslate"><span class="pre">nan</span></code>
+and <code class="docutils literal notranslate"><span class="pre">inf</span></code> that are valid for float variables. The parser recognizes them when it
+encounters them in a file. This allows you to catch numerical overflows,
+underflows, etc., and take action. NumPy includes the functions <code class="docutils literal notranslate"><span class="pre">isnan</span></code> and
+<code class="docutils literal notranslate"><span class="pre">isinf</span></code> to test for <code class="docutils literal notranslate"><span class="pre">nan</span></code> and <code class="docutils literal notranslate"><span class="pre">inf</span></code> respectively.  In the following example,
+we extract that <code class="docutils literal notranslate"><span class="pre">nan</span></code> value:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>When the data is not a number, it is recognized as a string. For example, we can
+extract the word <code class="docutils literal notranslate"><span class="pre">DISPLACEMENT</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, what if you want to extract the value of stress from the second load case? An
+additional argument can be passed to the <code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> method telling it to
+start at the second instance of the text fragment <code class="docutils literal notranslate"><span class="pre">&quot;LOAD</span> <span class="pre">CASE&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note also that we used the method <code class="docutils literal notranslate"><span class="pre">reset_anchor</span></code> to return the anchor to the
+beginning of the file before marking our new anchor. Subsequent calls to
+<code class="docutils literal notranslate"><span class="pre">mark_anchor</span></code> start at the previous anchor and find the next instance of the
+anchor text. It is a good practice to reset your anchor unless you are looking for
+an instance of “B” that follows an instance of “A”.</p>
+<p>You can also count backwards from the bottom of the file by passing a negative
+number. Here, the second instance of <code class="docutils literal notranslate"><span class="pre">&quot;LOAD</span> <span class="pre">CASE&quot;</span></code> from the bottom brings us
+back to the first one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>There is a shortcut for extracting data that is stored as <code class="docutils literal notranslate"><span class="pre">Key</span> <span class="pre">Value</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;Key</span> <span class="pre">Value</span> <span class="pre">Value</span> <span class="pre">...&quot;</span></code>. The method <code class="docutils literal notranslate"><span class="pre">transfer_keyvar</span></code> finds the first occurrence
+of the <em>key</em> string after the anchor (in this case, the word <code class="docutils literal notranslate"><span class="pre">DISPLACEMENT</span></code>), and
+extracts the specified field value. This can be useful in cases where variables are
+found on lines that are uniquely named, particularly where you don’t always know how
+many lines the key will occur past the anchor location. There are two optional
+arguments to <code class="docutils literal notranslate"><span class="pre">transfer_keyvar</span></code>. The first lets you specify the <code class="docutils literal notranslate"><span class="pre">nth</span></code> occurrence
+of the key, and the second lets you specify a number of lines to offset from
+the line where the key is found (negative numbers are allowed).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE 1&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_keyvar</span><span class="p">(</span><span class="s2">&quot;DISPLACEMENT&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="array-extraction">
+<h3><em>Array Extraction</em><a class="headerlink" href="#array-extraction" title="Link to this heading">#</a></h3>
+<p>Now consider the same application that produces the following as part of its
+text file output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">LOAD</span> <span class="n">CASE</span> <span class="mi">1</span>
+    <span class="n">STRESS</span> <span class="mf">1.3334e7</span> <span class="mf">3.9342e7</span> <span class="n">NaN</span> <span class="mf">2.654e5</span>
+    <span class="n">DISPLACEMENT</span> <span class="mf">2.1</span> <span class="mf">4.6</span> <span class="mf">3.1</span> <span class="mf">2.22234</span>
+    <span class="n">LOAD</span> <span class="n">CASE</span> <span class="mi">2</span>
+    <span class="n">STRESS</span> <span class="mi">11</span> <span class="mi">22</span> <span class="mi">33</span> <span class="mi">44</span> <span class="mi">55</span> <span class="mi">66</span>
+    <span class="n">DISPLACEMENT</span> <span class="mf">1.0</span> <span class="mf">2.0</span> <span class="mf">3.0</span> <span class="mf">4.0</span> <span class="mf">5.0</span>
+</pre></div>
+</div>
+<p>This time, extract all of the displacements in one read and store
+them as an array. You can do this with the <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_array</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> method takes four arguments: <em>starting row</em>, <em>starting field</em>,
+<em>ending row</em>, and <em>ending field</em>. The parser extracts all values from the starting
+row and field and continues until it hits the ending field in the ending row.
+These values are all placed in a 1D array. When extracting multiple lines, if
+a line break is hit, the parser continues reading from the next line until the
+last line is hit. The following extraction illustrates this:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;LOAD CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>With the inclusion of <code class="docutils literal notranslate"><span class="pre">'DISPLACEMENT'</span></code>, this is returned as an array of strings,
+so you must be careful.</p>
+<p>There is also a method to extract a 2-dimensional array from tabulated data.
+Consider an output table that looks like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">FREQ</span>  <span class="n">DELTA</span>   <span class="n">A</span>     <span class="n">B</span>     <span class="n">C</span>     <span class="n">D</span>     <span class="n">E</span>     <span class="n">F</span>     <span class="n">G</span>     <span class="n">H</span>     <span class="n">I</span>     <span class="n">J</span>
+     <span class="n">Hz</span>
+     <span class="mf">50.</span>   <span class="mf">1.0</span>   <span class="mf">30.0</span>  <span class="mf">34.8</span>  <span class="mf">36.3</span>  <span class="mf">36.1</span>  <span class="mf">34.6</span>  <span class="mf">32.0</span>  <span class="mf">28.4</span>  <span class="mf">23.9</span>  <span class="mf">18.5</span>  <span class="mf">12.2</span>
+     <span class="mf">63.</span>   <span class="mf">1.0</span>   <span class="mf">36.5</span>  <span class="mf">41.3</span>  <span class="mf">42.8</span>  <span class="mf">42.6</span>  <span class="mf">41.1</span>  <span class="mf">38.5</span>  <span class="mf">34.9</span>  <span class="mf">30.4</span>  <span class="mf">25.0</span>  <span class="mf">18.7</span>
+     <span class="mf">80.</span>   <span class="mf">1.0</span>   <span class="mf">42.8</span>  <span class="mf">47.6</span>  <span class="mf">49.1</span>  <span class="mf">48.9</span>  <span class="mf">47.4</span>  <span class="mf">44.8</span>  <span class="mf">41.2</span>  <span class="mf">36.7</span>  <span class="mf">31.3</span>  <span class="mf">25.0</span>
+    <span class="mf">100.</span>   <span class="mf">1.0</span>   <span class="mf">48.4</span>  <span class="mf">53.1</span>  <span class="mf">54.7</span>  <span class="mf">54.5</span>  <span class="mf">53.0</span>  <span class="mf">50.4</span>  <span class="mf">46.8</span>  <span class="mf">42.3</span>  <span class="mf">36.9</span>  <span class="mf">30.6</span>
+</pre></div>
+</div>
+<p>We would like to extract the relevant numerical data from this table, which
+amounts to all values contained in columns labeled “A” through “J” and rows
+labeled “50 Hz” through “100 Hz.” We would like to save these values in a
+two-dimensional numpy array. This can be accomplished using the
+<code class="docutils literal notranslate"><span class="pre">transfer_2Darray</span></code> method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;Hz&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_2Darray</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The arguments to <code class="docutils literal notranslate"><span class="pre">transfer_2Darray</span></code> are the <em>starting row</em>, <em>starting field</em>,
+<em>ending row</em>, and <em>ending field</em>. If the ending field is omitted, then all values
+to the end of the line are extracted. In that case, care must be taken to make
+sure that all lines have the same number of values.</p>
+<p>Note that if the delimiter is set to <code class="docutils literal notranslate"><span class="pre">'columns'</span></code>, then the column number should be
+entered instead of the field number. Delimiters are discussed in the next section.</p>
+</section>
+<section id="delimiters">
+<h3><em>Delimiters</em><a class="headerlink" href="#delimiters" title="Link to this heading">#</a></h3>
+<p>When the parser counts fields in a line of output, it determines the field
+boundaries by comparing against a set of delimiters. These delimiters can be
+changed using the <code class="docutils literal notranslate"><span class="pre">set_delimiters</span></code> method. By default, the delimiters are the
+general white space characters space (<code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">&quot;</span></code>) and tab (<code class="docutils literal notranslate"><span class="pre">&quot;\t&quot;</span></code>). The newline characters
+(<code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;\r&quot;</span></code>) are always removed regardless of the delimiter status.</p>
+<p>One common case that will require a change in the default delimiter is comma
+separated values (i.e. <code class="docutils literal notranslate"><span class="pre">csv</span></code>). Here’s an example of such an output file:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;CASE&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>What happened here is slightly confusing, but the main point is that the parser
+did not handle this as expected because commas were not in the set of
+delimiters. Now specify commas as your delimiter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;CASE&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">set_delimiters</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>With the correct delimiter set, you extract the second integer as expected.</p>
+<p>While the ability to set the delimiters adds flexibility for parsing many
+different types of input files, you may find cases that are too complex to
+parse (e.g., a field with separator characters inside of quotes.) In such cases
+you may need to read and extract the data manually.</p>
+</section>
+<section id="special-case-delimiter-columns">
+<h3><em>Special Case Delimiter - Columns</em><a class="headerlink" href="#special-case-delimiter-columns" title="Link to this heading">#</a></h3>
+<p>One special-case value of the delimiter, <code class="docutils literal notranslate"><span class="pre">'columns'</span></code>, is useful when the
+data fields have defined column location, as is the case in certain formatted
+output from Fortran or C. When the delimiter is set to <code class="docutils literal notranslate"><span class="pre">'columns'</span></code>, the
+behavior of some of the methods is slightly different. Consider the following
+output file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">CASE</span> <span class="mi">1</span>
+    <span class="mi">12345678901234567890</span>
+    <span class="n">TTF</span>    <span class="mf">3.7</span><span class="o">-</span><span class="mf">9.4434967</span>
+</pre></div>
+</div>
+<p>The second line is a comment that helps the reader identify the column
+number (particularly on a printout) and does not need to be parsed.</p>
+<p>In the third line, the first three columns contain flags that are either <code class="docutils literal notranslate"><span class="pre">'T'</span></code>
+or <code class="docutils literal notranslate"><span class="pre">'F'</span></code>. Columns 4-10 contain a floating point number, and columns 11
+through 20 contain another floating point number. Note that there isn’t
+always a space between the two numbers in this format, particularly when the
+second number has a negative sign. We can’t parse this with a regular
+separator, but we can use the special separator <code class="docutils literal notranslate"><span class="pre">'columns'</span></code>.</p>
+<p>Let’s parse this file to extract the third boolean flag and the two numbers.</p>
+<p>When the delimiters are in column mode, <code class="docutils literal notranslate"><span class="pre">transfer_var</span></code> takes the starting
+field and the ending field as its second and third arguments. Since we just
+want one column for the boolean flag, the starting field and ending field are
+the same. For the floating point values, we provide the appropriate column ranges:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;CASE&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">set_delimiters</span><span class="p">(</span><span class="s2">&quot;columns&quot;</span><span class="p">)</span>
+
+<span class="n">var1</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">var2</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">var3</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> method can also be used with columns, but it is used
+differently than <code class="docutils literal notranslate"><span class="pre">transfer_var</span></code>. Consider this output file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">CASE</span> <span class="mi">2</span>
+    <span class="mi">123456789012345678901234567890</span>
+    <span class="n">NODE</span> <span class="mi">11</span> <span class="mi">22</span> <span class="mi">33</span> <span class="n">COMMENT</span>
+    <span class="n">NODE</span> <span class="mi">44</span> <span class="mi">55</span> <span class="mi">66</span> <span class="n">STUFF</span>
+</pre></div>
+</div>
+<p>In this example, we want to extract the six numerical values and place them in
+an array. When the delimiter is set to columns, we can define a rectangular
+box from which all elements are parsed into an array. Note that the numbers
+inside of the box are parsed assuming standard separator characters (<code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">\t&quot;</span></code>).</p>
+<p>So here we call <code class="docutils literal notranslate"><span class="pre">transfer_array</span></code> with four arguments: <em>starting row</em>,
+<em>starting column</em>, <em>ending row</em>, and <em>ending column</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span><span class="o">.</span><span class="n">reset_anchor</span><span class="p">()</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">mark_anchor</span><span class="p">(</span><span class="s2">&quot;CASE 2&quot;</span><span class="p">)</span>
+
+<span class="n">parser</span><span class="o">.</span><span class="n">set_delimiters</span><span class="p">(</span><span class="s2">&quot;columns&quot;</span><span class="p">)</span>
+<span class="n">var</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">transfer_array</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+
+<span class="n">parser</span><span class="o">.</span><span class="n">set_delimiters</span><span class="p">(</span><span class="s2">&quot; </span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="a-special-case-fortran-namelists">
+<h2>A Special Case - Fortran Namelists<a class="headerlink" href="#a-special-case-fortran-namelists" title="Link to this heading">#</a></h2>
+<p>Since legacy Fortran codes are expected to be frequent candidates for
+file wrapping, you may also consider using the <a class="reference external" href="https://f90nml.readthedocs.io/en/latest/">f90nml</a> package for reading and writing files to wrap those codes. This package enables the creation and
+manipulation of namelist files using the common Python dictionary interface.</p>
+</section>
+<section id="a-note-on-precision">
+<h2>A Note on Precision<a class="headerlink" href="#a-note-on-precision" title="Link to this heading">#</a></h2>
+<p>In a file-wrapped component, all key inputs for the external code come from an intermediate file
+that must be written. When generating the input file, it is important to prevent the loss of
+precision. Consider a variable with 15 digits of precision.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="c1"># Python 3 compatibility</span>
+    <span class="o">&gt;&gt;&gt;</span>     <span class="o">&gt;&gt;&gt;</span> <span class="n">val</span> <span class="o">=</span> <span class="mf">3.1415926535897932</span>
+    <span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">val</span>
+    <span class="mf">3.141592653589793</span><span class="o">...</span>
+    <span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+    <span class="mf">3.14159265359</span>
+    <span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+    <span class="mf">3.14159265359</span>
+    <span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">val</span><span class="p">)</span>
+    <span class="mf">3.141593</span>
+    <span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%.16f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">val</span><span class="p">)</span>
+    <span class="mf">3.141592653589793</span><span class="o">...</span>
+</pre></div>
+</div>
+<p>If the variable’s value in the input file is created using the <code class="docutils literal notranslate"><span class="pre">print</span></code>
+statement, only 11 digits of precision are in the generated output. The same
+is true if you convert the value to a string and use string output formatting.
+Printing the variable as a floating point number with no format string gives
+even less precision. To output the full precision of a variable, you must specify
+decimal precision using formatted output (i.e., <code class="docutils literal notranslate"><span class="pre">&quot;%.16f&quot;</span></code>).</p>
+<p>Quibbling over the 11th–15th decimal place may sound unnecessary,
+but some applications are sensitive to changes of this magnitude. Moreover, it
+is important to consider how your component may be used during optimization. A
+gradient optimizer will often use a finite difference scheme to calculate the
+gradients for a model, and this means that some component inputs might be
+subjected to small increments and decrements. A loss of precision here can
+completely change the calculated gradient and prevent the optimizer from
+reaching a correct minimum value.</p>
+<p>The file-wrapping utilities in OpenMDAO use <code class="docutils literal notranslate"><span class="pre">&quot;%.16g&quot;</span></code>. If you write your own
+custom input-file generator for a new component, you should use this format
+for the floating point variables.</p>
+<p>Precision is also important when parsing the output, although the file-parsing
+utilities always extract the entire number. However, some codes limit the number of
+digits of precision in their output files for human readability. In such a case,
+you should check your external application’s manual to see if there is a flag for
+telling the code to output the full precision.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="environment_vars.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quick Reference: OpenMDAO-Related Environment Variables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../_srcdocs/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Source Docs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#communicating-with-external-codes-in-openmdao">Communicating with External Codes in OpenMDAO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-the-input-file">Generating the Input File</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-extraction"><em>Basic Extraction</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#array-extraction"><em>Array Extraction</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delimiters"><em>Delimiters</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#special-case-delimiter-columns"><em>Special Case Delimiter - Columns</em></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-special-case-fortran-namelists">A Special Case - Fortran Namelists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-on-precision">A Note on Precision</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1283 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Generate Tables from Data &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/model_visualization/generate_table';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.1/features/model_visualization/generate_table.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/features/model_visualization/generate_table.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="generate-tables-from-data">
+<h1>Generate Tables from Data<a class="headerlink" href="#generate-tables-from-data" title="Link to this heading">#</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">generate_table</span></code> function can be used to generate tables in various formats for viewing tabular data.  The formats currently available are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">text</span></code>, a simple text based table</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rst</span></code>, a table in restructured text format</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">github</span></code>, a table in github’s markdown format</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid</span></code>, is like the <code class="docutils literal notranslate"><span class="pre">grid</span></code> format in the Tabulate package, which mimics Emacs’ table.el package</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simple_grid</span></code> draws a grid using single-line box drawing characters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">heavy_grid</span></code> draws a grid using thick single-line box drawing characters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">double_grid</span></code> draws a grid using double-line box drawing characters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">box_grid</span></code> mixes double-line and single-line dashed drawing characters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">html</span></code>, a basic html table, viewable in a browser</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tabulator</span></code>, a table with sortable, filterable columns that’s viewable in a browser, built using the tabulator.js library.</p></li>
+</ul>
+<p>All of the <code class="docutils literal notranslate"><span class="pre">*grid</span></code> formats have a corresponding <code class="docutils literal notranslate"><span class="pre">*outline</span></code> format that is identical but
+doesn’t draw lines between data rows.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.</span></span><span class="sig-name descname"><span class="pre">generate_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tablefmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/visualization/tables/table_builder.py#L1636-L1736"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the specified table builder class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rows</strong><span class="classifier">iter of iters</span></dt><dd><p>This specifies the cells in each table row.</p>
+</dd>
+<dt><strong>tablefmt</strong><span class="classifier">str</span></dt><dd><p>This determines which table builder object will be returned.</p>
+</dd>
+<dt><strong>**options</strong><span class="classifier">dict</span></dt><dd><p>Named arguments specific to a given table builder class.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>TableBuilder</dt><dd><p>A table builder object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<section id="table-row-data">
+<h2>Table Row Data<a class="headerlink" href="#table-row-data" title="Link to this heading">#</a></h2>
+<p>Different keyword arguments can be passed to <code class="docutils literal notranslate"><span class="pre">generate_table</span></code> depending on the table format specified via the <code class="docutils literal notranslate"><span class="pre">tablefmt</span></code> argument.  The first argument must always be the data object containing all of the row cell data.  That data object has several allowable formats:</p>
+<ol class="arabic simple">
+<li><p>a 2D numpy array</p></li>
+<li><p>an iterator of lists</p></li>
+<li><p>a dictionary where each key specifies a column header and each value contains that column’s values.</p></li>
+<li><p>a list of dictionaries where each dict represents the values of a single row and whose keys are the column headers.</p></li>
+</ol>
+<p>Note that for numbers 3 and 4, you must specify <code class="docutils literal notranslate"><span class="pre">headers='keys'</span></code> if you want to use the dictionary keys
+as the column headers.</p>
+</section>
+<section id="creating-tables">
+<h2>Creating Tables<a class="headerlink" href="#creating-tables" title="Link to this heading">#</a></h2>
+<p>There are a core set of arguments accepted for all table formats and some that are table format specific.
+The arguments that are accepted are those accepted by the <code class="docutils literal notranslate"><span class="pre">TableBuilder</span></code> class that corresponds to each
+table format.</p>
+<p>The base class for all tables is <code class="docutils literal notranslate"><span class="pre">TableBuilder</span></code>, and it has the following interface.  Its
+parameters are accepted by <code class="docutils literal notranslate"><span class="pre">generate_table</span></code> for all table formats.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.</span></span><span class="sig-name descname"><span class="pre">TableBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/visualization/tables/table_builder.py#L45-L522"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Base class for all table builders.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rows</strong><span class="classifier">iter of iters</span></dt><dd><p>Data used to fill table cells.</p>
+</dd>
+<dt><strong>headers</strong><span class="classifier">iter of str, ‘keys’, or None</span></dt><dd><p>If not None, header strings for all columns.  Size must match
+number of columns in each row of data in rows.  A value of ‘keys’ means that rows is
+either a dict or a list of dicts and the keys of that/those dict(s) should be used
+as headers.</p>
+</dd>
+<dt><strong>column_meta</strong><span class="classifier">iter of dict or None</span></dt><dd><p>If not None, contains a dict for each table column and the dict contains values
+of metadata for that column.</p>
+</dd>
+<dt><strong>precision</strong><span class="classifier">int or str</span></dt><dd><p>Precision applied to all columns of real numbers.  May be overridden by column
+metadata for a specific column. Defaults to 4.</p>
+</dd>
+<dt><strong>missing_val</strong><span class="classifier">str</span></dt><dd><p>A value that will replace any cell data having a value of None.  Defaults to ‘’.</p>
+</dd>
+<dt><strong>max_width</strong><span class="classifier">int or None</span></dt><dd><p>If not None, specifies the maximum width, in characters, allowed for the table.
+If the table cannot meet the max width requirement by resizing columns, the max_width
+is ignored.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>missing_val</strong><span class="classifier">str</span></dt><dd><p>String to replace any data values of None.</p>
+</dd>
+<dt><strong>max_width</strong><span class="classifier">int or None</span></dt><dd><p>If not None, specifies the maximum allowable width, in characters, of the table.</p>
+</dd>
+<dt><strong>_ncols</strong><span class="classifier">int</span></dt><dd><p>Number of columns.</p>
+</dd>
+<dt><strong>_raw_rows</strong><span class="classifier">iter of iters</span></dt><dd><p>Table row data from the caller, possibly converted to list of lists if caller passed in
+dict or iter of dicts.</p>
+</dd>
+<dt><strong>_rows</strong><span class="classifier">list of lists</span></dt><dd><p>Table row data after initial formatting.</p>
+</dd>
+<dt><strong>_column_meta</strong><span class="classifier">dict</span></dt><dd><p>Metadata for each column, keyed by column index, starting at 0.</p>
+</dd>
+<dt><strong>_data_widths</strong><span class="classifier">list of int</span></dt><dd><p>Width of widest data cell in each column.</p>
+</dd>
+<dt><strong>_header_widths</strong><span class="classifier">list of int</span></dt><dd><p>Width of each column header.</p>
+</dd>
+<dt><strong>_default_formats</strong><span class="classifier">dict</span></dt><dd><p>Dict mapping each column type to its default format string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<p>The <code class="docutils literal notranslate"><span class="pre">headers</span></code> argument exists for cases where you just want to specify the header strings without
+adding any additional metadata for each column.  If you want to do things like set the alignment of
+a column, you’ll need to set the column metadata yourself, either by passing a list of column
+metadata dicts via the <code class="docutils literal notranslate"><span class="pre">column_meta</span></code> argument, or by calling <code class="docutils literal notranslate"><span class="pre">update_column_meta</span></code> on the table
+builder object returned from <code class="docutils literal notranslate"><span class="pre">generate_table</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">headers</span></code> argument also has two special values, <code class="docutils literal notranslate"><span class="pre">keys</span></code> for specifying that the keys
+of a dictionary should be used as headers, and <code class="docutils literal notranslate"><span class="pre">firstrow</span></code> for specifying that the first row
+of the given row data will be used as the headers.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.TableBuilder.</span></span><span class="sig-name descname"><span class="pre">update_column_meta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_idx</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Update metadata for the column at the specified index (starting at index 0).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>col_idx</strong><span class="classifier">int</span></dt><dd><p>The index of the column, starting at 0.</p>
+</dd>
+<dt><strong>**options</strong><span class="classifier">dict</span></dt><dd><p>The metadata dict will be updated with these options.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<section id="text-tables">
+<h3>Text Tables<a class="headerlink" href="#text-tables" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">rst</span></code>, and <code class="docutils literal notranslate"><span class="pre">github</span></code> table formats use table builder classes that all inherit from <code class="docutils literal notranslate"><span class="pre">TextTableBuilder</span></code>.  Its parameters are shown below.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.</span></span><span class="sig-name descname"><span class="pre">TextTableBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Line(left='|</span> <span class="pre">',</span> <span class="pre">sep='---',</span> <span class="pre">right='</span> <span class="pre">|',</span> <span class="pre">hline='-')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header_bottom_border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Line(left='|</span> <span class="pre">',</span> <span class="pre">sep='</span> <span class="pre">|</span> <span class="pre">',</span> <span class="pre">right='</span> <span class="pre">|',</span> <span class="pre">hline='-')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Line(left='|</span> <span class="pre">',</span> <span class="pre">sep='---',</span> <span class="pre">right='</span> <span class="pre">|',</span> <span class="pre">hline='-')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header_line</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Line(left='|</span> <span class="pre">',</span> <span class="pre">sep='</span> <span class="pre">|</span> <span class="pre">',</span> <span class="pre">right='</span> <span class="pre">|',</span> <span class="pre">hline='')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_row_line</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Line(left='|</span> <span class="pre">',</span> <span class="pre">sep='</span> <span class="pre">|</span> <span class="pre">',</span> <span class="pre">right='</span> <span class="pre">|',</span> <span class="pre">hline='')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row_separator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/visualization/tables/table_builder.py#L592-L926"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Base class for all text-based table builders.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rows</strong><span class="classifier">iter of iters</span></dt><dd><p>Data used to fill table cells.</p>
+</dd>
+<dt><strong>top_border</strong><span class="classifier">Line</span></dt><dd><p>Top border info.</p>
+</dd>
+<dt><strong>header_bottom_border</strong><span class="classifier">Line</span></dt><dd><p>Header bottom border info.</p>
+</dd>
+<dt><strong>bottom_border</strong><span class="classifier">Line</span></dt><dd><p>Bottom border info.</p>
+</dd>
+<dt><strong>header_line</strong><span class="classifier">Line</span></dt><dd><p>Header line info.</p>
+</dd>
+<dt><strong>data_row_line</strong><span class="classifier">Line</span></dt><dd><p>Data row line info.</p>
+</dd>
+<dt><strong>row_separator</strong><span class="classifier">Line or None</span></dt><dd><p>If not None, info for lines between data rows.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword args for the base class.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>top_border</strong><span class="classifier">Line</span></dt><dd><p>Top border info.</p>
+</dd>
+<dt><strong>header_bottom_border</strong><span class="classifier">Line</span></dt><dd><p>Header bottom border info.</p>
+</dd>
+<dt><strong>bottom_border</strong><span class="classifier">Line</span></dt><dd><p>Bottom border info.</p>
+</dd>
+<dt><strong>header_line</strong><span class="classifier">Line</span></dt><dd><p>Header line info.</p>
+</dd>
+<dt><strong>data_row_line</strong><span class="classifier">Line</span></dt><dd><p>Data row line info.</p>
+</dd>
+<dt><strong>row_separator</strong><span class="classifier">Line or None</span></dt><dd><p>If not None, info for lines between data rows.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<p>You can easily create a text based table with custom border strings and column separators by
+creating a <code class="docutils literal notranslate"><span class="pre">TextTableBuilder</span></code> directly and setting the values of <code class="docutils literal notranslate"><span class="pre">column_sep</span></code>, <code class="docutils literal notranslate"><span class="pre">top_border</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom_border</span></code>, etc.</p>
+</section>
+<section id="html-tables">
+<h3>HTML Tables<a class="headerlink" href="#html-tables" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">html</span></code> table format generates tables in plain HTML table format using <code class="docutils literal notranslate"><span class="pre">HTMLTableBuilder</span></code>. It’s parameters are shown below.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.</span></span><span class="sig-name descname"><span class="pre">HTMLTableBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">html_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">safe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/visualization/tables/table_builder.py#L1026-L1244"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Class that generates a table in plain HTML format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rows</strong><span class="classifier">iter of iters</span></dt><dd><p>Data used to fill table cells.</p>
+</dd>
+<dt><strong>html_id</strong><span class="classifier">str or None</span></dt><dd><p>If not None, the HTML id for the &lt;table&gt; block.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str or None</span></dt><dd><p>If not None, the title appearing above the table on the web page.</p>
+</dd>
+<dt><strong>center</strong><span class="classifier">bool</span></dt><dd><p>If True, center the table on the page.</p>
+</dd>
+<dt><strong>style</strong><span class="classifier">dict or None</span></dt><dd><p>If not None, a dict mapping table style parameters to their values.</p>
+</dd>
+<dt><strong>safe</strong><span class="classifier">bool</span></dt><dd><p>If True (the default), html escape text in the cells.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword args for the base class.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>_html_id</strong><span class="classifier">str or None</span></dt><dd><p>If not None, this is the html id of the table block.</p>
+</dd>
+<dt><strong>_title</strong><span class="classifier">str or None</span></dt><dd><p>If not None, this is the title that will appear on the web page above the table.</p>
+</dd>
+<dt><strong>_safe</strong><span class="classifier">bool</span></dt><dd><p>If True (the default), html escape text in the cells.</p>
+</dd>
+<dt><strong>_data_style</strong><span class="classifier">dict</span></dt><dd><p>Contains style metadata for &lt;td&gt; blocks.</p>
+</dd>
+<dt><strong>_header_style</strong><span class="classifier">dict</span></dt><dd><p>Contains style metadata for &lt;th&gt; blocks.</p>
+</dd>
+<dt><strong>_style</strong><span class="classifier">dict or None</span></dt><dd><p>Contains style metadata for the table.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<p>The <code class="docutils literal notranslate"><span class="pre">tabulator</span></code> table format generates interactive tables using the <code class="docutils literal notranslate"><span class="pre">Tabulator.js</span></code> library.  These
+tables can have sortable and/or filterable columns.  They are built by the <code class="docutils literal notranslate"><span class="pre">TabulatorJSBuilder</span></code>
+class. It’s parameters are shown below.</p>
+<blockquote>
+<div><dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">openmdao.visualization.tables.table_builder.</span></span><span class="sig-name descname"><span class="pre">TabulatorJSBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">html_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tabul-table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/e57af304a45c278edd2c5a5772707ef324a207e0/openmdao/visualization/tables/table_builder.py#L1283-L1633"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Class that generates an interactive table using Tabulator.js.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rows</strong><span class="classifier">iter of iters</span></dt><dd><p>Data used to fill table cells.</p>
+</dd>
+<dt><strong>html_id</strong><span class="classifier">str or None</span></dt><dd><p>If not None, the HTML id for the &lt;table&gt; block.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str or None</span></dt><dd><p>If not None, the title appearing above the table on the web page.</p>
+</dd>
+<dt><strong>filter</strong><span class="classifier">bool</span></dt><dd><p>If True, include filter fields in the column headers where it makes sense.</p>
+</dd>
+<dt><strong>sort</strong><span class="classifier">bool</span></dt><dd><p>If True, add sorting to column headers.</p>
+</dd>
+<dt><strong>center</strong><span class="classifier">bool</span></dt><dd><p>If True, center the table on the page.</p>
+</dd>
+<dt><strong>table_meta</strong><span class="classifier">dict or None</span></dt><dd><p>If not None, a dict of Tabulator.js metadata names mapped to their values.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword args for the base class.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>_html_id</strong><span class="classifier">str or None</span></dt><dd><p>If not None, this is the html id of the table block.</p>
+</dd>
+<dt><strong>_title</strong><span class="classifier">str or None</span></dt><dd><p>If not None, this is the title that will appear on the web page above the table.</p>
+</dd>
+<dt><strong>_filter</strong><span class="classifier">bool</span></dt><dd><p>If True, include filter fields in the column headers where it makes sense.</p>
+</dd>
+<dt><strong>_sort</strong><span class="classifier">bool</span></dt><dd><p>If True, add sorting to column headers.</p>
+</dd>
+<dt><strong>_center</strong><span class="classifier">bool</span></dt><dd><p>If True, center the table on the page.</p>
+</dd>
+<dt><strong>_table_meta</strong><span class="classifier">dict</span></dt><dd><p>Metadata for the table.</p>
+</dd>
+<dt><strong>font_size</strong><span class="classifier">int</span></dt><dd><p>The font size used by the table.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<p>Below are some examples of various table formats and how to create and modify them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+
+<span class="c1"># Let&#39;s create some simple table data</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s1">&#39;Any bear can dance.&#39;</span><span class="p">,</span> <span class="mf">3.1415926</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;Every frog gets hungry.&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.33e9</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;Individual jesters keep logs.&#39;</span><span class="p">,</span> <span class="mf">999.99</span><span class="p">,</span> <span class="mi">1234</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;Many noodles on plates.&#39;</span><span class="p">,</span> <span class="mf">4398.3219</span><span class="p">,</span> <span class="mi">62835</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;Quaint rosy snakes travel under vases.&#39;</span><span class="p">,</span> <span class="mf">.0008654</span><span class="p">,</span> <span class="o">-</span><span class="mi">7842</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;When Xerxes yawps zestfully.&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.831e-9</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+<span class="p">]</span>
+
+<span class="c1"># Now some header strings</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Some Nonsense&#39;</span><span class="p">,</span> <span class="s1">&#39;Some floats&#39;</span><span class="p">,</span> <span class="s1">&#39;Ints&#39;</span><span class="p">,</span> <span class="s1">&#39;Some Bools&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>First, make a simple text table and display it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">generate_table</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">tablefmt</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>| ------------------------------------------------------------------------- |
+| Some Nonsense                          | Some floats |  Ints | Some Bools |
+| -------------------------------------- | ----------- | ----- | ---------- |
+| Any bear can dance.                    |       3.142 |    42 |   False    |
+| Every frog gets hungry.                |   -1.33e+09 |    -2 |    True    |
+| Individual jesters keep logs.          |       1e+03 |  1234 |   False    |
+| Many noodles on plates.                |   4.398e+03 | 62835 |   False    |
+| Quaint rosy snakes travel under vases. |   0.0008654 | -7842 |   False    |
+| When Xerxes yawps zestfully.           |  -1.831e-09 |  -200 |    True    |
+| ------------------------------------------------------------------------- |
+</pre></div>
+</div>
+</div>
+</div>
+<p>If we want to limit the width of our table, we can set the <code class="docutils literal notranslate"><span class="pre">max_width</span></code> argument when we create it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">generate_table</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">tablefmt</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">max_width</span><span class="o">=</span><span class="mi">70</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>| ------------------------------------------------------------------ |
+| Some Nonsense                   | Some floats |  Ints | Some Bools |
+| ------------------------------- | ----------- | ----- | ---------- |
+| Any bear can dance.             |       3.142 |    42 |   False    |
+| Every frog gets hungry.         |   -1.33e+09 |    -2 |    True    |
+| Individual jesters keep logs.   |       1e+03 |  1234 |   False    |
+| Many noodles on plates.         |   4.398e+03 | 62835 |   False    |
+| Quaint rosy snakes travel under |   0.0008654 | -7842 |   False    |
+| vases.                          |             |       |            |
+| When Xerxes yawps zestfully.    |  -1.831e-09 |  -200 |    True    |
+| ------------------------------------------------------------------ |
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now let’s fix the header alignment of the first column.  Note that column indices start at 0, so we
+specify 0 for the index of the first column.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span><span class="o">.</span><span class="n">update_column_meta</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">header_align</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>| ------------------------------------------------------------------ |
+|          Some Nonsense          | Some floats |  Ints | Some Bools |
+| ------------------------------- | ----------- | ----- | ---------- |
+| Any bear can dance.             |       3.142 |    42 |   False    |
+| Every frog gets hungry.         |   -1.33e+09 |    -2 |    True    |
+| Individual jesters keep logs.   |       1e+03 |  1234 |   False    |
+| Many noodles on plates.         |   4.398e+03 | 62835 |   False    |
+| Quaint rosy snakes travel under |   0.0008654 | -7842 |   False    |
+| vases.                          |             |       |            |
+| When Xerxes yawps zestfully.    |  -1.831e-09 |  -200 |    True    |
+| ------------------------------------------------------------------ |
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now let’s try the other table formats.  First, the text based formats.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;rst&#39;</span><span class="p">,</span> <span class="s1">&#39;grid&#39;</span><span class="p">,</span> <span class="s1">&#39;simple_grid&#39;</span><span class="p">,</span> <span class="s1">&#39;heavy_grid&#39;</span><span class="p">,</span> <span class="s1">&#39;double_grid&#39;</span><span class="p">,</span> <span class="s1">&#39;box_grid&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;outline&#39;</span><span class="p">,</span> <span class="s1">&#39;simple_outline&#39;</span><span class="p">,</span> <span class="s1">&#39;heavy_outline&#39;</span><span class="p">,</span> <span class="s1">&#39;double_outline&#39;</span><span class="p">,</span> <span class="s1">&#39;box_outline&#39;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> table format:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">generate_table</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">tablefmt</span><span class="o">=</span><span class="n">fmt</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+    <span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rst table format:
+
+======================================  ===========  =====  ==========
+Some Nonsense                           Some floats   Ints  Some Bools
+======================================  ===========  =====  ==========
+Any bear can dance.                           3.142     42    False   
+Every frog gets hungry.                   -1.33e+09     -2     True   
+Individual jesters keep logs.                 1e+03   1234    False   
+Many noodles on plates.                   4.398e+03  62835    False   
+Quaint rosy snakes travel under vases.    0.0008654  -7842    False   
+When Xerxes yawps zestfully.             -1.831e-09   -200     True   
+======================================  ===========  =====  ==========
+
+grid table format:
+
++----------------------------------------+-------------+-------+------------+
+| Some Nonsense                          | Some floats |  Ints | Some Bools |
++========================================+=============+=======+============+
+| Any bear can dance.                    |       3.142 |    42 |   False    |
++----------------------------------------+-------------+-------+------------+
+| Every frog gets hungry.                |   -1.33e+09 |    -2 |    True    |
++----------------------------------------+-------------+-------+------------+
+| Individual jesters keep logs.          |       1e+03 |  1234 |   False    |
++----------------------------------------+-------------+-------+------------+
+| Many noodles on plates.                |   4.398e+03 | 62835 |   False    |
++----------------------------------------+-------------+-------+------------+
+| Quaint rosy snakes travel under vases. |   0.0008654 | -7842 |   False    |
++----------------------------------------+-------------+-------+------------+
+| When Xerxes yawps zestfully.           |  -1.831e-09 |  -200 |    True    |
++----------------------------------------+-------------+-------+------------+
+
+simple_grid table format:
+
+┌────────────────────────────────────────┬─────────────┬───────┬────────────┐
+│ Some Nonsense                          │ Some floats │  Ints │ Some Bools │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Any bear can dance.                    │       3.142 │    42 │   False    │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Every frog gets hungry.                │   -1.33e+09 │    -2 │    True    │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Individual jesters keep logs.          │       1e+03 │  1234 │   False    │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Many noodles on plates.                │   4.398e+03 │ 62835 │   False    │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Quaint rosy snakes travel under vases. │   0.0008654 │ -7842 │   False    │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ When Xerxes yawps zestfully.           │  -1.831e-09 │  -200 │    True    │
+└────────────────────────────────────────┴─────────────┴───────┴────────────┘
+
+heavy_grid table format:
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┓
+┃ Some Nonsense                          ┃ Some floats ┃  Ints ┃ Some Bools ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Any bear can dance.                    ┃       3.142 ┃    42 ┃   False    ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Every frog gets hungry.                ┃   -1.33e+09 ┃    -2 ┃    True    ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Individual jesters keep logs.          ┃       1e+03 ┃  1234 ┃   False    ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Many noodles on plates.                ┃   4.398e+03 ┃ 62835 ┃   False    ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Quaint rosy snakes travel under vases. ┃   0.0008654 ┃ -7842 ┃   False    ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ When Xerxes yawps zestfully.           ┃  -1.831e-09 ┃  -200 ┃    True    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┻━━━━━━━┻━━━━━━━━━━━━┛
+
+double_grid table format:
+
+╔════════════════════════════════════════╦═════════════╦═══════╦════════════╗
+║ Some Nonsense                          ║ Some floats ║  Ints ║ Some Bools ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Any bear can dance.                    ║       3.142 ║    42 ║   False    ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Every frog gets hungry.                ║   -1.33e+09 ║    -2 ║    True    ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Individual jesters keep logs.          ║       1e+03 ║  1234 ║   False    ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Many noodles on plates.                ║   4.398e+03 ║ 62835 ║   False    ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Quaint rosy snakes travel under vases. ║   0.0008654 ║ -7842 ║   False    ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ When Xerxes yawps zestfully.           ║  -1.831e-09 ║  -200 ║    True    ║
+╚════════════════════════════════════════╩═════════════╩═══════╩════════════╝
+
+box_grid table format:
+
+╔════════════════════════════════════════╤═════════════╤═══════╤════════════╗
+║ Some Nonsense                          ┊ Some floats ┊  Ints ┊ Some Bools ║
+╠════════════════════════════════════════╪═════════════╪═══════╪════════════╣
+║ Any bear can dance.                    ┊       3.142 ┊    42 ┊   False    ║
+╟┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈╢
+║ Every frog gets hungry.                ┊   -1.33e+09 ┊    -2 ┊    True    ║
+╟┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈╢
+║ Individual jesters keep logs.          ┊       1e+03 ┊  1234 ┊   False    ║
+╟┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈╢
+║ Many noodles on plates.                ┊   4.398e+03 ┊ 62835 ┊   False    ║
+╟┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈╢
+║ Quaint rosy snakes travel under vases. ┊   0.0008654 ┊ -7842 ┊   False    ║
+╟┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┿┈┈┈┈┈┈┈┈┈┈┈┈╢
+║ When Xerxes yawps zestfully.           ┊  -1.831e-09 ┊  -200 ┊    True    ║
+╚════════════════════════════════════════╧═════════════╧═══════╧════════════╝
+
+outline table format:
+
++----------------------------------------+-------------+-------+------------+
+| Some Nonsense                          | Some floats |  Ints | Some Bools |
++========================================+=============+=======+============+
+| Any bear can dance.                    |       3.142 |    42 |   False    |
+| Every frog gets hungry.                |   -1.33e+09 |    -2 |    True    |
+| Individual jesters keep logs.          |       1e+03 |  1234 |   False    |
+| Many noodles on plates.                |   4.398e+03 | 62835 |   False    |
+| Quaint rosy snakes travel under vases. |   0.0008654 | -7842 |   False    |
+| When Xerxes yawps zestfully.           |  -1.831e-09 |  -200 |    True    |
++----------------------------------------+-------------+-------+------------+
+
+simple_outline table format:
+
+┌────────────────────────────────────────┬─────────────┬───────┬────────────┐
+│ Some Nonsense                          │ Some floats │  Ints │ Some Bools │
+├────────────────────────────────────────┼─────────────┼───────┼────────────┤
+│ Any bear can dance.                    │       3.142 │    42 │   False    │
+│ Every frog gets hungry.                │   -1.33e+09 │    -2 │    True    │
+│ Individual jesters keep logs.          │       1e+03 │  1234 │   False    │
+│ Many noodles on plates.                │   4.398e+03 │ 62835 │   False    │
+│ Quaint rosy snakes travel under vases. │   0.0008654 │ -7842 │   False    │
+│ When Xerxes yawps zestfully.           │  -1.831e-09 │  -200 │    True    │
+└────────────────────────────────────────┴─────────────┴───────┴────────────┘
+
+heavy_outline table format:
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┓
+┃ Some Nonsense                          ┃ Some floats ┃  Ints ┃ Some Bools ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━╋━━━━━━━━━━━━┫
+┃ Any bear can dance.                    ┃       3.142 ┃    42 ┃   False    ┃
+┃ Every frog gets hungry.                ┃   -1.33e+09 ┃    -2 ┃    True    ┃
+┃ Individual jesters keep logs.          ┃       1e+03 ┃  1234 ┃   False    ┃
+┃ Many noodles on plates.                ┃   4.398e+03 ┃ 62835 ┃   False    ┃
+┃ Quaint rosy snakes travel under vases. ┃   0.0008654 ┃ -7842 ┃   False    ┃
+┃ When Xerxes yawps zestfully.           ┃  -1.831e-09 ┃  -200 ┃    True    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┻━━━━━━━┻━━━━━━━━━━━━┛
+
+double_outline table format:
+
+╔════════════════════════════════════════╦═════════════╦═══════╦════════════╗
+║ Some Nonsense                          ║ Some floats ║  Ints ║ Some Bools ║
+╠════════════════════════════════════════╬═════════════╬═══════╬════════════╣
+║ Any bear can dance.                    ║       3.142 ║    42 ║   False    ║
+║ Every frog gets hungry.                ║   -1.33e+09 ║    -2 ║    True    ║
+║ Individual jesters keep logs.          ║       1e+03 ║  1234 ║   False    ║
+║ Many noodles on plates.                ║   4.398e+03 ║ 62835 ║   False    ║
+║ Quaint rosy snakes travel under vases. ║   0.0008654 ║ -7842 ║   False    ║
+║ When Xerxes yawps zestfully.           ║  -1.831e-09 ║  -200 ║    True    ║
+╚════════════════════════════════════════╩═════════════╩═══════╩════════════╝
+
+box_outline table format:
+
+╔════════════════════════════════════════╤═════════════╤═══════╤════════════╗
+║ Some Nonsense                          ┊ Some floats ┊  Ints ┊ Some Bools ║
+╠════════════════════════════════════════╪═════════════╪═══════╪════════════╣
+║ Any bear can dance.                    ┊       3.142 ┊    42 ┊   False    ║
+║ Every frog gets hungry.                ┊   -1.33e+09 ┊    -2 ┊    True    ║
+║ Individual jesters keep logs.          ┊       1e+03 ┊  1234 ┊   False    ║
+║ Many noodles on plates.                ┊   4.398e+03 ┊ 62835 ┊   False    ║
+║ Quaint rosy snakes travel under vases. ┊   0.0008654 ┊ -7842 ┊   False    ║
+║ When Xerxes yawps zestfully.           ┊  -1.831e-09 ┊  -200 ┊    True    ║
+╚════════════════════════════════════════╧═════════════╧═══════╧════════════╝
+</pre></div>
+</div>
+</div>
+</div>
+<p>And now for the web based table formats.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">generate_table</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">tablefmt</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+        <iframe
+            width="100%"
+            height="270"
+            src="table.html"
+            frameborder="0"
+            allowfullscreen
+            
+        ></iframe>
+        </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;table.html&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">generate_table</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">tablefmt</span><span class="o">=</span><span class="s1">&#39;tabulator&#39;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+        <iframe
+            width="100%"
+            height="270"
+            src="tabulator_table.html"
+            frameborder="0"
+            allowfullscreen
+            
+        ></iframe>
+        </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;tabulator_table.html&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that the tabulator table above has sortable columns and that the first and last columns are filterable.  Numerical columns are not filterable.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-row-data">Table Row Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-tables">Creating Tables</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#text-tables">Text Tables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#html-tables">HTML Tables</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
