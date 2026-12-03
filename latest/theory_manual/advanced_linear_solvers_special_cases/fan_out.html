@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Parallelizing Derivative Solves of Multipoint Models At a Small Memory Cost &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory_manual/advanced_linear_solvers_special_cases/fan_out';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/latest/theory_manual/advanced_linear_solvers_special_cases/fan_out.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../features/building_blocks/drivers/hessian_autoscaler.html">HessianAutoscaler</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/theory_manual/advanced_linear_solvers_special_cases/fan_out.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="parallelizing-derivative-solves-of-multipoint-models-at-a-small-memory-cost">
+<h1>Parallelizing Derivative Solves of Multipoint Models At a Small Memory Cost<a class="headerlink" href="#parallelizing-derivative-solves-of-multipoint-models-at-a-small-memory-cost" title="Link to this heading">#</a></h1>
+<p>A fan-out structure in a model is when you have a data path through the model that starts out serial and then reaches a point where multiple components can be run in parallel.
+This model structure is common in engineering problems, particularly in multi-point problems where you want to evaluate the performance of a given system at multiple operating conditions during a single analysis.</p>
+<p>For example, consider a simple example problem as follows:</p>
+<p><img alt="A very simple model with a fan-out structure" src="../../_images/dependent_model.png" /></p>
+<div align="center"><b>A very simple model with a fan-out structure</b></div>
+<br>
+<p>Assume that the variables <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> are size 100 array variables computed by inexpensive components.
+These are upstream of the expensive implicit analyses (e.g. some kind of PDE solver) computing the very large
+implicit variables <code class="docutils literal notranslate"><span class="pre">s1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2</span></code> (noted in yellow similar to the coloring in an N2 diagram).
+Lastly there are two scalar variables <code class="docutils literal notranslate"><span class="pre">z1</span></code> and <code class="docutils literal notranslate"><span class="pre">z2</span></code>, computed using the converged values for <code class="docutils literal notranslate"><span class="pre">s1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2</span></code>.</p>
+<p>The components that compute <code class="docutils literal notranslate"><span class="pre">s1,z1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2,z2</span></code> have no dependence on each other so we put them into a <a class="reference internal" href="../../features/core_features/working_with_groups/parallel_group.html"><span class="std std-doc">parallel group</span></a> and each group can run on its own processor (or set of processors). The upstream components that compute <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> are a serial bottleneck, but they are very inexpensive compared to the expensive components in the parallel group. So we can expect to get reasonable parallel scaling when running the nonlinear analysis a model set up like this.</p>
+<p>This potential for parallelization can also be seen by looking at the partial-derivative Jacobian structure of this example model.
+The dense column for <code class="docutils literal notranslate"><span class="pre">y</span></code> means that you must compute it before you can compute <code class="docutils literal notranslate"><span class="pre">s1,z1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2,z2</span></code>.
+However, the block-diagonal structure for <code class="docutils literal notranslate"><span class="pre">s1,z1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2,z2</span></code> means that these parts of the model can be run in parallel.</p>
+<p><img alt="Jacobian structure for fan-out models" src="../../_images/parallel_adj_jac.png" /></p>
+<p>If we want to compute the derivatives <span class="math notranslate nohighlight">\(\frac{dz1}{dx}\)</span> and <span class="math notranslate nohighlight">\(\frac{dz2}{dx}\)</span>, then reverse mode is preferred because it requires 2 linear solves instead of 100, but there is an inherent inefficiency that will limit the parallel scalability of reverse mode that needs to be considered as well.
+Given the feed-forward structure of this model, the <a class="reference internal" href="../../features/building_blocks/solvers/linear_runonce.html"><span class="std std-doc">LinearRunOnce</span></a> solver is recommended, which will use a back-substitution-style algorithm to solve for total derivatives in reverse mode.
+Looking at the linear system needed to solve in reverse mode, we see that the dense column for <code class="docutils literal notranslate"><span class="pre">y</span></code> in the partial derivative Jacobian has now become a dense row —in reverse mode you use <span class="math notranslate nohighlight">\(\left[ \frac{\partial R}{\partial U} \right]^T\)</span> — and because we’re using back-propagation, that dense row now occurs <em>after</em> the two parallel constraints in the execution order (remember that order is reversed from the forward pass).
+You can see that in each of the two solution vectors, the entries for <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> are highlighted as nonzero, and hence they would overlap if you tried to perform both linear solves at the same time.</p>
+<p><img alt="Jacobian structure for fan-out models" src="../../_images/parallel_adj_separate.png" /></p>
+<p>Recall that in the non-linear analysis, moving forward through the model, you could run both the expensive analyses in parallel, and not being able to do the same thing in reverse represents a significant parallel inefficiency.
+When solving for derivatives of <code class="docutils literal notranslate"><span class="pre">z1</span></code>, the <code class="docutils literal notranslate"><span class="pre">z2</span></code> components won’t have any work to do and will idle.
+Similarly the <code class="docutils literal notranslate"><span class="pre">z1</span></code> components won’t have any work to do when solving for derivatives of <code class="docutils literal notranslate"><span class="pre">z2</span></code>.
+That means that in each linear solve half of the computational resources of the model will be idle.
+This is represented visually by the light red sections of the vector, representing known zero entries in the vector.
+In general, if you had n different <code class="docutils literal notranslate"><span class="pre">z</span></code> variables, then only <span class="math notranslate nohighlight">\(1/n\)</span> of the total compute resource would be active for any one linear solve.</p>
+<p>So despite having good parallel scaling for the nonlinear analysis (moving forward through the model), in reverse mode the parallel scaling is essentially non-existent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This kind of parallel scaling limitation is unique to reverse mode. If <code class="docutils literal notranslate"><span class="pre">z1</span></code> and <code class="docutils literal notranslate"><span class="pre">z2</span></code> were very large vectors, and <code class="docutils literal notranslate"><span class="pre">x</span></code> was smaller vector, then we could use forward mode for the total derivative calculations, and both <code class="docutils literal notranslate"><span class="pre">z1</span></code> and <code class="docutils literal notranslate"><span class="pre">z2</span></code> would have work to do for every single solve.</p>
+</div>
+<section id="approach-for-computing-parallel-derivatives-in-multipoint-models">
+<h2>Approach for Computing Parallel Derivatives in Multipoint Models<a class="headerlink" href="#approach-for-computing-parallel-derivatives-in-multipoint-models" title="Link to this heading">#</a></h2>
+<p>Keeping in mind that we’ve stipulated that computations for <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> are inexpensive, the existing parallel resources of the model can be leveraged to enable parallel calculation of derivatives for both <code class="docutils literal notranslate"><span class="pre">z1</span></code> and <code class="docutils literal notranslate"><span class="pre">z2</span></code>.</p>
+<p>The fundamental problem is that both <code class="docutils literal notranslate"><span class="pre">z1</span></code> and <code class="docutils literal notranslate"><span class="pre">z2</span></code> need to back-propagate through <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> in order to compute derivatives, so parallelizing the two solves would result in the two back-propagations interfering with each other.
+However, we already have two processors (one for <code class="docutils literal notranslate"><span class="pre">s1,z1</span></code> and one for <code class="docutils literal notranslate"><span class="pre">s2,z2</span></code>), so we can duplicate <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> on each processor and then handle the back-propagation for each of the two linear solves on separate processors.
+At the end of that back-propagation, each processor will now have the correct derivative for one of the constraints, and the derivative values need to be all-gathered before they can be used.</p>
+<p>This duplication will come with a small additional memory cost, because space for <code class="docutils literal notranslate"><span class="pre">x,y</span></code> must now be allocated in the linear vectors on all processors.
+As long as the  <code class="docutils literal notranslate"><span class="pre">s1,z1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2,z1</span></code> variables are much larger, this additional memory cost is negligible.</p>
+<p>When using this parallelization algorithm, there are still <span class="math notranslate nohighlight">\(n\)</span> linear solves, for <span class="math notranslate nohighlight">\(n\)</span> variables, but now all of them can be run in parallel to gain back the scaling that is inherently present in the forward mode for this model structure.
+The linear solves now look like this:</p>
+<p><img alt="Jacobian structure for fan-out models using parallel adjoint" src="../../_images/parallel_adj_combined.png" /></p>
+<p>Here, each of the two vectors is being solved for on a different processor.
+The grayed-out blocks represent memory that is <strong>not</strong> allocated on that processor.</p>
+</section>
+<section id="coloring-variables-for-parallel-derivatives">
+<h2>Coloring Variables for Parallel Derivatives<a class="headerlink" href="#coloring-variables-for-parallel-derivatives" title="Link to this heading">#</a></h2>
+<p>In the above example, there was only a single set of variables computed in parallel.
+Even if the model was larger and ran with <span class="math notranslate nohighlight">\(n\)</span> points across <span class="math notranslate nohighlight">\(n\)</span> processors, all the <span class="math notranslate nohighlight">\(z\)</span> variables could be combined into a single parallel derivative solve.
+In a parallel coloring sense, all the <span class="math notranslate nohighlight">\(z\)</span> variables belong to the same color.</p>
+<p>Consider a slightly more complex problem where each point outputs two different variables: <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>.
+Using standard reverse mode, for <span class="math notranslate nohighlight">\(n\)</span> points there would need to be <span class="math notranslate nohighlight">\(2n\)</span> linear solves to compute all the derivatives.
+Just like before, parallel derivatives are needed to maintain the parallel scaling of the model in reverse mode.
+However, unlike the earlier problem, there would now need to be two different colors: one for all the <span class="math notranslate nohighlight">\(a\)</span> variables and one for all the <span class="math notranslate nohighlight">\(b\)</span> variables.</p>
+<p><img alt="Jacobian structure for fan-out model with 2 colors using parallel adjoint" src="../../_images/parallel_adj_2color.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Parallel derivative coloring is distinct from <a class="reference internal" href="separable.html"><span class="std std-doc">simultaneous derivative coloring</span></a>. In the parallel coloring, you are specifying variables for which distinct linear solves can be performed in parallel on different processors. In simultaneous coloring you are specifying sets of variables that can be combined into a single linear solve.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#approach-for-computing-parallel-derivatives-in-multipoint-models">Approach for Computing Parallel Derivatives in Multipoint Models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coloring-variables-for-parallel-derivatives">Coloring Variables for Parallel Derivatives</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

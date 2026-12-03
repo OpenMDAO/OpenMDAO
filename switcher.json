@@ -1,0 +1,97 @@
+[
+  {
+    "name": "latest",
+    "version": "latest",
+    "url": "https://openmdao.github.io/OpenMDAO/latest/"
+  },
+  {
+    "name": "3.45.2 (archived)",
+    "version": "3.45.2",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.2"
+  },
+  {
+    "name": "3.45.1 (archived)",
+    "version": "3.45.1",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.1"
+  },
+  {
+    "name": "3.45.0 (archived)",
+    "version": "3.45.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.45.0"
+  },
+  {
+    "name": "3.44.0 (archived)",
+    "version": "3.44.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.44.0"
+  },
+  {
+    "name": "3.43.0 (archived)",
+    "version": "3.43.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.43.0"
+  },
+  {
+    "name": "3.42.0 (archived)",
+    "version": "3.42.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.42.0"
+  },
+  {
+    "name": "3.41.0 (archived)",
+    "version": "3.41.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.41.0"
+  },
+  {
+    "name": "3.40.0 (archived)",
+    "version": "3.40.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.40.0"
+  },
+  {
+    "name": "3.39.0 (archived)",
+    "version": "3.39.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.39.0"
+  },
+  {
+    "name": "3.38.0 (archived)",
+    "version": "3.38.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.38.0"
+  },
+  {
+    "name": "3.37.0 (archived)",
+    "version": "3.37.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.37.0"
+  },
+  {
+    "name": "3.36.0 (archived)",
+    "version": "3.36.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.36.0"
+  },
+  {
+    "name": "3.35.0 (archived)",
+    "version": "3.35.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.35.0"
+  },
+  {
+    "name": "3.34.2 (archived)",
+    "version": "3.34.2",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.34.2"
+  },
+  {
+    "name": "3.34.1 (archived)",
+    "version": "3.34.1",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.34.1"
+  },
+  {
+    "name": "3.34.0 (archived)",
+    "version": "3.34.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.34.0"
+  },
+  {
+    "name": "3.33.0 (archived)",
+    "version": "3.33.0",
+    "url": "https://github.com/OpenMDAO/OpenMDAO/releases/tag/3.33.0"
+  },
+  {
+    "name": "Older releases (archive)",
+    "version": "archive",
+    "url": "https://openmdao.github.io/OpenMDAO/archive/"
+  }
+]

@@ -1,0 +1,2012 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Changing Check Settings for FD or CS &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/core_features/working_with_derivatives/check_partials_settings';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/latest/features/core_features/working_with_derivatives/check_partials_settings.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../building_blocks/drivers/hessian_autoscaler.html">HessianAutoscaler</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/features/core_features/working_with_derivatives/check_partials_settings.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="changing-check-settings-for-fd-or-cs">
+<h1>Changing Check Settings for FD or CS<a class="headerlink" href="#changing-check-settings-for-fd-or-cs" title="Link to this heading">#</a></h1>
+<section id="changing-settings-for-inputs-on-a-specific-component">
+<h2>Changing Settings for Inputs on a Specific Component<a class="headerlink" href="#changing-settings-for-inputs-on-a-specific-component" title="Link to this heading">#</a></h2>
+<p>You can change the settings for the approximation schemes that will be used to compare with your component’s derivatives by calling the <code class="docutils literal notranslate"><span class="pre">set_check_partial_options</span></code> method.</p>
+<blockquote>
+<div><dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Component.</span></span><span class="sig-name descname"><span class="pre">set_check_partial_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/2ef908bd5b4b56f7f3e4cf57c3de989c5aac875a/openmdao/core/component.py#L1352-L1410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set options that will be used for checking partial derivatives.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>wrt</strong><span class="classifier">str or list of str</span></dt><dd><p>The name or names of the variables that derivatives are taken with respect to.
+This can contain the name of any input or output variable.
+May also contain a glob pattern.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str</span></dt><dd><p>Method for check: “fd” for finite difference, “cs” for complex step.</p>
+</dd>
+<dt><strong>form</strong><span class="classifier">str</span></dt><dd><p>Finite difference form for check, can be “forward”, “central”, or “backward”. Leave
+undeclared to keep unchanged from previous or default value.</p>
+</dd>
+<dt><strong>step</strong><span class="classifier">float</span></dt><dd><p>Step size for finite difference check. Leave undeclared to keep unchanged from previous
+or default value.</p>
+</dd>
+<dt><strong>step_calc</strong><span class="classifier">str</span></dt><dd><p>Step type for computing the size of the finite difference step. It can be ‘abs’ for
+absolute, ‘rel_avg’ for a size relative to the absolute value of the vector input, or
+‘rel_element’ for a size relative to each value in the vector input. In addition, it
+can be ‘rel_legacy’ for a size relative to the norm of the vector.  For backwards
+compatibilty, it can be ‘rel’, which is now equivalent to ‘rel_avg’. Defaults to None,
+in which case the approximation method provides its default value..</p>
+</dd>
+<dt><strong>minimum_step</strong><span class="classifier">float</span></dt><dd><p>Minimum step size allowed when using one of the relative step_calc options.</p>
+</dd>
+<dt><strong>directional</strong><span class="classifier">bool</span></dt><dd><p>Set to True to perform a single directional derivative for each vector variable in the
+pattern named in wrt.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you want to use method=”cs”, then you must also pass <code class="docutils literal notranslate"><span class="pre">force_alloc_complex</span></code>=True to setup. See the example below.</p>
+</div>
+<p>This allows custom tailoring of the approximation settings on a variable basis.</p>
+</section>
+<section id="usage-examples">
+<h2>Usage Examples<a class="headerlink" href="#usage-examples" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">ParaboloidMatVec</span></code> class definition</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ParaboloidMatVec</span><span class="p">(</span><span class="n">Paraboloid</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot; Use matrix-vector product.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Analytical derivatives.&quot;&quot;&quot;</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_jacvec_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">dinputs</span><span class="p">,</span> <span class="n">doutputs</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the product of the incoming vector with the Jacobian.&quot;&quot;&quot;</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;x&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s1">&#39;y&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;rev&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;x&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s1">&#39;y&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span>
+</pre></div>
+</span></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">ParaboloidTricky</span></code> class definition</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ParaboloidTricky</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Evaluates the equation f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e-7</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3</span>
+
+<span class="sd">        Optimal solution (minimum): x = 6.6667; y = -7.3333</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
+
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="mf">4.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">3.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Jacobian for our paraboloid.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+
+        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">-</span> <span class="mf">6.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="mf">8.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
+</pre></div>
+</span></p>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid_mat_vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidMatVec</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">comp</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp2'</span><span class="p">,</span> <span class="n">ParaboloidMatVec</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'comp.f_xy'</span><span class="p">,</span> <span class="s1">'comp2.x'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">comp</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="n">wrt</span><span class="o">=</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc |
++===============+================+=====================+===================+========================+============+
+| f_xy          | x              |       -6.000000e-07 |     -6.000000e-07 |        (-5.503558e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| f_xy          | y              |        8.000000e-07 |      8.000001e-07 |        (-7.338078e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------
+Component: ParaboloidMatVec '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp2</span>'
+------------------------------------------------------------------------
+
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+============+
+| f_xy          | x              |       3.800000e+01 |      3.800000e+01 |       (-3.695907e-05) |       3.800000e+01 |      3.800000e+01 |       (-3.695907e-05) |       3.800000e+01 |       3.800000e+01 |         (-3.800000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| f_xy          | y              |       3.000000e+01 |      3.000000e+01 |       (-2.899572e-05) |       3.000000e+01 |      3.000000e+01 |       (-2.899572e-05) |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+
+</pre>
+</div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[-6.0000005e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-5.503558270176172e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=6.000000496442226e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(-6.000000496442226e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=4.964422262660536e-14, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=8.274036419837383e-08, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[8.00000066e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-7.338077693568229e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=8.000000661922968e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(8.000000661922968e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=6.619229683547381e-14, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=8.274036419837383e-08, reverse=None, fwd_rev=None)}},
+ 'comp2': {('f_xy', 'x'): {'J_fwd': array([[38.]]),
+   'J_rev': array([[38.]]),
+   'J_fd': array([[38.00000104]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-3.695907344081206e-05, reverse=-3.695907344081206e-05, fwd_rev=-3.7999999999999995e-05),
+   'magnitude': _MagnitudeData(forward=38.0, reverse=38.0, fd=38.0000010409276),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(38.0), np.float64(38.0000010409276)), reverse=(np.float64(38.0), np.float64(38.0000010409276)), fwd_rev=(np.float64(38.0), np.float64(38.0))),
+   'abs error': _ErrorData(forward=1.0409276001155376e-06, reverse=1.0409276001155376e-06, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=2.739283083162063e-08, reverse=2.739283083162063e-08, fwd_rev=0.0),
+   'matrix_free': True},
+  ('f_xy', 'y'): {'J_fwd': array([[30.]]),
+   'J_rev': array([[30.]]),
+   'J_fd': array([[30.000001]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-2.8995718764690537e-05, reverse=-2.8995718764690537e-05, fwd_rev=-2.9999999999999997e-05),
+   'magnitude': _MagnitudeData(forward=30.0, reverse=30.0, fd=30.00000100428224),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(30.0), np.float64(30.00000100428224)), reverse=(np.float64(30.0), np.float64(30.00000100428224)), fwd_rev=(np.float64(30.0), np.float64(30.0))),
+   'abs error': _ErrorData(forward=1.0042822395917028e-06, reverse=1.0042822395917028e-06, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=3.3476073532409224e-08, reverse=3.3476073532409224e-08, fwd_rev=0.0),
+   'matrix_free': True}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, we show how to set the method. In this case, we use complex step on TrickyParaboloid because the finite difference is less accurate.</p>
+<hr class="docutils" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You need to <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">force_alloc_complex</span></code> to True during setup to utilize complex step during a check.</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid_mat_vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidMatVec</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">comp</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp2'</span><span class="p">,</span> <span class="n">ParaboloidMatVec</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'comp.f_xy'</span><span class="p">,</span> <span class="s1">'comp2.x'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">comp</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="n">wrt</span><span class="o">=</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'cs'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc |
++===============+================+=====================+===================+========================+============+
+| f_xy          | x              |       -6.000000e-07 |     -6.000000e-07 |        (-6.000000e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| f_xy          | y              |        8.000000e-07 |      8.000000e-07 |        (-8.000000e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------
+Component: ParaboloidMatVec '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp2</span>'
+------------------------------------------------------------------------
+
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+============+
+| f_xy          | x              |       3.800000e+01 |      3.800000e+01 |       (-3.695907e-05) |       3.800000e+01 |      3.800000e+01 |       (-3.695907e-05) |       3.800000e+01 |       3.800000e+01 |         (-3.800000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| f_xy          | y              |       3.000000e+01 |      3.000000e+01 |       (-2.899572e-05) |       3.000000e+01 |      3.000000e+01 |       (-2.899572e-05) |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+
+</pre>
+</div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[-6.e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-6e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=6e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(-6e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=0.0, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=0.0, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[8.e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-7.999999998941207e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=7.999999999999999e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(7.999999999999999e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=1.0587911840678754e-22, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=1.3234889800848445e-16, reverse=None, fwd_rev=None)}},
+ 'comp2': {('f_xy', 'x'): {'J_fwd': array([[38.]]),
+   'J_rev': array([[38.]]),
+   'J_fd': array([[38.00000104]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-3.695907344081206e-05, reverse=-3.695907344081206e-05, fwd_rev=-3.7999999999999995e-05),
+   'magnitude': _MagnitudeData(forward=38.0, reverse=38.0, fd=38.0000010409276),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(38.0), np.float64(38.0000010409276)), reverse=(np.float64(38.0), np.float64(38.0000010409276)), fwd_rev=(np.float64(38.0), np.float64(38.0))),
+   'abs error': _ErrorData(forward=1.0409276001155376e-06, reverse=1.0409276001155376e-06, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=2.739283083162063e-08, reverse=2.739283083162063e-08, fwd_rev=0.0),
+   'matrix_free': True},
+  ('f_xy', 'y'): {'J_fwd': array([[30.]]),
+   'J_rev': array([[30.]]),
+   'J_fd': array([[30.000001]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-2.8995718764690537e-05, reverse=-2.8995718764690537e-05, fwd_rev=-2.9999999999999997e-05),
+   'magnitude': _MagnitudeData(forward=30.0, reverse=30.0, fd=30.00000100428224),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(30.0), np.float64(30.00000100428224)), reverse=(np.float64(30.0), np.float64(30.00000100428224)), fwd_rev=(np.float64(30.0), np.float64(30.0))),
+   'abs error': _ErrorData(forward=1.0042822395917028e-06, reverse=1.0042822395917028e-06, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=3.3476073532409224e-08, reverse=3.3476073532409224e-08, fwd_rev=0.0),
+   'matrix_free': True}}}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="directional-derivatives">
+<h2>Directional Derivatives<a class="headerlink" href="#directional-derivatives" title="Link to this heading">#</a></h2>
+<p>You can also specify that an input or set of inputs be checked using a directional derivative. For vector inputs, this means that, instead of calculating the derivative with respect to each element of the array, we calculate the derivative with respect to a linear combination of all array indices. For finite difference and complex step, the step value is applied simultaneously to all elements of the vector. This is a much quicker check because it only requires a single execution of the component for the variable rather than one for each element of the array.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">ArrayComp</span></code> class definition</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ArrayComp</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="n">J1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">J1</span> <span class="o">=</span> <span class="n">J1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">J2</span> <span class="o">=</span> <span class="n">J1</span> <span class="o">*</span> <span class="mf">3.3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span> <span class="o">=</span> <span class="n">J1</span><span class="o">.</span><span class="n">T</span>
+
+        <span class="c1"># Inputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x1&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x2&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;bb&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+
+        <span class="c1"># Outputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">exec_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="s1">&#39;x*&#39;</span><span class="p">,</span> <span class="n">directional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Execution.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;y1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x1&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x2&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;bb&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exec_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Analytical derivatives.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;x1&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;x2&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;bb&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span>
+</pre></div>
+</span></p>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.array_comp</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayComp</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span>
+<span class="n">mycomp</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'mycomp'</span><span class="p">,</span> <span class="n">ArrayComp</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'*'</span><span class="p">])</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------
+Component: ArrayComp '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>'
+------------------------------------------------------------------
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'bb'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (0.000000e+00)
+      abs error: 0.000000e+00
+      rel error: inf
+      fwd value @ max viol: 0.000000e+00
+      fd value @ max viol: 0.000000e+00 (fd:forward)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 1.000000000000e+00  6.000000000000e+00 -1.000000000000e+00  1.000000000000e+00]
+     [ 3.000000000000e+00  2.500000000000e+00  0.000000000000e+00  4.000000000000e+00]
+     [-2.000000000000e+00  2.000000000000e+00  8.000000000000e+00 -5.000000000000e+00]
+     [ 7.000000000000e+00  4.000000000000e+00  1.000000000000e+00  6.000000000000e+00]]
+
+    Raw FD Derivative (Jfd)
+    [[ 1.000000000000e+00  6.000000000000e+00 -1.000000000000e+00  1.000000000000e+00]
+     [ 3.000000000000e+00  2.500000000000e+00  0.000000000000e+00  4.000000000000e+00]
+     [-2.000000000000e+00  2.000000000000e+00  8.000000000000e+00 -5.000000000000e+00]
+     [ 7.000000000000e+00  4.000000000000e+00  1.000000000000e+00  6.000000000000e+00]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x1'</span>
+
+    Directional Derivative (Jfwd)
+    [[ 9. ]
+     [14.5]
+     [ 8. ]
+     [ 6. ]]
+
+    Directional FD Derivative (Jfd)
+    [[ 9. ]
+     [14.5]
+     [ 8. ]
+     [ 6. ]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x2'</span>
+
+    Directional Derivative (Jfwd)
+    [[29.7 ]
+     [47.85]
+     [26.4 ]
+     [19.8 ]]
+
+    Directional FD Derivative (Jfd)
+    [[29.7 ]
+     [47.85]
+     [26.4 ]
+     [19.8 ]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+</pre>
+</div></div>
+</div>
+<p>If your component is matrix-free and you request directional derivatives, then your reverse mode derivatives will be verified using the dot product test described <a class="reference external" href="http://www.reproducibility.org/RSF/book/gee/ajt/paper_html/node20.html">here</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ArrayCompMatrixFree</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="n">J1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+                        <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">J1</span> <span class="o">=</span> <span class="n">J1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">J2</span> <span class="o">=</span> <span class="n">J1</span> <span class="o">*</span> <span class="mf">3.3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span> <span class="o">=</span> <span class="n">J1</span><span class="o">.</span><span class="n">T</span>
+
+        <span class="c1"># Inputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x1'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x2'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'bb'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+
+        <span class="c1"># Outputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">'y1'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">directional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Execution.</span>
+<span class="sd">        """</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'x1'</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'x2'</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'bb'</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_jacvec_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">dinputs</span><span class="p">,</span> <span class="n">doutputs</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Returns the product of the incoming vector with the Jacobian."""</span>
+
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'fwd'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">'x1'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">'x1'</span><span class="p">])</span>
+            <span class="k">if</span> <span class="s1">'x2'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">'x2'</span><span class="p">])</span>
+            <span class="k">if</span> <span class="s1">'bb'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">'bb'</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'rev'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">'x1'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">'x1'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">])</span>
+            <span class="k">if</span> <span class="s1">'x2'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">'x2'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">])</span>
+            <span class="k">if</span> <span class="s1">'bb'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">'bb'</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">])</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'mycomp'</span><span class="p">,</span> <span class="n">ArrayCompMatrixFree</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'*'</span><span class="p">])</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">----------------------------------------------------------------------------
+Component: ArrayCompMatrixFree '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>'
+----------------------------------------------------------------------------
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'bb'</span>
+
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-1.327764e-06)
+      abs error: 6.661338e-16
+      rel error: 5.016959e-16
+      rev value @ max viol: 1.327764e+00
+      fd value @ max viol: 1.327764e+00 (fd:forward)
+
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-1.327764e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: 1.327764e+00
+      fwd value @ max viol: 1.327764e+00
+
+    Directional Derivative (Jfwd)
+    [[ 2.50779184]
+     [-3.00183241]
+     [ 9.70054092]
+     [-4.95246654]]
+
+    Directional Derivative (Jrev)
+    [[-7.2963162  -4.63481879 -7.32208678 -5.02082298]]
+
+    Directional FD Derivative (Jfd)
+    [[ 2.50779184]
+     [-3.00183241]
+     [ 9.70054092]
+     [-4.95246654]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x1'</span>
+
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-8.409281e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: -8.409281e+00
+      fd value @ max viol: -8.409281e+00 (fd:forward)
+
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-8.409281e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: -8.409281e+00
+      fwd value @ max viol: -8.409281e+00
+
+    Directional Derivative (Jfwd)
+    [[8.48645335]
+     [3.9497024 ]
+     [1.94525703]
+     [7.9304534 ]]
+
+    Directional Derivative (Jrev)
+    [[-5.0312717  -4.56654233 -3.90507508 -6.63492989]]
+
+    Directional FD Derivative (Jfd)
+    [[8.48645335]
+     [3.9497024 ]
+     [1.94525703]
+     [7.9304534 ]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x2'</span>
+
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-3.388908e-06)
+      abs error: 1.332268e-15
+      rel error: 3.931259e-16
+      rev value @ max viol: -3.388908e+00
+      fd value @ max viol: -3.388908e+00 (fd:forward)
+
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-3.388908e-06)
+      abs error: 1.776357e-15
+      rel error: 5.241679e-16
+      rev value @ max viol: -3.388908e+00
+      fwd value @ max viol: -3.388908e+00
+
+    Directional Derivative (Jfwd)
+    [[-6.01101132]
+     [ 9.40043562]
+     [-8.37960575]
+     [-1.63915671]]
+
+    Directional Derivative (Jrev)
+    [[-16.60319661 -15.0695897  -12.88674776 -21.89526865]]
+
+    Directional FD Derivative (Jfd)
+    [[-6.01101132]
+     [ 9.40043562]
+     [-8.37960575]
+     [-1.63915671]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+</pre>
+</div></div>
+</div>
+</section>
+<section id="changing-global-settings-for-whole-model">
+<h2>Changing Global Settings For Whole Model<a class="headerlink" href="#changing-global-settings-for-whole-model" title="Link to this heading">#</a></h2>
+<p>You can change the settings globally for all approximations used for all components. This is done by passing in a value for any of the following arguments:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>method</p></td>
+<td><p>Method for check: “fd” for finite difference, “cs” for complex step.</p></td>
+</tr>
+<tr class="row-odd"><td><p>form</p></td>
+<td><p>Finite difference form for check, can be “forward”, “central”, or backward.</p></td>
+</tr>
+<tr class="row-even"><td><p>step</p></td>
+<td><p>Step size for finite difference check.</p></td>
+</tr>
+<tr class="row-odd"><td><p>step_calc</p></td>
+<td><p>When “abs”, the step is absolute. A relative step can also be chosen with one of the values in table below.</p></td>
+</tr>
+<tr class="row-even"><td><p>minimum_step</p></td>
+<td><p>Minimum allowable step when using one of the relative step_calc options.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you need to scale the finite difference step by the variable’s magnitude, the following additional choices for “step_calc” are available:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>step_calc</p></th>
+<th class="head text-center"><p>Step size is scaled by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>“rel_avg”</p></td>
+<td class="text-center"><p>Average absolute value of the vector.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>“rel_element”</p></td>
+<td class="text-center"><p>Absolute value of each vector element.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>“rel_legacy”</p></td>
+<td class="text-center"><p>Norm of the vector.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>“rel”</p></td>
+<td class="text-center"><p>Same as “rel__avg”.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The global check options take precedence over the ones defined on a component.</p>
+</div>
+</section>
+<section id="id1">
+<h2>Usage Examples<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid_mat_vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidMatVec</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp2'</span><span class="p">,</span> <span class="n">ParaboloidMatVec</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'comp.f_xy'</span><span class="p">,</span> <span class="s1">'comp2.x'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc |
++===============+================+=====================+===================+========================+============+
+| f_xy          | x              |       -6.000000e-07 |     -6.000000e-07 |        (-5.503558e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| f_xy          | y              |        8.000000e-07 |      8.000001e-07 |        (-7.338078e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------
+Component: ParaboloidMatVec '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp2</span>'
+------------------------------------------------------------------------
+
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+-------------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc        |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+===================+
+| f_xy          | x              |       3.800000e+01 |      3.801000e+01 |          9.961990e-03 |       3.800000e+01 |      3.801000e+01 |          9.961990e-03 |       3.800000e+01 |       3.800000e+01 |         (-3.800000e-05) |  9.961990e-03&gt;TOL |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+-------------------+
+| f_xy          | y              |       3.000000e+01 |      3.001000e+01 |          9.969990e-03 |       3.000000e+01 |      3.001000e+01 |          9.969990e-03 |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |  9.969990e-03&gt;TOL |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+-------------------+
+
+</pre>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>#######################################################################
+Sub Jacobian with Largest Tolerance Violation: ParaboloidMatVec 'comp2'
+#######################################################################
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+-------------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc        |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+===================+
+| f_xy          | y              |       3.000000e+01 |      3.001000e+01 |          9.969990e-03 |       3.000000e+01 |      3.001000e+01 |          9.969990e-03 |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |  9.969990e-03&gt;TOL |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+-------------------+
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[-6.0000005e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-5.503558270176172e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=6.000000496442226e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(-6.000000496442226e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=4.964422262660536e-14, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=8.274036419837383e-08, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[8.00000066e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-7.338077693568229e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=8.000000661922968e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(8.000000661922968e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=6.619229683547381e-14, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=8.274036419837383e-08, reverse=None, fwd_rev=None)}},
+ 'comp2': {('f_xy', 'x'): {'J_fwd': array([[38.]]),
+   'J_rev': array([[38.]]),
+   'J_fd': array([[38.01]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=0.009961990008403723, reverse=0.009961990008403723, fwd_rev=-3.7999999999999995e-05),
+   'magnitude': _MagnitudeData(forward=38.0, reverse=38.0, fd=38.010000000008404),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(38.0), np.float64(38.010000000008404)), reverse=(np.float64(38.0), np.float64(38.010000000008404)), fwd_rev=(np.float64(38.0), np.float64(38.0))),
+   'abs error': _ErrorData(forward=0.010000000008403731, reverse=0.010000000008403731, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=0.0002630886610997506, reverse=0.0002630886610997506, fwd_rev=0.0),
+   'matrix_free': True},
+  ('f_xy', 'y'): {'J_fwd': array([[30.]]),
+   'J_rev': array([[30.]]),
+   'J_fd': array([[30.01]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=0.009969990004311001, reverse=0.009969990004311001, fwd_rev=-2.9999999999999997e-05),
+   'magnitude': _MagnitudeData(forward=30.0, reverse=30.0, fd=30.01000000000431),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(30.0), np.float64(30.01000000000431)), reverse=(np.float64(30.0), np.float64(30.01000000000431)), fwd_rev=(np.float64(30.0), np.float64(30.0))),
+   'abs error': _ErrorData(forward=0.010000000004311005, reverse=0.010000000004311005, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=0.0003332222593905221, reverse=0.0003332222593905221, fwd_rev=0.0),
+   'matrix_free': True}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here is an example where we check our partials using complex step.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You need to set <code class="docutils literal notranslate"><span class="pre">force_alloc_complex</span></code> to True during setup to utilize complex step during a check.</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid_mat_vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidMatVec</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp2'</span><span class="p">,</span> <span class="n">ParaboloidMatVec</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'comp.f_xy'</span><span class="p">,</span> <span class="s1">'comp2.x'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'cs'</span><span class="p">,</span> <span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc |
++===============+================+=====================+===================+========================+============+
+| f_xy          | x              |       -6.000000e-07 |     -6.000000e-07 |        (-6.000000e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+| f_xy          | y              |        8.000000e-07 |      8.000000e-07 |        (-8.000000e-13) |            |
++---------------+----------------+---------------------+-------------------+------------------------+------------+
+
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------
+Component: ParaboloidMatVec '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp2</span>'
+------------------------------------------------------------------------
+
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+============+
+| f_xy          | x              |       3.800000e+01 |      3.800000e+01 |       (-3.800000e-05) |       3.800000e+01 |      3.800000e+01 |       (-3.800000e-05) |       3.800000e+01 |       3.800000e+01 |         (-3.800000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| f_xy          | y              |       3.000000e+01 |      3.000000e+01 |       (-3.000000e-05) |       3.000000e+01 |      3.000000e+01 |       (-3.000000e-05) |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+
+</pre>
+</div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[-6.e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-6e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=6e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(-6e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=0.0, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=0.0, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[8.e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-7.999999998941207e-13, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=7.999999999999999e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(7.999999999999999e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=1.0587911840678754e-22, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=1.3234889800848445e-16, reverse=None, fwd_rev=None)}},
+ 'comp2': {('f_xy', 'x'): {'J_fwd': array([[38.]]),
+   'J_rev': array([[38.]]),
+   'J_fd': array([[38.]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-3.7999999999999995e-05, reverse=-3.7999999999999995e-05, fwd_rev=-3.7999999999999995e-05),
+   'magnitude': _MagnitudeData(forward=38.0, reverse=38.0, fd=38.0),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(38.0), np.float64(38.0)), reverse=(np.float64(38.0), np.float64(38.0)), fwd_rev=(np.float64(38.0), np.float64(38.0))),
+   'abs error': _ErrorData(forward=0.0, reverse=0.0, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=0.0, reverse=0.0, fwd_rev=0.0),
+   'matrix_free': True},
+  ('f_xy', 'y'): {'J_fwd': array([[30.]]),
+   'J_rev': array([[30.]]),
+   'J_fd': array([[30.]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-2.999999999644728e-05, reverse=-2.999999999644728e-05, fwd_rev=-2.9999999999999997e-05),
+   'magnitude': _MagnitudeData(forward=30.0, reverse=30.0, fd=29.999999999999996),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(30.0), np.float64(29.999999999999996)), reverse=(np.float64(30.0), np.float64(29.999999999999996)), fwd_rev=(np.float64(30.0), np.float64(30.0))),
+   'abs error': _ErrorData(forward=3.552713678800501e-15, reverse=3.552713678800501e-15, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=1.1842378929335005e-16, reverse=1.1842378929335005e-16, fwd_rev=0.0),
+   'matrix_free': True}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, we check our partials with finite difference, but we use central differencing for more accuracy.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid_mat_vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidMatVec</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp2'</span><span class="p">,</span> <span class="n">ParaboloidMatVec</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'comp.f_xy'</span><span class="p">,</span> <span class="s1">'comp2.x'</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">form</span><span class="o">=</span><span class="s1">'central'</span><span class="p">,</span> <span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc        |
++===============+================+=====================+===================+========================+===================+
+| f_xy          | x              |       -6.000000e-07 |     -5.986323e-07 |           1.367146e-09 |  1.367146e-09&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| f_xy          | y              |        8.000000e-07 |      8.011369e-07 |           1.136133e-09 |  1.136133e-09&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------
+Component: ParaboloidMatVec '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp2</span>'
+------------------------------------------------------------------------
+
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| 'of' variable | 'wrt' variable | fwd val @ max viol | fd val @ max viol | (fwd-fd) - (a + r*fd) | rev val @ max viol | fd val @ max viol | (rev-fd) - (a + r*fd) | fwd val @ max viol | rev val @ max viol | (fwd-rev) - (a + r*rev) | error desc |
++===============+================+====================+===================+=======================+====================+===================+=======================+====================+====================+=========================+============+
+| f_xy          | x              |       3.800000e+01 |      3.800000e+01 |       (-3.795383e-05) |       3.800000e+01 |      3.800000e+01 |       (-3.795383e-05) |       3.800000e+01 |       3.800000e+01 |         (-3.800000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+| f_xy          | y              |       3.000000e+01 |      3.000000e+01 |       (-2.999048e-05) |       3.000000e+01 |      3.000000e+01 |       (-2.999048e-05) |       3.000000e+01 |       3.000000e+01 |         (-3.000000e-05) |            |
++---------------+----------------+--------------------+-------------------+-----------------------+--------------------+-------------------+-----------------------+--------------------+--------------------+-------------------------+------------+
+
+</pre>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>######################################################################
+Sub Jacobian with Largest Tolerance Violation: ParaboloidTricky 'comp'
+######################################################################
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc        |
++===============+================+=====================+===================+========================+===================+
+| f_xy          | x              |       -6.000000e-07 |     -5.986323e-07 |           1.367146e-09 |  1.367146e-09&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[-5.98632255e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=1.3671464898606884e-09, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=5.986322548778844e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(-5.986322548778844e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=1.3677451221155663e-09, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=0.0022847835394278477, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[8.01136935e-07]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=1.1361334325784263e-09, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=8.01136934569513e-07),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(8.01136934569513e-07)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=1.1369345695129958e-09, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=0.0014191513590918411, reverse=None, fwd_rev=None)}},
+ 'comp2': {('f_xy', 'x'): {'J_fwd': array([[38.]]),
+   'J_rev': array([[38.]]),
+   'J_fd': array([[38.00000005]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-3.795383227611637e-05, reverse=-3.795383227611637e-05, fwd_rev=-3.7999999999999995e-05),
+   'magnitude': _MagnitudeData(forward=38.0, reverse=38.0, fd=38.00000004616777),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(38.0), np.float64(38.00000004616777)), reverse=(np.float64(38.0), np.float64(38.00000004616777)), fwd_rev=(np.float64(38.0), np.float64(38.0))),
+   'abs error': _ErrorData(forward=4.616777005139738e-08, reverse=4.616777005139738e-08, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=1.214941315665954e-09, reverse=1.214941315665954e-09, fwd_rev=0.0),
+   'matrix_free': True},
+  ('f_xy', 'y'): {'J_fwd': array([[30.]]),
+   'J_rev': array([[30.]]),
+   'J_fd': array([[30.00000001]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=-2.9990477599994847e-05, reverse=-2.9990477599994847e-05, fwd_rev=-2.9999999999999997e-05),
+   'magnitude': _MagnitudeData(forward=30.0, reverse=30.0, fd=30.00000000952241),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(30.0), np.float64(30.00000000952241)), reverse=(np.float64(30.0), np.float64(30.00000000952241)), fwd_rev=(np.float64(30.0), np.float64(30.0))),
+   'abs error': _ErrorData(forward=9.522409527562559e-09, reverse=9.522409527562559e-09, fwd_rev=0.0),
+   'rel error': _ErrorData(forward=3.1741365081800053e-10, reverse=3.1741365081800053e-10, fwd_rev=0.0),
+   'matrix_free': True}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, we use a relative step-size. This is sometimes needed for casese where an input variable’s value can be in a wide range of orders of magnitude, and we don’t want the step size to become to small or large for it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.tests.test_check_partials</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParaboloidTricky</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">ParaboloidTricky</span><span class="p">())</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_solver_print</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">step_calc</span><span class="o">=</span><span class="s1">'rel'</span><span class="p">,</span> <span class="n">compact_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------------------------------------------------------------
+Component: ParaboloidTricky '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-----------------------------------------------------------------------
+
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc        |
++===============+================+=====================+===================+========================+===================+
+| f_xy          | x              |       -6.000000e-07 |      0.000000e+00 |           6.000000e-07 |  6.000000e-07&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| f_xy          | y              |        8.000000e-07 |      0.000000e+00 |           8.000000e-07 |  8.000000e-07&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+
+</pre>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>######################################################################
+Sub Jacobian with Largest Tolerance Violation: ParaboloidTricky 'comp'
+######################################################################
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+| 'of' variable | 'wrt' variable | calc val @ max viol | fd val @ max viol | (calc-fd) - (a + r*fd) | error desc        |
++===============+================+=====================+===================+========================+===================+
+| f_xy          | y              |        8.000000e-07 |      0.000000e+00 |           8.000000e-07 |  8.000000e-07&gt;TOL |
++---------------+----------------+---------------------+-------------------+------------------------+-------------------+
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'comp': {('f_xy', 'x'): {'J_fwd': array([[-6.e-07]]),
+   'J_fd': array([[0.]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=6e-07, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=6e-07, reverse=0.0, fd=0.0),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(-6e-07), np.float64(0.0)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=6e-07, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=inf, reverse=None, fwd_rev=None)},
+  ('f_xy', 'y'): {'J_fwd': array([[8.e-07]]),
+   'J_fd': array([[0.]]),
+   'rows': None,
+   'cols': None,
+   'tol violation': _ErrorData(forward=8e-07, reverse=None, fwd_rev=None),
+   'magnitude': _MagnitudeData(forward=8e-07, reverse=0.0, fd=0.0),
+   'vals_at_max_error': _ErrorData(forward=(np.float64(8e-07), np.float64(0.0)), reverse=None, fwd_rev=None),
+   'abs error': _ErrorData(forward=8e-07, reverse=None, fwd_rev=None),
+   'rel error': _ErrorData(forward=inf, reverse=None, fwd_rev=None)}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Finally, in this example, we have a vector input whose elements differ by several orders of magnitude, and whose middle element is sometimes zero.  If you try to scale the step size by a variable that is zero, you end up with a step size equal to zero, which causes division by zero during computation.  To prevent this, OpenMDAO defines a minimum step size of 1e-12. You can change this value by setting the <code class="docutils literal notranslate"><span class="pre">minimum_step</span></code> argument to a new value whenever you set the <code class="docutils literal notranslate"><span class="pre">step_calc</span></code> argument. Here, we also use the ‘rel_element’ step_calc so that each element computes its own step size relative to the magnitude of that single element.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FDComp</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">'vec_size'</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">nn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">'vec_size'</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x_element'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">nn</span><span class="p">,</span> <span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">nn</span><span class="p">,</span> <span class="p">)))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="s1">'x_element'</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="s1">'x_element'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'fd'</span><span class="p">,</span> <span class="n">step_calc</span><span class="o">=</span><span class="s1">'rel_element'</span><span class="p">,</span> <span class="n">minimum_step</span><span class="o">=</span><span class="mf">1e-15</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x_element'</span><span class="p">]</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x_element'</span><span class="p">]</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'x_element'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">,</span> <span class="n">FDComp</span><span class="p">(</span><span class="n">vec_size</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1e10</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1e-10</span><span class="p">])</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s1">'comp.x_element'</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="n">totals</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-------------------------------------------------------------
+Component: FDComp '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>'
+-------------------------------------------------------------
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">comp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x_element'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : <span style="color: #ff0000; text-decoration-color: #ff0000">4.999995e-16</span> *
+      abs error: 5.000000e-16
+      rel error: 1.000000e+00
+      fwd value @ max viol: 0.000000e+00
+      fd value @ max viol: 5.000000e-16 (fd:forward)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 1.000000000000e+10  0.000000000000e+00  0.000000000000e+00]
+     [ 0.000000000000e+00 <span style="color: #ff0000; text-decoration-color: #ff0000"> 0.000000000000e+00</span>  0.000000000000e+00]
+     [ 0.000000000000e+00  0.000000000000e+00 <span style="color: #ff0000; text-decoration-color: #ff0000"> 1.000000000000e-10</span>]]
+
+    Raw FD Derivative (Jfd)
+    [[ 1.000000500040e+10  0.000000000000e+00  0.000000000000e+00]
+     [ 0.000000000000e+00  5.000000000000e-16  0.000000000000e+00]
+     [ 0.000000000000e+00  0.000000000000e+00  1.000004999996e-10]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+</pre>
+</div></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-settings-for-inputs-on-a-specific-component">Changing Settings for Inputs on a Specific Component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-examples">Usage Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#directional-derivatives">Directional Derivatives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-global-settings-for-whole-model">Changing Global Settings For Whole Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Usage Examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

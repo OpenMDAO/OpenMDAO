@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Timing Systems under MPI &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/debugging/profiling/timing';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/latest/features/debugging/profiling/timing.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../building_blocks/drivers/hessian_autoscaler.html">HessianAutoscaler</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/features/debugging/profiling/timing.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="timing-systems-under-mpi">
+<h1>Timing Systems under MPI<a class="headerlink" href="#timing-systems-under-mpi" title="Link to this heading">#</a></h1>
+<p>There is a way to view timings for methods called on specific group and component instances in
+an OpenMDAO model when running under MPI.  It displays how that model spends its time
+across MPI processes.</p>
+<p>The simplest way to use it is via the command line using the <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">timing</span></code> command. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>mpirun<span class="w"> </span>-n<span class="w"> </span>&lt;nprocs&gt;<span class="w"> </span>openmdao<span class="w"> </span>timing<span class="w"> </span>&lt;your_python_script_here&gt;
+</pre></div>
+</div>
+<p>This will collect the timing data and generate a text report that could look something like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">Problem</span><span class="p">:</span> <span class="n">main</span>   <span class="n">method</span><span class="p">:</span> <span class="n">_solve_nonlinear</span>
+
+    <span class="n">Parallel</span> <span class="n">group</span><span class="p">:</span> <span class="n">traj</span><span class="o">.</span><span class="n">phases</span> <span class="p">(</span><span class="n">ncalls</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">System</span>                 <span class="n">Rank</span>      <span class="n">Avg</span> <span class="n">Time</span>     <span class="n">Min</span> <span class="n">Time</span>     <span class="n">Max_time</span>   <span class="n">Total</span> <span class="n">Time</span>
+    <span class="o">------</span>                 <span class="o">----</span>      <span class="o">--------</span>     <span class="o">--------</span>     <span class="o">--------</span>   <span class="o">----------</span>
+    <span class="n">groundroll</span>                <span class="mi">0</span>        <span class="mf">0.0047</span>       <span class="mf">0.0047</span>       <span class="mf">0.0048</span>       <span class="mf">0.0141</span>
+    <span class="n">rotation</span>                  <span class="mi">0</span>        <span class="mf">0.0047</span>       <span class="mf">0.0047</span>       <span class="mf">0.0047</span>       <span class="mf">0.0141</span>
+    <span class="n">ascent</span>                    <span class="mi">0</span>        <span class="mf">0.0084</span>       <span class="mf">0.0083</span>       <span class="mf">0.0085</span>       <span class="mf">0.0252</span>
+    <span class="n">accel</span>                     <span class="mi">0</span>        <span class="mf">0.0042</span>       <span class="mf">0.0042</span>       <span class="mf">0.0042</span>       <span class="mf">0.0127</span>
+    <span class="n">climb1</span>                    <span class="mi">0</span>        <span class="mf">0.0281</span>       <span class="mf">0.0065</span>       <span class="mf">0.0713</span>       <span class="mf">0.0843</span>
+    <span class="n">climb2</span>                    <span class="mi">1</span>       <span class="mf">21.7054</span>       <span class="mf">1.0189</span>      <span class="mf">57.5102</span>      <span class="mf">65.1161</span>
+    <span class="n">climb2</span>                    <span class="mi">2</span>       <span class="mf">21.6475</span>       <span class="mf">1.0189</span>      <span class="mf">57.3367</span>      <span class="mf">64.9426</span>
+    <span class="n">climb2</span>                    <span class="mi">3</span>       <span class="mf">21.7052</span>       <span class="mf">1.0188</span>      <span class="mf">57.5101</span>      <span class="mf">65.1156</span>
+
+    <span class="n">Parallel</span> <span class="n">group</span><span class="p">:</span> <span class="n">traj2</span><span class="o">.</span><span class="n">phases</span> <span class="p">(</span><span class="n">ncalls</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">System</span>                 <span class="n">Rank</span>      <span class="n">Avg</span> <span class="n">Time</span>     <span class="n">Min</span> <span class="n">Time</span>     <span class="n">Max_time</span>   <span class="n">Total</span> <span class="n">Time</span>
+    <span class="o">------</span>                 <span class="o">----</span>      <span class="o">--------</span>     <span class="o">--------</span>     <span class="o">--------</span>   <span class="o">----------</span>
+    <span class="n">desc1</span>                     <span class="mi">0</span>        <span class="mf">0.0479</span>       <span class="mf">0.0041</span>       <span class="mf">0.1357</span>       <span class="mf">0.1438</span>
+    <span class="n">desc1</span>                     <span class="mi">1</span>        <span class="mf">0.0481</span>       <span class="mf">0.0041</span>       <span class="mf">0.1362</span>       <span class="mf">0.1444</span>
+    <span class="n">desc2</span>                     <span class="mi">2</span>        <span class="mf">0.0381</span>       <span class="mf">0.0035</span>       <span class="mf">0.1072</span>       <span class="mf">0.1143</span>
+    <span class="n">desc2</span>                     <span class="mi">3</span>        <span class="mf">0.0381</span>       <span class="mf">0.0035</span>       <span class="mf">0.1073</span>       <span class="mf">0.1144</span>
+
+    <span class="n">Parallel</span> <span class="n">group</span><span class="p">:</span> <span class="n">traj</span><span class="o">.</span><span class="n">phases</span><span class="o">.</span><span class="n">climb2</span><span class="o">.</span><span class="n">rhs_all</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">eng</span><span class="o">.</span><span class="n">env_pts</span> <span class="p">(</span><span class="n">ncalls</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">System</span>                 <span class="n">Rank</span>      <span class="n">Avg</span> <span class="n">Time</span>     <span class="n">Min</span> <span class="n">Time</span>     <span class="n">Max_time</span>   <span class="n">Total</span> <span class="n">Time</span>
+    <span class="o">------</span>                 <span class="o">----</span>      <span class="o">--------</span>     <span class="o">--------</span>     <span class="o">--------</span>   <span class="o">----------</span>
+    <span class="n">node_2</span>                    <span class="mi">1</span>        <span class="mf">4.7018</span>       <span class="mf">0.2548</span>      <span class="mf">13.0702</span>      <span class="mf">14.1055</span>
+    <span class="n">node_5</span>                    <span class="mi">1</span>        <span class="mf">4.6113</span>       <span class="mf">0.2532</span>      <span class="mf">12.5447</span>      <span class="mf">13.8338</span>
+    <span class="n">node_8</span>                    <span class="mi">1</span>        <span class="mf">5.4608</span>       <span class="mf">0.2538</span>      <span class="mf">15.3201</span>      <span class="mf">16.3824</span>
+    <span class="n">node_11</span>                   <span class="mi">1</span>        <span class="mf">5.8348</span>       <span class="mf">0.2525</span>      <span class="mf">13.3362</span>      <span class="mf">17.5044</span>
+    <span class="n">node_1</span>                    <span class="mi">2</span>        <span class="mf">4.8227</span>       <span class="mf">0.2534</span>      <span class="mf">13.3842</span>      <span class="mf">14.4680</span>
+    <span class="n">node_4</span>                    <span class="mi">2</span>        <span class="mf">5.1912</span>       <span class="mf">0.2526</span>      <span class="mf">14.4703</span>      <span class="mf">15.5737</span>
+    <span class="n">node_7</span>                    <span class="mi">2</span>        <span class="mf">5.4818</span>       <span class="mf">0.2524</span>      <span class="mf">15.3875</span>      <span class="mf">16.4454</span>
+    <span class="n">node_10</span>                   <span class="mi">2</span>        <span class="mf">4.3591</span>       <span class="mf">0.2530</span>      <span class="mf">12.2027</span>      <span class="mf">13.0773</span>
+    <span class="n">node_0</span>                    <span class="mi">3</span>        <span class="mf">5.0172</span>       <span class="mf">0.2501</span>      <span class="mf">14.1460</span>      <span class="mf">15.0515</span>
+    <span class="n">node_3</span>                    <span class="mi">3</span>        <span class="mf">5.1350</span>       <span class="mf">0.2493</span>      <span class="mf">14.3048</span>      <span class="mf">15.4050</span>
+    <span class="n">node_6</span>                    <span class="mi">3</span>        <span class="mf">5.3238</span>       <span class="mf">0.2487</span>      <span class="mf">14.9546</span>      <span class="mf">15.9715</span>
+    <span class="n">node_9</span>                    <span class="mi">3</span>        <span class="mf">4.9638</span>       <span class="mf">0.2502</span>      <span class="mf">14.0088</span>      <span class="mf">14.8914</span>
+</pre></div>
+</div>
+<p>There will be a section of the report for each ParallelGroup in the model, and each section has
+a header containing the name of the ParallelGroup method being called and the number of times that
+method was called. Each section contains a line for each subsystem in that ParallelGroup for each MPI
+rank where that subsystem is active.  Each of those lines will show the subsystem name, the MPI rank,
+and the average, minimum, maximum, and total execution time for that subsystem on that rank.</p>
+<p>In the table shown above, the model was run using 4 processes, and we can see that in the
+<code class="docutils literal notranslate"><span class="pre">traj.phases</span></code> parallel group, there is an uneven distribution of average execution times among its
+6 subsystems.  The <code class="docutils literal notranslate"><span class="pre">traj.phases.climb2</span></code> subsystem takes far longer to execute (approximately
+21 seconds vs. a fraction of a second) than any of the other subsystems in <code class="docutils literal notranslate"><span class="pre">traj.phases</span></code>, so it makes
+sense that it is being given more processes (3) than the others. In fact, all of the other subsystems
+share a single process.  The relative execution times are so different in this case that it would
+probably decrease the overall execution time if all of the subsystems in <code class="docutils literal notranslate"><span class="pre">traj.phases</span></code> were run
+on all 4 processes. This is certainly true if we assume that the execution time of <code class="docutils literal notranslate"><span class="pre">climb2</span></code> will
+decrease in a somewhat linear fashion as we let it run on more processes.  If that’s the case then
+we could estimate the sequential execution time of <code class="docutils literal notranslate"><span class="pre">climb2</span></code> to be around 65 seconds, so, assuming
+linear speedup it’s execution time would decrease to around 16 seconds, which is about 5 seconds
+faster than the case shown in the table.  The sum of execution times of all of the other subsystems
+combined is only about 1/20th of a second, so duplicating all of them on all processes will cost us
+far less than we saved by running <code class="docutils literal notranslate"><span class="pre">climb2</span></code> on 4 processes instead of 3.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">openmdao</span> <span class="pre">timing</span></code> command is run with a <code class="docutils literal notranslate"><span class="pre">-v</span></code> option of ‘browser’ (see arguments below), then
+an interactive table view will be shown in the browser and might look something like this:</p>
+<p><img alt="An example of a timing viewer" src="../../../_images/timing_viewer.png" /></p>
+<p>There is a row in the table for each method specified for each group or component instance in the model, on each MPI rank.  The default method is <code class="docutils literal notranslate"><span class="pre">_solve_nonlinear</span></code>, which gives a good view of how the timing of nonlinear
+execution breaks down for different parts of the system tree.  <code class="docutils literal notranslate"><span class="pre">_solve_nonlinear</span></code> is a framework method
+that calls <code class="docutils literal notranslate"><span class="pre">compute</span></code> for explicit components and <code class="docutils literal notranslate"><span class="pre">apply_nonlinear</span></code> for implicit ones.  If you’re more
+interested in timing of derivative computations, you could use the <code class="docutils literal notranslate"><span class="pre">-f</span></code> or <code class="docutils literal notranslate"><span class="pre">--function</span></code> args
+(see arg descriptions below) to add <code class="docutils literal notranslate"><span class="pre">_linearize</span></code>, which calls <code class="docutils literal notranslate"><span class="pre">compute_partials</span></code> for explicit components
+and <code class="docutils literal notranslate"><span class="pre">linearize</span></code> for  implicit ones, and/or <code class="docutils literal notranslate"><span class="pre">_apply_linear</span></code>, which calls <code class="docutils literal notranslate"><span class="pre">compute_jacvec_product</span></code>
+for explicit components or <code class="docutils literal notranslate"><span class="pre">apply_linear</span></code> for implicit ones.  The reason to add the framework
+methods <code class="docutils literal notranslate"><span class="pre">_solve_nonlinear</span></code>, <code class="docutils literal notranslate"><span class="pre">_linearize</span></code>, and <code class="docutils literal notranslate"><span class="pre">_apply_linear</span></code> instead of the component level ones
+like <code class="docutils literal notranslate"><span class="pre">compute</span></code>, etc. is that the framework methods are called on both groups and components
+and so provide a clearer way to view timing contributions of subsystems to their parent ParallelGroup
+whether those subsystems happen to be components or groups.</p>
+<p>There are columns in the table for mpi rank, number of procs, level in the system tree, whether a system is the child of a parallel group or not, problem name, system path, method name, number of calls, total time, percent of total time, average time, min time, and max time.  If the case was not run
+under more than one MPI process, then the columns for mpi rank, number of procs, parallel columns will
+not be shown. All columns are sortable, and most are filterable except those containing floating
+point numbers.</p>
+<p>Documentation of options for all commands described here can be obtained by running the command followed by the -h option. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>openmdao<span class="w"> </span>timing<span class="w"> </span>-h
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">openmdao</span> <span class="n">timing</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">o</span> <span class="n">OUTFILE</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">f</span> <span class="n">FUNCS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span> <span class="n">VIEW</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">use_context</span><span class="p">]</span> <span class="n">file</span>
+
+<span class="n">positional</span> <span class="n">arguments</span><span class="p">:</span>
+  <span class="n">file</span>                  <span class="n">Python</span> <span class="n">file</span> <span class="n">containing</span> <span class="n">the</span> <span class="n">model</span><span class="p">,</span> <span class="ow">or</span> <span class="n">pickle</span> <span class="n">file</span> <span class="n">containing</span> <span class="n">previously</span> <span class="n">recorded</span> <span class="n">timing</span>
+                        <span class="n">data</span><span class="o">.</span>
+
+<span class="n">optional</span> <span class="n">arguments</span><span class="p">:</span>
+  <span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>            <span class="n">show</span> <span class="n">this</span> <span class="n">help</span> <span class="n">message</span> <span class="ow">and</span> <span class="n">exit</span>
+  <span class="o">-</span><span class="n">o</span> <span class="n">OUTFILE</span>            <span class="n">Name</span> <span class="n">of</span> <span class="n">output</span> <span class="n">file</span> <span class="n">where</span> <span class="n">timing</span> <span class="n">data</span> <span class="n">will</span> <span class="n">be</span> <span class="n">stored</span><span class="o">.</span> <span class="n">By</span> <span class="n">default</span> <span class="n">it</span> <span class="n">goes</span> <span class="n">to</span>
+                        <span class="s2">"timings.pkl"</span><span class="o">.</span>
+  <span class="o">-</span><span class="n">f</span> <span class="n">FUNCS</span><span class="p">,</span> <span class="o">--</span><span class="n">func</span> <span class="n">FUNCS</span>
+                        <span class="n">Time</span> <span class="n">a</span> <span class="n">specified</span> <span class="n">function</span><span class="o">.</span> <span class="n">Can</span> <span class="n">be</span> <span class="n">applied</span> <span class="n">multiple</span> <span class="n">times</span> <span class="n">to</span> <span class="n">specify</span> <span class="n">multiple</span> <span class="n">functions</span><span class="o">.</span>
+                        <span class="n">Default</span> <span class="n">methods</span> <span class="n">are</span> <span class="p">[</span><span class="s1">'_apply_linear'</span><span class="p">,</span> <span class="s1">'_solve_nonlinear'</span><span class="p">]</span><span class="o">.</span>
+  <span class="o">-</span><span class="n">v</span> <span class="n">VIEW</span><span class="p">,</span> <span class="o">--</span><span class="n">view</span> <span class="n">VIEW</span>  <span class="n">View</span> <span class="n">of</span> <span class="n">the</span> <span class="n">output</span><span class="o">.</span> <span class="n">Default</span> <span class="n">view</span> <span class="ow">is</span> <span class="s1">'text'</span><span class="p">,</span> <span class="n">which</span> <span class="n">shows</span> <span class="n">timing</span> <span class="k">for</span> <span class="n">each</span> <span class="n">direct</span> <span class="n">child</span> <span class="n">of</span> <span class="n">a</span>
+                        <span class="n">parallel</span> <span class="n">group</span> <span class="n">across</span> <span class="nb">all</span> <span class="n">ranks</span><span class="o">.</span> <span class="n">Other</span> <span class="n">options</span> <span class="n">are</span> <span class="p">[</span><span class="s1">'browser'</span><span class="p">,</span> <span class="s1">'dump'</span><span class="p">,</span> <span class="s1">'none'</span><span class="p">]</span><span class="o">.</span>
+  <span class="o">--</span><span class="n">use_context</span>         <span class="n">If</span> <span class="nb">set</span><span class="p">,</span> <span class="n">timing</span> <span class="n">will</span> <span class="n">only</span> <span class="n">be</span> <span class="n">active</span> <span class="n">within</span> <span class="n">a</span> <span class="n">timing_context</span><span class="o">.</span>
+
+</pre></div>
+</div>
+<p>If you don’t like the default set of methods, you can specify your own using the <code class="docutils literal notranslate"><span class="pre">-f</span></code> or <code class="docutils literal notranslate"><span class="pre">--funct</span></code> options.<br />
+This option can be applied multiple times to specify multiple functions.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-v</span></code> and <code class="docutils literal notranslate"><span class="pre">--view</span></code> options default to “text”, showing a table like the one above.  You can also
+choose “browser” which will display an interactive table in a browser, “dump” which will give you
+essentially an ascii dump of the table data, or “none” which generates no output other than a pickle
+file, typically “timings.pkl” that contains the timing data and can be used for later viewing.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--use_context</span></code> option is for occasions when you only want to time a certain portion of your script.<br />
+In that case, you can wrap the code of interest in a <code class="docutils literal notranslate"><span class="pre">timing_context</span></code> context manager as shown below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.visualization.timing_viewer.timer</span><span class="w"> </span><span class="kn">import</span> <span class="n">timing_context</span>
+
+<span class="c1"># do some stuff that I don't want to time...</span>
+
+<span class="k">with</span> <span class="n">timing_context</span><span class="p">():</span>
+    <span class="c1"># do stuff I want to time</span>
+    <span class="k">pass</span>
+
+<span class="c1"># do some other stuff that I don't want to time...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">use_context</span></code> option is set, timing will not occur anywhere outside of <code class="docutils literal notranslate"><span class="pre">timing_context</span></code>, so be careful not to use that option on a script that doesn’t use a <code class="docutils literal notranslate"><span class="pre">timing_context</span></code>, because in that case, no timing will be done.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you <em>don’t</em> specify <code class="docutils literal notranslate"><span class="pre">use_context</span></code> but your script <em>does</em> contain a <code class="docutils literal notranslate"><span class="pre">timing_context</span></code>, then that <code class="docutils literal notranslate"><span class="pre">timing_context</span></code> will be ignored and timing info will be collected for the entire script anyway.</p>
+</div>
+<p>After your script is finished running, you should see a new file called <em>timings.pkl</em> in your current directory. This is a pickle file containing all of the timing data.  If you specified a view option of “browser”, you’ll also see a file called <em>timing_report.html</em> which can be opened in a browser to view the interactive timings table discussed earlier.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If your script exits with a nonzero exit code, the timing data will not be saved to a file.</p>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
