@@ -1,0 +1,1809 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>problem.py &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_srcdocs/packages/core/problem';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.2/_srcdocs/packages/core/problem.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_srcdocs/packages/core/problem.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="problem-py">
+<h1><a class="reference external" href="http://problem.py">problem.py</a><a class="headerlink" href="#problem-py" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p>Define the Problem class and a FakeComm class for non-MPI users.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">openmdao.core.problem.</span></span><span class="sig-name descname"><span class="pre">Problem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">UNDEFINED</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L165-L2770"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Top-level container for the systems and drivers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>model</strong><span class="classifier">&lt;System&gt; or None</span></dt><dd><p>The top-level &lt;System&gt;. If not specified, an empty &lt;Group&gt; will be created.</p>
+</dd>
+<dt><strong>driver</strong><span class="classifier">&lt;Driver&gt; or None</span></dt><dd><p>The driver for the problem. If not specified, a simple “Run Once” driver will be used.</p>
+</dd>
+<dt><strong>comm</strong><span class="classifier">MPI.Comm or &lt;FakeComm&gt; or None</span></dt><dd><p>The MPI communicator for this Problem. If not specified, comm will be MPI.COMM_WORLD if
+MPI is active, else it will be None.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Problem name. Can be used to specify a Problem instance when multiple Problems
+exist.</p>
+</dd>
+<dt><strong>reports</strong><span class="classifier">str, bool, None, _UNDEFINED</span></dt><dd><p>If _UNDEFINED, the OPENMDAO_REPORTS variable is used. Defaults to _UNDEFINED.
+If given, reports overrides OPENMDAO_REPORTS. If boolean, enable/disable all reports.
+Since none is acceptable in the environment variable, a value of reports=None
+is equivalent to reports=False. Otherwise, reports may be a sequence of
+strings giving the names of the reports to run.</p>
+</dd>
+<dt><strong>**options</strong><span class="classifier">named args</span></dt><dd><p>All remaining named args are converted to options.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>model</strong><span class="classifier">&lt;System&gt;</span></dt><dd><p>Pointer to the top-level &lt;System&gt; object (root node in the tree).</p>
+</dd>
+<dt><strong>comm</strong><span class="classifier">MPI.Comm or &lt;FakeComm&gt;</span></dt><dd><p>The global communicator.</p>
+</dd>
+<dt><strong>_driver</strong><span class="classifier">&lt;Driver&gt;</span></dt><dd><p>Slot for the driver. The default driver is <cite>Driver</cite>, which just runs
+the model once.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">_mode</span></code><span class="classifier">‘fwd’ or ‘rev’</span></dt><dd><p>Return the derivative mode.</p>
+</dd>
+<dt><strong>_orig_mode</strong><span class="classifier">‘fwd’, ‘rev’, or ‘auto’</span></dt><dd><p>Derivatives calculation mode assigned by the user.  If set to ‘auto’, _mode will be
+automatically assigned to ‘fwd’ or ‘rev’ based on relative sizes of design variables vs.
+responses.</p>
+</dd>
+<dt><strong>cite</strong><span class="classifier">str</span></dt><dd><p>Listing of relevant citations that should be referenced when
+publishing work that uses this class.</p>
+</dd>
+<dt><strong>options</strong><span class="classifier">&lt;OptionsDictionary&gt;</span></dt><dd><p>Dictionary with general options for the problem.</p>
+</dd>
+<dt><strong>model_options</strong><span class="classifier">dict</span></dt><dd><p>A  dictionary of options to be passed to subsystems in the problem’s model during
+the setup process.
+This dictionary is keyed by a path pattern string, and the associated value for each path
+pattern is a dictionary of {option_name: option_val}. Those subsystems within the
+hierarchy which match the path pattern and that have an option of the given name, will
+have the value of that option overridden by value given in the dictionary.</p>
+</dd>
+<dt><strong>recording_options</strong><span class="classifier">&lt;OptionsDictionary&gt;</span></dt><dd><p>Dictionary with problem recording options.</p>
+</dd>
+<dt><strong>_rec_mgr</strong><span class="classifier">&lt;RecordingManager&gt;</span></dt><dd><p>Object that manages all recorders added to this problem.</p>
+</dd>
+<dt><strong>_reports</strong><span class="classifier">list of str</span></dt><dd><p>Names of reports to activate for this Problem.</p>
+</dd>
+<dt><strong>_check</strong><span class="classifier">bool</span></dt><dd><p>If True, call check_config at the end of final_setup.</p>
+</dd>
+<dt><strong>_filtered_vars_to_record</strong><span class="classifier">dict</span></dt><dd><p>Dictionary of lists of design vars, constraints, etc. to record.</p>
+</dd>
+<dt><strong>_logger</strong><span class="classifier">object or None</span></dt><dd><p>Object for logging config checks if _check is True.</p>
+</dd>
+<dt><strong>_name</strong><span class="classifier">str</span></dt><dd><p>Problem name. If no name given, a default name of the form ‘problemN’, where N is an
+integer, will be given to the problem so it can be referenced in command line tools
+that have an optional problem name argument</p>
+</dd>
+<dt><strong>_metadata</strong><span class="classifier">dict</span></dt><dd><p>Problem level metadata.</p>
+</dd>
+<dt><strong>_run_counter</strong><span class="classifier">int</span></dt><dd><p>The number of times run_driver or run_model has been called.</p>
+</dd>
+<dt><strong>_computing_coloring</strong><span class="classifier">bool</span></dt><dd><p>When True, we are computing coloring.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_recorder</span></code>(recorder)</p></td>
+<td><p>Add a recorder to the problem.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_config</span></code>([logger, checks, out_file])</p></td>
+<td><p>Perform optional error checks on a Problem.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_partials</span></code>([out_stream, includes, ...])</p></td>
+<td><p>Check partial derivatives comprehensively for all components in your model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_totals</span></code>([of, wrt, out_stream, ...])</p></td>
+<td><p>Check total derivatives for the model vs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleanup</span></code>()</p></td>
+<td><p>Clean up resources prior to exit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_jacvec_product</span></code>(of, wrt, mode, seed)</p></td>
+<td><p>Given a seed and 'of' and 'wrt' variables, compute the total jacobian vector product.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_totals</span></code>([of, wrt, return_format, ...])</p></td>
+<td><p>Compute derivatives of desired quantities with respect to desired inputs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">final_setup</span></code>()</p></td>
+<td><p>Perform final setup phase on problem in preparation for run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_feasible</span></code>([case_prefix, ...])</p></td>
+<td><p>Attempt to find design variable values which minimize the constraint violation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_callback</span></code>(form[, input_vars, output_vars])</p></td>
+<td><p>Return a callable that wraps this Problem for use as a functional interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_coloring_dir</span></code>(mode[, mkdir])</p></td>
+<td><p>Get the path to the directory for the coloring files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_outputs_dir</span></code>(*subdirs[, mkdir])</p></td>
+<td><p>Get the path under which all output files of this problem are to be placed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_reports_dir</span></code>([force])</p></td>
+<td><p>Get the path to the directory where the report files should go.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_total_coloring</span></code>([coloring_info, of, wrt, ...])</p></td>
+<td><p>Get the total coloring.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_val</span></code>(name[, units, indices, get_remote, ...])</p></td>
+<td><p>Get an output/input variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_local</span></code>(name)</p></td>
+<td><p>Return True if the named variable or system is local to the current process.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_driver_vars</span></code>([show_promoted_name, ...])</p></td>
+<td><p>Print all design variables and responses (objectives and constraints).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_indep_vars</span></code>([include_design_vars, ...])</p></td>
+<td><p>Retrieve the independent variables in the Problem.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_pre_post</span></code>([outfile])</p></td>
+<td><p>Display the pre and post optimization components.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_problem_vars</span></code>([show_promoted_name, ...])</p></td>
+<td><p>Print all design variables and responses (objectives and constraints).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_case</span></code>(case)</p></td>
+<td><p>Pull all input and output variables from a case into the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">record</span></code>(case_name)</p></td>
+<td><p>Record the variables at the Problem level.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_driver</span></code>([case_prefix, reset_iter_counts])</p></td>
+<td><p>Run the driver on the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_model</span></code>([case_prefix, reset_iter_counts])</p></td>
+<td><p>Run the model by calling the root system's solve_nonlinear.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_complex_step_mode</span></code>(active)</p></td>
+<td><p>Turn on or off complex stepping mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_setup_status</span></code>(status, **setup_kwargs)</p></td>
+<td><p>Set the setup status of the problem, running any setup steps that haven't been run yet.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_solver_print</span></code>([level, depth, type_, ...])</p></td>
+<td><p>Control printing for solvers and subsolvers in the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_val</span></code>(name[, val, units, indices])</p></td>
+<td><p>Set an output/input variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup</span></code>([check, logger, mode, ...])</p></td>
+<td><p>Set up the model hierarchy.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L509-L528"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get an output/input variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the root system’s namespace.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or ndarray or any python object</dt><dd><p>the requested output/input variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">UNDEFINED</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L242-L376"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Initialize attributes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__setitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L581-L592"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set an output/input variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the root system’s namespace.</p>
+</dd>
+<dt><strong>value</strong><span class="classifier">float or ndarray or any python object</span></dt><dd><p>value to set this variable to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">add_recorder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recorder</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L955-L964"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Add a recorder to the problem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>recorder</strong><span class="classifier">CaseRecorder</span></dt><dd><p>A recorder instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checks={'comp_has_no_outputs':</span> <span class="pre">&lt;function</span> <span class="pre">_check_comp_has_no_outputs&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'dup_inputs':</span> <span class="pre">&lt;function</span> <span class="pre">_check_dup_comp_inputs&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'missing_recorders':</span> <span class="pre">&lt;function</span> <span class="pre">_check_missing_recorders&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'out_of_order':</span> <span class="pre">&lt;function</span> <span class="pre">_check_ubcs_prob&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'solvers':</span> <span class="pre">&lt;function</span> <span class="pre">_check_solvers&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'system':</span> <span class="pre">&lt;function</span> <span class="pre">_check_system_configs&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'unserializable_options':</span> <span class="pre">&lt;function</span> <span class="pre">_check_unserializable_options&gt;}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_file='openmdao_checks.out'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2359-L2419"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Perform optional error checks on a Problem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>logger</strong><span class="classifier">object</span></dt><dd><p>Logging object.</p>
+</dd>
+<dt><strong>checks</strong><span class="classifier">list of str or None or the str ‘all’</span></dt><dd><p>Determines what config checks are run.
+If None, no checks are run
+If list of str, run those config checks
+If ‘all’, all the checks (‘auto_ivc_warnings’, ‘comp_has_no_outputs’, ‘cycles’,
+‘dup_inputs’, ‘missing_recorders’, ‘out_of_order’, ‘promotions’, ‘solvers’,
+‘system’, ‘unconnected_inputs’) are run.</p>
+</dd>
+<dt><strong>out_file</strong><span class="classifier">str or None</span></dt><dd><p>If not None, output will be written to this file in addition to stdout.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_partials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excludes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rel_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'forward'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_dense</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_only_incorrect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rich_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1345-L1491"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check partial derivatives comprehensively for all components in your model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>out_stream</strong><span class="classifier">file-like object</span></dt><dd><p>Where to send human readable output. By default it goes to stdout.
+Set to None to suppress.</p>
+</dd>
+<dt><strong>includes</strong><span class="classifier">None or list_like</span></dt><dd><p>List of glob patterns for pathnames to include in the check. Default is None, which
+includes all components in the model.</p>
+</dd>
+<dt><strong>excludes</strong><span class="classifier">None or list_like</span></dt><dd><p>List of glob patterns for pathnames to exclude from the check. Default is None, which
+excludes nothing.</p>
+</dd>
+<dt><strong>compact_print</strong><span class="classifier">bool</span></dt><dd><p>Set to True to just print the essentials, one line per input-output pair.</p>
+</dd>
+<dt><strong>abs_err_tol</strong><span class="classifier">float</span></dt><dd><p>Threshold value for absolute error.  Errors about this value will have a ‘*’ displayed
+next to them in output, making them easy to search for. Default is 1.0E-6.</p>
+</dd>
+<dt><strong>rel_err_tol</strong><span class="classifier">float</span></dt><dd><p>Threshold value for relative error.  Errors about this value will have a ‘*’ displayed
+next to them in output, making them easy to search for. Note at times there may be a
+significant relative error due to a minor absolute error.  Default is 1.0E-6.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str</span></dt><dd><p>Method, ‘fd’ for finite difference or ‘cs’ for complex step. Default is ‘fd’.</p>
+</dd>
+<dt><strong>step</strong><span class="classifier">None, float, or list/tuple of float</span></dt><dd><p>Step size(s) for approximation. Default is None, which means 1e-6 for ‘fd’ and 1e-40 for
+‘cs’.</p>
+</dd>
+<dt><strong>form</strong><span class="classifier">str</span></dt><dd><p>Form for finite difference, can be ‘forward’, ‘backward’, or ‘central’. Default
+‘forward’.</p>
+</dd>
+<dt><strong>step_calc</strong><span class="classifier">str</span></dt><dd><p>Step type for computing the size of the finite difference step. It can be ‘abs’ for
+absolute, ‘rel_avg’ for a size relative to the absolute value of the vector input, or
+‘rel_element’ for a size relative to each value in the vector input. In addition, it
+can be ‘rel_legacy’ for a size relative to the norm of the vector.  For backwards
+compatibilty, it can be ‘rel’, which is now equivalent to ‘rel_avg’. Defaults to None,
+in which case the approximation method provides its default value.</p>
+</dd>
+<dt><strong>minimum_step</strong><span class="classifier">float</span></dt><dd><p>Minimum step size allowed when using one of the relative step_calc options.</p>
+</dd>
+<dt><strong>force_dense</strong><span class="classifier">bool</span></dt><dd><p>If True, analytic derivatives will be coerced into arrays. Default is True.</p>
+</dd>
+<dt><strong>show_only_incorrect</strong><span class="classifier">bool, optional</span></dt><dd><p>Set to True if output should print only the subjacs found to be incorrect.</p>
+</dd>
+<dt><strong>rich_print</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, print using rich if available.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict of dicts of dicts</dt><dd><p>First key is the component name.
+Second key is the (output, input) tuple of strings.
+The third key is one of:
+‘tol violation’, ‘magnitude’, ‘J_fd’, ‘J_fwd’, ‘J_rev’, ‘vals_at_max_error’,
+and ‘rank_inconsistent’.
+For ‘tol violation’ and ‘vals_at_max_error’ the value is a tuple containing values for
+forward - fd, adjoint - fd, forward - adjoint. For
+‘magnitude’ the value is a tuple indicating the maximum magnitude of values found in
+Jfwd, Jrev, and Jfd.
+The boolean ‘rank_inconsistent’ indicates if the derivative wrt a serial variable is
+inconsistent across MPI ranks.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_totals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rel_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_only_incorrect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rich_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1493-L1799"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check total derivatives for the model vs. finite difference.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>of</strong><span class="classifier">list of variable name str or None</span></dt><dd><p>Variables whose derivatives will be computed. Default is None, which
+uses the driver’s objectives and constraints.</p>
+</dd>
+<dt><strong>wrt</strong><span class="classifier">list of variable name str or None</span></dt><dd><p>Variables with respect to which the derivatives will be computed.
+Default is None, which uses the driver’s desvars.</p>
+</dd>
+<dt><strong>out_stream</strong><span class="classifier">file-like object</span></dt><dd><p>Where to send human readable output. By default it goes to stdout.
+Set to None to suppress.</p>
+</dd>
+<dt><strong>compact_print</strong><span class="classifier">bool</span></dt><dd><p>Set to True to just print the essentials, one line per input-output pair.</p>
+</dd>
+<dt><strong>driver_scaling</strong><span class="classifier">bool</span></dt><dd><p>When True, return derivatives that are scaled according to either the adder and scaler
+or the ref and ref0 values that were specified when add_design_var, add_objective, and
+add_constraint were called on the model. Default is False, which is unscaled.</p>
+</dd>
+<dt><strong>abs_err_tol</strong><span class="classifier">float</span></dt><dd><p>Threshold value for absolute error.  Errors about this value will have a ‘*’ displayed
+next to them in output, making them easy to search for. Default is 1.0E-6.</p>
+</dd>
+<dt><strong>rel_err_tol</strong><span class="classifier">float</span></dt><dd><p>Threshold value for relative error.  Errors about this value will have a ‘*’ displayed
+next to them in output, making them easy to search for. Note at times there may be a
+significant relative error due to a minor absolute error.  Default is 1.0E-6.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str</span></dt><dd><p>Method, ‘fd’ for finite difference or ‘cs’ for complex step. Default is ‘fd’.</p>
+</dd>
+<dt><strong>step</strong><span class="classifier">None, float, or list/tuple of float</span></dt><dd><p>Step size for approximation. Default is None, which means 1e-6 for ‘fd’ and 1e-40 for
+‘cs’.</p>
+</dd>
+<dt><strong>form</strong><span class="classifier">str</span></dt><dd><p>Form for finite difference, can be ‘forward’, ‘backward’, or ‘central’. Default
+None, which defaults to ‘forward’ for FD.</p>
+</dd>
+<dt><strong>step_calc</strong><span class="classifier">str</span></dt><dd><p>Step type for computing the size of the finite difference step. It can be ‘abs’ for
+absolute, ‘rel_avg’ for a size relative to the absolute value of the vector input, or
+‘rel_element’ for a size relative to each value in the vector input. In addition, it
+can be ‘rel_legacy’ for a size relative to the norm of the vector.  For backwards
+compatibilty, it can be ‘rel’, which is now equivalent to ‘rel_avg’. Defaults to None,
+in which case the approximation method provides its default value..</p>
+</dd>
+<dt><strong>show_progress</strong><span class="classifier">bool</span></dt><dd><p>True to show progress of check_totals.</p>
+</dd>
+<dt><strong>show_only_incorrect</strong><span class="classifier">bool, optional</span></dt><dd><p>Set to True if output should print only the subjacs found to be incorrect.</p>
+</dd>
+<dt><strong>directional</strong><span class="classifier">bool</span></dt><dd><p>If True, compute a single directional derivative for each ‘of’ in rev mode or each
+‘wrt’ in fwd mode.</p>
+</dd>
+<dt><strong>sort</strong><span class="classifier">bool</span></dt><dd><p>If True, sort the subjacobian keys alphabetically.</p>
+</dd>
+<dt><strong>rich_print</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, print using rich if available.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt>Dict of Dicts of Tuples of Floats</dt><dd><dl class="simple">
+<dt>First key:</dt><dd><p>is the (output, input) tuple of strings;</p>
+</dd>
+<dt>Second key:</dt><dd><p>‘tol violation’, ‘magnitude’, ‘J_fd’, ‘J_fwd’, ‘J_rev’, ‘vals_at_max_error’,
+and ‘rank_inconsistent’.</p>
+</dd>
+</dl>
+<p>For ‘tol violation’ and ‘vals_at_max_error’ the value is a tuple containing values for
+forward - fd, reverse - fd, forward - reverse. For ‘magnitude’ the value is a tuple
+indicating the maximum magnitude of values found in Jfwd, Jrev, and Jfd.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cleanup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L966-L976"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Clean up resources prior to exit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">compute_jacvec_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">of</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linearize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L876-L945"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Given a seed and ‘of’ and ‘wrt’ variables, compute the total jacobian vector product.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>of</strong><span class="classifier">list of str</span></dt><dd><p>Variables whose derivatives will be computed.</p>
+</dd>
+<dt><strong>wrt</strong><span class="classifier">list of str</span></dt><dd><p>Derivatives will be computed with respect to these variables.</p>
+</dd>
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Derivative direction (‘fwd’ or ‘rev’).</p>
+</dd>
+<dt><strong>seed</strong><span class="classifier">dict or list</span></dt><dd><p>Either a dict keyed by ‘wrt’ varnames (fwd) or ‘of’ varnames (rev), containing
+dresidual (fwd) or doutput (rev) values, OR a list of dresidual or doutput
+values that matches the corresponding ‘wrt’ (fwd) or ‘of’ (rev) varname list.</p>
+</dd>
+<dt><strong>linearize</strong><span class="classifier">bool</span></dt><dd><p>If False, assume the model is already in a linearized state, which it must be
+in order to produce correct results for the jvp/vjp. If True, this method
+will linearize the model before computing the jvp/vjp.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>The total jacobian vector product, keyed by variable name.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">compute_totals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flat_dict'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_abs_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coloring_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1801-L1849"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Compute derivatives of desired quantities with respect to desired inputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>of</strong><span class="classifier">list of variable name str or None</span></dt><dd><p>Variables whose derivatives will be computed. Default is None, which
+uses the driver’s objectives and constraints.</p>
+</dd>
+<dt><strong>wrt</strong><span class="classifier">list of variable name str or None</span></dt><dd><p>Variables with respect to which the derivatives will be computed.
+Default is None, which uses the driver’s desvars.</p>
+</dd>
+<dt><strong>return_format</strong><span class="classifier">str</span></dt><dd><p>Format to return the derivatives. Can be ‘dict’, ‘flat_dict’, or ‘array’.
+Default is a ‘flat_dict’, which returns them in a dictionary whose keys are
+tuples of form (of, wrt).</p>
+</dd>
+<dt><strong>debug_print</strong><span class="classifier">bool</span></dt><dd><p>Set to True to print out some debug information during linear solve.</p>
+</dd>
+<dt><strong>driver_scaling</strong><span class="classifier">bool</span></dt><dd><p>When True, return derivatives that are scaled according to either the adder and scaler
+or the ref and ref0 values that were specified when add_design_var, add_objective, and
+add_constraint were called on the model. Default is False, which is unscaled.</p>
+</dd>
+<dt><strong>use_abs_names</strong><span class="classifier">bool</span></dt><dd><p>This is deprecated and has no effect.</p>
+</dd>
+<dt><strong>get_remote</strong><span class="classifier">bool</span></dt><dd><p>If True, the default, the full distributed total jacobian will be retrieved.</p>
+</dd>
+<dt><strong>coloring_info</strong><span class="classifier">ColoringMeta, None, or False</span></dt><dd><p>If False, do no coloring.  If None, use driver coloring info to compute the coloring.
+Otherwise use the given coloring info object to provide the coloring, if it exists.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>object</dt><dd><p>Derivatives in form requested by ‘return_format’.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">driver</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L421-L426"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the Driver for this Problem.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">final_setup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1201-L1304"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Perform final setup phase on problem in preparation for run.</p>
+<p>This is the second phase of setup, and is done automatically at the start of <cite>run_driver</cite>
+and <cite>run_model</cite>. At the beginning of final_setup, we have a model hierarchy with defined
+variables, solvers, case_recorders, and derivative settings. During this phase, the vectors
+are created and populated, the drivers and solvers are initialized, and the recorders are
+started, and the rest of the framework is prepared for execution.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">find_feasible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_iter_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_desvars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'trf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ftol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'linear'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nfev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L750-L874"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Attempt to find design variable values which minimize the constraint violation.</p>
+<p>If the problem is feasible, this method should find the solution for which the
+violation of each constraint is zero.</p>
+<p>This approach uses a least-squares minimization of the constraint violation.  If
+the problem has a feasible solution, this should find the feasible solution
+closest to the current design variable values.</p>
+<p>Arguments method, ftol, xtol, gtol, x_scale, loss, f_scale, diff_step,
+tr_solver, tr_options, and verbose are passed to <cite>scipy.optimize.least_squares</cite>, see
+the documentation of that function for more information:
+<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html</a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>case_prefix</strong><span class="classifier">str or None</span></dt><dd><p>Prefix to prepend to coordinates when recording.  None means keep the preexisting
+prefix.</p>
+</dd>
+<dt><strong>reset_iter_counts</strong><span class="classifier">bool</span></dt><dd><p>If True and model has been run previously, reset all iteration counters.</p>
+</dd>
+<dt><strong>driver_scaling</strong><span class="classifier">bool</span></dt><dd><p>If True, consider the constraint violation in driver-scaled units. Otherwise, it
+will be computed in the model’s units.</p>
+</dd>
+<dt><strong>exclude_desvars</strong><span class="classifier">str or Sequence[str] or None</span></dt><dd><p>If given, a pattern of one or more design variables to be excluded from
+the least-squares search.  The allows for finding a feasible (or least infeasible)
+solution when holding one or more design variables to their current values.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">{‘trf’, ‘dogbox’, or ‘lm’}</span></dt><dd><p>The method used by scipy.optimize.least_squares. One or ‘trf’, ‘dogbox’, or ‘lm’.</p>
+</dd>
+<dt><strong>ftol</strong><span class="classifier">float or None</span></dt><dd><p>The change in the cost function from one iteration to the next which triggers
+a termination of the minimization.</p>
+</dd>
+<dt><strong>xtol</strong><span class="classifier">float or None</span></dt><dd><p>The change in the design variable vector norm from one iteration to the next
+which triggers a termination of the minimization.</p>
+</dd>
+<dt><strong>gtol</strong><span class="classifier">float or None</span></dt><dd><p>The change in the gradient norm from one iteration to the next which triggers
+a termination of the minimization.</p>
+</dd>
+<dt><strong>x_scale</strong><span class="classifier">{float, array-like, or ‘jac’}</span></dt><dd><p>Additional scaling applied by the least-squares algorithm. Behavior is method-dependent.
+For additional details, see the scipy documentation.</p>
+</dd>
+<dt><strong>loss</strong><span class="classifier">{‘linear’, ‘soft_l1’, ‘huber’, ‘cauchy’, or ‘arctan’}</span></dt><dd><p>The loss aggregation method. Options of interest are:
+- ‘linear’ gives the standard “sum-of-squares”.
+- ‘soft_l1’ gives a smooth approximation for the L1-norm of constraint violation.
+For other options, see the scipy documentation.</p>
+</dd>
+<dt><strong>loss_tol</strong><span class="classifier">float</span></dt><dd><p>The tolerance on the loss value above which the algorithm is considered to have
+failed to find a feasible solution. This will result in the <cite>DriverResult.success</cite>
+attribute being False, and this method will return as _failed_.</p>
+</dd>
+<dt><strong>f_scale</strong><span class="classifier">float or None</span></dt><dd><p>Value of margin between inlier and outlier residuals when loss is not ‘linear’.
+For more information, see the scipy documentation.</p>
+</dd>
+<dt><strong>max_nfev</strong><span class="classifier">int or None</span></dt><dd><p>The maximum allowable number of model evaluations.  If not provided scipy will
+determine it automatically based on the size of the design variable vector.</p>
+</dd>
+<dt><strong>tr_solver</strong><span class="classifier">{None, ‘exact’, or ‘lsmr’}</span></dt><dd><p>The solver used by trust region (trf) method.
+For more details, see the scipy documentation.</p>
+</dd>
+<dt><strong>tr_options</strong><span class="classifier">dict or None</span></dt><dd><p>Additional options for the trust region (trf) method.
+For more details, see the scipy documentation.</p>
+</dd>
+<dt><strong>iprint</strong><span class="classifier">int</span></dt><dd><p>Verbosity of the output. Use 2 for the full verbose least_squares output.
+Use 1 for a convergence summary, and 0 to suppress output.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>bool</dt><dd><p>Failure flag; True if failed to converge, False is successful.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_vars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_vars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2481-L2530"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a callable that wraps this Problem for use as a functional interface.</p>
+<p>The returned callable accepts a flat input vector <code class="docutils literal notranslate"><span class="pre">x</span></code>, runs the model, and
+returns outputs and/or total derivatives depending on the requested <code class="docutils literal notranslate"><span class="pre">form</span></code>.</p>
+<p>Currently specifying units for an input or output variable is not
+supported: a warning will be issued if units are specified for an input
+or output variable.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>form</strong><span class="classifier">str</span></dt><dd><p>Determines what the callable computes and returns. Must be one of:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">'f'</span></code></dt><dd><p>Evaluate outputs only.  The callable signature is <code class="docutils literal notranslate"><span class="pre">f(x[,</span> <span class="pre">y])</span> <span class="pre">-&gt;</span> <span class="pre">y</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">x</span></code> is the flat input vector and <code class="docutils literal notranslate"><span class="pre">y</span></code> is the flat output vector.
+Both <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> must be provided when using this
+form.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code></dt><dd><p>Evaluate total derivatives only.  The callable signature is
+<code class="docutils literal notranslate"><span class="pre">f(x[,</span> <span class="pre">J])</span> <span class="pre">-&gt;</span> <span class="pre">J</span></code>, where <code class="docutils literal notranslate"><span class="pre">J</span></code> is the Jacobian matrix
+<code class="docutils literal notranslate"><span class="pre">(n_outputs,</span> <span class="pre">n_inputs)</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code></dt><dd><p>Evaluate outputs and total derivatives together.  The callable signature
+is <code class="docutils literal notranslate"><span class="pre">f(x[,</span> <span class="pre">y[,</span> <span class="pre">J]])</span> <span class="pre">-&gt;</span> <span class="pre">(y,</span> <span class="pre">J)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt><strong>input_vars</strong><span class="classifier">list of str or list of dict, optional</span></dt><dd><p>Variables to treat as inputs (i.e. the components of <code class="docutils literal notranslate"><span class="pre">x</span></code>).  Each entry
+may be either a plain variable name string or a dict mapping an alias to a
+metadata dict with optional keys <code class="docutils literal notranslate"><span class="pre">'name'</span></code>, <code class="docutils literal notranslate"><span class="pre">'units'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'indices'</span></code>.
+When <code class="docutils literal notranslate"><span class="pre">form</span></code> is <code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code> or <code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code> and this argument is omitted,
+the design variables registered on the driver are used.  When <code class="docutils literal notranslate"><span class="pre">form</span></code> is
+<code class="docutils literal notranslate"><span class="pre">'f'</span></code>, this argument is required.</p>
+</dd>
+<dt><strong>output_vars</strong><span class="classifier">list of str or list of dict, optional</span></dt><dd><p>Variables to treat as outputs (i.e. the components of <code class="docutils literal notranslate"><span class="pre">y</span></code> / rows of
+<code class="docutils literal notranslate"><span class="pre">J</span></code>).  The same format as <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> applies.  When <code class="docutils literal notranslate"><span class="pre">form</span></code> is
+<code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code> or <code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code> and this argument is omitted, the responses
+registered on the driver are used.  When <code class="docutils literal notranslate"><span class="pre">form</span></code> is <code class="docutils literal notranslate"><span class="pre">'f'</span></code>, this argument
+is required.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>_FunctionalCallback</dt><dd><p>A callable object whose <code class="docutils literal notranslate"><span class="pre">__call__</span></code> method maps a flat NumPy input vector
+to the requested outputs and/or Jacobian.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_coloring_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mkdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2532-L2557"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the path to the directory for the coloring files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Must be one of ‘input’ or ‘output’. A problem will always write its coloring files to
+its standard output directory in <cite>{prob_name}_out/coloring_files</cite>, but input coloring
+files to be loaded may be read from a different directory specifed by the problem’s
+<cite>coloring_dir</cite> option.</p>
+</dd>
+<dt><strong>mkdir</strong><span class="classifier">bool</span></dt><dd><p>If True, attempt to create this directory if it does not exist.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>pathlib.Path</dt><dd><p>The path to the directory where reports should be written.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_outputs_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">subdirs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mkdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2462-L2479"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the path under which all output files of this problem are to be placed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>*subdirs</strong><span class="classifier">str</span></dt><dd><p>Subdirectories nested under the relevant problem output directory.
+To create {prob_output_dir}/a/b one would pass <cite>prob.get_outputs_dir(‘a’, ‘b’)</cite>.</p>
+</dd>
+<dt><strong>mkdir</strong><span class="classifier">bool</span></dt><dd><p>If True, attempt to create this directory if it does not exist.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>pathlib.Path</dt><dd><p>The path of the outputs directory for the problem.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_reports_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2443-L2460"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the path to the directory where the report files should go.</p>
+<p>If it doesn’t exist, it will be created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>force</strong><span class="classifier">bool</span></dt><dd><p>If True, create the reports directory if it doesn’t exist, even if this Problem does
+not have any active reports. This can happen when running testflo.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>pathlib.Path</dt><dd><p>The path to the directory where reports should be written.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_total_coloring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coloring_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2727-L2770"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the total coloring.</p>
+<p>If necessary, dynamically generate it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>coloring_info</strong><span class="classifier">dict</span></dt><dd><p>Coloring metadata dict.</p>
+</dd>
+<dt><strong>of</strong><span class="classifier">list of str or None</span></dt><dd><p>List of response names.</p>
+</dd>
+<dt><strong>wrt</strong><span class="classifier">list of str or None</span></dt><dd><p>List of design variable names.</p>
+</dd>
+<dt><strong>run_model</strong><span class="classifier">bool or None</span></dt><dd><p>If False, don’t run model.  If None, use problem._run_counter to determine if model
+should be run.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Coloring or None</dt><dd><p>Coloring object, possibly dynamically generated, or None.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_val</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_src</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L530-L579"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get an output/input variable.</p>
+<p>Function is used if you want to specify display units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the root system’s namespace.</p>
+</dd>
+<dt><strong>units</strong><span class="classifier">str, optional</span></dt><dd><p>Units to convert to before return.</p>
+</dd>
+<dt><strong>indices</strong><span class="classifier">int or list of ints or tuple of ints or int ndarray or Iterable or None, optional</span></dt><dd><p>Indices or slice of the named variable to return.</p>
+</dd>
+<dt><strong>get_remote</strong><span class="classifier">bool or None</span></dt><dd><p>If True, retrieve the value even if it is on a remote process.  Note that if the
+variable is remote on ANY process, this function must be called on EVERY process
+in the Problem’s MPI communicator.
+If False, only retrieve the value if it is on the current process, or only the part
+of the value that’s on the current process for a distributed variable.
+If False and the variable is remote or distributed, a RuntimeError will be raised.</p>
+</dd>
+<dt><strong>copy</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return a copy of the value.  If False, return a reference to the value.</p>
+</dd>
+<dt><strong>from_src</strong><span class="classifier">bool</span></dt><dd><p>If True, retrieve value of an input variable from its connected source. This is
+ignored and assumed to be True in all cases except when the name is the absolute name
+of an input variable and the variable vectors have been initialized.  In that case the
+value will be retrieved from the variable input vector directly.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>object</dt><dd><p>The value of the requested output/input variable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">is_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L480-L503"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return True if the named variable or system is local to the current process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of a variable or system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>bool</dt><dd><p>True if the named system or variable is local to this process.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">list_driver_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_promoted_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desvar_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cons_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objs_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'list'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1937-L2129"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Print all design variables and responses (objectives and constraints).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>show_promoted_name</strong><span class="classifier">bool</span></dt><dd><p>If True, then show the promoted names of the variables.</p>
+</dd>
+<dt><strong>print_arrays</strong><span class="classifier">bool, optional</span></dt><dd><p>When False, in the columnar display, just display norm of any ndarrays with size &gt; 1.
+The norm is surrounded by vertical bars to indicate that it is a norm.
+When True, also display full values of the ndarray below the row. Format is affected
+by the values set with numpy.set_printoptions.
+Default is False.</p>
+</dd>
+<dt><strong>driver_scaling</strong><span class="classifier">bool, optional</span></dt><dd><p>When True, return values that are scaled according to either the adder and scaler or
+the ref and ref0 values that were specified when add_design_var, add_objective, and
+add_constraint were called on the model. Default is True.</p>
+</dd>
+<dt><strong>desvar_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the desvars table. All are displayed by
+defualt.
+Allowed values are:
+[‘lower’, ‘upper’, ‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’, ‘parallel_deriv_color’,
+‘cache_linear_solution’, ‘units’, ‘min’, ‘max’].</p>
+</dd>
+<dt><strong>cons_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the cons table. All are displayed by
+defualt.
+Allowed values are:
+[‘lower’, ‘upper’, ‘equals’, ‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’,
+‘linear’, ‘parallel_deriv_color’, ‘cache_linear_solution’, ‘units’, ‘min’, ‘max’].</p>
+</dd>
+<dt><strong>objs_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the objs table. All are displayed by
+defualt.
+Allowed values are:
+[‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’, ‘units’,
+‘parallel_deriv_color’, ‘cache_linear_solution’].</p>
+</dd>
+<dt><strong>out_stream</strong><span class="classifier">file-like object</span></dt><dd><p>Where to send human readable output. Default is sys.stdout.
+Set to None to suppress.</p>
+</dd>
+<dt><strong>return_format</strong><span class="classifier">str</span></dt><dd><p>Indicates the desired format of the return value. Can have value of ‘list’ or ‘dict’.
+If ‘dict’, the return value is a dictionary mapping {kind: {name: metadata}}.
+If ‘list’, the return value is a dictionary mapping {kind: [(name, metadata), …]}.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>Name, size, val, and other requested parameters of design variables, constraints,
+and objectives.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">list_indep_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include_design_vars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2559-L2642"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Retrieve the independent variables in the Problem.</p>
+<p>Returns a dictionary mapping the promoted names of indep_vars which the user is
+expected to provide to the metadata for the associated independent variable.</p>
+<p>A output is designated as an independent variable if it is tagged with
+‘openmdao:indep_var’. This includes IndepVarComp by default, and users are
+able to apply this tag to their own component outputs if they wish
+to provide components with IndepVarComp-like capability.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>include_design_vars</strong><span class="classifier">bool</span></dt><dd><p>If True, include design variables in the list of problem inputs.
+The user may provide values for these but ultimately they will
+be overwritten by the Driver.
+Default is False.</p>
+</dd>
+<dt><strong>options</strong><span class="classifier">list of str or None</span></dt><dd><p>List of optional columns to be displayed in the independent variable table.
+Allowed values are:
+[‘name’, ‘units’, ‘shape’, ‘size’, ‘desc’, ‘ref’, ‘ref0’, ‘res_ref’,
+‘distributed’, ‘lower’, ‘upper’, ‘tags’, ‘shape_by_conn’, ‘copy_shape’, ‘compute_shape’,
+‘global_size’, ‘global_shape’, ‘value’].</p>
+</dd>
+<dt><strong>print_arrays</strong><span class="classifier">bool, optional</span></dt><dd><p>When False, in the columnar display, just display norm of any ndarrays with size &gt; 1.
+The norm is surrounded by vertical bars to indicate that it is a norm.
+When True, also display full values of the ndarray below the row. Format is affected
+by the values set with numpy.set_printoptions.</p>
+</dd>
+<dt><strong>out_stream</strong><span class="classifier">file-like object</span></dt><dd><p>Where to send human readable output. Default is sys.stdout.
+Set to None to suppress.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>A dictionary mapping the promoted names of all independent variables
+in the model to their metadata.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">list_pre_post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2644-L2674"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Display the pre and post optimization components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>outfile</strong><span class="classifier">file-like or str or None</span></dt><dd><p>Where to send human readable output. Default is None, which sends output to stdout.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">list_problem_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_promoted_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desvar_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cons_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objs_opts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1876-L1935"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Print all design variables and responses (objectives and constraints).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>show_promoted_name</strong><span class="classifier">bool</span></dt><dd><p>If True, then show the promoted names of the variables.</p>
+</dd>
+<dt><strong>print_arrays</strong><span class="classifier">bool, optional</span></dt><dd><p>When False, in the columnar display, just display norm of any ndarrays with size &gt; 1.
+The norm is surrounded by vertical bars to indicate that it is a norm.
+When True, also display full values of the ndarray below the row. Format is affected
+by the values set with numpy.set_printoptions.
+Default is False.</p>
+</dd>
+<dt><strong>driver_scaling</strong><span class="classifier">bool, optional</span></dt><dd><p>When True, return values that are scaled according to either the adder and scaler or
+the ref and ref0 values that were specified when add_design_var, add_objective, and
+add_constraint were called on the model. Default is True.</p>
+</dd>
+<dt><strong>desvar_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the desvars table.
+Allowed values are:
+[‘lower’, ‘upper’, ‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’, ‘parallel_deriv_color’,
+‘cache_linear_solution’, ‘units’, ‘min’, ‘max’].</p>
+</dd>
+<dt><strong>cons_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the cons table.
+Allowed values are:
+[‘lower’, ‘upper’, ‘equals’, ‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’,
+‘linear’, ‘parallel_deriv_color’, ‘cache_linear_solution’, ‘units’, ‘min’, ‘max’].</p>
+</dd>
+<dt><strong>objs_opts</strong><span class="classifier">list of str</span></dt><dd><p>List of optional columns to be displayed in the objs table.
+Allowed values are:
+[‘ref’, ‘ref0’, ‘indices’, ‘adder’, ‘scaler’, ‘units’,
+‘parallel_deriv_color’, ‘cache_linear_solution’].</p>
+</dd>
+<dt><strong>out_stream</strong><span class="classifier">file-like object</span></dt><dd><p>Where to send human readable output. Default is sys.stdout.
+Set to None to suppress.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>Name, size, val, and other requested parameters of design variables, constraints,
+and objectives.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_case</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2259-L2357"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Pull all input and output variables from a case into the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>case</strong><span class="classifier">Case or dict</span></dt><dd><p>A Case from a CaseReader, or a dictionary with key ‘inputs’ mapped to the
+output of problem.model.list_inputs and key ‘outputs’ mapped to the output
+of prob.model.list_outputs. Both list_inputs and list_outputs should be called
+with <cite>prom_name=True</cite> and <cite>return_format=’dict’</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">msginfo</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L449-L461"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return info to prepend to messages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Info to prepend to messages.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L978-L996"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Record the variables at the Problem level.</p>
+<p>Must be called after <cite>final_setup</cite> has been called. This can either
+happen automatically through <cite>run_driver</cite> or <cite>run_model</cite>, or it can be
+called manually.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>case_name</strong><span class="classifier">str</span></dt><dd><p>Name used to identify this Problem case.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run_driver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_iter_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L691-L748"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Run the driver on the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>case_prefix</strong><span class="classifier">str or None</span></dt><dd><p>Prefix to prepend to coordinates when recording.  None means keep the preexisting
+prefix.</p>
+</dd>
+<dt><strong>reset_iter_counts</strong><span class="classifier">bool</span></dt><dd><p>If True and model has been run previously, reset all iteration counters.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>bool</dt><dd><p>Failure flag; True if failed to converge, False is successful.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_iter_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L643-L689"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Run the model by calling the root system’s solve_nonlinear.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>case_prefix</strong><span class="classifier">str or None</span></dt><dd><p>Prefix to prepend to coordinates when recording.  None means keep the preexisting
+prefix.</p>
+</dd>
+<dt><strong>reset_iter_counts</strong><span class="classifier">bool</span></dt><dd><p>If True and model has been run previously, reset all iteration counters.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_complex_step_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">active</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L2421-L2441"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Turn on or off complex stepping mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>active</strong><span class="classifier">bool</span></dt><dd><p>Complex mode flag; set to True prior to commencing complex step.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_setup_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">setup_kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1306-L1343"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the setup status of the problem, running any setup steps that haven’t been run yet.</p>
+<p>If the status is already at or beyond the requested status, this method does nothing,
+i.e., it won’t reset the status to an earlier step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>status</strong><span class="classifier">_SetupStatus</span></dt><dd><p>The status to set the problem to.</p>
+</dd>
+<dt><strong>**setup_kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments to pass to the setup method if it hasn’t already been called.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_solver_print</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e+99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1851-L1874"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Control printing for solvers and subsolvers in the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>level</strong><span class="classifier">int or None</span></dt><dd><p>Iprint level. Set to 2 to print residuals each iteration; set to 1
+to print just the iteration totals; set to 0 to disable all printing
+except for failures, and set to -1 to disable all printing including failures.
+A value of None will leave solving printing unchanged, which is useful
+when using this method to enable or disable debug printing only.</p>
+</dd>
+<dt><strong>depth</strong><span class="classifier">int</span></dt><dd><p>How deep to recurse. For example, you can set this to 0 if you only want
+to print the top level linear and nonlinear solver messages. Default
+prints everything.</p>
+</dd>
+<dt><strong>type_</strong><span class="classifier">str</span></dt><dd><p>Type of solver to set: ‘LN’ for linear, ‘NL’ for nonlinear, or ‘all’ for all.</p>
+</dd>
+<dt><strong>debug_print</strong><span class="classifier">bool or None</span></dt><dd><p>If None, leave solver debug printing unchanged, otherwise turn it on or off
+depending on whether debug_print is True or False. Note debug_print only
+affects nonlinear solvers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_val</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L594-L614"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set an output/input variable.</p>
+<p>Function is used if you want to set a value using a different unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Promoted or relative variable name in the root system’s namespace.</p>
+</dd>
+<dt><strong>val</strong><span class="classifier">object</span></dt><dd><p>Value to set this variable to.</p>
+</dd>
+<dt><strong>units</strong><span class="classifier">str, optional</span></dt><dd><p>Units that value is defined in.</p>
+</dd>
+<dt><strong>indices</strong><span class="classifier">int or list of ints or tuple of ints or int ndarray or Iterable or None, optional</span></dt><dd><p>Indices or slice to set to specified value.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">check=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode='auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_alloc_complex=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distributed_vector_class=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_vector_class=&lt;class</span> <span class="pre">'openmdao.vectors.default_vector.DefaultVector'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivatives=True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent=None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/64175aa55fb541355b2fb279a6bcfde01e17a878/openmdao/core/problem.py#L1014-L1199"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set up the model hierarchy.</p>
+<p>When <cite>setup</cite> is called, the model hierarchy is assembled, the processors are allocated
+(for MPI), and variables and connections are all assigned. This method traverses down
+the model hierarchy to call <cite>setup</cite> on each subsystem, and then traverses up the model
+hierarchy to call <cite>configure</cite> on each subsystem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>check</strong><span class="classifier">None, bool, list of str, or the strs ‘all’</span></dt><dd><p>Determines what config checks, if any, are run after setup is complete.
+If None: no checks are run unless the ‘checks’ report is active, in which case the
+default reports will be run.
+If False, no checks are run
+If True, the default checks (‘out_of_order’, ‘system’, ‘solvers’, ‘dup_inputs’,
+‘missing_recorders’, ‘unserializable_options’, ‘comp_has_no_outputs’,
+‘auto_ivc_warnings’) are run
+If list of str, run those config checks
+If ‘all’, all the checks (‘auto_ivc_warnings’, ‘comp_has_no_outputs’, ‘cycles’,
+‘dup_inputs’, ‘missing_recorders’, ‘all_unserializable_options’, ‘out_of_order’,
+‘promotions’, ‘solvers’, ‘system’, ‘unconnected_inputs’) are run.</p>
+</dd>
+<dt><strong>logger</strong><span class="classifier">object</span></dt><dd><p>Object for logging config checks if check is True.</p>
+</dd>
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Derivatives calculation mode, ‘fwd’ for forward, and ‘rev’ for
+reverse (adjoint). Default is ‘auto’, which will pick ‘fwd’ or ‘rev’ based on
+the direction resulting in the smallest number of linear solves required to
+compute derivatives.</p>
+</dd>
+<dt><strong>force_alloc_complex</strong><span class="classifier">bool</span></dt><dd><p>If True, sufficient memory will be allocated to allow nonlinear vectors to store
+complex values while operating under complex step.</p>
+</dd>
+<dt><strong>distributed_vector_class</strong><span class="classifier">type</span></dt><dd><p>Reference to the &lt;Vector&gt; class or factory function used to instantiate vectors
+and associated transfers involved in interprocess communication.</p>
+</dd>
+<dt><strong>local_vector_class</strong><span class="classifier">type</span></dt><dd><p>Reference to the &lt;Vector&gt; class or factory function used to instantiate vectors
+and associated transfers involved in intraprocess communication.</p>
+</dd>
+<dt><strong>derivatives</strong><span class="classifier">bool</span></dt><dd><p>If True, perform any memory allocations necessary for derivative computation.</p>
+</dd>
+<dt><strong>parent</strong><span class="classifier">Problem, System, Solver, or None</span></dt><dd><p>The “parent” object of this problem instance in a tree of potentially nested problems.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>&lt;Problem&gt;</dt><dd><p>This enables the user to instantiate and setup in one line.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</div></blockquote>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

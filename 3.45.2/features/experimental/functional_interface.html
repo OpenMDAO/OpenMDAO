@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>OpenMDAO Problem Functional Interface &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/experimental/functional_interface';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.2/features/experimental/functional_interface.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Determining Variable Units at Runtime" href="dyn_units.html" />
+    <link rel="prev" title="Using CSDL Components" href="csdl_components.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../features.html">Features</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units Definitions</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Experimental Features</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/features/experimental/functional_interface.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="openmdao-problem-functional-interface">
+<h1>OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface<a class="headerlink" href="#openmdao-problem-functional-interface" title="Link to this heading">#</a></h1>
+<p>The functional interface lets you wrap an assembled OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> in a
+Python callable so that external tools — optimizers, surrogate trainers,
+uncertainty-quantification frameworks, etc. — can drive it using ordinary
+NumPy arrays instead of the OpenMDAO variable-name API.</p>
+<p>The entry point is <code class="docutils literal notranslate"><span class="pre">Problem.get_callback()</span></code>, which returns a
+<code class="docutils literal notranslate"><span class="pre">_FunctionalCallback</span></code> object.  Calling that object</p>
+<ol class="arabic simple">
+<li><p>takes a flat input vector as an argument and writes it into the problem,</p></li>
+<li><p>calls <code class="docutils literal notranslate"><span class="pre">Problem.run_model()</span></code>, and</p></li>
+<li><p>returns outputs and/or total derivatives as NumPy arrays, depending on
+which <em>form</em> was requested.</p></li>
+</ol>
+<section id="the-three-forms">
+<h2>The three forms<a class="headerlink" href="#the-three-forms" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">form</span></code></p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'f'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cb(x[,</span> <span class="pre">y])</span></code></p></td>
+<td><p>flat output vector <code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cb(x[,</span> <span class="pre">J])</span></code></p></td>
+<td><p>Jacobian <code class="docutils literal notranslate"><span class="pre">J</span></code> of shape <code class="docutils literal notranslate"><span class="pre">(n_outputs,</span> <span class="pre">n_inputs)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cb(x[,</span> <span class="pre">y[,</span> <span class="pre">J]])</span></code></p></td>
+<td><p>tuple <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">J)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All three forms accept pre-allocated output arrays as optional arguments to
+avoid repeated memory allocation.</p>
+</section>
+<section id="specifying-variables">
+<h2>Specifying variables<a class="headerlink" href="#specifying-variables" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> arguments to <code class="docutils literal notranslate"><span class="pre">get_callback()</span></code> control which
+model variables are included as inputs and outputs of the callback function.</p>
+<p>Each entry in either list may be:</p>
+<ul class="simple">
+<li><p>a <strong>plain string</strong> — the variable name; or</p></li>
+<li><p>a <strong>dict</strong> mapping an alias to a metadata dict with optional keys:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'name'</span></code> — actual variable name when the alias differs;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'indices'</span></code> — a subset of elements, in any format accepted by
+<code class="docutils literal notranslate"><span class="pre">Problem.get_val()</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'units'</span></code> — the units in which the variable should be expressed.  For
+<code class="docutils literal notranslate"><span class="pre">form='f'</span></code> this controls the units used when reading back output values.
+For the derivative forms (<code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code> and <code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code>) this scales the
+corresponding rows (output variable) or columns (input variable) of the
+Jacobian so that derivatives are expressed in the requested units.</p></li>
+</ul>
+</li>
+</ul>
+<p>For the derivative forms (<code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code> and <code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code>), omitting <code class="docutils literal notranslate"><span class="pre">input_vars</span></code>
+causes the callback to use the driver’s registered design variables, and
+omitting <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> causes it to use the driver’s registered responses
+(objectives + constraints).</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">form='f'</span></code>, both arguments are required.</p>
+<p>Variables are packed into the flat vector in the order they appear in the
+list, with multi-element variables occupying contiguous slices.</p>
+</section>
+<section id="helper-methods-on-the-callback-object">
+<h2>Helper methods on the callback object<a class="headerlink" href="#helper-methods-on-the-callback-object" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create_input_vector()</span></code></p></td>
+<td><p>Allocate a flat input array pre-filled with the current problem values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_output_vector()</span></code></p></td>
+<td><p>Allocate a flat output array pre-filled with the current problem values.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create_jacobian_matrix()</span></code></p></td>
+<td><p>Allocate a zero Jacobian of shape <code class="docutils literal notranslate"><span class="pre">(n_outputs,</span> <span class="pre">n_inputs)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_input_val(name)</span></code></p></td>
+<td><p>Return the current flat value of one registered input variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_output_val(name)</span></code></p></td>
+<td><p>Return the current flat value of one registered output variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_var_names</span></code></p></td>
+<td><p>List of registered input variable names (or aliases).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_var_names</span></code></p></td>
+<td><p>List of registered output variable names (or aliases).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">form</span></code></p></td>
+<td><p>The form string this callback was created with.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="example-1-evaluating-outputs-form-f">
+<h2>Example 1: evaluating outputs (<code class="docutils literal notranslate"><span class="pre">form='f'</span></code>)<a class="headerlink" href="#example-1-evaluating-outputs-form-f" title="Link to this heading">#</a></h2>
+<p>This example uses everyone’s favorite <code class="docutils literal notranslate"><span class="pre">Paraboloid</span></code> component,
+<span class="math notranslate nohighlight">\(f(x, y) = (x-3)^2 + xy + (y+4)^2 - 3\)</span>, to show how to evaluate model
+outputs through the functional interface. In this example the OpenMDAO <code class="docutils literal notranslate"><span class="pre">Model</span></code> will consist of just this one <code class="docutils literal notranslate"><span class="pre">Component</span></code>, but the <code class="docutils literal notranslate"><span class="pre">Model</span></code> could be arbitrarily complex.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> must be supplied when using <code class="docutils literal notranslate"><span class="pre">form='f'</span></code>.
+The callback accepts a flat vector whose elements correspond to the variables
+listed in <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> in order, and returns a flat vector whose elements
+correspond to <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> in order.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Paraboloid</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;comp&#39;</span><span class="p">,</span> <span class="n">Paraboloid</span><span class="p">(),</span>
+                         <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">],</span>
+                         <span class="n">promotes_outputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">])</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">final_setup</span><span class="p">()</span>
+
+<span class="c1"># Create a callback that maps [x, y] -&gt; [f_xy].</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">input_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">output_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;input variable names :&#39;</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">input_var_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;output variable names:&#39;</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">output_var_names</span><span class="p">)</span>
+
+<span class="c1"># create_input_vector() returns a 1-D array pre-filled with the current</span>
+<span class="c1"># problem values.  Modify it in-place before each call.</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">3.0</span>   <span class="c1"># x</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">4.0</span>  <span class="c1"># y</span>
+
+<span class="n">y</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(3, -4) =&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">6.6667</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">7.3333</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(6.6667, -7.3333) =&#39;</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>input variable names : [&#39;x&#39;, &#39;y&#39;]
+output variable names: [&#39;f_xy&#39;]
+f(3, -4) = -15.0
+f(6.6667, -7.3333) = -27.333333330000006
+</pre></div>
+</div>
+</div>
+</div>
+<section id="passing-a-pre-allocated-output-array">
+<h3>Passing a pre-allocated output array<a class="headerlink" href="#passing-a-pre-allocated-output-array" title="Link to this heading">#</a></h3>
+<p>Pass a pre-allocated array as <code class="docutils literal notranslate"><span class="pre">y</span></code> to avoid a memory allocation on every call.
+Use <code class="docutils literal notranslate"><span class="pre">create_output_vector()</span></code> to get a correctly-sized array.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_buf</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_output_vector</span><span class="p">()</span>  <span class="c1"># allocate once</span>
+
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">10.0</span>
+<span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_buf</span><span class="p">)</span>  <span class="c1"># result written into y_buf; return value is also y_buf</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(9, 10) =&#39;</span><span class="p">,</span> <span class="n">y_buf</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f(9, 10) = 319.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="holding-some-inputs-fixed">
+<h3>Holding some inputs fixed<a class="headerlink" href="#holding-some-inputs-fixed" title="Link to this heading">#</a></h3>
+<p>List only the variables you want to vary in <code class="docutils literal notranslate"><span class="pre">input_vars</span></code>.  Any variable
+omitted from the list keeps whatever value is currently stored in the problem.
+Set that fixed value with <code class="docutils literal notranslate"><span class="pre">Problem.set_val()</span></code> before creating the callback.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">)</span>  <span class="c1"># fix y; only x will be varied</span>
+
+<span class="n">f_x_only</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">input_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">output_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">])</span>
+
+<span class="n">x1</span> <span class="o">=</span> <span class="n">f_x_only</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>  <span class="c1"># length 1: only x</span>
+<span class="n">x1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(x=3, y=-4) =&#39;</span><span class="p">,</span> <span class="n">f_x_only</span><span class="p">(</span><span class="n">x1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f(x=3, y=-4) = -15.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="example-2-total-derivatives-form-dfdx">
+<h2>Example 2: total derivatives (<code class="docutils literal notranslate"><span class="pre">form='dfdx'</span></code>)<a class="headerlink" href="#example-2-total-derivatives-form-dfdx" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">form='dfdx'</span></code> to obtain the Jacobian <span class="math notranslate nohighlight">\(\partial f / \partial x\)</span>.  The
+callback returns a 2-D array of shape <code class="docutils literal notranslate"><span class="pre">(n_outputs,</span> <span class="pre">n_inputs)</span></code>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">output_vars</span></code> are both omitted the callback
+automatically uses the driver’s registered design variables as inputs and its
+registered responses (objectives + constraints) as outputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob2</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;comp&#39;</span><span class="p">,</span> <span class="n">Paraboloid</span><span class="p">(),</span>
+                          <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">],</span>
+                          <span class="n">promotes_outputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">])</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="s1">&#39;f_xy&#39;</span><span class="p">)</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">ScipyOptimizeDriver</span><span class="p">()</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">prob2</span><span class="o">.</span><span class="n">final_setup</span><span class="p">()</span>
+
+<span class="c1"># No input_vars / output_vars: falls back to driver design vars and responses.</span>
+<span class="n">dfdx</span> <span class="o">=</span> <span class="n">prob2</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span><span class="s1">&#39;dfdx&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;input  vars:&#39;</span><span class="p">,</span> <span class="n">dfdx</span><span class="o">.</span><span class="n">input_var_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;output vars:&#39;</span><span class="p">,</span> <span class="n">dfdx</span><span class="o">.</span><span class="n">output_var_names</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">dfdx</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># x</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.5</span>  <span class="c1"># y</span>
+
+<span class="n">J</span> <span class="o">=</span> <span class="n">dfdx</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;J =&#39;</span><span class="p">,</span> <span class="n">J</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;shape:&#39;</span><span class="p">,</span> <span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1, 2): one output, two inputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>input  vars: [&#39;x&#39;, &#39;y&#39;]
+output vars: [&#39;f_xy&#39;]
+J = [[-0.5 14.5]]
+shape: (1, 2)
+</pre></div>
+</div>
+</div>
+</div>
+<section id="passing-a-pre-allocated-jacobian">
+<h3>Passing a pre-allocated Jacobian<a class="headerlink" href="#passing-a-pre-allocated-jacobian" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">create_jacobian_matrix()</span></code> to allocate a zero matrix of the right shape,
+then pass it as the <code class="docutils literal notranslate"><span class="pre">J</span></code> keyword argument to avoid re-allocation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">J_buf</span> <span class="o">=</span> <span class="n">dfdx</span><span class="o">.</span><span class="n">create_jacobian_matrix</span><span class="p">()</span>  <span class="c1"># shape (1, 2), all zeros</span>
+
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">2.6</span>
+<span class="n">dfdx</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">J</span><span class="o">=</span><span class="n">J_buf</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;J =&#39;</span><span class="p">,</span> <span class="n">J_buf</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>J = [[-0.2 14.8]]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="example-3-outputs-and-derivatives-together-form-fdfdx">
+<h2>Example 3: outputs and derivatives together (<code class="docutils literal notranslate"><span class="pre">form='fdfdx'</span></code>)<a class="headerlink" href="#example-3-outputs-and-derivatives-together-form-fdfdx" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">form='fdfdx'</span></code> when you need both the function value and the Jacobian from
+the same model evaluation.  The callback returns the tuple <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">J)</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fdfdx</span> <span class="o">=</span> <span class="n">prob2</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span><span class="s1">&#39;fdfdx&#39;</span><span class="p">,</span> <span class="n">input_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">],</span>
+                            <span class="n">output_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">])</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">4.0</span>
+
+<span class="n">y</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">fdfdx</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(3, -4)  =&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;df/dx     =&#39;</span><span class="p">,</span> <span class="n">J</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;df/dy     =&#39;</span><span class="p">,</span> <span class="n">J</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f(3, -4)  = -15.0
+df/dx     = -4.0
+df/dy     = 3.0
+</pre></div>
+</div>
+</div>
+</div>
+<section id="pre-allocating-both-output-arrays">
+<h3>Pre-allocating both output arrays<a class="headerlink" href="#pre-allocating-both-output-arrays" title="Link to this heading">#</a></h3>
+<p>Pass pre-allocated <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">J</span></code> buffers together to eliminate all allocation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_buf</span> <span class="o">=</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">create_output_vector</span><span class="p">()</span>
+<span class="n">J_buf</span> <span class="o">=</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">create_jacobian_matrix</span><span class="p">()</span>
+
+<span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">6.6667</span><span class="p">,</span> <span class="o">-</span><span class="mf">7.3333</span>
+<span class="n">fdfdx</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_buf</span><span class="p">,</span> <span class="n">J</span><span class="o">=</span><span class="n">J_buf</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f(6.6667, -7.3333) =&#39;</span><span class="p">,</span> <span class="n">y_buf</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;J =&#39;</span><span class="p">,</span> <span class="n">J_buf</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f(6.6667, -7.3333) = -27.333333330000006
+J = [[1.e-04 1.e-04]]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="example-4-selecting-variable-subsets-with-indices">
+<h2>Example 4: selecting variable subsets with <code class="docutils literal notranslate"><span class="pre">indices</span></code><a class="headerlink" href="#example-4-selecting-variable-subsets-with-indices" title="Link to this heading">#</a></h2>
+<p>When a model variable is an array, you can select only a subset of its
+elements to be included as either an input or output to the functional interface by supplying an <code class="docutils literal notranslate"><span class="pre">'indices'</span></code> key in the variable
+metadata dict.  The indices may be an integer list (flat indexing) or a tuple
+of arrays (multi-dimensional indexing).</p>
+<p>The example below uses a component with two scalar inputs <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> of
+shape <code class="docutils literal notranslate"><span class="pre">(2,)</span></code> and one output <code class="docutils literal notranslate"><span class="pre">f</span></code> of shape <code class="docutils literal notranslate"><span class="pre">(2,)</span></code>.  The callback is configured
+to expose only <code class="docutils literal notranslate"><span class="pre">x[0]</span></code> and <code class="docutils literal notranslate"><span class="pre">f[0]</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QuadComp</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;f[0] = (x[0]+2)^2 + (x[1]+3)^2 - 4,  f[1] = 2*x[0] + 3*x[1].&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;cs&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;f&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;f&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="n">prob3</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;comp&#39;</span><span class="p">,</span> <span class="n">QuadComp</span><span class="p">(),</span>
+                           <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">promotes_outputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f&#39;</span><span class="p">])</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">ScipyOptimizeDriver</span><span class="p">()</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">final_setup</span><span class="p">()</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">])</span>
+<span class="n">prob3</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+<span class="c1"># Expose only x[0] as input and f[0] as output.</span>
+<span class="n">fdfdx3</span> <span class="o">=</span> <span class="n">prob3</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span>
+    <span class="s1">&#39;fdfdx&#39;</span><span class="p">,</span>
+    <span class="n">input_vars</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;indices&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]}}],</span>
+    <span class="n">output_vars</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;f&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;indices&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]}}],</span>
+<span class="p">)</span>
+
+<span class="n">x3</span> <span class="o">=</span> <span class="n">fdfdx3</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>  <span class="c1"># length 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x3 =&#39;</span><span class="p">,</span> <span class="n">x3</span><span class="p">)</span>                  <span class="c1"># reflects current prob value of x[0]</span>
+
+<span class="n">f3</span><span class="p">,</span> <span class="n">J3</span> <span class="o">=</span> <span class="n">fdfdx3</span><span class="p">(</span><span class="n">x3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f[0]         =&#39;</span><span class="p">,</span> <span class="n">f3</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;df[0]/dx[0]  =&#39;</span><span class="p">,</span> <span class="n">J3</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>   <span class="c1"># shape (1, 1)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x3 = [-2.]
+f[0]         = -4.0
+df[0]/dx[0]  = -0.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-5-driver-variables-used-automatically">
+<h2>Example 5: driver variables used automatically<a class="headerlink" href="#example-5-driver-variables-used-automatically" title="Link to this heading">#</a></h2>
+<p>When a <code class="docutils literal notranslate"><span class="pre">Problem</span></code> has design variables and responses registered on the driver,
+calling <code class="docutils literal notranslate"><span class="pre">get_callback('dfdx')</span></code> (or <code class="docutils literal notranslate"><span class="pre">'fdfdx'</span></code>) without <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> /
+<code class="docutils literal notranslate"><span class="pre">output_vars</span></code> automatically selects those driver variables.  This is
+convenient after running an optimization: the callback immediately reflects
+the driver’s variable set including any index subsets specified on the
+constraint or objective.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">input_var_names</span></code> and <code class="docutils literal notranslate"><span class="pre">output_var_names</span></code> properties contain which variables were selected.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob4</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;comp&#39;</span><span class="p">,</span> <span class="n">QuadComp</span><span class="p">(),</span>
+                           <span class="n">promotes_inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">promotes_outputs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f&#39;</span><span class="p">])</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">&#39;f_obj&#39;</span><span class="p">)</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">indices</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">equals</span><span class="o">=</span><span class="mf">13.0</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">&#39;f_con&#39;</span><span class="p">)</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">ScipyOptimizeDriver</span><span class="p">()</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="n">prob4</span><span class="o">.</span><span class="n">run_driver</span><span class="p">()</span>
+
+<span class="c1"># Both input_vars and output_vars omitted: uses driver design vars + responses.</span>
+<span class="n">fdfdx4</span> <span class="o">=</span> <span class="n">prob4</span><span class="o">.</span><span class="n">get_callback</span><span class="p">(</span><span class="s1">&#39;fdfdx&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;inputs :&#39;</span><span class="p">,</span> <span class="n">fdfdx4</span><span class="o">.</span><span class="n">input_var_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;outputs:&#39;</span><span class="p">,</span> <span class="n">fdfdx4</span><span class="o">.</span><span class="n">output_var_names</span><span class="p">)</span>
+
+<span class="n">x4</span> <span class="o">=</span> <span class="n">fdfdx4</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x at optimum:&#39;</span><span class="p">,</span> <span class="n">x4</span><span class="p">)</span>   <span class="c1"># pre-filled with the post-optimization values</span>
+
+<span class="n">f4</span><span class="p">,</span> <span class="n">J4</span> <span class="o">=</span> <span class="n">fdfdx4</span><span class="p">(</span><span class="n">x4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;f4 =&#39;</span><span class="p">,</span> <span class="n">f4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;J4 =</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">J4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization terminated successfully    (Exit mode 0)
+            Current function value: 47.999999999999986
+            Iterations: 3
+            Function evaluations: 4
+            Gradient evaluations: 3
+Optimization Complete
+-----------------------------------
+inputs : [&#39;x&#39;]
+outputs: [&#39;f_obj&#39;, &#39;f_con&#39;]
+x at optimum: [2. 3.]
+f4 = [48. 13.]
+J4 =
+ [[ 8. 12.]
+ [ 2.  3.]]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="inspecting-current-values-after-a-call">
+<h2>Inspecting current values after a call<a class="headerlink" href="#inspecting-current-values-after-a-call" title="Link to this heading">#</a></h2>
+<p>After calling the callback the problem is left in the state corresponding to
+the last <code class="docutils literal notranslate"><span class="pre">x</span></code> that was passed in.  The helper methods <code class="docutils literal notranslate"><span class="pre">get_input_val()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">get_output_val()</span></code> retrieve the current flat values of any registered
+variable without another model evaluation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Continue from Example 3.</span>
+<span class="n">x_in</span> <span class="o">=</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">create_input_vector</span><span class="p">()</span>
+<span class="n">x_in</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="n">x_in</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">4.0</span>
+<span class="n">fdfdx</span><span class="p">(</span><span class="n">x_in</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x from callback  :&#39;</span><span class="p">,</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">get_input_val</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;y from callback  :&#39;</span><span class="p">,</span> <span class="n">fdfdx</span><span class="o">.</span><span class="n">get_output_val</span><span class="p">(</span><span class="s1">&#39;f_xy&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x from callback  : [3.]
+y from callback  : [-15.]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-6-unit-conversion-in-jacobians">
+<h2>Example 6: unit conversion in Jacobians<a class="headerlink" href="#example-6-unit-conversion-in-jacobians" title="Link to this heading">#</a></h2>
+<p>When model variables have physical units the Jacobian entries are expressed in those units.  The functional interface lets you request different
+units for any input or output variable by adding a <code class="docutils literal notranslate"><span class="pre">'units'</span></code> key to the
+variable metadata dict.  The Jacobian is then automatically scaled so that
+derivatives are expressed in the requested units.</p>
+<p>Consider a component that computes <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">x</span></code> where <code class="docutils literal notranslate"><span class="pre">x</span></code> is in metres and
+<code class="docutils literal notranslate"><span class="pre">f</span></code> is in Newtons.  The native Jacobian is <span class="math notranslate nohighlight">\(\partial f / \partial x = 2\ \text{N/m}\)</span>.</p>
+<ul class="simple">
+<li><p>Requesting <code class="docutils literal notranslate"><span class="pre">f</span></code> in <strong>kN</strong> scales the output rows by <span class="math notranslate nohighlight">\(10^{-3}\)</span>, giving
+<span class="math notranslate nohighlight">\(0.002\ \text{kN/m}\)</span>.</p></li>
+<li><p>Requesting <code class="docutils literal notranslate"><span class="pre">x</span></code> in <strong>km</strong> scales the input columns by <span class="math notranslate nohighlight">\(10^{3}\)</span>, giving
+<span class="math notranslate nohighlight">\(2000\ \text{N/km}\)</span>.</p></li>
+<li><p>Requesting both gives <span class="math notranslate nohighlight">\(2\ \text{kN/km}\)</span> (the two scalings cancel).</p></li>
+</ul>
+</section>
+<section id="example-7-using-return-index-map-to-locate-variables-in-flat-vectors">
+<h2>Example 7: using <code class="docutils literal notranslate"><span class="pre">return_index_map</span></code> to locate variables in flat vectors<a class="headerlink" href="#example-7-using-return-index-map-to-locate-variables-in-flat-vectors" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">create_input_vector()</span></code>, <code class="docutils literal notranslate"><span class="pre">create_output_vector()</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">create_jacobian_matrix()</span></code> methods all accept a <code class="docutils literal notranslate"><span class="pre">return_index_map</span></code> keyword
+argument.  When set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, each method returns a two-element tuple; the
+second element is a <code class="docutils literal notranslate"><span class="pre">dict</span></code> that maps variable names to <code class="docutils literal notranslate"><span class="pre">slice</span></code> objects
+selecting each variable’s elements within the flat array.</p>
+<p>This is useful when a callback covers several variables and you want to read
+or write a specific variable by name rather than by manually tracking index
+offsets.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">create_jacobian_matrix(return_index_map=True)</span></code>, the dict keys are
+<code class="docutils literal notranslate"><span class="pre">(output_name,</span> <span class="pre">input_name)</span></code> tuples and the values are
+<code class="docutils literal notranslate"><span class="pre">(row_slice,</span> <span class="pre">col_slice)</span></code> tuples that identify the corresponding sub-block
+of the Jacobian matrix.</p>
+</section>
+<section id="example-8-analysisdriver-like-functionality">
+<h2>Example 8: <code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code>-like functionality<a class="headerlink" href="#example-8-analysisdriver-like-functionality" title="Link to this heading">#</a></h2>
+<p>OpenMDAO’s <a class="reference internal" href="../building_blocks/drivers/analysis_driver.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code></span></a> is an OpenMDAO <code class="docutils literal notranslate"><span class="pre">Driver</span></code> that runs an OpenMDAO <code class="docutils literal notranslate"><span class="pre">Model</span></code> for a range of user-specified inputs.
+The <code class="docutils literal notranslate"><span class="pre">Problem</span></code> functional interface described here provides a similar capability that might be preferable.
+We’ll recreate the <code class="docutils literal notranslate"><span class="pre">Paraboloid</span></code> example from the <a class="reference internal" href="../building_blocks/drivers/analysis_driver.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code> docs</span></a> here with the functional interface.</p>
+<p>The first step is to create the OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code>, just like usual:</p>
+<p>With an <code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code> we’re usually only interested in the outputs, not derivatives, so we’ll use the <code class="docutils literal notranslate"><span class="pre">f</span></code> version of the functional interface:</p>
+<p>We can use the fancy <a class="reference internal" href="../building_blocks/drivers/analysis_driver.html#generating-cases"><span class="std std-ref">case generating functionality from the <code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code> docs</span></a> with the functional interface.
+Here we’ll use the <code class="docutils literal notranslate"><span class="pre">ProductGenerator</span></code>:</p>
+<p>Now we can create an input and output vector from the functional interface, and iterate over the cases like this:</p>
+</section>
+<section id="example-9-optimization-with-scipy-optimize">
+<h2>Example 9: Optimization with <code class="docutils literal notranslate"><span class="pre">scipy.optimize</span></code><a class="headerlink" href="#example-9-optimization-with-scipy-optimize" title="Link to this heading">#</a></h2>
+<p>The functional interface can be used with external optimizers such as
+<code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code>.  Using <code class="docutils literal notranslate"><span class="pre">form='fdfdx'</span></code> the callback returns both the
+objective value and its gradient in a single model evaluation, which is
+the signature expected by <code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code> when <code class="docutils literal notranslate"><span class="pre">jac=True</span></code>.</p>
+<p>The example below solves the same unconstrained paraboloid minimization as the
+<a class="reference internal" href="../../examples/paraboloid.html"><span class="doc std std-doc">Simple Optimization</span></a> example — finding the minimum of
+<span class="math notranslate nohighlight">\(f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3\)</span> — but drives it with
+<code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code> rather than OpenMDAO’s built-in driver.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">form='f'</span></code> requires explicit variable lists</strong>: unlike the derivative
+forms, <code class="docutils literal notranslate"><span class="pre">form='f'</span></code> cannot fall back to driver variables because no
+<code class="docutils literal notranslate"><span class="pre">_TotalJacInfo</span></code> object is created.  Both <code class="docutils literal notranslate"><span class="pre">input_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">output_vars</span></code>
+must be provided.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">run_model()</span></code> on every call</strong>: each invocation of the callback calls
+<code class="docutils literal notranslate"><span class="pre">Problem.run_model()</span></code>.  There is no caching; if you need to evaluate
+outputs and derivatives at the same point prefer <code class="docutils literal notranslate"><span class="pre">form='fdfdx'</span></code> over
+separate <code class="docutils literal notranslate"><span class="pre">'f'</span></code> and <code class="docutils literal notranslate"><span class="pre">'dfdx'</span></code> calls.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="csdl_components.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Using CSDL Components</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dyn_units.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Determining Variable Units at Runtime</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-forms">The three forms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-variables">Specifying variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helper-methods-on-the-callback-object">Helper methods on the callback object</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-1-evaluating-outputs-form-f">Example 1: evaluating outputs (<code class="docutils literal notranslate"><span class="pre">form='f'</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-a-pre-allocated-output-array">Passing a pre-allocated output array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#holding-some-inputs-fixed">Holding some inputs fixed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-total-derivatives-form-dfdx">Example 2: total derivatives (<code class="docutils literal notranslate"><span class="pre">form='dfdx'</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-a-pre-allocated-jacobian">Passing a pre-allocated Jacobian</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-3-outputs-and-derivatives-together-form-fdfdx">Example 3: outputs and derivatives together (<code class="docutils literal notranslate"><span class="pre">form='fdfdx'</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-allocating-both-output-arrays">Pre-allocating both output arrays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-4-selecting-variable-subsets-with-indices">Example 4: selecting variable subsets with <code class="docutils literal notranslate"><span class="pre">indices</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-5-driver-variables-used-automatically">Example 5: driver variables used automatically</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-current-values-after-a-call">Inspecting current values after a call</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-6-unit-conversion-in-jacobians">Example 6: unit conversion in Jacobians</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-7-using-return-index-map-to-locate-variables-in-flat-vectors">Example 7: using <code class="docutils literal notranslate"><span class="pre">return_index_map</span></code> to locate variables in flat vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-8-analysisdriver-like-functionality">Example 8: <code class="docutils literal notranslate"><span class="pre">AnalysisDriver</span></code>-like functionality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-9-optimization-with-scipy-optimize">Example 9: Optimization with <code class="docutils literal notranslate"><span class="pre">scipy.optimize</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

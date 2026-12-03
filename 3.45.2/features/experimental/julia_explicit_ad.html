@@ -1,0 +1,1668 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>What is Julia? &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/experimental/julia_explicit_ad';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.2/features/experimental/julia_explicit_ad.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using CSDL Components" href="csdl_components.html" />
+    <link rel="prev" title="Computing Partial Derivatives of Components Using JAX" href="jax_partial_derivs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../features.html">Features</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model_visualization/index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units Definitions</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Experimental Features</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/features/experimental/julia_explicit_ad.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="what-is-julia">
+<h1>What is Julia?<a class="headerlink" href="#what-is-julia" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://julialang.org/">Julia</a> is a new-ish programming language targeting scientific and high-performance computing applications.
+Like Python or MATLAB, it is a dynamic language—you don’t need to declare the types of variables like you would in C, C++, Fortran, etc..
+Unlike Python, it is a compiled language, as every function is compiled to machine code the first time it is called.
+The aim of Julia is to provide users with a programming language that combines the convience of Python or MATLAB with the speed of C or Fortran.
+The <a class="reference external" href="https://docs.julialang.org/en/v1/">official Julia documentation</a> has <a class="reference external" href="https://docs.julialang.org/en/v1/manual/noteworthy-differences/">a nice page comparing Julia to other popular languages</a> if you’d like to know more.</p>
+<p>One of the most attractive features of Julia for OpenMDAO users is its good support for automatic differentiation (AD).
+There are many (perhaps too many!) AD libraries available for the language, all with particular strengths and weaknesses.
+Happily, an excellent library called <a class="reference external" href="https://github.com/JuliaDiff/DifferentiationInterface.jl">DifferentiationInterface.jl</a> exists which allows us to use any of these numerious AD library via a uniform API, which makes switching from one to another a matter of changing just one or two lines of code.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="what-is-openmdao-jl">
+<h1>What is OpenMDAO.jl?<a class="headerlink" href="#what-is-openmdao-jl" title="Link to this heading">#</a></h1>
+<div class="alert alert-block alert-info"> 
+<b>NOTE</b> This page is a brief, Python-centric introduction to using Julia within OpenMDAO and OpenMDAO.jl in particular.
+Please check out <a href="https://flow.byu.edu/OpenMDAO.jl/dev/">the OpenMDAO.jl docs</a> for all the details.
+</div>
+<p><a class="reference external" href="https://github.com/byuflowlab/OpenMDAO.jl">OpenMDAO.jl</a> is a Python+Julia software package that allows users to create OpenMDAO <code class="docutils literal notranslate"><span class="pre">Component</span></code>s out of Julia code, and optionally use a Julia AD package to differentiate the <code class="docutils literal notranslate"><span class="pre">Component</span></code>.
+There are currently two possible approaches to using AD with Julia:</p>
+<ol class="arabic simple">
+<li><p>Manual Approach: Users can write the equivalent of a <code class="docutils literal notranslate"><span class="pre">compute_partials</span></code> or <code class="docutils literal notranslate"><span class="pre">linearize</span></code> method in Julia that calls the desired AD library manually. This is quite flexible and conceptually straightforward, but requires more work on the part of the user to manage the complexities of translating the <code class="docutils literal notranslate"><span class="pre">inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs</span></code> vectors OpenMDAO provides to something that the AD library can work with.</p></li>
+<li><p>Automatic Approach: Users can write a relatively simple “callback function” that implements the math behind the <code class="docutils literal notranslate"><span class="pre">Component</span></code> they wish to create, and allow OpenMDAO.jl to call the AD for them. This is much less work for the user, but does require learning a bit more about the Julia language. This approach is also currently limited to creating <code class="docutils literal notranslate"><span class="pre">ExplicitComponent</span></code>s (though the callback function can contain implicitness via the <a class="reference external" href="https://github.com/byuflowlab/ImplicitAD.jl">ImplicitAD.jl</a> package).</p></li>
+</ol>
+<p>This documentation will focus on approach number 2, the Automatic Approach, which consists of essentially three steps:</p>
+<ol class="arabic simple">
+<li><p>Create a user-defined callback function</p></li>
+<li><p>Create an OpenMDAO.jl <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code> <code class="docutils literal notranslate"><span class="pre">struct</span></code> that will keep track the user-defined function, the desired AD library, and other optional features like units, tags, etc..</p></li>
+<li><p>Pass the <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code> to omjlcomps (“OpenMDAO Julia Components”), a Python library that knows how to create OpenMDAO <code class="docutils literal notranslate"><span class="pre">Component</span></code>s from an OpenMDAO.jl <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code>.</p></li>
+</ol>
+<p>After completing those three steps, you’ll be left with an OpenMDAO <code class="docutils literal notranslate"><span class="pre">Component</span></code> that you can include anywhere in an OpenMDAO model.
+We’ll go through each of the three steps below.
+For more details, have a look at the <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/">OpenMDAO.jl docs</a>.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="guided-tutorial">
+<h1>Guided Tutorial<a class="headerlink" href="#guided-tutorial" title="Link to this heading">#</a></h1>
+<section id="step-1-the-user-defined-function">
+<h2>Step 1: The User-Defined Function<a class="headerlink" href="#step-1-the-user-defined-function" title="Link to this heading">#</a></h2>
+<p>The user-defined function <em>must</em> follow one of two forms: either it can be an “in-place” function that writes its outputs to an output vector, or it can be an “out-of-place” function that returns a single output vector.
+The function must be written in Julia, of course, and anything that happens inside the function is up to you, of course.
+Both the in-place and out-of-place form must also have a <code class="docutils literal notranslate"><span class="pre">params</span></code> argument that will contain inputs that are needed for the calculation, but won’t be differentiated (the equivalent of OpenMDAO <code class="docutils literal notranslate"><span class="pre">options</span></code>).
+So, an example of an in-place function would be</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">function</span><span class="w"> </span><span class="n">f_in_place!</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">   </span><span class="c"># calculate stuff with X and params, storing result in Y</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nb">nothing</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">X</span></code> is the input vector and <code class="docutils literal notranslate"><span class="pre">Y</span></code> is the output vector.
+(The function doesn’t have to return <code class="docutils literal notranslate"><span class="pre">nothing</span></code>, but any returned value will be ignored, so I like to include <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">nothing</span></code> to make it clear that the return value doesn’t matter.)
+An out-of-place function would look like</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">function</span><span class="w"> </span><span class="n">f_out_of_place</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">   </span><span class="c"># calculate stuff with X and params, returning Y</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">Y</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>where again <code class="docutils literal notranslate"><span class="pre">X</span></code> is the input vector and <code class="docutils literal notranslate"><span class="pre">Y</span></code> is the output vector.</p>
+<p>Now, the <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> arguments of those functions must not be plain Julia <code class="docutils literal notranslate"><span class="pre">Vector</span></code>s, but <code class="docutils literal notranslate"><span class="pre">ComponentVectors</span></code> from the <a class="reference external" href="https://github.com/jonniedie/ComponentArrays.jl">ComponentArrays.jl</a> package.
+What are those?
+They are objects provided by the <a class="reference external" href="https://github.com/SciML/ComponentArrays.jl">ComponentArrays.jl</a> package that act like <code class="docutils literal notranslate"><span class="pre">Vector</span></code>s, but allow the user to define names for each part (“component”) of the vector.
+For example, we can do this from the Julia REPL:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="o">:</span><span class="w"> </span><span class="n">ComponentVector</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">foo</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="o">=-</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="n">baz</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">)</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="n">baz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="n">x1</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="n">x1</span><span class="o">.</span><span class="n">foo</span><span class="w"> </span><span class="n">x1</span><span class="p">[</span><span class="ss">:foo</span><span class="p">]</span>
+<span class="n">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="n">baz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span>
+<span class="n">x1</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">3.0</span>
+<span class="n">x1</span><span class="o">.</span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="n">x1</span><span class="p">[</span><span class="ss">:foo</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="o">-</span><span class="mf">1.0</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>Notice that we can get, say, the third value of <code class="docutils literal notranslate"><span class="pre">x1</span></code> the usual way (<code class="docutils literal notranslate"><span class="pre">x1[3]</span></code>), but also by referring to the <code class="docutils literal notranslate"><span class="pre">foo</span></code> field value via <code class="docutils literal notranslate"><span class="pre">x1.foo</span></code> and by indexing the <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code> with the symbol <code class="docutils literal notranslate"><span class="pre">:foo</span></code> (<code class="docutils literal notranslate"><span class="pre">x1[:foo]</span></code>).</p>
+<p>Each of the components in <code class="docutils literal notranslate"><span class="pre">x1</span></code> are scalars, but they don’t have to be:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">foo</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="o">=</span><span class="mi">1</span><span class="o">:</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">baz</span><span class="o">=</span><span class="n">reshape</span><span class="p">(</span><span class="mi">5</span><span class="o">:</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">],</span><span class="w"> </span><span class="n">baz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">5.0</span><span class="w"> </span><span class="mf">7.0</span><span class="w"> </span><span class="mf">9.0</span><span class="p">;</span><span class="w"> </span><span class="mf">6.0</span><span class="w"> </span><span class="mf">8.0</span><span class="w"> </span><span class="mf">10.0</span><span class="p">])</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="n">x2</span><span class="p">[</span><span class="ss">:foo</span><span class="p">]</span><span class="w"> </span><span class="n">x2</span><span class="p">[</span><span class="ss">:bar</span><span class="p">]</span><span class="w"> </span><span class="n">x2</span><span class="p">[</span><span class="ss">:baz</span><span class="p">]</span>
+<span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">],</span><span class="w"> </span><span class="n">baz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">5.0</span><span class="w"> </span><span class="mf">7.0</span><span class="w"> </span><span class="mf">9.0</span><span class="p">;</span><span class="w"> </span><span class="mf">6.0</span><span class="w"> </span><span class="mf">8.0</span><span class="w"> </span><span class="mf">10.0</span><span class="p">])</span>
+<span class="n">x2</span><span class="p">[</span><span class="ss">:foo</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="n">x2</span><span class="p">[</span><span class="ss">:bar</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">]</span>
+<span class="n">x2</span><span class="p">[</span><span class="ss">:baz</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">5.0</span><span class="w"> </span><span class="mf">7.0</span><span class="w"> </span><span class="mf">9.0</span><span class="p">;</span><span class="w"> </span><span class="mf">6.0</span><span class="w"> </span><span class="mf">8.0</span><span class="w"> </span><span class="mf">10.0</span><span class="p">]</span>
+<span class="mi">2</span><span class="o">×</span><span class="mi">3</span><span class="w"> </span><span class="kt">Matrix</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}</span><span class="o">:</span>
+<span class="w"> </span><span class="mf">5.0</span><span class="w">  </span><span class="mf">7.0</span><span class="w">   </span><span class="mf">9.0</span>
+<span class="w"> </span><span class="mf">6.0</span><span class="w">  </span><span class="mf">8.0</span><span class="w">  </span><span class="mf">10.0</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">x2</span></code>, the <code class="docutils literal notranslate"><span class="pre">foo</span></code> component is a scalar, <code class="docutils literal notranslate"><span class="pre">bar</span></code> refers to a <code class="docutils literal notranslate"><span class="pre">Vector</span></code> (aka a 1D <code class="docutils literal notranslate"><span class="pre">Array</span></code>) and <code class="docutils literal notranslate"><span class="pre">baz</span></code> refers to a <code class="docutils literal notranslate"><span class="pre">Matrix</span></code> (aka a 2D Array).
+But <code class="docutils literal notranslate"><span class="pre">x2</span></code> still “looks like” a <code class="docutils literal notranslate"><span class="pre">Vector</span></code>:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">x2</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w">  </span><span class="c"># will give the third value of `x2`, which happens to be the second value of x2[:bar]</span>
+<span class="n">x2</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span>
+<span class="mf">2.0</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">ndims</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w">  </span><span class="c"># Should be 1, since a Vector is 1-dimensional</span>
+<span class="n">ndims</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="mi">1</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w">  </span><span class="c"># length(x2) gives the total number of entries in `x2`, aka 1 + 4 + 2*3 = 11</span>
+<span class="n">length</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+<span class="mi">11</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="nd">@show</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w">  </span><span class="c"># size is a length-1 tuple since a Vector has just one dimension</span>
+<span class="n">size</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">11</span><span class="p">,)</span>
+<span class="p">(</span><span class="mi">11</span><span class="p">,)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>Now, how will we use <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code>s here?
+We’ll use them to define the names and sizes of all the inputs and outputs to our component.
+For example, if we wanted to implement <a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html"><span class="doc std std-doc">the Paraboloid Example</span></a>, which minimizes the function</p>
+<div class="math notranslate nohighlight">
+\[
+f(x,y) = (x-3.0)^2 + x \cdot y + (y+4.0)^2 - 3.0
+\]</div>
+<p>using OpenMDAO.jl, we could create an input vector called <code class="docutils literal notranslate"><span class="pre">X_ca</span></code> that looks like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">X_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>That has two scalar components, <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, that correspond to the two inputs to the paraboloid function.
+We could similarly use an output vector <code class="docutils literal notranslate"><span class="pre">Y_ca</span></code> that looks like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Y_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">f_xy</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>with the single output <code class="docutils literal notranslate"><span class="pre">f_xy</span></code>.</p>
+<p>We could type in a callback function that implements the paraboloid equation above into the REPL if we want:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">           </span><span class="c"># Get the inputs:</span>
+<span class="w">           </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:x</span><span class="p">])</span>
+<span class="w">           </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:y</span><span class="p">])</span>
+<span class="w">           </span><span class="c"># Could also do this:</span>
+<span class="w">           </span><span class="c"># x = X.x</span>
+<span class="w">           </span><span class="c"># y = X.y</span>
+<span class="w">           </span><span class="c"># or even this</span>
+<span class="w">           </span><span class="c"># (; x, y) = X</span>
+
+<span class="w">           </span><span class="c"># Get the output:</span>
+<span class="w">           </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">Y</span><span class="p">[</span><span class="ss">:f_xy</span><span class="p">])</span>
+<span class="w">           </span><span class="c"># Again, could also do this:</span>
+<span class="w">           </span><span class="c"># f_xy = Y.f_xy</span>
+<span class="w">           </span><span class="c"># or</span>
+<span class="w">           </span><span class="c"># (; f_xy) = Y</span>
+
+<span class="w">           </span><span class="c"># Do the calculation:</span>
+<span class="w">           </span><span class="nd">@.</span><span class="w"> </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span>
+
+<span class="w">           </span><span class="c"># No return value for in-place callback function.</span>
+<span class="w">           </span><span class="k">return</span><span class="w"> </span><span class="nb">nothing</span>
+<span class="w">       </span><span class="k">end</span>
+<span class="n">f_paraboloid!</span><span class="w"> </span><span class="p">(</span><span class="n">generic</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">method</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>And then test it out with the <code class="docutils literal notranslate"><span class="pre">X_ca</span></code> and <code class="docutils literal notranslate"><span class="pre">Y_ca</span></code> <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code>s we created earlier:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">(</span><span class="n">Y_ca</span><span class="p">,</span><span class="w"> </span><span class="n">X_ca</span><span class="p">,</span><span class="w"> </span><span class="nb">nothing</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">X_ca</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Y_ca</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">27.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>Some remarks about the callback function:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">&#64;view</span></code> macro is used when extracting the inputs and outputs from the <code class="docutils literal notranslate"><span class="pre">X_ca</span></code> and <code class="docutils literal notranslate"><span class="pre">Y_ca</span></code> <code class="docutils literal notranslate"><span class="pre">ComponentVectors</span></code>. This creates a view into the original ComponentVector, instead of a new array with a copy of the original data, which avoids unnecessary allocations and (for the outputs) allows modifications to the view to be reflected in the <code class="docutils literal notranslate"><span class="pre">Y_ca</span></code> array. In this example everything is a scalar, so no allocations would have happened anyway. But it doesn’t hurt to use <code class="docutils literal notranslate"><span class="pre">&#64;view</span></code>: it’s a good habit to get into, and it allows us to use the <code class="docutils literal notranslate"><span class="pre">&#64;.</span></code> broadcasting macro with the scalar <code class="docutils literal notranslate"><span class="pre">f_xy</span></code> output.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">params</span></code> argument is not used in this example, but it is still required, since the code in OpenMDAO.jl will expect it. We provided a <code class="docutils literal notranslate"><span class="pre">nothing</span></code> value for it, but we could have given it anything and not changed the result of the function, of course.</p></li>
+</ul>
+<p>An out-of-place version of <code class="docutils literal notranslate"><span class="pre">f_paraboloid!</span></code> would look like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">f_paraboloid</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">           </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:x</span><span class="p">])</span>
+<span class="w">           </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:y</span><span class="p">])</span>
+<span class="w">           </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@.</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span>
+<span class="w">           </span><span class="k">return</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">f_xy</span><span class="o">=</span><span class="n">f_xy</span><span class="p">)</span>
+<span class="w">       </span><span class="k">end</span>
+<span class="n">f_paraboloid</span><span class="w"> </span><span class="p">(</span><span class="n">generic</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">method</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f_paraboloid</span><span class="p">(</span><span class="n">X_ca</span><span class="p">,</span><span class="w"> </span><span class="nb">nothing</span><span class="p">)</span>
+<span class="kt">ComponentVector</span><span class="p">{</span><span class="kt">Float64</span><span class="p">}(</span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">27.0</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>But we only need one or the other.</p>
+</section>
+<section id="step-2-the-openmdao-jl-abstractadexplicitcomp">
+<h2>Step 2: The OpenMDAO.jl <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code><a class="headerlink" href="#step-2-the-openmdao-jl-abstractadexplicitcomp" title="Link to this heading">#</a></h2>
+<p>So far we’ve done a lot of typing in the Julia REPL, which is great for testing, but not great for writing code that you’ll use more than once.
+Where should we store this Julia code that we’re creating, and how will we call it from Python?
+This section will explain my favorite way to do that.
+Along the way we’ll learn how to choose a Julia AD library, and create an <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code> that will eventually be used to instantiate an <code class="docutils literal notranslate"><span class="pre">ExplicitComponent</span></code> that can be added to a OpenMDAO model.</p>
+<section id="a-julia-package-for-our-paraboloid">
+<h3>A Julia Package for our Paraboloid<a class="headerlink" href="#a-julia-package-for-our-paraboloid" title="Link to this heading">#</a></h3>
+<p>We’ll store our Julia code for the paraboloid component in a brand new Julia package called MyParaboloidPackage.
+Creating a new Julia package is very easy from the REPL: just type <code class="docutils literal notranslate"><span class="pre">]</span></code> to enter the <a class="reference external" href="https://pkgdocs.julialang.org/v1/repl/">Pkg REPL</a> (look for the <code class="docutils literal notranslate"><span class="pre">pkg&gt;</span></code> in the prompt to ensure you’re in “Pkg mode”), then type <code class="docutils literal notranslate"><span class="pre">generate</span> <span class="pre">MyParaboloidPackage</span></code> to create the package:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">openmdao_jl_dev</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span><span class="n">generate</span><span class="w"> </span><span class="n">MyParaboloidPackage</span>
+<span class="w">  </span><span class="n">Generating</span><span class="w">  </span><span class="n">project</span><span class="w"> </span><span class="n">MyParaboloidPackage</span><span class="o">:</span>
+<span class="w">    </span><span class="n">MyParaboloidPackage</span><span class="o">/</span><span class="n">Project</span><span class="o">.</span><span class="n">toml</span>
+<span class="w">    </span><span class="n">MyParaboloidPackage</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">MyParaboloidPackage</span><span class="o">.</span><span class="n">jl</span>
+
+<span class="p">(</span><span class="n">openmdao_jl_dev</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>(Keep this REPL open, as we’ll be using it again later.)
+As the output suggests, running that command creates a directory called <code class="docutils literal notranslate"><span class="pre">MyParaboloidPackage</span></code> in the current working directory, along with two files.
+The <code class="docutils literal notranslate"><span class="pre">Project.toml</span></code> file contains metadata about the Julia project (name, version number, a UUID to distinguish it from other Julia packages, dependencies, etc.).
+The <code class="docutils literal notranslate"><span class="pre">src/MyParaboloidPackage.jl</span></code> contains the source code of the package, and at the moment looks like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">module</span><span class="w"> </span><span class="n">MyParaboloidPackage</span>
+
+<span class="n">greet</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p">)</span>
+
+<span class="k">end</span><span class="w"> </span><span class="c"># module MyParaboloidPackage</span>
+</pre></div>
+</div>
+<p>We’ll put our paraboloid code in <code class="docutils literal notranslate"><span class="pre">src/MyParaboloidPackage.jl</span></code> by copy-pasting the definition of <code class="docutils literal notranslate"><span class="pre">f_paraboloid!</span></code> into the file.
+Now it should look like this (with the <code class="docutils literal notranslate"><span class="pre">greet</span></code> function removed):</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">module</span><span class="w"> </span><span class="n">MyParaboloidPackage</span>
+
+<span class="k">function</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:x</span><span class="p">])</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:y</span><span class="p">])</span>
+<span class="w">    </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">Y</span><span class="p">[</span><span class="ss">:f_xy</span><span class="p">])</span>
+<span class="w">    </span><span class="nd">@.</span><span class="w"> </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">nothing</span>
+<span class="k">end</span>
+
+<span class="k">end</span><span class="w"> </span><span class="c"># module MyParaboloidPackage</span>
+</pre></div>
+</div>
+<p>Now, let’s see if we can create that <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code> that we’ve been talking about.
+There are a few different flavors of <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code> <code class="docutils literal notranslate"><span class="pre">struct</span></code>s that we could use, but for this example, we’ll use <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code>, one that’s designed for explicit components with a dense Jacobian.
+If we check out the <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/reference/#OpenMDAOCore.DenseADExplicitComp-Union%7BTuple%7BTAD%7D,%20Tuple%7BTAD,%20Any,%20ComponentArrays.ComponentVector,%20ComponentArrays.ComponentVector%7D%7D%20where%20TAD%3C:ADTypes.AbstractADType">documentation for <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> constructor</a>, we’ll see that we need four things to get this done:</p>
+<ul class="simple">
+<li><p>An <code class="docutils literal notranslate"><span class="pre">ad_backend</span></code>, to be explained shortly</p></li>
+<li><p>A callback function <code class="docutils literal notranslate"><span class="pre">f!</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Y_ca</span></code>, a <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code> of outputs</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X_ca</span></code>, a <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code> of inputs</p></li>
+</ul>
+<p>In the previous section we learned how to create <code class="docutils literal notranslate"><span class="pre">X_ca</span></code> and <code class="docutils literal notranslate"><span class="pre">Y_ca</span></code>, and our callback function <code class="docutils literal notranslate"><span class="pre">f!</span></code> will be the <code class="docutils literal notranslate"><span class="pre">f_paraboloid!</span></code>.
+So the only missing ingrediant is the <code class="docutils literal notranslate"><span class="pre">ad_backend</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ad_backend</span></code> is a Julia object that will tell the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> which AD library we want to use to differentiate our component.
+The object must be a subtype of <code class="docutils literal notranslate"><span class="pre">AbstractADType</span></code>, an abstract type provided by the <a class="reference external" href="https://github.com/SciML/ADTypes.jl">ADTypes.jl</a> package.
+That package is not part of the Julia Standard Library, so we’ll need to install it.
+How do we do that?
+The easiest way is from the Julia Pkg REPL, aka the thing we used to generate the <code class="docutils literal notranslate"><span class="pre">MyParaboloidPackage</span></code> earlier.
+First, type <code class="docutils literal notranslate"><span class="pre">]</span></code> to ensure we’re in the Pkg REPL (again, look for <code class="docutils literal notranslate"><span class="pre">pkg&gt;</span></code> in the prompt), then do this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(openmdao_jl_dev) pkg&gt; activate ./MyParaboloidPackage
+  Activating project at `~/projects/openmdao_jl_dev/ved/OpenMDAO/openmdao/docs/openmdao_book/features/experimental/MyParaboloidPackage`
+
+(MyParaboloidPackage) pkg&gt; 
+</pre></div>
+</div>
+<p>That “activates” the environment associated with MyParaboloidPackage, which tells the Julia Pkg package manager that we want to mess around with the dependencies of it and not some other environment or package.
+(The Pkg REPL reminds us which environment is “active” by changing the prompt to <code class="docutils literal notranslate"><span class="pre">(MyParaboloidPackage)</span> <span class="pre">pkg&gt;</span></code>.)
+We can check the status of MyParaboloidPackage via the <code class="docutils literal notranslate"><span class="pre">status</span></code> command:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span><span class="n">status</span>
+<span class="n">Project</span><span class="w"> </span><span class="n">MyParaboloidPackage</span><span class="w"> </span><span class="n">v0</span><span class="mf">.1.0</span>
+<span class="n">Status</span><span class="w"> </span><span class="sb">`~/projects/openmdao_jl_dev/ved/OpenMDAO/openmdao/docs/openmdao_book/features/experimental/MyParaboloidPackage/Project.toml`</span><span class="w"> </span><span class="p">(</span><span class="n">empty</span><span class="w"> </span><span class="n">project</span><span class="p">)</span>
+
+<span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>Unsuprisingly there isn’t much going on with it yet.</p>
+<p>The next step is to add the dependencies we need.
+We’ve already decided that we want ADTypes.jl, but we’ll also need:</p>
+<ul class="simple">
+<li><p>ComponentArrays.jl: for the <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code>s we’ll provide to the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> constructor</p></li>
+<li><p>OpenMDAOCore.jl: for the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> itself</p></li>
+<li><p>ForwardDiff.jl: a forward-mode AD library that we’ll use for this example</p></li>
+</ul>
+<p>So, let’s install those using the <code class="docutils literal notranslate"><span class="pre">add</span></code> command from the Pkg REPL:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="n">ADTypes</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="w"> </span><span class="n">ForwardDiff</span>
+<span class="w">   </span><span class="n">Resolving</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="n">versions</span><span class="o">...</span>
+<span class="w">   </span><span class="n">Installed</span><span class="w"> </span><span class="n">DifferentiationInterface</span><span class="w"> </span><span class="n">─</span><span class="w"> </span><span class="n">v0</span><span class="mf">.7.14</span>
+<span class="w">      </span><span class="n">Compat</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="n">added</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">ADTypes</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="p">,</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="p">,</span><span class="w"> </span><span class="n">ForwardDiff</span>
+<span class="w">    </span><span class="n">Updating</span><span class="w"> </span><span class="sb">`~/projects/openmdao_jl_dev/ved/OpenMDAO/openmdao/docs/openmdao_book/features/experimental/MyParaboloidPackage/Project.toml`</span>
+<span class="w">  </span><span class="p">[</span><span class="mi">47</span><span class="n">edcb42</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ADTypes</span><span class="w"> </span><span class="n">v1</span><span class="mf">.21.0</span>
+<span class="w">  </span><span class="p">[</span><span class="n">b0b7db55</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="w"> </span><span class="n">v0</span><span class="mf">.15.31</span>
+<span class="w">  </span><span class="p">[</span><span class="n">f6369f11</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ForwardDiff</span><span class="w"> </span><span class="n">v1</span><span class="mf">.3.1</span>
+<span class="w">  </span><span class="p">[</span><span class="mi">24</span><span class="n">d19c10</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="w"> </span><span class="n">v0</span><span class="mf">.3.3</span>
+<span class="w">    </span><span class="n">Updating</span><span class="w"> </span><span class="sb">`~/projects/openmdao_jl_dev/ved/OpenMDAO/openmdao/docs/openmdao_book/features/experimental/MyParaboloidPackage/Manifest.toml`</span>
+
+<span class="c"># Lots of output removed for clarity</span>
+<span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>Now if we try the <code class="docutils literal notranslate"><span class="pre">status</span></code> command again, we’ll see this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span><span class="n">status</span>
+<span class="n">Project</span><span class="w"> </span><span class="n">MyParaboloidPackage</span><span class="w"> </span><span class="n">v0</span><span class="mf">.1.0</span>
+<span class="n">Status</span><span class="w"> </span><span class="sb">`~/projects/openmdao_jl_dev/ved/OpenMDAO/openmdao/docs/openmdao_book/features/experimental/MyParaboloidPackage/Project.toml`</span>
+<span class="w">  </span><span class="p">[</span><span class="mi">47</span><span class="n">edcb42</span><span class="p">]</span><span class="w"> </span><span class="n">ADTypes</span><span class="w"> </span><span class="n">v1</span><span class="mf">.21.0</span>
+<span class="w">  </span><span class="p">[</span><span class="n">b0b7db55</span><span class="p">]</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="w"> </span><span class="n">v0</span><span class="mf">.15.31</span>
+<span class="w">  </span><span class="p">[</span><span class="n">f6369f11</span><span class="p">]</span><span class="w"> </span><span class="n">ForwardDiff</span><span class="w"> </span><span class="n">v1</span><span class="mf">.3.1</span>
+<span class="w">  </span><span class="p">[</span><span class="mi">24</span><span class="n">d19c10</span><span class="p">]</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="w"> </span><span class="n">v0</span><span class="mf">.3.3</span>
+
+<span class="p">(</span><span class="n">MyParaboloidPackage</span><span class="p">)</span><span class="w"> </span><span class="n">pkg</span><span class="o">&gt;</span><span class="w"> </span>
+</pre></div>
+</div>
+<p>That shows the dependencies of <code class="docutils literal notranslate"><span class="pre">MyParaboloidPackage</span></code>, and their version numbers.
+Excellent.</p>
+<p>Now we should have everything we need to create the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code>.
+I think it’s easiest to create a small “helper function” that we can call later that returns our <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> that looks like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">function</span><span class="w"> </span><span class="n">get_paraboloid_comp</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ad_backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADTypes</span><span class="o">.</span><span class="n">AutoForwardDiff</span><span class="p">()</span>
+<span class="w">    </span><span class="n">X_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Y_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">f_xy</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">comp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="o">.</span><span class="n">DenseADExplicitComp</span><span class="p">(</span><span class="n">ad_backend</span><span class="p">,</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">,</span><span class="w"> </span><span class="n">Y_ca</span><span class="p">,</span><span class="w"> </span><span class="n">X_ca</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">comp</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ADTypes.AutoForwardDiff()</span></code> means that we’ll use <a class="reference external" href="https://github.com/JuliaDiff/ForwardDiff.jl">ForwardDiff.jl</a>, a forward-mode AD package, to differentiate our paraboloid.</p>
+<p>We’ll add that function to <code class="docutils literal notranslate"><span class="pre">src/MyParaboloidPackage.jl</span></code>, along with some import statements that give us access to the packages we just installed.
+So now it should look like this:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">module</span><span class="w"> </span><span class="n">MyParaboloidPackage</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">ADTypes</span><span class="o">:</span><span class="w"> </span><span class="n">ADTypes</span>
+<span class="k">using</span><span class="w"> </span><span class="n">ComponentArrays</span><span class="o">:</span><span class="w"> </span><span class="n">ComponentVector</span>
+<span class="k">using</span><span class="w"> </span><span class="n">ForwardDiff</span><span class="o">:</span><span class="w"> </span><span class="n">ForwardDiff</span>
+<span class="k">using</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="o">:</span><span class="w"> </span><span class="n">OpenMDAOCore</span>
+
+<span class="k">function</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:x</span><span class="p">])</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="ss">:y</span><span class="p">])</span>
+<span class="w">    </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@view</span><span class="p">(</span><span class="n">Y</span><span class="p">[</span><span class="ss">:f_xy</span><span class="p">])</span>
+<span class="w">    </span><span class="nd">@.</span><span class="w"> </span><span class="n">f_xy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">nothing</span>
+<span class="k">end</span>
+
+<span class="k">function</span><span class="w"> </span><span class="n">get_paraboloid_comp</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ad_backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADTypes</span><span class="o">.</span><span class="n">AutoForwardDiff</span><span class="p">()</span>
+<span class="w">    </span><span class="n">X_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Y_ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentVector</span><span class="p">(</span><span class="n">f_xy</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">comp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenMDAOCore</span><span class="o">.</span><span class="n">DenseADExplicitComp</span><span class="p">(</span><span class="n">ad_backend</span><span class="p">,</span><span class="w"> </span><span class="n">f_paraboloid!</span><span class="p">,</span><span class="w"> </span><span class="n">Y_ca</span><span class="p">,</span><span class="w"> </span><span class="n">X_ca</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">comp</span>
+<span class="k">end</span>
+
+<span class="k">end</span><span class="w"> </span><span class="c"># module MyParaboloidPackage</span>
+</pre></div>
+</div>
+<p>We can try out the <code class="docutils literal notranslate"><span class="pre">get_paraboloid_comp</span></code> function from the normal Julia REPL (not the Pkg REPL—just backspace until you get the <code class="docutils literal notranslate"><span class="pre">julia&gt;</span> </code> prompt back):</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">MyParaboloidPackage</span>
+
+<span class="n">julia</span><span class="o">&gt;</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MyParaboloidPackage</span><span class="o">.</span><span class="n">get_paraboloid_comp</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>You’ll probibly see a bunch of output describing in excruciating detail all the type information associated with the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> we just created.
+But as long as you see something that starts with <code class="docutils literal notranslate"><span class="pre">OpenMDAOCore.DenseADExplicitComp</span></code>, we should be good.</p>
+</section>
+</section>
+<section id="step-3-the-omjlcomps-juliaexplicitcomp">
+<h2>Step 3: The <code class="docutils literal notranslate"><span class="pre">omjlcomps.JuliaExplicitComp</span></code><a class="headerlink" href="#step-3-the-omjlcomps-juliaexplicitcomp" title="Link to this heading">#</a></h2>
+<p>So far we have created a Julia callback function and a <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> for our paraboloid.
+The last step is to turn that <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> into something we can actually incorporate into an OpenMDAO model.
+We’ll do that using omjlcomps, a Python package that’s part of OpenMDAO.jl.</p>
+<p>But first, we need to figure out a nice way of telling Python about our Julia code.
+The best way of doing that is using <a class="reference external" href="https://github.com/JuliaPy/pyjuliapkg">juliapkg</a>, a Python package that allows us to add Julia dependencies to a Python package.
+We could install it manually ourselves using <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">juliapkg</span></code>, but if instead we install OpenMDAO with the “julia” extra, we’ll get it automatically:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>openmdao<span class="o">[</span>julia<span class="o">]</span>
+</pre></div>
+</div>
+<p>We’ll do that from here in a Jupyter notebook using this command:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span>openmdao<span class="o">[</span>julia<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>zsh:1: no matches found: openmdao[julia]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, we need to use juliapkg to tell our Python environment about MyParaboloidPackage.
+We do that by creating a file called <code class="docutils literal notranslate"><span class="pre">juliapkg.json</span></code> in our working directory that points to MyParaboloidPackage:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;packages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;MyParaboloidPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a013c6e3-dc76-40b3-894d-62618f778e16&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;dev&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./MyParaboloidPackage&quot;</span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>(To get the correct value for the <code class="docutils literal notranslate"><span class="pre">&quot;uuid&quot;</span></code> field, copy what’s in the <code class="docutils literal notranslate"><span class="pre">MyParaboloidPackage/Project.toml</span></code> file.
+It will be different from what is listed above if you’re trying out these commands yourself.)</p>
+<p>That tells juliapkg about MyParaboloidPackage.
+The <code class="docutils literal notranslate"><span class="pre">&quot;dev&quot;:</span> <span class="pre">true</span></code> means that the package will be installed in “develop” mode, meaning any changes in the package will be reflected in code that calls it—it’s the equivalent of <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span></code> or <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--editable</span></code> in Python.</p>
+<p><code class="docutils literal notranslate"><span class="pre">juliapkg</span></code> searches for <code class="docutils literal notranslate"><span class="pre">juliapkg.json</span></code> files in, among other places, each entry in <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>.
+This is great for adding Julia dependencies to Python packages: you can add a <code class="docutils literal notranslate"><span class="pre">juliapkg.json</span></code> to your Python source, and <code class="docutils literal notranslate"><span class="pre">juliapkg</span></code> will find it automatically if your Python package is installed in the current environment.
+It also works well for Python scripts run from the command line: since Python automatically adds the directory of the script to <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, we could place the <code class="docutils literal notranslate"><span class="pre">juliapkg.json</span></code> file in the same directory as the run script and it should also be found by <code class="docutils literal notranslate"><span class="pre">juliapkg</span></code>.
+But it’s not-so-great for Jupyter notebooks like this one.
+So we’ll have to manually add what we think is the current working directory to <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> and cross our fingers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/openmdao/docs/_executed_book/features/experimental
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, we’ll create a small julia file in the current working directory that will import the <code class="docutils literal notranslate"><span class="pre">get_paraboloid_comp</span></code> function that we just added to <code class="docutils literal notranslate"><span class="pre">MyParaboloidPackage</span></code> called <code class="docutils literal notranslate"><span class="pre">paraboloid.jl</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Code</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Code</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">&quot;paraboloid.jl&quot;</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">MyParaboloidPackage</span><span class="o">:</span><span class="w"> </span><span class="n">get_paraboloid_comp</span>
+</pre></div>
+</div></div>
+</div>
+<p>Now we’ll create another small file, this time a Python one, called <code class="docutils literal notranslate"><span class="pre">paraboloid.py</span></code> that will include that <code class="docutils literal notranslate"><span class="pre">paraboloid.jl</span></code> julia file using JuliaCall, a Python package for calling Julia code that was automatically installed when we did <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">openmdao[julia]</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Code</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">&quot;paraboloid.py&quot;</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.output_html .hll { background-color: #ffffcc }
+.output_html { background: #f8f8f8; }
+.output_html .c { color: #3D7B7B; font-style: italic } /* Comment */
+.output_html .err { border: 1px solid #F00 } /* Error */
+.output_html .k { color: #008000; font-weight: bold } /* Keyword */
+.output_html .o { color: #666 } /* Operator */
+.output_html .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.output_html .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.output_html .cp { color: #9C6500 } /* Comment.Preproc */
+.output_html .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.output_html .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.output_html .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.output_html .gd { color: #A00000 } /* Generic.Deleted */
+.output_html .ge { font-style: italic } /* Generic.Emph */
+.output_html .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.output_html .gr { color: #E40000 } /* Generic.Error */
+.output_html .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.output_html .gi { color: #008400 } /* Generic.Inserted */
+.output_html .go { color: #717171 } /* Generic.Output */
+.output_html .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.output_html .gs { font-weight: bold } /* Generic.Strong */
+.output_html .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.output_html .gt { color: #04D } /* Generic.Traceback */
+.output_html .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.output_html .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.output_html .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.output_html .kp { color: #008000 } /* Keyword.Pseudo */
+.output_html .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.output_html .kt { color: #B00040 } /* Keyword.Type */
+.output_html .m { color: #666 } /* Literal.Number */
+.output_html .s { color: #BA2121 } /* Literal.String */
+.output_html .na { color: #687822 } /* Name.Attribute */
+.output_html .nb { color: #008000 } /* Name.Builtin */
+.output_html .nc { color: #00F; font-weight: bold } /* Name.Class */
+.output_html .no { color: #800 } /* Name.Constant */
+.output_html .nd { color: #A2F } /* Name.Decorator */
+.output_html .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.output_html .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.output_html .nf { color: #00F } /* Name.Function */
+.output_html .nl { color: #767600 } /* Name.Label */
+.output_html .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.output_html .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.output_html .nv { color: #19177C } /* Name.Variable */
+.output_html .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.output_html .w { color: #BBB } /* Text.Whitespace */
+.output_html .mb { color: #666 } /* Literal.Number.Bin */
+.output_html .mf { color: #666 } /* Literal.Number.Float */
+.output_html .mh { color: #666 } /* Literal.Number.Hex */
+.output_html .mi { color: #666 } /* Literal.Number.Integer */
+.output_html .mo { color: #666 } /* Literal.Number.Oct */
+.output_html .sa { color: #BA2121 } /* Literal.String.Affix */
+.output_html .sb { color: #BA2121 } /* Literal.String.Backtick */
+.output_html .sc { color: #BA2121 } /* Literal.String.Char */
+.output_html .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.output_html .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.output_html .s2 { color: #BA2121 } /* Literal.String.Double */
+.output_html .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.output_html .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.output_html .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.output_html .sx { color: #008000 } /* Literal.String.Other */
+.output_html .sr { color: #A45A77 } /* Literal.String.Regex */
+.output_html .s1 { color: #BA2121 } /* Literal.String.Single */
+.output_html .ss { color: #19177C } /* Literal.String.Symbol */
+.output_html .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.output_html .fm { color: #00F } /* Name.Function.Magic */
+.output_html .vc { color: #19177C } /* Name.Variable.Class */
+.output_html .vg { color: #19177C } /* Name.Variable.Global */
+.output_html .vi { color: #19177C } /* Name.Variable.Instance */
+.output_html .vm { color: #19177C } /* Name.Variable.Magic */
+.output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Create a new Julia module that will hold all the Julia code imported into this Python module.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">juliacall</span>
+<span class="n">jl</span> <span class="o">=</span> <span class="n">juliacall</span><span class="o">.</span><span class="n">newmodule</span><span class="p">(</span><span class="s2">&quot;ParaboloidComponentsStub&quot;</span><span class="p">)</span>
+
+<span class="c1"># Get the directory this file is in, then include the `paraboloid.jl` Julia source code.</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">jl</span><span class="o">.</span><span class="n">include</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">&quot;paraboloid.jl&quot;</span><span class="p">))</span>
+<span class="c1"># Now we have access to everything in `paraboloid.jl` in the `jl` object.</span>
+
+<span class="n">get_paraboloid_comp</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">get_paraboloid_comp</span>
+</pre></div>
+</div></div>
+</div>
+<p>Now we should be able to use omjlcomps (another Python package that was installed as a side effect of <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">openmdao[julia]</span></code>) to create a <code class="docutils literal notranslate"><span class="pre">JuliaExplicitComp</span></code>.
+We do this by first calling <code class="docutils literal notranslate"><span class="pre">get_paraboloid_comp</span></code> to get the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> <code class="docutils literal notranslate"><span class="pre">struct</span></code> we created, then pass it as the <code class="docutils literal notranslate"><span class="pre">jlcomp</span></code> argument to <code class="docutils literal notranslate"><span class="pre">JuliaExplicitComp</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">omjlcomps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paraboloid</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_paraboloid_comp</span>
+<span class="n">jlcomp</span> <span class="o">=</span> <span class="n">get_paraboloid_comp</span><span class="p">()</span>
+<span class="n">comp</span> <span class="o">=</span> <span class="n">omjlcomps</span><span class="o">.</span><span class="n">JuliaExplicitComp</span><span class="p">(</span><span class="n">jlcomp</span><span class="o">=</span><span class="n">jlcomp</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/lib/python3.13/site-packages/omjlcomps/juliapkg.json
+[juliapkg] Found dependencies: /private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/openmdao/docs/_executed_book/features/experimental/juliapkg.json
+[juliapkg] Found dependencies: /private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/lib/python3.13/site-packages/juliacall/juliapkg.json
+[juliapkg] Found dependencies: /private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/lib/python3.13/site-packages/juliapkg/juliapkg.json
+[juliapkg] Locating Julia ^1.10.3
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Using Julia 1.13.4 at /Users/rfalck/.julia/juliaup/julia-1.13.4+0.aarch64.apple.darwin14/Julia-1.13.app/Contents/Resources/julia/bin/julia
+[juliapkg] Finding libjulia and bindir:
+           | using Libdl
+           | print(abspath(Libdl.dlpath(&quot;libjulia&quot;)), &#39;\0&#39;, Sys.BINDIR)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Using Julia project at /private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env
+[juliapkg] Writing Project.toml:
+           | [deps]
+           | OpenMDAOCore = &quot;24d19c10-6eee-420f-95df-4537264b2753&quot;
+           | LinearAlgebra = &quot;37e2e46d-f89d-539d-b4ee-838fcccc9c8e&quot;
+           | PythonCall = &quot;6099a3de-0909-46bc-b1f4-468b9a2dfc0d&quot;
+           | MyParaboloidPackage = &quot;a013c6e3-dc76-40b3-894d-62618f778e16&quot;
+           | OpenSSL_jll = &quot;458c3c95-2e84-50aa-8efc-19380b2a3a95&quot;
+           | 
+           | [compat]
+           | OpenMDAOCore = &quot;^0.3.2&quot;
+           | PythonCall = &quot;=0.9.37&quot;
+           | OpenSSL_jll = &quot;3.0.0 - 3.6&quot;
+           | 
+           | [preferences]
+[juliapkg] Installing packages:
+           | import Pkg
+           | Pkg.Registry.update()
+           | Pkg.develop([
+           |   Pkg.PackageSpec(name=&quot;MyParaboloidPackage&quot;, uuid=&quot;a013c6e3-dc76-40b3-894d-62618f778e16&quot;, path=raw&quot;/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/openmdao/docs/_executed_book/features/experimental/MyParaboloidPackage&quot;),
+           | ])
+           | Pkg.add([
+           |   Pkg.PackageSpec(name=&quot;OpenMDAOCore&quot;, uuid=&quot;24d19c10-6eee-420f-95df-4537264b2753&quot;),
+           |   Pkg.PackageSpec(name=&quot;LinearAlgebra&quot;, uuid=&quot;37e2e46d-f89d-539d-b4ee-838fcccc9c8e&quot;),
+           |   Pkg.PackageSpec(name=&quot;PythonCall&quot;, uuid=&quot;6099a3de-0909-46bc-b1f4-468b9a2dfc0d&quot;),
+           |   Pkg.PackageSpec(name=&quot;OpenSSL_jll&quot;, uuid=&quot;458c3c95-2e84-50aa-8efc-19380b2a3a95&quot;),
+           | ])
+           | Pkg.resolve()
+           | Pkg.precompile()
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> registry at `~/.julia/registries/General.toml`
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Resolving</span> package versions...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Project.toml`
+  [a013c6e3] + MyParaboloidPackage v0.1.0 `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/openmdao/docs/_executed_book/features/experimental/MyParaboloidPackage`
+  [24d19c10] + OpenMDAOCore v0.3.3
+  [6099a3de] + PythonCall v0.9.37
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.13.0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.8+0
+<span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [79e6a3ab] + Adapt v4.8.1
+  [4fba245c] + ArrayInterface v7.31.0
+  [d360d2e6] + ChainRulesCore v1.26.8
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [b0b7db55] + ComponentArrays v0.15.50
+  [992eb4ea] + CondaPkg v0.2.38
+  [187b0558] + ConstructionBase v1.6.1
+  [9a962f9c] + DataAPI v1.16.0
+<span class=" -Color -Color-Yellow">⌅</span> [864edb3b] + DataStructures v0.18.22
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.0
+  [a0c0ee7d] + DifferentiationInterface v0.7.22
+  [ffbed154] + DocStringExtensions v0.10.2
+  [f6369f11] + ForwardDiff v1.5.0
+  [d9f16b24] + Functors v0.5.5
+  [615f187c] + IfElse v0.1.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [1914dd2f] + MacroTools v0.5.17
+  [0b3b1443] + MicroMamba v0.1.15
+  [a013c6e3] + MyParaboloidPackage v0.1.0 `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/openmdao/docs/_executed_book/features/experimental/MyParaboloidPackage`
+  [77ba4419] + NaNMath v1.1.5
+  [24d19c10] + OpenMDAOCore v0.3.3
+<span class=" -Color -Color-Yellow">⌅</span> [bac558e1] + OrderedCollections v1.8.2
+  [69de0a69] + Parsers v3.0.6
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [6099a3de] + PythonCall v0.9.37
+  [431bcebd] + SciMLPublic v1.3.0
+  [6c6a2e73] + Scratch v1.3.0
+  [0a514795] + SparseMatrixColorings v0.4.30
+  [276daf66] + SpecialFunctions v2.9.2
+  [aedffcd0] + Static v1.4.6
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [ec057cc2] + StructUtils v2.12.1
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [1986cc42] + Unitful v1.29.0
+  [6fb2a4bd] + UnitfulAngles v0.7.2
+  [e17b2a0c] + UnsafePointers v1.0.0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [f8abcde7] + micromamba_jll v2.3.1+0
+  [4d7b5844] + pixi_jll v0.84.2+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] + Serialization v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.22.0+0
+  [e37daf67] + LibGit2_jll v1.9.7+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.11.5
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.8+0
+  [efcefdf7] + PCRE2_jll v10.47.0+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [83775a58] + Zlib_jll v1.3.2+0
+  [3161d3a3] + Zstd_jll v1.5.7+1
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.70.0+0
+  [3f19e933] + p7zip_jll v17.8.5+0
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">        Info</span> Packages marked with <span class=" -Color -Color-Yellow">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">     Project</span> No packages added to or removed from `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Project.toml`
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">    Manifest</span> No packages added to or removed from `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Manifest.toml`
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">     Project</span> No packages added to or removed from `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Project.toml`
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">    Manifest</span> No packages added to or removed from `/private/var/folders/p6/zcfqmqpn03l67j9brvfb5x740000gp/T/backfill-3.45.2-r2_pjn8p/3.45.2/.pixi/envs/dev/julia_env/Manifest.toml`
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">Precompiling</span> packages...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>MyParaboloidPackage
+  1 dependency successfully precompiled in 2 seconds. 108 already precompiled.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Detected IPython. Loading juliacall extension. See https://juliapy.github.io/PythonCall.jl/stable/compat/#IPython
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now we have a OpenMDAO <code class="docutils literal notranslate"><span class="pre">Component</span></code> that we can use.
+Let’s try it out, following the <a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html"><span class="doc std std-doc">Paraboloid example</span></a> from the OpenMDAO docs:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Group</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;parab_comp&#39;</span><span class="p">,</span> <span class="n">comp</span><span class="p">)</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s2">&quot;parab_comp.x&quot;</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s2">&quot;parab_comp.y&quot;</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="s2">&quot;parab_comp.f_xy&quot;</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">ScipyOptimizeDriver</span><span class="p">()</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;optimizer&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;SLSQP&quot;</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s2">&quot;parab_comp.x&quot;</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s2">&quot;parab_comp.y&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="p">[</span><span class="s2">&quot;parab_comp.f_xy&quot;</span><span class="p">])</span>  <span class="c1"># Should print `[-15.]`</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s2">&quot;parab_comp.x&quot;</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s2">&quot;parab_comp.y&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s2">&quot;parab_comp.f_xy&quot;</span><span class="p">))</span>  <span class="c1"># Should print `[-5.]`</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-15.0
+-5.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Looks good so far.
+A few things to note:</p>
+<ul class="simple">
+<li><p>We added the <code class="docutils literal notranslate"><span class="pre">JuliaExplicitComp</span></code> to the <code class="docutils literal notranslate"><span class="pre">Group</span></code> in the normal way.</p></li>
+<li><p>The variable names exposed to OpenMDAO match what was used in the input and output <code class="docutils literal notranslate"><span class="pre">ComponentVector</span></code>s passed to the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> constructor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prob.set_val</span></code> and <code class="docutils literal notranslate"><span class="pre">prob.get_val</span></code> worked just like usual.</p></li>
+</ul>
+<p>We can also check our derivatives using the usual OpenMDAO methods. We can do that with the finite difference method:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;fd&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------------
+Component: JuliaExplicitComp '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>'
+------------------------------------------------------------------------------
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'f_xy'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.996325e-07)
+      abs error: 1.000368e-06
+      rel error: 5.001840e-07
+      fwd value @ max viol: 2.000000e+00
+      fd value @ max viol: 2.000001e+00 (fd:forward)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 2.000000000000e+00]]
+
+    Raw FD Derivative (Jfd)
+    [[ 2.000001000368e+00]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'f_xy'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-7.999542e-06)
+      abs error: 1.000459e-06
+      rel error: 1.111621e-07
+      fwd value @ max viol: 9.000000e+00
+      fd value @ max viol: 9.000001e+00 (fd:forward)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 9.000000000000e+00]]
+
+    Raw FD Derivative (Jfd)
+    [[ 9.000001000459e+00]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+</pre>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;parab_comp&#39;: {(&#39;f_xy&#39;, &#39;x&#39;): {&#39;J_fwd&#39;: array([[2.]]), &#39;J_fd&#39;: array([[2.000001]]), &#39;rows&#39;: None, &#39;cols&#39;: None, &#39;tol violation&#39;: _ErrorData(forward=-9.99632543852158e-07, reverse=None, fwd_rev=None), &#39;magnitude&#39;: _MagnitudeData(forward=2.0, reverse=0.0, fd=2.0000010003684565), &#39;vals_at_max_error&#39;: _ErrorData(forward=(np.float64(2.0), np.float64(2.0000010003684565)), reverse=None, fwd_rev=None), &#39;abs error&#39;: _ErrorData(forward=1.0003684565162985e-06, reverse=None, fwd_rev=None), &#39;rel error&#39;: _ErrorData(forward=5.001839780740122e-07, reverse=None, fwd_rev=None)}, (&#39;f_xy&#39;, &#39;y&#39;): {&#39;J_fwd&#39;: array([[9.]]), &#39;J_fd&#39;: array([[9.000001]]), &#39;rows&#39;: None, &#39;cols&#39;: None, &#39;tol violation&#39;: _ErrorData(forward=-7.999542276593274e-06, reverse=None, fwd_rev=None), &#39;magnitude&#39;: _MagnitudeData(forward=9.0, reverse=0.0, fd=9.000001000458724), &#39;vals_at_max_error&#39;: _ErrorData(forward=(np.float64(9.0), np.float64(9.000001000458724)), reverse=None, fwd_rev=None), &#39;abs error&#39;: _ErrorData(forward=1.0004587238654494e-06, reverse=None, fwd_rev=None), &#39;rel error&#39;: _ErrorData(forward=1.1116206807248763e-07, reverse=None, fwd_rev=None)}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Or we could use the complex-step method:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">check_partials</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;cs&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">------------------------------------------------------------------------------
+Component: JuliaExplicitComp '<span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>'
+------------------------------------------------------------------------------
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'f_xy'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-2.000000e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      fwd value @ max viol: 2.000000e+00
+      fd value @ max viol: 2.000000e+00 (cs:None)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 2.000000000000e+00]]
+
+    Raw CS Derivative (Jfd)
+    [[ 2.000000000000e+00]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">parab_comp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'f_xy'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y'</span>
+
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.000000e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      fwd value @ max viol: 9.000000e+00
+      fd value @ max viol: 9.000000e+00 (cs:None)
+
+    Raw Forward Derivative (Jfwd)
+    [[ 9.000000000000e+00]]
+
+    Raw CS Derivative (Jfd)
+    [[ 9.000000000000e+00]]
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+</pre>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;parab_comp&#39;: {(&#39;f_xy&#39;, &#39;x&#39;): {&#39;J_fwd&#39;: array([[2.]]), &#39;J_fd&#39;: array([[2.]]), &#39;rows&#39;: None, &#39;cols&#39;: None, &#39;tol violation&#39;: _ErrorData(forward=-2e-06, reverse=None, fwd_rev=None), &#39;magnitude&#39;: _MagnitudeData(forward=2.0, reverse=0.0, fd=2.0), &#39;vals_at_max_error&#39;: _ErrorData(forward=(np.float64(2.0), np.float64(2.0)), reverse=None, fwd_rev=None), &#39;abs error&#39;: _ErrorData(forward=0.0, reverse=None, fwd_rev=None), &#39;rel error&#39;: _ErrorData(forward=0.0, reverse=None, fwd_rev=None)}, (&#39;f_xy&#39;, &#39;y&#39;): {&#39;J_fwd&#39;: array([[9.]]), &#39;J_fd&#39;: array([[9.]]), &#39;rows&#39;: None, &#39;cols&#39;: None, &#39;tol violation&#39;: _ErrorData(forward=-9e-06, reverse=None, fwd_rev=None), &#39;magnitude&#39;: _MagnitudeData(forward=9.0, reverse=0.0, fd=9.0), &#39;vals_at_max_error&#39;: _ErrorData(forward=(np.float64(9.0), np.float64(9.0)), reverse=None, fwd_rev=None), &#39;abs error&#39;: _ErrorData(forward=0.0, reverse=None, fwd_rev=None), &#39;rel error&#39;: _ErrorData(forward=0.0, reverse=None, fwd_rev=None)}}}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The derivatives look great, so let’s try an optimization:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">run_driver</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;f_xy = </span><span class="si">{</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;parab_comp.f_xy&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Should print `[-27.333333]`</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x = </span><span class="si">{</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;parab_comp.x&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Should print `[6.666666]`</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;y = </span><span class="si">{</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;parab_comp.y&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Should print `[-7.333333]`</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization terminated successfully    (Exit mode 0)
+            Current function value: -27.333333333333336
+            Iterations: 4
+            Function evaluations: 5
+            Gradient evaluations: 4
+Optimization Complete
+-----------------------------------
+f_xy = -27.333333333333336
+x = 6.666666666666666
+y = -7.333333333333333
+</pre></div>
+</div>
+</div>
+</div>
+<p>Victory!</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="next-steps">
+<h1>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h1>
+<p>We’ve shown how to put together a simple OpenMDAO <code class="docutils literal notranslate"><span class="pre">Component</span></code> using Julia and OpenMDAO.jl.
+OpenMDAO.jl has more features that you can <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/">explore in docs</a>.
+Some things we haven’t covered:</p>
+<ul class="simple">
+<li><p>We didn’t define any units or tags for our Paraboloid example, but OpenMDAO.jl does support those features. Check out the <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/auto_sparse_ad/#The-Brachistochrone-with-SparseADExplicitComp">Brachistochrone example</a> to see how that is done.</p></li>
+<li><p>OpenMDAO.jl also supports determining variable shapes at runtime (aka the <code class="docutils literal notranslate"><span class="pre">copy_shape</span></code> and <code class="docutils literal notranslate"><span class="pre">shape_by_conn</span></code> arguments to <code class="docutils literal notranslate"><span class="pre">add_input</span></code> and <code class="docutils literal notranslate"><span class="pre">add_output</span></code>). Currently an example of using those features doesn’t exist for the various AD methods, but the <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/reference/#OpenMDAOCore.DenseADExplicitComp-Union%7BTuple%7BTAD%7D,%20Tuple%7BTAD,%20Any,%20ComponentArrays.ComponentVector,%20ComponentArrays.ComponentVector%7D%7D%20where%20TAD%3C:ADTypes.AbstractADType">docstring for <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> and friends</a> should show you how to do it.</p></li>
+<li><p>We just used one AD package in the example above (ForwardDiff.jl), but there are many more. Check out the <a class="reference external" href="https://docs.sciml.ai/ADTypes/stable/">ADTypes.jl documentation</a> for all the possible options.</p></li>
+<li><p>We used the <code class="docutils literal notranslate"><span class="pre">DenseADExplicitComp</span></code> <code class="docutils literal notranslate"><span class="pre">struct</span></code> to create our Paraboloid component, which is the most appropriate for a component with a dense Jacobian. But OpenMDAO.jl can also create components that evaluate the derivatives using the <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/matrix_free_ad/">matrix-free approach</a>, or <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/auto_sparse_ad/">accelerate the calculation of sparse Jacobians using coloring algorithms</a>.</p></li>
+<li><p>The OpenMDAO.jl docs also have <a class="reference external" href="https://flow.byu.edu/OpenMDAO.jl/dev/creating_python_packages/">recommendations on how to create Python packages that contain Julia OpenMDAO components</a> that you should definitely check out if you plan on using OpenMDAO.jl for “real work.” There is also an example Python package that follows these guidelines in the GitHub repository.</p></li>
+<li><p>In the aformentioned example Python package in the OpenMDAO.jl GitHub repository there is an example of using OpenMDAO.jl and <a class="reference external" href="https://github.com/byuflowlab/ImplicitAD.jl">ImplicitAD.jl</a> to solve <a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html"><span class="doc std std-doc">the nonlinear circuit example from the OpenMDAO docs</span></a>. This shows how we can use OpenMDAO.jl to efficiently differentiate through an implicit calculation with a little help from ImplicitAD.jl.</p></li>
+</ul>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="jax_partial_derivs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Computing Partial Derivatives of Components Using JAX</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="csdl_components.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Using CSDL Components</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">What is Julia?</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-openmdao-jl">What is OpenMDAO.jl?</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#guided-tutorial">Guided Tutorial</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-the-user-defined-function">Step 1: The User-Defined Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-the-openmdao-jl-abstractadexplicitcomp">Step 2: The OpenMDAO.jl <code class="docutils literal notranslate"><span class="pre">AbstractADExplicitComp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-julia-package-for-our-paraboloid">A Julia Package for our Paraboloid</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-the-omjlcomps-juliaexplicitcomp">Step 3: The <code class="docutils literal notranslate"><span class="pre">omjlcomps.JuliaExplicitComp</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next Steps</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

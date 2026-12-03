@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Using the Case Viewer &#8212; OpenMDAO  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script type="application/vnd.jupyter.widget-state+json">{"state": {"02b8a067fe7d41d58f3520cda0330418": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_b2cb809c92624159a8e7d4f7c9612afd", "IPY_MODEL_98efa3e277f14134b58b71d2f1272cc4"], "layout": "IPY_MODEL_b6ffdd43215244b9b032986e82f72a18", "tabbable": null, "tooltip": null}}, "03a655c7275047ac966c016e4dae6e87": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "30%"}}, "0513a52972f0470685db7cfd4bce7a42": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "TextView", "continuous_update": true, "description": "X Slice", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_9d667ce2f34c42968a7bf76a6113d7dc", "placeholder": "\u200b", "style": "IPY_MODEL_2ba08e6c610c42e39df2c557f7cbdee7", "tabbable": null, "tooltip": null, "value": "[...]"}}, "109acbafd48741df8589ca09c004e7d7": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["outputs", "inputs", "optimization", "desvars", "constraints", "objectives", "residuals"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "Y Var Type", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_9d3d91be31b142c098934f4c7fb886ba", "style": "IPY_MODEL_8f58f3cce5dc40639b625e100767a2ef", "tabbable": null, "tooltip": null}}, "14a8d0a0bb9a498aa68ae8b7d4c7bca0": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ButtonView", "button_style": "", "description": "Select All \u27f9", "disabled": false, "icon": "", "layout": "IPY_MODEL_4771c0dc342c49e6b5be5bcb8c97ee6b", "style": "IPY_MODEL_82219b2887a74f2abf2da6b384bb46f1", "tabbable": null, "tooltip": null}}, "153a047669bf4b339a2847d3eca3ec72": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "20%"}}, "1938d2bcb2354dfcb364eba98a4071fe": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["driver"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "Source", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_03a655c7275047ac966c016e4dae6e87", "style": "IPY_MODEL_71660ffe27e64bf8b5ade201d49c36fe", "tabbable": null, "tooltip": null}}, "1bd121a7a6a94527a4d1ba78ee9f04c8": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "Y Shape", "description_allow_html": false, "layout": "IPY_MODEL_bd06ef0cbb0a4d30898ceef2886433da", "placeholder": "\u200b", "style": "IPY_MODEL_85b202948a0346fdbc6a3d6cfd4dcc7c", "tabbable": null, "tooltip": null, "value": "N/A"}}, "1fe0bc2273a549529ccf7ccb491a17a0": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "SliderStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "SliderStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": "", "handle_color": null}}, "202082ce70f0479aaf7d2a46835c281b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "2a164051367c406797e5dcb533eb8253": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_fe40e08bceb84652b80ed1ea4f2b53b7", "IPY_MODEL_14a8d0a0bb9a498aa68ae8b7d4c7bca0", "IPY_MODEL_8fac9a33787042e091c1f116e9fe59e6"], "layout": "IPY_MODEL_70f9b809e6c6481faa028d4052e1e5c3", "tabbable": null, "tooltip": null}}, "2ba08e6c610c42e39df2c557f7cbdee7": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "2cace857b15844bd80e967c77ea92729": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "300e421f2bb344859d96d98e4af18fab": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "31b42aef97fe4738b5d4eefccba2361c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "40%"}}, "3271b3a8f92e4c7da249d5e95ec958c3": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "button_color": null, "font_family": null, "font_size": null, "font_style": null, "font_variant": null, "font_weight": null, "text_color": null, "text_decoration": null}}, "334c990bb3dc44aab5027b6548e36415": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "3a553e532c134563946f8ae0e57bc8c5": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "20%"}}, "3bb9e28b9f784b42bd19aea30858884c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "49%"}}, "409ea298725149139db2665a4f6a857a": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "IntSliderModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "IntSliderModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "IntSliderView", "behavior": "drag-tap", "continuous_update": true, "description": "Case #", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_b68b6f81fcd64d878778640dc4ccb416", "max": 0, "min": 0, "orientation": "horizontal", "readout": true, "readout_format": "d", "step": 1, "style": "IPY_MODEL_1fe0bc2273a549529ccf7ccb491a17a0", "tabbable": null, "tooltip": null, "value": 0}}, "40c78ae2c7434efb989d462b18eb06fa": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "40%"}}, "4346fcc7b4294555ae71852b568c356a": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_02b8a067fe7d41d58f3520cda0330418", "IPY_MODEL_c2d1f43258fb4ee78a5a8a637132656e"], "layout": "IPY_MODEL_76b9674629c64c639decb747cc615662", "tabbable": null, "tooltip": null}}, "43f7754d1d9d4a5ab9cb25f593ed90fd": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["None", "ravel", "min", "minabs", "max", "maxabs", "norm"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "Y Transform", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_98495069dd664186a6dc0f3f9394c17c", "style": "IPY_MODEL_61b406e3a1484d7e9bf6fedaaee07ea0", "tabbable": null, "tooltip": null}}, "460a1017980547b8bb4c412240c862cc": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "SelectModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "SelectModel", "_options_labels": [], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "SelectView", "description": "", "description_allow_html": false, "disabled": false, "index": null, "layout": "IPY_MODEL_40c78ae2c7434efb989d462b18eb06fa", "rows": 5, "style": "IPY_MODEL_e3b46b62cb5747bead15a12481569d7f", "tabbable": null, "tooltip": null}}, "4771c0dc342c49e6b5be5bcb8c97ee6b": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "4bcd33ae2cf6438080a1b2aa53cadca7": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["linear", "log"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "Y Scale", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_db17881b7e8146879541b0cf14e3855c", "style": "IPY_MODEL_79bdb771559f44f6b81e51cc9517168b", "tabbable": null, "tooltip": null}}, "51fef958292440dbab0b250d0a872054": {"model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "model_name": "OutputModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_54157177b0924056b2f4d46545b96ce3", "msg_id": "", "outputs": [], "tabbable": null, "tooltip": null}}, "540d688f67b94f7a81e492dcdba9fb23": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "54157177b0924056b2f4d46545b96ce3": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": "0px solid black", "border_left": "0px solid black", "border_right": "0px solid black", "border_top": "0px solid black", "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "400", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "60590600e53248fabab4a8aa2619dbf3": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "61b406e3a1484d7e9bf6fedaaee07ea0": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "632567abc7bc4019b53b1062be3c0f49": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "SelectModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "SelectModel", "_options_labels": [], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "SelectView", "description": "X-Axis", "description_allow_html": false, "disabled": false, "index": null, "layout": "IPY_MODEL_8f62fa457c5b4aabb4dc07dcc2a943b5", "rows": 5, "style": "IPY_MODEL_7ad0dacd64a94d9db825ef5d70017129", "tabbable": null, "tooltip": null}}, "664095b66fed4d06915fb8091ba8c8c2": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "SelectMultipleModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "SelectMultipleModel", "_options_labels": ["rank0:pyOptSparse_SLSQP|0", "rank0:pyOptSparse_SLSQP|1", "rank0:pyOptSparse_SLSQP|2", "rank0:pyOptSparse_SLSQP|3", "rank0:pyOptSparse_SLSQP|4", "rank0:pyOptSparse_SLSQP|5", "rank0:pyOptSparse_SLSQP|6", "rank0:pyOptSparse_SLSQP|7", "rank0:pyOptSparse_SLSQP|8", "rank0:pyOptSparse_SLSQP|9", "rank0:pyOptSparse_SLSQP|10", "rank0:pyOptSparse_SLSQP|11", "rank0:pyOptSparse_SLSQP|12", "rank0:pyOptSparse_SLSQP|13", "rank0:pyOptSparse_SLSQP|14", "rank0:pyOptSparse_SLSQP|15", "rank0:pyOptSparse_SLSQP|16", "rank0:pyOptSparse_SLSQP|17", "rank0:pyOptSparse_SLSQP|18", "rank0:pyOptSparse_SLSQP|19", "rank0:pyOptSparse_SLSQP|20", "rank0:pyOptSparse_SLSQP|21", "rank0:pyOptSparse_SLSQP|22", "rank0:pyOptSparse_SLSQP|23", "rank0:pyOptSparse_SLSQP|24", "rank0:pyOptSparse_SLSQP|25", "rank0:pyOptSparse_SLSQP|26", "rank0:pyOptSparse_SLSQP|27", "rank0:pyOptSparse_SLSQP|28", "rank0:pyOptSparse_SLSQP|29", "rank0:pyOptSparse_SLSQP|30", "rank0:pyOptSparse_SLSQP|31", "rank0:pyOptSparse_SLSQP|32", "rank0:pyOptSparse_SLSQP|33", "rank0:pyOptSparse_SLSQP|34", "rank0:pyOptSparse_SLSQP|35"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "SelectMultipleView", "description": "Cases", "description_allow_html": false, "disabled": false, "index": [], "layout": "IPY_MODEL_31b42aef97fe4738b5d4eefccba2361c", "rows": 5, "style": "IPY_MODEL_f99bdc3193de4c85b8b9e0312471bb3d", "tabbable": null, "tooltip": null}}, "664533e1d8964ba6b6dde367a59f1b97": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_e68cedb4b72a4b058444f8eb8a0e5cb1", "IPY_MODEL_b744fb9ccb1043cd90c608ce16a0acb9"], "layout": "IPY_MODEL_2cace857b15844bd80e967c77ea92729", "tabbable": null, "tooltip": null}}, "70f9b809e6c6481faa028d4052e1e5c3": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "71660ffe27e64bf8b5ade201d49c36fe": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "75cc6856c3cd469787f0cee7080ff559": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["None", "ravel", "min", "minabs", "max", "maxabs", "norm"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "X Transform", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_b5179c042de84a90b88679c583c91e5a", "style": "IPY_MODEL_e34690d413b441cca261d11a2cf13e28", "tabbable": null, "tooltip": null}}, "76b9674629c64c639decb747cc615662": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "783c0ecd7e074ec1aaf141d776419a8c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "49%"}}, "79bdb771559f44f6b81e51cc9517168b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "7ad0dacd64a94d9db825ef5d70017129": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "7db10348fa58450ab76ec59ed67c12c4": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "82219b2887a74f2abf2da6b384bb46f1": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "button_color": null, "font_family": null, "font_size": null, "font_style": null, "font_variant": null, "font_weight": null, "text_color": null, "text_decoration": null}}, "8240df25d8984652b996eee033b09aca": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "85b202948a0346fdbc6a3d6cfd4dcc7c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "8a620d541b344531b830540bb2719b2f": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "8c0ccac2527b452083f283e431266edd": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_664533e1d8964ba6b6dde367a59f1b97", "IPY_MODEL_632567abc7bc4019b53b1062be3c0f49"], "layout": "IPY_MODEL_c33f751550e043baa07588099db703ec", "tabbable": null, "tooltip": null}}, "8f58f3cce5dc40639b625e100767a2ef": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "8f62fa457c5b4aabb4dc07dcc2a943b5": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "auto"}}, "8fac9a33787042e091c1f116e9fe59e6": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ButtonView", "button_style": "", "description": "Remove \u274c", "disabled": false, "icon": "", "layout": "IPY_MODEL_9e37e34c867f4574aca0bcedf130a26c", "style": "IPY_MODEL_3271b3a8f92e4c7da249d5e95ec958c3", "tabbable": null, "tooltip": null}}, "93b06ec6725f47218e3f74b61f777869": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_bc873d3f4b7544cf86635732a607e57e", "IPY_MODEL_0513a52972f0470685db7cfd4bce7a42", "IPY_MODEL_75cc6856c3cd469787f0cee7080ff559", "IPY_MODEL_98423cd6612e47beb258895f2b05d273"], "layout": "IPY_MODEL_3a553e532c134563946f8ae0e57bc8c5", "tabbable": null, "tooltip": null}}, "98423cd6612e47beb258895f2b05d273": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["linear", "log"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "X Scale", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_334c990bb3dc44aab5027b6548e36415", "style": "IPY_MODEL_c3f967289b3c46f7b1cc653127eefd7f", "tabbable": null, "tooltip": null}}, "98495069dd664186a6dc0f3f9394c17c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "98a77b6f2c844cf7acf0f2e75889a2b9": {"model_module": "jupyter-matplotlib", "model_module_version": "^0.12", "model_name": "ToolbarModel", "state": {"_current_action": "", "_dom_classes": [], "_model_module": "jupyter-matplotlib", "_model_module_version": "^0.12", "_model_name": "ToolbarModel", "_view_count": null, "_view_module": "jupyter-matplotlib", "_view_module_version": "^0.12", "_view_name": "ToolbarView", "button_style": "", "collapsed": true, "layout": "IPY_MODEL_c9a05e3138ee4b15bdd7ce48dcd6fc42", "orientation": "vertical", "tabbable": null, "toolitems": [["Home", "Reset original view", "home", "home"], ["Back", "Back to previous view", "arrow-left", "back"], ["Forward", "Forward to next view", "arrow-right", "forward"], ["Pan", "Left button pans, Right button zooms\nx/y fixes axis, CTRL fixes aspect", "arrows", "pan"], ["Zoom", "Zoom to rectangle\nx/y fixes axis", "square-o", "zoom"], ["Download", "Download plot", "floppy-o", "save_figure"]], "tooltip": null}}, "98efa3e277f14134b58b71d2f1272cc4": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "SelectModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "SelectModel", "_options_labels": [], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "SelectView", "description": "Y-Axis", "description_allow_html": false, "disabled": false, "index": null, "layout": "IPY_MODEL_a0e773919b9f46f8a7745bcd309e3915", "rows": 5, "style": "IPY_MODEL_202082ce70f0479aaf7d2a46835c281b", "tabbable": null, "tooltip": null}}, "9d3d91be31b142c098934f4c7fb886ba": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "49%"}}, "9d667ce2f34c42968a7bf76a6113d7dc": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "9e37e34c867f4574aca0bcedf130a26c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "9ec95c857f5842e78f356e9670ce7109": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_664095b66fed4d06915fb8091ba8c8c2", "IPY_MODEL_2a164051367c406797e5dcb533eb8253", "IPY_MODEL_460a1017980547b8bb4c412240c862cc"], "layout": "IPY_MODEL_fbd00114387b4d518cdc0b906a04cb4c", "tabbable": null, "tooltip": null}}, "a0e773919b9f46f8a7745bcd309e3915": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "auto"}}, "a46ced6826bd40d8ab9601967b1fe8c3": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a79923755adb4e62b95b81982a670dad": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "ab53aca347ac4e6bbcedee9a5b4e971a": {"model_module": "jupyter-matplotlib", "model_module_version": "^0.12", "model_name": "MPLCanvasModel", "state": {"_cursor": "pointer", "_data_url": "data:image/png;base64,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ueeeG957770wfPjwsMMOO4TPP/98kfudffbZYeONNw5PPvlkeOONN8L3v//9MGHChMVtDgAAUCHmz58fBg8eHI4//vhU4F188cWhf//+qW5YlFGjRoW11lor3HPPPeH9998PP/7xj8Po0aOXWLvzZLETwpEjR4a5c+eG5557LlX6//Vf/xXWXnvtcPnll4cTTzyx3n3uvvvucNppp4X7778/7LTTTum5ESNGpJMNAAB8d4XCV1s5lHrcv//97+HRRx8NL7/8clh55ZVTaLTpppuG008/PVxxxRX17vPSSy+Fn/zkJ+EPf/hDOProo9Nz1dXV6RhUYEJ48803hx/96Ee1se9yyy0XhgwZEm666aYG97nooovCzjvvXFsMRh07dgyrr7764jYHAACoELFW2HXXXVMxGLVr1y4cdNBBi6wVYrDUq1evcNRRR9U+17p1a11GKzEh/OKLL8Lrr7+exg3WFR/fddddDe43ceLEcPLJJ4fHH388PPzww6mIjP2CY5/ihsybNy9tRbNnz16cpgMAQCYtiWUnFr4Xb9u2bdoWFlO9OGZw4VphxowZ4cMPPww9e/ast1bYdttt07533nln6Ny5c9hxxx1TF1IqLCGMXUWjrl27LvD8MssskwZ/1qdQKIRZs2aF22+/PRx77LHpQojvEMRuprELaUPOOeec9HWKmwloAACgecR78br35vFevT6xJqivVih+rj4ff/xxeOGFF8Lee+8dpk2blgKkfv36hSuvvLIMfxMWKyGM3TyjWOAtfBIbmjkozijaoUOH2hPdpk2b9PywYcPSYNMXX3yx3v3iZDUnnXRS7eP4roSiEAAAFhJTvDLPMjp16tTQpUuX2qfrSwejWBPUVysUP9dQjRFXI/jPf/6TehJGseCMtUKsGYr1AxVQEMaTsdpqq4VXX311gefj45j4NWTddddNkW/dk7nNNtuE66+/PiWIsWhcWEMxNAAAsGTFYrBuQdiQWBPUVyt079693u6ixVoh1gTFYrBYK8Sl7t56662w5pprNsHfgCabVOaHP/xhuOGGG2oj3+nTp6d1RuLzRQ899FBalqIoTkLzxBNPpDGIRePHj08nv75iEAAAKG2W0XJtpYg1wX333Rfefvvt9DjOMnrdddctUCvEXoNxxYFiPRFrhVg0xrqibq0Qk8M+ffq4DJpYVSGW34u5DmEc9NmqVas02DNOJrP88sun8YBxFqEonuA4s2gxHo4XwsCBA1O3z/hn7CYaT3IsJOOxGiPuG/sjxwi6Me9OAADAd9FS7juL7exz1WmhVYev7sObWs2nn4c3jzir0d+LuA7hHnvskSaIGTp0aLrnj/VD/DPOJBrF9QUPOOCANF6w+NwhhxwSxo0blyakic/feuut4X/+53/CwQcfXJa/V54tdkEYxfh2zJgxKcKNswbttddeYamlllogIYwzip5yyim1z8W1ROLEMvHiWGGFFdKClcsuu2zm/mECANCytbiC8MoyF4RHNr4gTPvU1KT7/smTJ6dVBWI6WHf8YEwI4ySTcRWCus+PHTs29Srs0aNH2GWXXdJQNSq0IGwOLeUfJgAALVtLue+s1IKQDE8qAwAA5G8dQrJjsSeVAQAAoGWSEAIAQNa0yEFhNAcJIQAAQE5JCAEAIEOMIfz2WU/jknl8xXcCAADIjIcffjhccskl9X4urpV+5JFHLvE2VTIFIQAAZG38YDm3CtezZ89w2mmnpXXO33///fTcvHnzwi9/+cuw++67hw022KC5m1hRFIQAAEBmrL/++mHSpElhzpw5oV+/fuGKK64Im2++ebj55pvDAw88EE488cTmbmJFMYYQAAAyJa4VWK71AlvGOoR9+vQJDz30UNh2223D0UcfHVZdddXwzDPPhG7dujV30yqOhBAAAMiU6dOnhz333DP8+9//Dr/5zW/CJ598En74wx+Gt99+u7mbVnEUhAAAkCU5H0P4yiuvpK6is2fPTl1HzzjjjPD888+HNm3apOdvvfXW5m5iRVEQAgAAmTF16tRw7LHHpi6jseto1KtXr3D33XeH008/Pfz9739v7iZWFGMIAQAgS8qZ5LWAhHDnnXdO28KqqqrC8ccfH4YNG9Ys7apUCkIAACBz3nvvvTB+/PjUVXTIkCFp6YmZM2emtJCv6TIKAABZUqgq79YCjBkzJvTt2zccccQR4dJLL03PVVdXh+222652bUK+oiAEAAAyY+7cueHII48Mo0aNCqNHj659vkOHDuHggw+uLRD5ioIQAAAypFAo71bpXnzxxbDGGmukbqILW2+99dLMo3xNQQgAAGTG/PnzQ01NTe1EMgvPQNq5c+dmalllUhACAECW5Hwdwo033ji88cYb4ZFHHlmgIJw8eXI477zzwqBBg5q1fZXGLKMAAEBmtG/fPlx++eVh8ODBYdVVVw0zZswIAwYMCBMnTgwDBw4MBx54YHM3saIoCAEAIEvKORtoC5lldN999w0bbrhhuPrqq8OUKVNCx44dwzHHHBP233//0Lp16+ZuXkVREAIAAJmzzjrrhJEjRzZ3MyqeghAAADKkqvDVVq5jV+pSE3HCmMbo1KlTWHnllcveppZCQQgAALRojz76aNh9990b9do4qcw999xT9ja1FApCAADIknLOBlqhCeFOO+0Upk2bVvv4hBNOCB988EE45ZRTwpprrhlmz54d7rzzznDRRReFCy64oFnbWmkUhAAAQIvWpk2b0KtXr/RxLAzHjRsX/vOf/4S2bdvWvmajjTYKhUIhXHPNNeHcc89txtZWFusQAgBAFmcZLddW4V599dWw0korLVAMFq2++urhlVdeaZZ2VSoFIQAAkBmrrbZaePbZZ8Pdd9+9wPOx2+gf//jH0Ldv32ZrWyXSZRQAALIkh2MI6+rdu3c4/fTTw/e///2wySabhDXWWCMVg+PHj08L1f/qV79q7iZWFAkhAACQKaeeemqYNGlSGDhwYGjVqlVKDWM6+NRTT4UePXo0d/MqioQQAACyJOcJYdEGG2wQzj777OZuRsVTEAIAAJkza9asMGXKlPDZZ58t8Hy3bt3C+uuv32ztqjQKQgAAyBIJYVpWIo4j/OKLL77x7bEw/YIUhAAAQGZMnTo1FYNXX311Kv7atWu3wOdbt27dbG2rRApCAADIknKuF9gC1iF84403wmabbRb222+/5m5Ki2CWUQAAIDPWWmutMG3atFBTU9PcTWkRFIQAAJAhVYXybpWue/fuYeuttw7HHntseOmll8KHH364wBbXJORruowCAACZMXbs2HDttdemj6+44opvfN6kMgtSEAIAQJbkfJbRbbbZJjzzzDMNfr5Lly5LtD2VTkEIAABkRufOnUP//v2buxkthoIQAABo8T744IMwceLEb33dcsstFzbffPMl0qaWQEEIAAC0eE899VQYMmTIt77OGMIFKQgBACBD4kqB5ZoNtJJXIdx5551TSvht2rRps0Ta01IoCAEAgBZv6aWXDj179mzuZrQ4CkIAAMiSQtVXW7mOTaZYmB4AACCnJIQAAJAlOV+HkNJICAEAAHJKQggAAFkiIUzee++9MH78+DSraFyOYt68eWHmzJmhV69ezX2GKoqEEAAAMiQuOVHOrSUYM2ZM6Nu3bzjiiCPCpZdemp6rrq4O2223XXj//febu3kVRUEIAABkxty5c8ORRx4ZRo0aFUaPHl37fIcOHcLBBx9cWyDyFQUhAABksctoubYK9+KLL4Y11lgjdRNd2HrrrRcmTZrULO2qVApCAAAgM+bPnx9qamrSx1VVC66bOHXq1NC5c+dmalllUhACAECW5Dwh3HjjjcMbb7wRHnnkkQUKwsmTJ4fzzjsvDBo0qFnbV2nMMgoAAGRG+/btw+WXXx4GDx4cVl111TBjxowwYMCAMHHixDBw4MBw4IEHNncTK4qCEAAAMqScs4G2lFlG991337DhhhuGq6++OkyZMiV07NgxHHPMMWH//fcPrVu3bu7mVRQFIQAAkDnrrLNOGDlyZO2SE3G5CcXgNxlDCAAAWVKoKu/WAlx55ZXh+uuvTx/Pnj07pYUrrbRS2HTTTcOsWbOau3kVRUEIAABkRiwAR4wYEfbee+/0+Kqrrgpdu3YNTz31VOjWrVu44oormruJFUVBCAAAWZLzWUZfeOGFtA5hu3bt0uN77703HHfccWGTTTYJRx11VCoM+ZqCEAAAyIwOHTqEd955J308Z86cMG7cuLDjjjumx5988kmaYIavmVQGAAAyJO+zjMbxgnH9wV122SXMnTs3bLnllmGFFVaoTQv32muv5m5iRZEQAgAAmRFnEh07dmxaoH7bbbcN1113XXo+rkfYqVOn8KMf/ai5m1hRJIQAAJAl5Rzr1wISwqhPnz7ht7/97QLPde/ePc0+yoIkhAAAADklIQQAgCwp4xjClpIQfvzxx+Hcc88N48ePD++9914oFL5u+HbbbRf+8pe/NGv7KomEEAAAyIxY/MWJYyZMmBDWW2+90KZNm3D44YeH5ZZbLhWHe+yxR3M3saIoCAEAIEtyvg7hlClTwuTJk9OMonFx+t69e4fhw4eHxx57LOy6667hrbfeau4mVhQFIQAAkBlvvvlm2GCDDULbtm3TmoRxLcKiAw44IHUj5WsKQgAAyJKcJ4Tz588PSy+9dO1so88//3xajzB67bXXUqHI10wqAwAAZFIsCOPC9HFNwrXXXjvcc8894aabbmruZlUUBSEAAGRIVRlnGS3b7KVNKI4T3GGHHWof33rrreFPf/pTmDp1arjzzjvDoEGDmrV9lUZBCAAAZEbr1q3TVhTHEZ500knN2qZKZgwhAACQCePGjQtjxoyp93MffvhhOPvss5d4myqdghAAAMiEE088Mayxxhr1fq5nz57h/vvvT0UjX1MQAgBAluR0ltG33347TJ8+PWy00UYNvmbIkCHhtttuW6LtqnQKQgAAoMWLS0qsvvrqi3xN/Hx8HV8zqQwAAGRIXmcZjesLzpgxY5GviZ+3DuGCJIQAAECLt+GGG4ZXX301PPfccw2+ZtSoUWHzzTdfou2qdApCAADImpyNHywuL3HkkUeGPffcM9x+++0LfO6dd94JBx98cHj22WfDsGHDmq2NlUiXUQAAIBPOO++88Prrr4ehQ4eGjh07hj59+oSZM2eGadOmpVlG44Qy3bp1a+5mVhQFIQAAZEk507wKTwnbtWuX0sEHHngg3HXXXeHdd99NyeGmm24aDjzwwNC1a9fmbmLFURACAACZstNOO6WNb6cgBACADMnrLKN8NyaVAQAAyCkJIQAAZEmOxxBSOgkhAABATkkIAQAgQ4whpBQSQgAAgJxqkoLw2WefDYceemjYfvvtwxFHHBGmTJnS6H3vu+++sOWWW4ZTTz21KZoCAAD5VijzVqK33norHHPMMWGHHXZIawE+/vjjjd73pZdeCltvvXU46KCDSv/CLJmC8IUXXggDBgwInTp1CqecckqYO3duKvDefvvtb933/fffTwXkjBkzwiuvvLK4TQEAACrIhx9+GLbaaqvw3nvvhV/96ldhxRVXTCHSxIkTv3XfefPmhf333z/MmTMnTJo0aYm0N48WuyA866yzQv/+/cNll10Wdt9993DttdeGZZZZJlxwwQWL3K9QKIRDDjkknHDCCWGttdZa3GYAAAAVlhBecskloaamJtxwww1h8ODB4Xe/+13Ycccdw4gRI75135NOOilsscUWYdCgQc5rJReEY8eODUOGDKl93Lp167DHHnuE+++/f5H7nXfeeakojAUhAACQPbFW2G233cLSSy9d+9zQoUPDgw8+GKqrqxvc79Zbb031xO9///sl1NL8WqxZRmP30I8++ihFv3XFx2+++WaD+8V+wxdddFF4+umnQ1VVVaO+VoyM41Y0e/bsxWg5AABk05KYZXThe/G2bdumbWGxJohdRBeuFeJ9fRw+tnAdEU2dOjUcffTR4c477wwdO3Zs6r8CTZkQfvnll+nPhU9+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GzON/aRJk9Is6csss0ya/TCuh0b2Zh6+//77w7LLLpsmPGyMd999N02MGO8t4s+LNm3alL2d0OQKFejVV18trLrqqoW11167sN122xU6dOhQ+POf/9zk+9CyfPDBB4X+/fsXVllllcLOO++czvGZZ57Z4Ou/+OKLwmGHHVZYccUVCwMHDixsscUWha5duxZGjRq1RNtNeX366aeFXXfdtbDccsul89y5c+fCkUceWaipqfnWfeNrBg8eXGjTpk3hoIMOcqoypLq6unDooYemf/PxuujZs2dhjz32KHz++eeL3O9f//pXYfnll08/a4YOHVpYZ511Co899tgSazfl91//9V/p98cuu+xSWGmllQqbbbZZYcaMGQ2+fubMmYWtttoqXRd77rlnoV+/foUePXoUxo4d63RlxCeffFL46U9/WlhhhRUKvXr1Sj8rGuPyyy9P19IOO+xQWHPNNdP2+uuvl7290NQqsiDcfvvt0y/w+fPn1/6Dizdsb775ZpPuQ8sybNiw9Is4/uCO7rnnnjhDbmHChAn1vn7u3LnpTYEvv/yy9rnzzz+/0LZt28L06dOXWLspr9NPPz0V/e+99156PGnSpPRvf/To0d+67wUXXFAYNGhQYaeddlIQZsxf//rXQseOHQsvvfRSejx16tR0E3/uuec2uM+UKVMK7du3L5x99tm1z8WfFQrC7HjwwQfT741HHnkkPZ41a1ZhrbXWKhx99NEN7jNy5MhC9+7dU2FYtP/++6ffR2TnDed43zhnzpzCfvvt16iC8JVXXikstdRShWuuuab2Tehtt922sNtuuy2BFkPTqrgxhG+//XZ4+OGHw/HHHx9at26dnjv88MNT14wbb7yxyfahZfniiy/CDTfcEI466qjQsWPH9NygQYPSejTXXXddvfvE83/YYYeFpZb6umd0XOMmdgObPHnyEms75XXttdeGgw46KCy//PLpcb9+/cIuu+ySnl+U2MX0ggsuCH/7299CVVWV05Qx8fwPHjw4rL322ulxXMNqv/32W+R1ceGFF6br6JRTTql9LnYd22qrrZZImym/eP5jd89id8AuXbqEI444IowaNSrU1NTUu0/8ndGtW7fUVbQoDleIv5fIhp49e4ajjz46rX3XWP/4xz9C9+7dw4EHHpgeL7300uG4444L//rXv9KwFmhJKq4gjH36ow022KD2ufiPLP5SL36uKfah5Y33+OyzzxY4x9GGG25Y0jmOYwPimwZxnBkt36effpqujVKvizlz5oT9998/XHbZZcYaZ1Q8//VdF/HNoPnz59e7zyOPPJLeTJg5c2a4/fbbw6OPPhrmzp27hFpMc14XcezYW2+9Ve8+P/vZz9JYw3jjH99AOuOMM8L1118fLr74Yict59fS+uuvv8D403gtxd53L774YrO2DVr8pDKzZs1Kf8Z3Xerq0aNH+Pjjj5tsH1qWRZ3jl156qVHHePnll8Ovf/3r8Mtf/jL9cqflizdx3+XffnwneKeddgpDhw4textpvp8Z9V0XcWKqOPFY3bSnaPr06eHNN98M3/ve99KNXvw4TkoVeyc0doIJWuZ1ETX0MyOmiDEljj2O4rUTJ5aJCWGciIr8+i7XElSqiksI40yQUfyhW1d83K5duybbh5Zlcc9x/AW+6667pm3kyJFlayeVf13ElHjMmDFhiy22CKNHj07b+++/n27+48eff/75Emk75b826rsuooaujfh8nMX4oYceCnfeeWd47rnnwsCBA8Ohhx7qdOX4ujjttNPCzTffnK6HmBzHP9daa62w++67pzcYyKfvci1Bpaq4gnCNNdZIfy7cdSM+Xn311ZtsH1qW+G5sHOe18DmON/Hfdo7ja3bYYYe0FEkcJ1IcZ0rLF8f1xK2U6yKOQY3J4L333htuvfXWtMXxHnHJivhxHC9Eyxd/L9R3XaywwgoN3qzFfTbddNO0REUUf+b84Ac/SG8ozZgxY4m0m+a5LuLvheJ5X1icoyC+mVg3Vd5nn31Sd/X4c4N8auhaitx70tJUXEEY+1/37t17gclgJk6cmH4h77HHHgu8yx/XiSplH1qu+Is4ru9T9xy/8847ad3Juuc4XhPx2iiKP6xjMRi7gMX0p+4EM2RDnDgkvntfnBAijvn65z//ucB1Ed/Rv+2229LHsetXMRksbnFM0YABA9LH1qnMznVxxx131Ca+McmJ10nd6yLe0MdzXrx2hgwZEl577bXw5Zdf1r4mjjmME03U18WUlnldPPjgg6krcN3JQXbcccfQvn379Pi9995L10UcaxzF+4uFJyKLj2MRab3j/IjXQ7wu4vVRvJbidRDXOq17La255popQYYWpVCBbrrppjSV78knn1y48MILC717907TANcV15Sr+1xj9qFli1O/xyUjDj/88MIf//jHwgYbbFDYZpttapcaieI5j9dGNHv27MLqq6+e1pmK00Jff/31tZvlSLIjLhUQp4Tfe++9C5dddlm6Jvr27Zumky/69a9/ndYQa0hc19I6hNny0UcfFVZbbbW0Pli8Lr7//e8Xll122QX+7cdp5uOvwc8++6x2TcuNN944rWt51VVX1a5Xd/HFFzfj34SmNG/evLTuYFxnMv4eOeSQQ9I5fvLJJ2tfc/fdd6frYvLkyenxxIkT0++efffdNy1l9P/+3/8rdOrUqTB8+HAnJ0PGjBmT7g/impPx50D8ON5bFsXrIV4X8fooimuVxp8zf/jDHwrHH398ug+98847m+lvAN9dxSWExaUB4uxu8Z3dSZMmhREjRnxjaYHYfSMmRqXsQ8sWk524VEBMcJ544ok0VXhx1tCieE3EayOK10KcXjwmP3E8ULF7YNxiukh2uu0888wzYd11103jv+K7tv/7v/+bJoIo2mijjcJee+3V4DFiOmBpgWyJkz3EnxM777xzui769++frpNVVlml9jXxnfy4FEXxZ0hMiOLvkTg2LP4Zuw/HrsVxKnmyoU2bNmmM6CGHHJJ+TsRlRp5++unUVbgodiuO10XxZ0gcbhAnL4sTDY0bNy7NbnzTTTcZj54xd999d7o/iD8jYsIXP469DIri9RCvi3h9FMXrIC5TE3+2xNlFH3vsMT3TaJGqYlXY3I0AAABgyavIhBAAAIDyUxACAADklIIQAAAgpxSEAAAAOaUgBAAAyCkFIQAAQE4pCAEAAHJKQQgAAJBTCkIAAICcUhACAADklIIQAAAgpxSEAAAAOaUgBAAAyCkFIQAAQE4pCAEAAHJKQQgAAJBTCkIAAICQT/8f1lbnZHEDblIAAAAASUVORK5CYII=", "_dom_classes": [], "_figure_label": "Figure", "_image_mode": "full", "_message": "", "_model_module": "jupyter-matplotlib", "_model_module_version": "^0.12", "_model_name": "MPLCanvasModel", "_rubberband_height": 0, "_rubberband_width": 0, "_rubberband_x": 0, "_rubberband_y": 0, "_size": [900.0, 562.5], "_view_count": null, "_view_module": "jupyter-matplotlib", "_view_module_version": "^0.12", "_view_name": "MPLCanvasView", "capture_scroll": false, "footer_visible": true, "header_visible": true, "layout": "IPY_MODEL_fae1851806d94521bbbb13298ef1f226", "pan_zoom_throttle": 33.0, "resizable": true, "tabbable": null, "toolbar": "IPY_MODEL_98a77b6f2c844cf7acf0f2e75889a2b9", "toolbar_position": "left", "toolbar_visible": "fade-in-fade-out", "tooltip": null}}, "b2cb809c92624159a8e7d4f7c9612afd": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_ed40615808b946938c6279088cdb49e1", "IPY_MODEL_109acbafd48741df8589ca09c004e7d7"], "layout": "IPY_MODEL_ec7fccd20c1246ab92894acb694d4d00", "tabbable": null, "tooltip": null}}, "b5179c042de84a90b88679c583c91e5a": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "auto", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "b5c1ddadf7e74564b420bb5d31673745": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "b68b6f81fcd64d878778640dc4ccb416": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "b6ffdd43215244b9b032986e82f72a18": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "50%"}}, "b744fb9ccb1043cd90c608ce16a0acb9": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DropdownModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DropdownModel", "_options_labels": ["outputs", "inputs", "optimization", "desvars", "constraints", "objectives", "residuals"], "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "DropdownView", "description": "X Var Type", "description_allow_html": false, "disabled": false, "index": 0, "layout": "IPY_MODEL_e95e339e8ea84003a1d3bec0e619c337", "style": "IPY_MODEL_60590600e53248fabab4a8aa2619dbf3", "tabbable": null, "tooltip": null}}, "bc873d3f4b7544cf86635732a607e57e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "X Shape", "description_allow_html": false, "layout": "IPY_MODEL_8a620d541b344531b830540bb2719b2f", "placeholder": "\u200b", "style": "IPY_MODEL_e9b6fb1c59034afbb47df58de80f8f38", "tabbable": null, "tooltip": null, "value": "N/A"}}, "bd06ef0cbb0a4d30898ceef2886433da": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "c2d1f43258fb4ee78a5a8a637132656e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_1bd121a7a6a94527a4d1ba78ee9f04c8", "IPY_MODEL_ddc0ce3cd39a44d6818b36cef0e04c8b", "IPY_MODEL_43f7754d1d9d4a5ab9cb25f593ed90fd", "IPY_MODEL_4bcd33ae2cf6438080a1b2aa53cadca7"], "layout": "IPY_MODEL_153a047669bf4b339a2847d3eca3ec72", "tabbable": null, "tooltip": null}}, "c33f751550e043baa07588099db703ec": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "50%"}}, "c3f967289b3c46f7b1cc653127eefd7f": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "c9a05e3138ee4b15bdd7ce48dcd6fc42": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "db17881b7e8146879541b0cf14e3855c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "ddc0ce3cd39a44d6818b36cef0e04c8b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "TextView", "continuous_update": true, "description": "Y Slice", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_a79923755adb4e62b95b81982a670dad", "placeholder": "\u200b", "style": "IPY_MODEL_8240df25d8984652b996eee033b09aca", "tabbable": null, "tooltip": null, "value": "[...]"}}, "e34690d413b441cca261d11a2cf13e28": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "e375ac54574d40c9871d82bb4884b382": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_1938d2bcb2354dfcb364eba98a4071fe", "IPY_MODEL_9ec95c857f5842e78f356e9670ce7109", "IPY_MODEL_f07646d3f0944c82bc90c9aa6155988c", "IPY_MODEL_4346fcc7b4294555ae71852b568c356a", "IPY_MODEL_409ea298725149139db2665a4f6a857a", "IPY_MODEL_51fef958292440dbab0b250d0a872054"], "layout": "IPY_MODEL_a46ced6826bd40d8ab9601967b1fe8c3", "tabbable": null, "tooltip": null}}, "e3b46b62cb5747bead15a12481569d7f": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "e68cedb4b72a4b058444f8eb8a0e5cb1": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "TextView", "continuous_update": true, "description": "X-Axis Filter", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_3bb9e28b9f784b42bd19aea30858884c", "placeholder": "\u200b", "style": "IPY_MODEL_540d688f67b94f7a81e492dcdba9fb23", "tabbable": null, "tooltip": null, "value": ""}}, "e95e339e8ea84003a1d3bec0e619c337": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "49%"}}, "e9b6fb1c59034afbb47df58de80f8f38": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "ec7fccd20c1246ab92894acb694d4d00": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "ed40615808b946938c6279088cdb49e1": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "TextModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "TextModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "TextView", "continuous_update": true, "description": "Y-Axis Filter", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_783c0ecd7e074ec1aaf141d776419a8c", "placeholder": "\u200b", "style": "IPY_MODEL_b5c1ddadf7e74564b420bb5d31673745", "tabbable": null, "tooltip": null, "value": ""}}, "f0482c9d14614808bb3bbdb40c906791": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "button_color": null, "font_family": null, "font_size": null, "font_style": null, "font_variant": null, "font_weight": null, "text_color": null, "text_decoration": null}}, "f07646d3f0944c82bc90c9aa6155988c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_8c0ccac2527b452083f283e431266edd", "IPY_MODEL_93b06ec6725f47218e3f74b61f777869"], "layout": "IPY_MODEL_7db10348fa58450ab76ec59ed67c12c4", "tabbable": null, "tooltip": null}}, "f99bdc3193de4c85b8b9e0312471bb3d": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": ""}}, "fae1851806d94521bbbb13298ef1f226": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "fbd00114387b4d518cdc0b906a04cb4c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "95%"}}, "fe40e08bceb84652b80ed1ea4f2b53b7": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ButtonModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ButtonModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ButtonView", "button_style": "", "description": "Select \u27f6", "disabled": false, "icon": "", "layout": "IPY_MODEL_300e421f2bb344859d96d98e4af18fab", "style": "IPY_MODEL_f0482c9d14614808bb3bbdb40c906791", "tabbable": null, "tooltip": null}}}, "version_major": 2, "version_minor": 0}</script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script crossorigin="anonymous" data-jupyter-widgets-cdn="https://cdn.jsdelivr.net/npm/" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.6/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/model_visualization/case_viewer_driver_cases';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://openmdao.github.io/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.45.2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.45.2/features/model_visualization/case_viewer_driver_cases.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <div><input type="checkbox" name="search_source" id="search-source" /> Include Source Docs</div>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO  documentation - Home"/>
+    <script>document.write(`<img src="../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO  documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../core_features/index.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../recording/index.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units Definitions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../experimental/index.html">Experimental Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/dyn_shapes.html">Determining Variable Shapes at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/approx_coloring.html">Simultaneous Coloring of Approximated Derivatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/plugins.html">Working with Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/pre_opt_post.html">Moving Some Systems Outside of the Optimization Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/auto_order.html">Automatic Setting of Execution Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_partial_derivs.html">Computing Partial Derivatives of Components Using JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/julia_explicit_ad.html">What is Julia?</a></li>
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../experimental/csdl_components.html">Using CSDL Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/functional_interface.html">OpenMDAO <code class="docutils literal notranslate"><span class="pre">Problem</span></code> Functional Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/dyn_units.html">Determining Variable Units at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_explicitcomp_api.html">Computing Partial Derivatives using JaxExplicitComponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experimental/jax_implicitcomp_api.html">Computing Partial Derivatives using JaxImplicitComponent</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_srcdocs/index.html">Source Docs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/features/model_visualization/case_viewer_driver_cases.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="using-the-case-viewer">
+<h1>Using the Case Viewer<a class="headerlink" href="#using-the-case-viewer" title="Link to this heading">#</a></h1>
+<p>The CaseViewer is a tool for interactive viewing of recorded cases data in Jupyter notebooks.
+This is currently an experimental feature of OpenMDAO but it’s useful enough in its current state that we’ve included it in the package.</p>
+<section id="example-queen-dido-s-problem">
+<h2>Example: Queen Dido’s Problem<a class="headerlink" href="#example-queen-dido-s-problem" title="Link to this heading">#</a></h2>
+<p>Queen Dido’s problem is an optimization problem that is also a legend about the founding of Carthage.
+Supposedly Queen Dido was allowed all the land she could enclose within the hide of an ox.
+Cutting the hide into very thin strips provided her with a long, but finite, length of “fencing.”
+What arrangement of this fencing provides the greatest possible enclosed area?</p>
+<p>If we assume a straight edge along one side of the fence (such as a riverbank or shoreline), how should the fencing be arranged to capture the greatest possible area?</p>
+<p>The following component takes the distance of the river bank, <span class="math notranslate nohighlight">\(L\)</span>, as well as the distance of the “fence posts” from the riverbank, <span class="math notranslate nohighlight">\(y\)</span>, and computes the enclosed area and the perimeter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">openmdao.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">om</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Fence</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;n&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;number of fenceposts&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;n&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;L&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;perimeter&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;area&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;m**2&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;cs&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;n&#39;</span><span class="p">]</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;L&#39;</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+        <span class="n">dx</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">dy</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="n">mean_y</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;perimeter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">dy</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;area&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dx</span> <span class="o">*</span> <span class="n">mean_y</span><span class="p">)</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The optimization problem is to arrange these fence posts such that the perimeter <span class="math notranslate nohighlight">\(p\)</span> does not exceed some value while maximizing the enclosed area <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>In addition, the first and last fenceposts should be placed along the river’s edge.</p>
+<div class="amsmath math notranslate nohighlight" id="equation-4d0011e6-e6f9-4daf-96f2-4790b6709fc2">
+<span class="eqno">(1)<a class="headerlink" href="#equation-4d0011e6-e6f9-4daf-96f2-4790b6709fc2" title="Permalink to this equation">#</a></span>\[\begin{align}
+\mathrm{Minimize}\;J &amp;= -A \\
+\mathrm{Subject\;to:} \\
+&amp; 0 \le y_i \quad \mathrm{for} \quad i=1 ... N \\
+&amp; y[0] = 0 \; \mathrm{m}\\
+&amp; y[N] = 0 \; \mathrm{m}\\
+&amp; p = 300 \; \mathrm{m}
+\end{align}\]</div>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1200x600 with 3 Axes&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="solving-the-optimization-problem-and-recording-the-driver-iterations">
+<h2>Solving the Optimization Problem and Recording the Driver Iterations<a class="headerlink" href="#solving-the-optimization-problem-and-recording-the-driver-iterations" title="Link to this heading">#</a></h2>
+<p>In the following code, we set up the optimization problem to find the location of 20 fence posts which maximize area while limiting perimeter to <span class="math notranslate nohighlight">\(300\)</span> meters.
+A recorder is added to the driver that records the design variables, constraints, and objectives.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">N</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;fence&#39;</span><span class="p">,</span> <span class="n">Fence</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">N</span><span class="p">))</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;fence.L&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_design_var</span><span class="p">(</span><span class="s1">&#39;fence.y&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">indices</span><span class="o">=</span><span class="n">om</span><span class="o">.</span><span class="n">slicer</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="s1">&#39;fence.perimeter&#39;</span><span class="p">,</span> <span class="n">equals</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="s1">&#39;fence.area&#39;</span><span class="p">,</span> <span class="n">ref</span><span class="o">=-</span><span class="mf">1000.0</span><span class="p">)</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">pyOptSparseDriver</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s1">&#39;SLSQP&#39;</span><span class="p">)</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">add_recorder</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">SqliteRecorder</span><span class="p">(</span><span class="s1">&#39;driver_cases.db&#39;</span><span class="p">))</span>
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">recording_options</span><span class="p">[</span><span class="s1">&#39;includes&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;*&#39;</span><span class="p">]</span>
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">recording_options</span><span class="p">[</span><span class="s1">&#39;record_desvars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">recording_options</span><span class="p">[</span><span class="s1">&#39;record_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">recording_options</span><span class="p">[</span><span class="s1">&#39;record_objectives&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="s1">&#39;fence.y&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+
+<span class="n">p</span><span class="o">.</span><span class="n">run_driver</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization Problem -- Optimization using pyOpt_sparse
+================================================================================
+    Objective Function: _objfunc
+
+    Solution: 
+--------------------------------------------------------------------------------
+    Total Time:                    0.1395
+       User Objective Time :       0.0289
+       User Sensitivity Time :     0.1013
+       Interface Time :            0.0067
+       Opt Solver Time:            0.0026
+    Calls to Objective Function :      35
+    Calls to Sens Function :           32
+
+
+   Objectives
+      Index  Name                  Value
+          0  fence.area    -8.218499E-01
+
+   Variables (c - continuous, i - integer, d - discrete)
+      Index  Name         Type      Lower Bound            Value      Upper Bound     Status
+          0  fence.L_0       c     1.000000E+00     1.069717E+01     1.000000E+20           
+          1  fence.y_0       c     0.000000E+00     2.185646E+00     1.000000E+20           
+          2  fence.y_1       c     0.000000E+00     3.139145E+00     1.000000E+20           
+          3  fence.y_2       c     0.000000E+00     3.783755E+00     1.000000E+20           
+          4  fence.y_3       c     0.000000E+00     4.258652E+00     1.000000E+20           
+          5  fence.y_4       c     0.000000E+00     4.617809E+00     1.000000E+20           
+          6  fence.y_5       c     0.000000E+00     4.885983E+00     1.000000E+20           
+          7  fence.y_6       c     0.000000E+00     5.077885E+00     1.000000E+20           
+          8  fence.y_7       c     0.000000E+00     5.202154E+00     1.000000E+20           
+          9  fence.y_8       c     0.000000E+00     5.263328E+00     1.000000E+20           
+         10  fence.y_9       c     0.000000E+00     5.263328E+00     1.000000E+20           
+         11  fence.y_10      c     0.000000E+00     5.202154E+00     1.000000E+20           
+         12  fence.y_11      c     0.000000E+00     5.077885E+00     1.000000E+20           
+         13  fence.y_12      c     0.000000E+00     4.885983E+00     1.000000E+20           
+         14  fence.y_13      c     0.000000E+00     4.617809E+00     1.000000E+20           
+         15  fence.y_14      c     0.000000E+00     4.258652E+00     1.000000E+20           
+         16  fence.y_15      c     0.000000E+00     3.783755E+00     1.000000E+20           
+         17  fence.y_16      c     0.000000E+00     3.139145E+00     1.000000E+20           
+         18  fence.y_17      c     0.000000E+00     2.185646E+00     1.000000E+20           
+
+   Constraints (i - inequality, e - equality)
+      Index  Name            Type          Lower           Value           Upper    Status  Lagrange Multiplier (N/A)
+          0  fence.perimeter    e   1.000000E+00    1.000000E+00    1.000000E+00              9.00000E+100
+
+
+   Exit Status
+      Inform  Description
+           0  Optimization terminated successfully.
+--------------------------------------------------------------------------------
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="invoking-the-caseviewer">
+<h2>Invoking the CaseViewer<a class="headerlink" href="#invoking-the-caseviewer" title="Link to this heading">#</a></h2>
+<p>In the following line we invoke the CaseViewer.
+It will not be displayed in the static documentation here, but executing this notebook in Jupyter will provide a GUI like that shown in the figure below.</p>
+<div class="cell tag_remove-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">om</span><span class="o">.</span><span class="n">CaseViewer</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">get_outputs_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s1">&#39;driver_cases.db&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plotting-a-scalar-vs-the-case-index">
+<h2>Plotting a scalar vs. the case index<a class="headerlink" href="#plotting-a-scalar-vs-the-case-index" title="Link to this heading">#</a></h2>
+<p>To see how the value of a variable evolves over the iteration history, use <code class="docutils literal notranslate"><span class="pre">Case</span> <span class="pre">Index</span></code> as the X-Axis variable.</p>
+<p>For instance, to see how the area (the objective function) changes over iterations, choose <code class="docutils literal notranslate"><span class="pre">outputs</span> <span class="pre">-&gt;</span> <span class="pre">fence.area</span></code> as the Y-Axis variable.</p>
+<p><img alt="Figure 1" src="../../_images/case_viewer_area.png" /></p>
+</section>
+<section id="plotting-an-array-vs-the-case-index">
+<h2>Plotting an array vs. the case index<a class="headerlink" href="#plotting-an-array-vs-the-case-index" title="Link to this heading">#</a></h2>
+<p>When an array-valued variable is plotted against the Case Index, each value in the array is plotted at the X-Axis value corresponding to each case.
+The color of each point represents its index in the array, with warmer colors being higher indices.</p>
+<p>For instance, to see how the values of <code class="docutils literal notranslate"><span class="pre">fence.y</span></code> at each iteration, choose <code class="docutils literal notranslate"><span class="pre">inputs</span> <span class="pre">-&gt;</span> <span class="pre">fence.y</span></code> as the Y-Axis variable.</p>
+<p>If this type of plot is too noisy for your data, you can use the <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">Transform</span></code> options to retrieve things like the maximum value in the array, the minimum value in the array, or the norm of the array.</p>
+<p><img alt="Figure 2" src="../../_images/case_viewer_y_vs_case.png" /></p>
+</section>
+<section id="plotting-one-array-vs-another">
+<h2>Plotting one array vs. another<a class="headerlink" href="#plotting-one-array-vs-another" title="Link to this heading">#</a></h2>
+<p>Sometimes it’s useful to visualize the evolution of a solution as the plot of one array-shaped variable vs. another.
+In our case, the shape of the fence is represented by plotting <code class="docutils literal notranslate"><span class="pre">outputs</span> <span class="pre">-&gt;</span> <span class="pre">fence.x</span></code> on the X-Axis and <code class="docutils literal notranslate"><span class="pre">inputs</span> <span class="pre">-&gt;</span> <span class="pre">fence.y</span></code> on the Y-Axis.</p>
+<p>When plotting arrays, the X-Axis is required to be viewable as a flattened array.
+The Y-Axis variable must have the same number of points as the X-Axis variable in its first dimension.
+In our use-case here, <code class="docutils literal notranslate"><span class="pre">fence.x</span></code> and <code class="docutils literal notranslate"><span class="pre">fence.y</span></code> have the same shape.
+If they did not, then the slice text boxes could be used to reshape the variable in the appropriate way.
+The default value, <code class="docutils literal notranslate"><span class="pre">[...]</span></code>, plots the entire array.</p>
+<p>When plotting one array vs. another, the CaseViewer will connect the points in each case using a line, and color that line based on the index of the case in the selected cases box at the top of the GUI.
+Scrolling the slider will highlight a particular case.</p>
+<p><img alt="Figure 1" src="../../_images/case_viewer_x_vs_y.png" /></p>
+</section>
+<section id="current-limitations-of-the-caseviewer">
+<h2>Current limitations of the CaseViewer<a class="headerlink" href="#current-limitations-of-the-caseviewer" title="Link to this heading">#</a></h2>
+<p>CaseViewer is currently limited to one instance per notebook.  Instantiating more than one will cause the plotting interface to fail.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-queen-dido-s-problem">Example: Queen Dido’s Problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-optimization-problem-and-recording-the-driver-iterations">Solving the Optimization Problem and Recording the Driver Iterations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#invoking-the-caseviewer">Invoking the CaseViewer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-a-scalar-vs-the-case-index">Plotting a scalar vs. the case index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-an-array-vs-the-case-index">Plotting an array vs. the case index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-one-array-vs-another">Plotting one array vs. another</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-limitations-of-the-caseviewer">Current limitations of the CaseViewer</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, OpenMDAO Development Team.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
