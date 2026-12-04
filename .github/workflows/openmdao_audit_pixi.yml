@@ -9,6 +9,11 @@
 # runs (red check, error annotation, step summary banner and a Slack message). On pull
 # requests they are only reported (warning annotation and step summary), so the check stays
 # green.
+#
+# Pull request runs also post the report as a comment, as a lasting record (job logs and
+# artifacts expire). A single comment is updated by each run, so a pull request that takes
+# many runs is not littered. Scheduled and manual runs do not comment; their report is in
+# the job summary.
 name: OpenMDAO Pixi Audit
 
 on:
@@ -105,6 +110,11 @@ jobs:
     timeout-minutes: 10
 
     runs-on: ubuntu-24.04
+
+    # pull-requests: write is needed to post the report comment on a pull request.
+    permissions:
+      contents: read
+      pull-requests: write
 
     # Informational: a failure here does not fail the workflow run.
     continue-on-error: true
@@ -217,6 +227,50 @@ jobs:
           message: |
             Pixi audit found vulnerabilities at or above `${{ env.FAIL_ON_SEVERITY }}` severity in pixi.lock.
             ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      # Keep the report as a comment on the pull request, since the job summary and logs
+      # expire. A failure to comment must not hide the audit result, so it only warns.
+      - name: Record the report as a pull request comment
+        if: steps.audit.outputs.status != '' && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_STATUS: ${{ steps.audit.outputs.status }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          case "${AUDIT_STATUS}" in
+            0) result="No vulnerability at or above \`${FAIL_ON_SEVERITY}\` severity." ;;
+            1) result="**Vulnerabilities at or above \`${FAIL_ON_SEVERITY}\` severity were found.**" ;;
+            *) result="**The audit could not be completed (exit code ${AUDIT_STATUS}).**" ;;
+          esac
+
+          # A comment is limited to 65536 characters. The marker identifies the comment
+          # that later runs on the same pull request update.
+          marker='<!-- pixi-audit-report -->'
+          {
+            echo "${marker}"
+            echo "## Pixi audit"
+            echo
+            echo "${result}"
+            echo
+            echo "- Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Commit: \`${GITHUB_SHA}\` (\`${GITHUB_EVENT_NAME}\`)"
+            echo "- Environments: \`${AUDIT_ENVIRONMENTS}\`; threshold: \`${FAIL_ON_SEVERITY}\` or higher; ignored: \`${AUDIT_IGNORE}\`"
+            echo "- Date: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo
+            echo '```'
+            head -c 60000 audit.txt
+            echo '```'
+          } > report.md
+
+          comment_id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+            --jq ".[] | select(.body | contains(\"${marker}\")) | .id" | head -n 1)
+          if [[ -n "${comment_id}" ]]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" \
+              --field body=@report.md
+          else
+            gh pr comment "${PR_NUMBER}" --body-file report.md
+          fi
 
       # Make the check itself red when the threshold is exceeded, except on pull requests.
       - name: Fail when the severity threshold is exceeded
