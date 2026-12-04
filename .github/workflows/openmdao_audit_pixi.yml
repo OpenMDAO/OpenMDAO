@@ -1,0 +1,278 @@
+# Audit the pixi.lock file for known vulnerabilities.
+#
+# This workflow is informational and must not hold up a merge: keep it out of the branch
+# protection "required status checks" list. It runs weekly, on demand, and on pull
+# requests that come from a branch of OpenMDAO/OpenMDAO itself and change pixi.lock or this
+# workflow (for example the pull request opened by the lockfile update workflow). Pull
+# requests from forks are skipped: GitHub does not give them the PIXI_AUDIT_TOKEN secret.
+# Findings at or above FAIL_ON_SEVERITY make the job fail loudly on scheduled and manual
+# runs (red check, error annotation, step summary banner and a Slack message). On pull
+# requests they are only reported (warning annotation and step summary), so the check stays
+# green.
+#
+# Pull request runs also post the report as a comment, as a lasting record (job logs and
+# artifacts expire). A single comment is updated by each run, so a pull request that takes
+# many runs is not littered. Scheduled and manual runs do not comment; their report is in
+# the job summary.
+name: OpenMDAO Pixi Audit
+
+on:
+
+  # Only worth running on a pull request when the lockfile or this workflow changes.
+  pull_request:
+    branches: [ master ]
+    paths:
+      - pixi.lock
+      - .github/workflows/openmdao_audit_pixi.yml
+
+  # Run on a timer, since new advisories are published against unchanged lockfiles.
+  # Weekly, on Mondays at 0320 UTC.
+  schedule:
+    - cron: '20 3 * * 1'
+
+  # Allow running the workflow manually from the Actions tab, on any repository
+  # (including forks, provided they define the PIXI_AUDIT_TOKEN secret). Run it by hand
+  # after changing pixi.lock or this workflow.
+  workflow_dispatch:
+
+    inputs:
+
+      fail_on:
+        description: 'Fail the job for vulnerabilities at or above this severity'
+        type: choice
+        options:
+          - low
+          - medium
+          - high
+          - critical
+        required: false
+        default: 'critical'
+
+  # Allow other workflows to run the audit, e.g. as a step of the release workflow.
+  workflow_call:
+
+    inputs:
+
+      fail_on:
+        description: 'Fail the job for vulnerabilities at or above this severity'
+        type: string
+        required: false
+        default: 'critical'
+
+    secrets:
+
+      PIXI_AUDIT_TOKEN:
+        description: 'Token for the conda-forge vulnerability lookup (Basilisk)'
+        required: false
+
+      SLACK_WEBHOOK_URL:
+        description: 'Slack webhook used to announce findings over the threshold'
+        required: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Severity at or above which the job fails loudly. One of: low, medium, high, critical.
+  FAIL_ON_SEVERITY: ${{ inputs.fail_on || 'critical' }}
+
+  # Environments in pixi.lock to audit. The 'oldest' and per-Python-version environments
+  # are left out on purpose: 'oldest' pins old releases deliberately, and the others
+  # solve to the same packages as 'default' apart from the interpreter.
+  AUDIT_ENVIRONMENTS: 'default dev'
+
+  # Release of the pixi-audit extension to install (https://github.com/prefix-dev/pixi-audit).
+  PIXI_AUDIT_VERSION: '0.2.2'
+
+  # Advisories that have been dealt with and should not be reported. GHSA-g4r7-86gm-pgqc
+  # has been addressed in OpenMDAO's own code (carried over from the former pip-audit
+  # workflow).
+  AUDIT_IGNORE: 'GHSA-g4r7-86gm-pgqc'
+
+jobs:
+
+  audit:
+
+    # Draft pull requests are skipped, and so are pull requests from forks (they get no
+    # secrets, so the audit could not run). The schedule only runs in the main repository,
+    # since forks have neither the audit token nor a reason to run the weekly scan.
+    # Manual runs and calls from other workflows work anywhere.
+    if: >-
+      (github.event_name != 'schedule' || github.repository == 'OpenMDAO/OpenMDAO')
+      && (github.event_name != 'pull_request'
+          || (github.event.pull_request.head.repo.full_name == 'OpenMDAO/OpenMDAO'
+              && github.event.pull_request.draft == false))
+
+    timeout-minutes: 10
+
+    runs-on: ubuntu-24.04
+
+    # pull-requests: write is needed to post the report comment on a pull request.
+    permissions:
+      contents: read
+      pull-requests: write
+
+    # Informational: a failure here does not fail the workflow run.
+    continue-on-error: true
+
+    env:
+      # Exposed at job level so steps can test for it in their 'if' conditions.
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # pixi audit only reads pixi.lock; no environment needs to be installed.
+      - name: Setup Pixi
+        uses: prefix-dev/setup-pixi@v0.9.5
+        with:
+          run-install: false
+          cache: false
+
+      # The conda-forge lookup (Basilisk) needs an account token. Skip cleanly when it is
+      # not available (for example on a fork that does not define it).
+      - name: Check for PIXI_AUDIT_TOKEN
+        id: audit-token
+        env:
+          PIXI_AUDIT_TOKEN: ${{ secrets.PIXI_AUDIT_TOKEN }}
+        run: |
+          if [[ -n "${PIXI_AUDIT_TOKEN}" ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Pixi audit skipped::PIXI_AUDIT_TOKEN is not available to this run; skipping pixi audit."
+          fi
+
+      # 'pixi audit' is not built into pixi yet: it is the pixi-audit extension, which pixi
+      # finds on the PATH. The prefix-labs channel also carries dev builds, so pin a release.
+      - name: Install the pixi-audit extension
+        if: steps.audit-token.outputs.present == 'true'
+        run: |
+          pixi global install --channel https://prefix.dev/prefix-dev/prefix-labs "pixi-audit==${PIXI_AUDIT_VERSION}"
+          pixi audit --version
+
+      # The report always lists every finding. Only findings at or above
+      # FAIL_ON_SEVERITY make pixi audit exit with 1; an exit code of 2 is an error
+      # running the audit itself (for example an unreachable vulnerability database).
+      - name: Audit pixi.lock for known vulnerabilities
+        id: audit
+        if: steps.audit-token.outputs.present == 'true'
+        env:
+          PIXI_AUDIT_TOKEN: ${{ secrets.PIXI_AUDIT_TOKEN }}
+        run: |
+          env_args=()
+          for e in ${AUDIT_ENVIRONMENTS}; do
+            env_args+=(--environment "$e")
+          done
+          for v in ${AUDIT_IGNORE}; do
+            env_args+=(--ignore "$v")
+          done
+
+          set +e
+          pixi audit "${env_args[@]}" --fail-on "${FAIL_ON_SEVERITY}" --format table 2>&1 | tee audit.txt
+          status=${PIPESTATUS[0]}
+          set -e
+
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## Pixi audit"
+            echo
+            echo "Environments: \`${AUDIT_ENVIRONMENTS}\`. Failure threshold: \`${FAIL_ON_SEVERITY}\` or higher. Ignored: \`${AUDIT_IGNORE}\`."
+            echo
+            if [[ "${status}" == "0" ]]; then
+              echo "No vulnerability at or above \`${FAIL_ON_SEVERITY}\` severity."
+            elif [[ "${status}" == "1" ]]; then
+              echo "**Vulnerabilities at or above \`${FAIL_ON_SEVERITY}\` severity were found.**"
+            else
+              echo "**The audit could not be completed (exit code ${status}).**"
+            fi
+            echo
+            echo '```'
+            cat audit.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Annotate failure to complete the audit
+        if: steps.audit.outputs.status != '' && steps.audit.outputs.status != '0' && steps.audit.outputs.status != '1'
+        run: echo "::warning title=Pixi audit incomplete::pixi audit exited with code ${{ steps.audit.outputs.status }}. See the job log."
+
+      # On a pull request the findings are only a warning, so the check stays green: a pull
+      # request rarely causes them and usually cannot fix them.
+      - name: Annotate vulnerabilities over the threshold
+        if: steps.audit.outputs.status == '1'
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            level=warning
+          else
+            level=error
+          fi
+          echo "::${level} title=Pixi audit::pixi.lock has vulnerabilities at or above ${FAIL_ON_SEVERITY} severity. See the job summary for the full report."
+
+      # Nobody is watching a run that starts on a timer, so also use Slack. Pull requests
+      # already show the failed check, so they are left out. Skipped when the webhook is
+      # not configured.
+      - name: Notify slack
+        if: steps.audit.outputs.status == '1' && github.event_name != 'pull_request' && env.SLACK_WEBHOOK_URL != ''
+        uses: act10ns/slack@v2.2.0
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          status: failure
+          message: |
+            Pixi audit found vulnerabilities at or above `${{ env.FAIL_ON_SEVERITY }}` severity in pixi.lock.
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      # Keep the report as a comment on the pull request, since the job summary and logs
+      # expire. A failure to comment must not hide the audit result, so it only warns.
+      - name: Record the report as a pull request comment
+        if: steps.audit.outputs.status != '' && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_STATUS: ${{ steps.audit.outputs.status }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          case "${AUDIT_STATUS}" in
+            0) result="No vulnerability at or above \`${FAIL_ON_SEVERITY}\` severity." ;;
+            1) result="**Vulnerabilities at or above \`${FAIL_ON_SEVERITY}\` severity were found.**" ;;
+            *) result="**The audit could not be completed (exit code ${AUDIT_STATUS}).**" ;;
+          esac
+
+          # A comment is limited to 65536 characters. The marker identifies the comment
+          # that later runs on the same pull request update.
+          marker='<!-- pixi-audit-report -->'
+          {
+            echo "${marker}"
+            echo "## Pixi audit"
+            echo
+            echo "${result}"
+            echo
+            echo "- Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Commit: \`${GITHUB_SHA}\` (\`${GITHUB_EVENT_NAME}\`)"
+            echo "- Environments: \`${AUDIT_ENVIRONMENTS}\`; threshold: \`${FAIL_ON_SEVERITY}\` or higher; ignored: \`${AUDIT_IGNORE}\`"
+            echo "- Date: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo
+            echo '```'
+            head -c 60000 audit.txt
+            echo '```'
+          } > report.md
+
+          comment_id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+            --jq ".[] | select(.body | contains(\"${marker}\")) | .id" | head -n 1)
+          if [[ -n "${comment_id}" ]]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" \
+              --field body=@report.md
+          else
+            gh pr comment "${PR_NUMBER}" --body-file report.md
+          fi
+
+      # Make the check itself red when the threshold is exceeded, except on pull requests.
+      - name: Fail when the severity threshold is exceeded
+        if: steps.audit.outputs.status == '1' && github.event_name != 'pull_request'
+        run: exit 1
