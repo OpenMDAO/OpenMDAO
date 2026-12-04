@@ -5,8 +5,10 @@
 # requests that come from a branch of OpenMDAO/OpenMDAO itself and change pixi.lock or this
 # workflow (for example the pull request opened by the lockfile update workflow). Pull
 # requests from forks are skipped: GitHub does not give them the PIXI_AUDIT_TOKEN secret.
-# Findings at or above FAIL_ON_SEVERITY make the job fail loudly (red check, error
-# annotation, step summary banner and, outside of pull requests, a Slack message).
+# Findings at or above FAIL_ON_SEVERITY make the job fail loudly on scheduled and manual
+# runs (red check, error annotation, step summary banner and a Slack message). On pull
+# requests they are only reported (warning annotation and step summary), so the check stays
+# green.
 name: OpenMDAO Pixi Audit
 
 on:
@@ -191,9 +193,17 @@ jobs:
         if: steps.audit.outputs.status != '' && steps.audit.outputs.status != '0' && steps.audit.outputs.status != '1'
         run: echo "::warning title=Pixi audit incomplete::pixi audit exited with code ${{ steps.audit.outputs.status }}. See the job log."
 
+      # On a pull request the findings are only a warning, so the check stays green: a pull
+      # request rarely causes them and usually cannot fix them.
       - name: Annotate vulnerabilities over the threshold
         if: steps.audit.outputs.status == '1'
-        run: echo "::error title=Pixi audit::pixi.lock has vulnerabilities at or above ${FAIL_ON_SEVERITY} severity. See the job summary for the full report."
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            level=warning
+          else
+            level=error
+          fi
+          echo "::${level} title=Pixi audit::pixi.lock has vulnerabilities at or above ${FAIL_ON_SEVERITY} severity. See the job summary for the full report."
 
       # Nobody is watching a run that starts on a timer, so also use Slack. Pull requests
       # already show the failed check, so they are left out. Skipped when the webhook is
@@ -208,7 +218,7 @@ jobs:
             Pixi audit found vulnerabilities at or above `${{ env.FAIL_ON_SEVERITY }}` severity in pixi.lock.
             ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
-      # Make the check itself red when the threshold is exceeded.
+      # Make the check itself red when the threshold is exceeded, except on pull requests.
       - name: Fail when the severity threshold is exceeded
-        if: steps.audit.outputs.status == '1'
+        if: steps.audit.outputs.status == '1' && github.event_name != 'pull_request'
         run: exit 1
