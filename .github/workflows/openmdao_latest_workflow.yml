@@ -93,9 +93,8 @@ jobs:
           OPENMDAO_INSTALL_FROM: ${{ inputs.openmdao_install_from || 'github' }}
           frozen: ${{ inputs.frozen || false }}
           debug_enabled: ${{ inputs.debug_enabled || false }}
-          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
-          ssh_known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
-          snopt_location_77: ${{ secrets.SNOPT_LOCATION_77 }}
+          snopt_deploy_key: ${{ secrets.OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY }}
+          snopt_gpg_passphrase: ${{ secrets.SNOPT_SRC_GPG_PASSPHRASE }}
           slack_webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
