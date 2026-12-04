@@ -78,6 +78,9 @@ env:
   # solve to the same packages as 'default' apart from the interpreter.
   AUDIT_ENVIRONMENTS: 'default dev'
 
+  # Release of the pixi-audit extension to install (https://github.com/prefix-dev/pixi-audit).
+  PIXI_AUDIT_VERSION: '0.2.2'
+
   # Advisories that have been dealt with and should not be reported. GHSA-g4r7-86gm-pgqc
   # has been addressed in OpenMDAO's own code (carried over from the former pip-audit
   # workflow).
@@ -133,6 +136,14 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
             echo "::notice title=Pixi audit skipped::PIXI_AUDIT_TOKEN is not available to this run; skipping pixi audit."
           fi
+
+      # 'pixi audit' is not built into pixi yet: it is the pixi-audit extension, which pixi
+      # finds on the PATH. The prefix-labs channel also carries dev builds, so pin a release.
+      - name: Install the pixi-audit extension
+        if: steps.audit-token.outputs.present == 'true'
+        run: |
+          pixi global install --channel https://prefix.dev/prefix-dev/prefix-labs "pixi-audit==${PIXI_AUDIT_VERSION}"
+          pixi audit --version
 
       # The report always lists every finding. Only findings at or above
       # FAIL_ON_SEVERITY make pixi audit exit with 1; an exit code of 2 is an error
