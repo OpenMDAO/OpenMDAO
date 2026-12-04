@@ -79,7 +79,7 @@ jobs:
     steps:
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run OpenMDAO Tests
         uses: ./.github/actions/run_openmdao_tests_pixi
@@ -103,7 +103,7 @@ jobs:
       # update_lockfile job can create a PR without re-running pixi.
       - name: Upload updated pixi lock file
         if: matrix.OS == 'ubuntu-24.04' && matrix.PIXI_ENVIRONMENT == 'default' && inputs.frozen != 'true' && inputs.update_pixi_lock != 'false'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pixi-lock
           path: pixi.lock
@@ -125,10 +125,10 @@ jobs:
     steps:
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download updated pixi lock file
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pixi-lock
           path: .
@@ -146,7 +146,7 @@ jobs:
 
       - name: Create pull request
         if: steps.check_changes.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: 'Update pixi lockfile'
           title: 'Update pixi lockfile'
