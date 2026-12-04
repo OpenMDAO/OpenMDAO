@@ -1,0 +1,49 @@
+name: Fetch SNOPT Source
+description: >-
+  Fetch the SNOPT 7.7 source from the private OpenMDAO/_openmdao_actions_support
+  repository, where it is kept gpg-encrypted, and decrypt it into SNOPT/src. The
+  repository is checked out read-only with a deploy key, which is the only way a workflow
+  can read a sibling private repository (the default GITHUB_TOKEN is scoped to the
+  repository running the workflow). See that repository's README for the secrets involved
+  and how to rotate them. The same approach is used by OpenMDAO/build_pyoptsparse.
+
+inputs:
+  deploy_key:
+    description: >-
+      SSH private key of the read-only deploy key on OpenMDAO/_openmdao_actions_support
+      (the OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY secret).
+    required: true
+  gpg_passphrase:
+    description: >-
+      Passphrase that decrypts the SNOPT source (the SNOPT_SRC_GPG_PASSPHRASE secret).
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+
+    - name: Checkout SNOPT source support repo
+      uses: actions/checkout@v6
+      with:
+        repository: OpenMDAO/_openmdao_actions_support
+        ssh-key: ${{ inputs.deploy_key }}
+        path: _actions_support
+
+    - name: Decrypt SNOPT source files
+      shell: bash -l {0}
+      env:
+        SNOPT_SRC_GPG_PASSPHRASE: ${{ inputs.gpg_passphrase }}
+      run: |
+        echo "============================================================="
+        echo "Decrypting SNOPT 7.7 source files from _openmdao_actions_support"
+        echo "============================================================="
+        mkdir -p SNOPT/src
+        gpg --batch --yes --pinentry-mode loopback \
+          --passphrase-fd 0 \
+          -o SNOPT/snopt_src.tar.xz \
+          -d _actions_support/snopt/snopt_src.tar.xz.gpg <<< "$SNOPT_SRC_GPG_PASSPHRASE"
+        tar -xJf SNOPT/snopt_src.tar.xz -C SNOPT/src --strip-components=1
+        rm -f SNOPT/snopt_src.tar.xz
+        # The encrypted blob is not needed any more.
+        rm -rf _actions_support
+        ls -la SNOPT/src
