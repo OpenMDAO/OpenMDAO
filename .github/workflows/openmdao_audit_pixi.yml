@@ -126,11 +126,11 @@ jobs:
     steps:
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # pixi audit only reads pixi.lock; no environment needs to be installed.
       - name: Setup Pixi
-        uses: prefix-dev/setup-pixi@v0.9.5
+        uses: prefix-dev/setup-pixi@v0.11.3
         with:
           run-install: false
           cache: false
