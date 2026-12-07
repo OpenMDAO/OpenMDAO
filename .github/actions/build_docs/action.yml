@@ -166,7 +166,7 @@ runs:
 
     - name: Fail the workflow if doc build failed
       if: steps.build_docs.outcome == 'failure'
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       with:
         script: |
             let docs_fail = ${{ steps.build_docs.outcome == 'failure' }};
