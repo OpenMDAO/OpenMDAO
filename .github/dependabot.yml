@@ -1,7 +1,8 @@
-# Basic `dependabot.yml` file with
-# minimum configuration for three package managers
+# Dependabot configuration: keep the versions of the GitHub Actions used by our workflows
+# up to date.
 
 version: 2
+updates:
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     # Workflow files stored in the default location of `.github/workflows`
