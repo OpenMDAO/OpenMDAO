@@ -1,6 +1,7 @@
 import unittest
 
 import numpy as np
+from parameterized import parameterized
 
 import openmdao.api as om
 from openmdao.jacobians.dictionary_jacobian import DictionaryJacobian
@@ -9,7 +10,9 @@ from openmdao.test_suite.components.paraboloid import Paraboloid
 from openmdao.test_suite.components.sellar import SellarNoDerivatives
 from openmdao.test_suite.components.sellar_feature import SellarNoDerivativesCS
 from openmdao.test_suite.components.partial_check_feature import BrokenDerivComp
-from openmdao.utils.assert_utils import assert_check_partials, assert_no_approx_partials, assert_no_dict_jacobians
+from openmdao.utils.assert_utils import assert_check_partials, assert_check_totals, assert_no_approx_partials, \
+    assert_no_dict_jacobians, assert_warning
+from openmdao.utils.om_warnings import OpenMDAOWarning
 from openmdao.utils.testing_utils import snum_equal
 
 
@@ -287,6 +290,77 @@ J_fd - J_fwd:
                 self.assertEqual(errstr, expected)
         else:
             self.fail('Exception expected.')
+
+
+class TestAssertCheckTotals(unittest.TestCase):
+
+    class TwoOutputComp(om.ExplicitComponent):
+        """
+        Compute y1 = 2 x and y2 = 3 x, with the declared partial of output 'wrong' 100 times too large.
+        """
+
+        def initialize(self):
+            self.options.declare('wrong', default=None, allow_none=True,
+                                 desc='Name of the output whose declared partial is wrong.')
+
+        def setup(self):
+            self.add_input('x', 1.0)
+            self.add_output('y1', 0.0)
+            self.add_output('y2', 0.0)
+            for name, slope in (('y1', 2.0), ('y2', 3.0)):
+                factor = 100.0 if name == self.options['wrong'] else 1.0
+                self.declare_partials(name, 'x', val=slope * factor)
+
+        def compute(self, inputs, outputs):
+            outputs['y1'] = 2.0 * inputs['x']
+            outputs['y2'] = 3.0 * inputs['x']
+
+    @classmethod
+    def _two_output_totals(cls, wrong):
+        prob = om.Problem(reports=False)
+        prob.model.add_subsystem('comp', cls.TwoOutputComp(wrong=wrong), promotes=['*'])
+        prob.setup()
+        prob.run_model()
+        return prob.check_totals(of=['y1', 'y2'], wrt=['x'], out_stream=None)
+
+    @parameterized.expand([((20, 20),), (20,)])
+    def test_no_exception_expected(self, max_display_shape):
+        data = self._two_output_totals(wrong=None)
+        assert_check_totals(data, max_display_shape=max_display_shape)
+
+    @parameterized.expand([
+        ('y1', (20, 20)),
+        ('y2', (20, 20)),
+        ('y1', 20),
+        ('y2', 20),
+    ])
+    def test_wrong_pair_raises(self, wrong, max_display_shape):
+        # Due to a bug, only the first (of, wrt) pair was compared, and nothing was compared
+        # when max_display_shape was an int.
+        data = self._two_output_totals(wrong=wrong)
+        correct = 'y2' if wrong == 'y1' else 'y1'
+
+        with self.assertRaises(ValueError) as cm:
+            assert_check_totals(data, max_display_shape=max_display_shape)
+
+        msg = str(cm.exception)
+        self.assertIn(f"Forward derivatives of '{wrong}' w.r.t 'x' do not match", msg)
+        self.assertNotIn(f"'{correct}' w.r.t", msg)
+        self.assertIn('J_fwd - J_fd:', msg)
+
+    def test_invalid_max_display_shape(self):
+        data = self._two_output_totals(wrong='y1')
+        msg = ("max_display_shape must be an int or a tuple of two ints, but got (1, 2, 3). "
+               "Defaulting to (20, 20).")
+
+        with assert_warning(OpenMDAOWarning, msg):
+            with self.assertRaises(ValueError) as cm:
+                assert_check_totals(data, max_display_shape=(1, 2, 3))
+
+        self.assertIn('J_fwd - J_fd:', str(cm.exception))
+
+    def test_empty_totals_data(self):
+        assert_check_totals({})
 
 
 if __name__ == "__main__":
