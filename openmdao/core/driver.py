@@ -682,7 +682,11 @@ class Driver(object, metaclass=DriverMetaclass):
             coloring = self._get_static_coloring()
             if coloring is not None and self.supports['simultaneous_derivatives']:
                 if model._owns_approx_jac:
-                    coloring._check_config_partial(model)
+                    # Under approx_totals the model's approximation scheme does the colored
+                    # solves, so hand the coloring to the model. Its config is checked on first
+                    # linearize, once the approx 'of' and 'wrt' have been initialized.
+                    model._coloring_info.update(coloring._meta)
+                    model.use_fixed_coloring(coloring, recurse=False)
                 else:
                     coloring._check_config_total(self, model)
 
