@@ -407,6 +407,104 @@ class TestAnalysisErrorImplicit(unittest.TestCase):
         self.assertTrue(correct, msg='Expected line search output not found in stdout')
 
 
+class LargeStartComp(om.ImplicitComponent):
+    """
+    Output that starts far outside a bound that is small in magnitude.
+
+    Moving y = -1e12 to the lower bound 1e-6 by adding (1e-6 - y) gives 0
+    in floating point, and the residual y / y is then nan.
+    """
+
+    def initialize(self):
+        self.options.declare('start', default=-1e12)
+        self.options.declare('lower', default=1e-6)
+        self.options.declare('upper', default=None)
+
+    def setup(self):
+        self.add_output('y', val=self.options['start'], lower=self.options['lower'],
+                        upper=self.options['upper'])
+        self.add_residual('r')
+        self.declare_partials(of='r', wrt='y', method='fd')
+
+    def apply_nonlinear(self, inputs, outputs, residuals):
+        residuals['r'] = outputs['y'] / outputs['y']
+
+
+class TestBoundsEnforceLSPrecision(unittest.TestCase):
+
+    def _run(self, method, **comp_options):
+        p = om.Problem(reports=False)
+        p.model.add_subsystem('comp', LargeStartComp(**comp_options), promotes=['*'])
+        newton = p.model.nonlinear_solver = om.NewtonSolver(solve_subsystems=False,
+                                                            maxiter=1, iprint=-1,
+                                                            err_on_non_converge=False)
+        newton.linesearch = om.BoundsEnforceLS(bound_enforcement=method, iprint=-1)
+        p.setup()
+        p.run_model()
+        return p.get_val('y')[0]
+
+    def test_lower_bound_reached_exactly(self):
+        for method in ('scalar', 'vector', 'wall'):
+            with self.subTest(method=method):
+                self.assertEqual(self._run(method), 1e-6)
+
+    def test_upper_bound_reached_exactly(self):
+        for method in ('scalar', 'vector', 'wall'):
+            with self.subTest(method=method):
+                self.assertEqual(self._run(method, start=1e12, lower=None, upper=-1e-6), -1e-6)
+
+
+class TestArmijoGoldsteinLSScalarOvershoot(unittest.TestCase):
+    """
+    Regression for a large Newton overshoot with bound_enforcement='scalar'.
+
+    After a step of about -1e12, du += (bound - u_bad) / alpha injects an
+    error of about eps * |u_bad|. Backtracking along that du can leave the
+    bounds. See issue #3861.
+    """
+
+    def test_backtracking_stays_inside_bounds(self):
+        lower = 1e-6
+        upper = 1e-4
+        x0 = 7e-5
+
+        class FlatResidualComp(om.ImplicitComponent):
+
+            def setup(self):
+                self.add_output('x', val=x0, lower=lower, upper=upper)
+                self.declare_partials('x', 'x', val=1e-12)
+                self.visited = []
+
+            def apply_nonlinear(self, inputs, outputs, residuals):
+                self.visited.append(outputs['x'][0])
+                residuals['x'] = 1.0 + 1e-12 * outputs['x']
+
+        prob = om.Problem(reports=False)
+        comp = prob.model.add_subsystem('comp', FlatResidualComp())
+
+        newton = prob.model.nonlinear_solver = om.NewtonSolver(solve_subsystems=False, maxiter=1,
+                                                              iprint=-1, err_on_non_converge=False)
+        prob.model.linear_solver = om.DirectSolver()
+        newton.linesearch = om.ArmijoGoldsteinLS(bound_enforcement='scalar', maxiter=5, iprint=-1)
+
+        prob.setup()
+        prob.run_model()
+
+        for x in comp.visited:
+            self.assertGreaterEqual(x, lower)
+            self.assertLessEqual(x, upper)
+
+        x_final = prob.get_val('comp.x')[0]
+        self.assertGreaterEqual(x_final, lower)
+        self.assertLessEqual(x_final, upper)
+
+        # The corrected step is (lower - x0) / alpha = -6.9e-5, so backtracking
+        # from the bound returns toward x0. After five rho=0.5 contractions the
+        # step length is 0.0625.
+        expected = x0 + 0.0625 * (lower - x0)
+        assert_near_equal(x_final, expected, 1e-12)
+
+
 class TestBoundsEnforceLSArrayBounds(unittest.TestCase):
 
     def setUp(self):

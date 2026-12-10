@@ -42,6 +42,9 @@ jobs:
 
   tests:
 
+    permissions:
+      contents: write
+
     timeout-minutes: 120
 
     strategy:
@@ -67,7 +70,7 @@ jobs:
     steps:
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: 'Setup OpenMDAO pixi Environment'
         id: setup_pixi_environment
@@ -78,8 +81,11 @@ jobs:
 
       - name: Check SNOPT availability
         id: check_snopt
+        env:
+          SNOPT_DEPLOY_KEY: ${{ secrets.OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY }}
+          SNOPT_GPG_PASSPHRASE: ${{ secrets.SNOPT_SRC_GPG_PASSPHRASE }}
         run: |
-          if [[ "${{ matrix.PIXI_ENVIRONMENT }}" != "minimal" ]] && [[ "${{ matrix.SNOPT }}" == "true" ]] && [[ "${{ secrets.SNOPT_LOCATION_77 }}" != "" ]]; then
+          if [[ "${{ matrix.PIXI_ENVIRONMENT }}" != "minimal" ]] && [[ "${{ matrix.SNOPT }}" == "true" ]] && [[ -n "$SNOPT_DEPLOY_KEY" ]] && [[ -n "$SNOPT_GPG_PASSPHRASE" ]]; then
             echo "should_run_snopt=true" >> $GITHUB_OUTPUT
             echo "SNOPT is enabled and secrets are available"
           else
@@ -87,25 +93,13 @@ jobs:
             if [[ "${{ matrix.SNOPT }}" == "true" ]]; then
               if [[ "${{ matrix.PIXI_ENVIRONMENT }}" == "minimal" ]]; then
                 echo "SNOPT is enabled but minimal environment is not supported"
-              elif [[ "${{ secrets.SNOPT_LOCATION_77 }}" == "" ]]; then
+              else
                 echo "SNOPT is enabled but secrets are not available - skipping SNOPT steps"
               fi
             else
               echo "SNOPT is disabled in matrix"
             fi
           fi
-
-      - name: Create SSH key
-        if: steps.check_snopt.outputs.should_run_snopt == 'true' && runner.os != 'Windows'
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          eval "$(pixi shell-hook -e ${{ matrix.PIXI_ENVIRONMENT }})"
-          mkdir -p ~/.ssh/
-          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
       - name: Install compilers
         if: steps.check_snopt.outputs.should_run_snopt == 'true' && runner.os != 'Windows'
@@ -136,15 +130,12 @@ jobs:
           eval "$(pixi shell-hook -e ${{ matrix.PIXI_ENVIRONMENT }})"
           pip install . git+https://github.com/OpenMDAO/build_pyoptsparse.git
 
-      - name: Copy SNOPT source files
+      - name: Fetch SNOPT source files
         if: steps.check_snopt.outputs.should_run_snopt == 'true'
-        run: |
-          echo "============================================================="
-          echo "Copying SNOPT 7.7 source files via SSH"
-          echo "============================================================="
-          mkdir -p SNOPT
-          scp -qr ${{ secrets.SNOPT_LOCATION_77 }} SNOPT
-          ls -la SNOPT/src
+        uses: ./.github/actions/fetch_snopt_source
+        with:
+          deploy_key: ${{ secrets.OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY }}
+          gpg_passphrase: ${{ secrets.SNOPT_SRC_GPG_PASSPHRASE }}
 
       - name: Build SNOPT module
         if: steps.check_snopt.outputs.should_run_snopt == 'true'

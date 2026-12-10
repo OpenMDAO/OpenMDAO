@@ -31,9 +31,9 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -43,8 +43,8 @@ jobs:
       - name: build
         run: hatch build
 
-      - name: Publish package distributions to PyPI (v1.14.2)
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33
+      - name: Publish package distributions to PyPI (v1.14.3)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
 
   test-pypi-release:
     name: Test OpenMDAO PyPI Release
@@ -63,7 +63,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run OpenMDAO Tests
         uses: ./.github/actions/run_openmdao_tests_pixi
@@ -77,8 +77,7 @@ jobs:
           OPENMDAO_INSTALL_FROM: 'pypi'
           frozen: 'true'
           debug_enabled: false
-          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
-          ssh_known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
-          snopt_location_77: ${{ secrets.SNOPT_LOCATION_77 }}
+          snopt_deploy_key: ${{ secrets.OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY }}
+          snopt_gpg_passphrase: ${{ secrets.SNOPT_SRC_GPG_PASSPHRASE }}
           slack_webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
           github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -37,16 +37,12 @@ inputs:
     description: 'Enable tmate debugging session'
     required: false
     default: 'false'
-  ssh_private_key:
-    description: 'SSH private key for SNOPT source access'
+  snopt_deploy_key:
+    description: 'Deploy key (OPENMDAO_ACTIONS_SUPPORT_DEPLOY_KEY) for the private repository holding the encrypted SNOPT source'
     required: false
     default: ''
-  ssh_known_hosts:
-    description: 'SSH known hosts for SNOPT source access'
-    required: false
-    default: ''
-  snopt_location_77:
-    description: 'SNOPT 7.7 source location (SSH path)'
+  snopt_gpg_passphrase:
+    description: 'Passphrase (SNOPT_SRC_GPG_PASSPHRASE) that decrypts the SNOPT source'
     required: false
     default: ''
   slack_webhook_url:
@@ -93,13 +89,16 @@ runs:
         echo "Install Uno optimizer (unopy) for testing"
         echo "============================================================="
         eval "$(pixi shell-hook -e ${{ inputs.PIXI_ENVIRONMENT }})"
-        pip install "unopy<=0.4.14"
+        pip install unopy
 
     - name: Check SNOPT availability
       id: check_snopt
       shell: bash -l {0}
+      env:
+        SNOPT_DEPLOY_KEY: ${{ inputs.snopt_deploy_key }}
+        SNOPT_GPG_PASSPHRASE: ${{ inputs.snopt_gpg_passphrase }}
       run: |
-        if [[ "${{ inputs.PIXI_ENVIRONMENT }}" != "minimal" ]] && [[ "${{ inputs.SNOPT }}" == "true" ]] && [[ "${{ inputs.snopt_location_77 }}" != "" ]]; then
+        if [[ "${{ inputs.PIXI_ENVIRONMENT }}" != "minimal" ]] && [[ "${{ inputs.SNOPT }}" == "true" ]] && [[ -n "$SNOPT_DEPLOY_KEY" ]] && [[ -n "$SNOPT_GPG_PASSPHRASE" ]]; then
           echo "should_run_snopt=true" >> $GITHUB_OUTPUT
           echo "SNOPT is enabled and secrets are available"
         else
@@ -107,26 +106,13 @@ runs:
           if [[ "${{ inputs.SNOPT }}" == "true" ]]; then
             if [[ "${{ inputs.PIXI_ENVIRONMENT }}" == "minimal" ]]; then
               echo "SNOPT is enabled but minimal environment is not supported"
-            elif [[ "${{ inputs.snopt_location_77 }}" == "" ]]; then
+            else
               echo "SNOPT is enabled but secrets are not available - skipping SNOPT steps"
             fi
           else
             echo "SNOPT is disabled"
           fi
         fi
-
-    - name: Create SSH key
-      if: steps.check_snopt.outputs.should_run_snopt == 'true' && runner.os != 'Windows'
-      shell: bash -l {0}
-      env:
-        SSH_PRIVATE_KEY: ${{ inputs.ssh_private_key }}
-        SSH_KNOWN_HOSTS: ${{ inputs.ssh_known_hosts }}
-      run: |
-        eval "$(pixi shell-hook -e ${{ inputs.PIXI_ENVIRONMENT }})"
-        mkdir -p ~/.ssh/
-        echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
     - name: Install compilers
       if: steps.check_snopt.outputs.should_run_snopt == 'true' && runner.os != 'Windows'
@@ -159,16 +145,12 @@ runs:
         eval "$(pixi shell-hook -e ${{ inputs.PIXI_ENVIRONMENT }})"
         pip install . git+https://github.com/OpenMDAO/build_pyoptsparse.git
 
-    - name: Copy SNOPT source files
+    - name: Fetch SNOPT source files
       if: steps.check_snopt.outputs.should_run_snopt == 'true'
-      shell: bash -l {0}
-      run: |
-        echo "============================================================="
-        echo "Copying SNOPT 7.7 source files via SSH"
-        echo "============================================================="
-        mkdir -p SNOPT
-        scp -qr ${{ inputs.snopt_location_77 }} SNOPT
-        ls -la SNOPT/src
+      uses: ./.github/actions/fetch_snopt_source
+      with:
+        deploy_key: ${{ inputs.snopt_deploy_key }}
+        gpg_passphrase: ${{ inputs.snopt_gpg_passphrase }}
 
     - name: Build SNOPT module
       if: steps.check_snopt.outputs.should_run_snopt == 'true'

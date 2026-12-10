@@ -45,7 +45,7 @@ runs:
 
     - name: Exit if this job was excluded
       if: inputs.exclude == 'true'
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       with:
         script: core.setFailed('The ${{ inputs.matrix_name }} job was excluded from the run, exiting...');
 
@@ -65,7 +65,7 @@ runs:
         echo "=================================="
 
     - name: Setup conda
-      uses: conda-incubator/setup-miniconda@v3
+      uses: conda-incubator/setup-miniconda@v4
       with:
         python-version: ${{ inputs.python_version }}
         conda-remove-defaults: true
