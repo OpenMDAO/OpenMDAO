@@ -100,7 +100,7 @@ tqdm = "*"
 pydoe = ">=1.0.0"
 
 [feature.opt.dependencies]
-pyoptsparse = ">=2.14.0"
+pyoptsparse = ">=2.14.0,!=2.16.0,!=2.16.1,!=2.17.0,!=2.17.1"
 cyipopt = "*"
 pymoo = ">=0.6.1"
 
