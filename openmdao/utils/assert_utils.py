@@ -440,21 +440,6 @@ def assert_check_totals(totals_data, atol=1e-6, rtol=1e-6, max_display_shape=(20
         Maximum shape of the jacobians to display directly in the error message.
         Default is (20, 20).
     """
-    fails = []
-    incon_keys = set()
-    for key, dct in totals_data.items():
-        if 'inconsistent_keys' in dct:
-            incon_keys = dct['inconsistent_keys']
-        J_fd = dct['J_fd']
-        if isinstance(J_fd, list):
-            J_fd = J_fd[0]
-        try:
-            nrows, ncols = J_fd.shape
-        except ValueError:
-            nrows = J_fd.shape
-            ncols = 1
-        break
-
     if isinstance(max_display_shape, int):
         maxrows = maxcols = max_display_shape
     else:
@@ -463,6 +448,19 @@ def assert_check_totals(totals_data, atol=1e-6, rtol=1e-6, max_display_shape=(20
         except ValueError:
             issue_warning("max_display_shape must be an int or a tuple of two ints, but "
                           f"got {max_display_shape}. Defaulting to (20, 20).")
+            maxrows = maxcols = 20
+
+    fails = []
+    incon_keys = set()
+    for key, dct in totals_data.items():
+        if 'inconsistent_keys' in dct:
+            incon_keys.update(dct['inconsistent_keys'])
+        J_fd = dct['J_fd']
+        if isinstance(J_fd, list):
+            J_fd = J_fd[0]
+        shape = np.shape(J_fd)
+        nrows = shape[0] if len(shape) > 0 else 1
+        ncols = shape[1] if len(shape) > 1 else 1
 
         jacs = [('J_fwd', dct.get('J_fwd'), 'Forward'), ('J_rev', dct.get('J_rev'), 'Reverse')]
 
