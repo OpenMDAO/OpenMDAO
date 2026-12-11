@@ -324,7 +324,7 @@ class TestAssertCheckTotals(unittest.TestCase):
         return prob.check_totals(of=['y1', 'y2'], wrt=['x'], out_stream=None)
 
     @parameterized.expand([((20, 20),), (20,)])
-    def test_no_exception_expected(self, max_display_shape):
+    def test_assert_check_totals(self, max_display_shape):
         data = self._two_output_totals(wrong=None)
         assert_check_totals(data, max_display_shape=max_display_shape)
 
