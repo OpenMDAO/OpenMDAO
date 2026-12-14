@@ -311,7 +311,9 @@ class MetaModelVisualization(object):
                 self.meta_model.add_output(
                     name, 0.,
                     training_data=[
-                        title for title in metamodel.options['train_' + str(name)]])
+                        title for title in metamodel.options['train_' + str(name)]],
+                    surrogate=metamodel._metadata(name).get('surrogate')
+                )
 
         else:  # semi-struct
             for name in self.input_names:
