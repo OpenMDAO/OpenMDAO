@@ -8,7 +8,6 @@ exclude = {
     'test',
     '_build',
     '.ipynb_checkpoints',
-    '_srcdocs',
     '__pycache__'
 }
 
