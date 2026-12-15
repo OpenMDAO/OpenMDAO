@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openmdao.drivers.autoscalers.autoscaler &#8212; OpenMDAO</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=e4d2302c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/myfile.css?v=9678755d" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/openmdao/drivers/autoscalers/autoscaler';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.44.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.44.0/_modules/openmdao/drivers/autoscalers/autoscaler.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../main.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO - Home"/>
+    <script>document.write(`<img src="../../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/core_features/main.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/recording/main.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/model_visualization/main.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../features/experimental/main.html">Experimental Features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for openmdao.drivers.autoscalers.autoscaler</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.drivers.autoscalers.autoscaler_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoscalerBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">INF_BOUND</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.vectors.optimizer_vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimizerVector</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Driver</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Autoscaler</span><span class="p">(</span><span class="n">AutoscalerBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transform optimizer variables between model and optimizer spaces.</span>
+
+<span class="sd">    This is the default Autoscaler in OpenMDAO that scales optimization variables based</span>
+<span class="sd">    on the user-provided scaler/adder/ref0/ref.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="Autoscaler.setup">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.setup">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s1">&#39;Driver&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Perform setup of autoscaler during final setup of the problem.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        driver : Driver</span>
+<span class="sd">            The driver associated with this autoscaler.</span>
+<span class="sd">        model_has_run: bool</span>
+<span class="sd">            True if setup is being called after the model has been run. If not,</span>
+<span class="sd">            and setup requires run model, it will be executed within setup.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingDebugging</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">setup_requires_run_model</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="n">driver</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">):</span>
+                <span class="k">with</span> <span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_relevance</span><span class="o">.</span><span class="n">nonlinear_active</span><span class="p">(</span><span class="s1">&#39;iter&#39;</span><span class="p">):</span>
+                    <span class="n">driver</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+                <span class="n">driver</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">_driver_ref</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;design_var&#39;</span><span class="p">:</span> <span class="n">driver</span><span class="o">.</span><span class="n">_designvars</span><span class="p">,</span>
+            <span class="s1">&#39;constraint&#39;</span><span class="p">:</span> <span class="n">driver</span><span class="o">.</span><span class="n">_cons</span><span class="p">,</span>
+            <span class="s1">&#39;objective&#39;</span><span class="p">:</span> <span class="n">driver</span><span class="o">.</span><span class="n">_objs</span>
+        <span class="p">}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="k">for</span> <span class="n">voi_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">,</span> <span class="s1">&#39;constraint&#39;</span><span class="p">,</span> <span class="s1">&#39;objective&#39;</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">voi_type</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="n">scaler</span><span class="p">,</span> <span class="n">adder</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;total_adder&#39;</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span> \
+                    <span class="ow">or</span> <span class="p">(</span><span class="n">scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> \
+                    <span class="ow">or</span> <span class="p">(</span><span class="n">adder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="c1"># Compute and cache scaled bounds vectors for design vars and constraints</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_lower</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_upper</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_equals</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">voi_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">,</span> <span class="s1">&#39;constraint&#39;</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_lower</span><span class="p">[</span><span class="n">voi_type</span><span class="p">],</span> \
+                <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_upper</span><span class="p">[</span><span class="n">voi_type</span><span class="p">],</span> \
+                <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_equals</span><span class="p">[</span><span class="n">voi_type</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_scaled_bounds</span><span class="p">(</span><span class="n">voi_type</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return True if any scaling is applied to design variables, constraints, or objectives.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            True if any scaling is applied, otherwise False.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span>
+    
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_requires_run_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return True if this autoscaler requires that the model be in an executed state.</span>
+
+<span class="sd">        Some autoscaling methods may require computing totals or otherwise inspecting</span>
+<span class="sd">        various inputs and outputs of the model.</span>
+
+<span class="sd">        This property is used to tell the driver that the run_model needs to be</span>
+<span class="sd">        called before configuring the driver.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            True if the driver must execute run_model before the autoscaler&#39;s configure method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report_after_setup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return True if the scaling report should be generated after setup() is called.</span>
+
+<span class="sd">        When False (default), the scaling report is generated after the first nonlinear</span>
+<span class="sd">        totals computation during optimization (the same timing as on master). This is</span>
+<span class="sd">        appropriate for autoscalers whose configure() method is a no-op.</span>
+
+<span class="sd">        When True, the scaling report fires immediately after configure() completes.</span>
+<span class="sd">        Subclasses whose configure() method modifies scaling parameters should override</span>
+<span class="sd">        this property to return True so that the report reflects the post-configure scaling.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            True if the scaling report should be generated after configure(), False otherwise.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="Autoscaler._scale_bound">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler._scale_bound">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_scale_bound</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">adder</span><span class="p">,</span> <span class="n">scaler</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">is_lower</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply scaling to a single bound value, preserving infinite bounds.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        val : float or ndarray</span>
+<span class="sd">            Bound value in physical (model) units.</span>
+<span class="sd">        adder : float, ndarray, or None</span>
+<span class="sd">            Combined additive scaling factor.</span>
+<span class="sd">        scaler : float, ndarray, or None</span>
+<span class="sd">            Combined multiplicative scaling factor.</span>
+<span class="sd">        size : int</span>
+<span class="sd">            Number of elements for the variable.</span>
+<span class="sd">        is_lower : bool</span>
+<span class="sd">            True if this is a lower bound; controls which infinity sentinel is used.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ndarray</span>
+<span class="sd">            Scaled bound array of length `size`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
+            <span class="n">val_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">is_lower</span><span class="p">:</span>
+                    <span class="n">val</span> <span class="o">=</span> <span class="o">-</span><span class="n">INF_BOUND</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">val</span> <span class="o">=</span> <span class="n">INF_BOUND</span>
+
+            <span class="n">val_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                
+            <span class="k">if</span> <span class="n">val_arr</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
+                <span class="n">val_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">val_arr</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span><span class="p">,))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">val_arr</span> <span class="o">=</span> <span class="n">val_arr</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+        <span class="c1"># Identify unbounded (infinite) elements before scaling</span>
+        <span class="n">inf_mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">val_arr</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">INF_BOUND</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_lower</span> <span class="k">else</span> <span class="p">(</span><span class="n">val_arr</span> <span class="o">&gt;=</span> <span class="n">INF_BOUND</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">inf_mask</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="n">finite</span> <span class="o">=</span> <span class="o">~</span><span class="n">inf_mask</span>
+            <span class="k">if</span> <span class="n">adder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">val_arr</span><span class="p">[</span><span class="n">finite</span><span class="p">]</span> <span class="o">+=</span> <span class="n">adder</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">adder</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adder</span><span class="p">)[</span><span class="n">finite</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">val_arr</span><span class="p">[</span><span class="n">finite</span><span class="p">]</span> <span class="o">*=</span> <span class="n">scaler</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">scaler</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">scaler</span><span class="p">)[</span><span class="n">finite</span><span class="p">]</span>
+
+        <span class="c1"># Restore sentinel for unbounded elements (scaling may have perturbed them)</span>
+        <span class="n">val_arr</span><span class="p">[</span><span class="n">inf_mask</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">INF_BOUND</span> <span class="k">if</span> <span class="n">is_lower</span> <span class="k">else</span> <span class="n">INF_BOUND</span>
+
+        <span class="n">val_arr</span> <span class="o">=</span> <span class="n">val_arr</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">val_arr</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler._compute_scaled_bounds">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler._compute_scaled_bounds">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_scaled_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">voi_type</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute scaled bounds OptimizerVectors for design variables or constraints.</span>
+
+<span class="sd">        Called once during setup() to build and cache scaled bounds. Bounds are read</span>
+<span class="sd">        from metadata in physical (model) units and transformed to driver (optimizer)</span>
+<span class="sd">        units using the combined scaler and adder for each variable.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        voi_type : str</span>
+<span class="sd">            One of &#39;design_var&#39; or &#39;constraint&#39;.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        lower : OptimizerVector</span>
+<span class="sd">            Scaled lower bounds. Unbounded entries contain -INF_BOUND.</span>
+<span class="sd">        upper : OptimizerVector</span>
+<span class="sd">            Scaled upper bounds. Unbounded entries contain INF_BOUND.</span>
+<span class="sd">        equals : OptimizerVector or None</span>
+<span class="sd">            Scaled equality values. Non-equality constraint entries contain np.nan.</span>
+<span class="sd">            None when voi_type=&#39;design_var&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">vecmeta</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">total_size</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">voi_type</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;discrete&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;global_size&#39;</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;size&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> \
+                <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;distributed&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="k">else</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;size&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">vecmeta</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">&#39;slice&#39;</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="n">total_size</span><span class="p">,</span> <span class="n">total_size</span> <span class="o">+</span> <span class="n">size</span><span class="p">),</span>
+                <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="n">size</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="n">total_size</span> <span class="o">+=</span> <span class="n">size</span>
+
+        <span class="n">lower_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">total_size</span><span class="p">)</span>
+        <span class="n">upper_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">total_size</span><span class="p">)</span>
+        <span class="n">equals_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">total_size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">if</span> <span class="n">voi_type</span> <span class="o">==</span> <span class="s1">&#39;constraint&#39;</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">vmeta</span> <span class="ow">in</span> <span class="n">vecmeta</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">voi_type</span><span class="p">][</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;discrete&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">vmeta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">vmeta</span><span class="p">[</span><span class="s1">&#39;slice&#39;</span><span class="p">]</span>
+            <span class="n">adder</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;total_adder&#39;</span><span class="p">]</span>
+            <span class="n">scaler</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+
+            <span class="n">lower_data</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale_bound</span><span class="p">(</span>
+                <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;lower&#39;</span><span class="p">,</span> <span class="o">-</span><span class="n">INF_BOUND</span><span class="p">),</span> <span class="n">adder</span><span class="p">,</span> <span class="n">scaler</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">is_lower</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">upper_data</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale_bound</span><span class="p">(</span>
+                <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;upper&#39;</span><span class="p">,</span> <span class="n">INF_BOUND</span><span class="p">),</span> <span class="n">adder</span><span class="p">,</span> <span class="n">scaler</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">is_lower</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">voi_type</span> <span class="o">==</span> <span class="s1">&#39;constraint&#39;</span><span class="p">:</span>
+                <span class="n">eq</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;equals&#39;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">eq</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">equals_data</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale_bound</span><span class="p">(</span>
+                        <span class="n">eq</span><span class="p">,</span> <span class="n">adder</span><span class="p">,</span> <span class="n">scaler</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">is_lower</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="n">lower_vec</span> <span class="o">=</span> <span class="n">OptimizerVector</span><span class="p">(</span><span class="n">voi_type</span><span class="p">,</span> <span class="n">lower_data</span><span class="p">,</span> <span class="n">vecmeta</span><span class="p">)</span>
+        <span class="n">upper_vec</span> <span class="o">=</span> <span class="n">OptimizerVector</span><span class="p">(</span><span class="n">voi_type</span><span class="p">,</span> <span class="n">upper_data</span><span class="p">,</span> <span class="n">vecmeta</span><span class="p">)</span>
+        <span class="n">equals_vec</span> <span class="o">=</span> <span class="n">OptimizerVector</span><span class="p">(</span><span class="n">voi_type</span><span class="p">,</span> <span class="n">equals_data</span><span class="p">,</span> <span class="n">vecmeta</span><span class="p">)</span> \
+            <span class="k">if</span> <span class="n">voi_type</span> <span class="o">==</span> <span class="s1">&#39;constraint&#39;</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="k">return</span> <span class="n">lower_vec</span><span class="p">,</span> <span class="n">upper_vec</span><span class="p">,</span> <span class="n">equals_vec</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler.get_bounds_scaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.get_bounds_scaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_bounds_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">voi_type</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return pre-computed scaled bounds vectors for the given variable type.</span>
+
+<span class="sd">        Returns bounds cached during setup() in driver (optimizer) units. The original</span>
+<span class="sd">        metadata bounds remain in physical (model) units and are not modified.</span>
+
+<span class="sd">        Infinite bounds (abs value &gt;= INF_BOUND in model space) are returned as ±INF_BOUND.</span>
+
+<span class="sd">        If scalers change after setup (e.g. in an adaptive autoscaler subclass), call</span>
+<span class="sd">        _compute_scaled_bounds() again for each affected voi_type to refresh the cache.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        voi_type : str</span>
+<span class="sd">            One of &#39;design_var&#39; or &#39;constraint&#39;.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        lower : OptimizerVector</span>
+<span class="sd">            Scaled lower bounds. Unbounded entries contain -INF_BOUND.</span>
+<span class="sd">        upper : OptimizerVector</span>
+<span class="sd">            Scaled upper bounds. Unbounded entries contain INF_BOUND.</span>
+<span class="sd">        equals : OptimizerVector or None</span>
+<span class="sd">            Scaled equality values. Non-equality constraint entries contain np.nan as</span>
+<span class="sd">            a sentinel. None when voi_type=&#39;design_var&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_scaled_lower</span><span class="p">[</span><span class="n">voi_type</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_upper</span><span class="p">[</span><span class="n">voi_type</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_equals</span><span class="p">[</span><span class="n">voi_type</span><span class="p">])</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_vec_unscaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Unscale the optmization variables from the optimizer space to the model space, in place.</span>
+
+<span class="sd">        This method will generally be applied to each design variable at every iteration.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        vec : OptimizerVector</span>
+<span class="sd">            A vector of the scaled optimization variables.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        OptimizerVector</span>
+<span class="sd">            The unscaled optimization vector.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">vec</span><span class="o">.</span><span class="n">driver_scaling</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">vec</span>
+        
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">vec</span><span class="p">:</span>
+            <span class="c1"># Use cached combined scaler/adder - includes both unit conversion and user scaling</span>
+            <span class="n">scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">voi_type</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+            <span class="n">adder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">voi_type</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_adder&#39;</span><span class="p">]</span>
+
+            <span class="c1"># Unscale: x_model = x_optimizer / scaler - adder</span>
+            <span class="k">if</span> <span class="n">scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">vec</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">/=</span> <span class="n">scaler</span>
+            <span class="k">if</span> <span class="n">adder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">vec</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">-=</span> <span class="n">adder</span>
+        <span class="n">vec</span><span class="o">.</span><span class="n">_driver_scaling</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="k">return</span> <span class="n">vec</span>
+
+<div class="viewcode-block" id="Autoscaler.apply_design_var_unscaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_design_var_unscaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_design_var_unscaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Unscale the design variables from the optimizer space to the model space.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        vec : OptimizerVector</span>
+<span class="sd">            An OptimizerVector with voi_type=&#39;design_var&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_apply_vec_unscaling</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler.apply_design_var_scaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_design_var_scaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_design_var_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scale the design variables from the model space to the optimizer space.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        vec : OptimizerVector</span>
+<span class="sd">            An OptimizerVector with voi_type=&#39;design_var&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_apply_vec_scaling</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler.apply_constraint_scaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_constraint_scaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_constraint_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scale the constraints from the model space to the optimizer space.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        vec : OptimizerVector</span>
+<span class="sd">            An OptimizerVector with voi_type=&#39;constraint&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_apply_vec_scaling</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler.apply_objective_scaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_objective_scaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_objective_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scale the objective from the model space to the optimizer space.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Use caution in the definition of this method. OpenMDAO **always** minimizes</span>
+<span class="sd">        the objective, and negates the sign of the objective when maximizing (generally</span>
+<span class="sd">        by setting scaler or ref to a negative value). If your implementation changes</span>
+<span class="sd">        the sign of the objective, you may accidentally change an objective minimization</span>
+<span class="sd">        to a maximization or vice-versa.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        vec : OptimizerVector</span>
+<span class="sd">            An OptimizerVector with voi_type=&#39;objective&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_apply_vec_scaling</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span></div>
+
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_vec_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="s1">&#39;OptimizerVector&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scale the vector from the model space to the optimizer space.</span>
+
+<span class="sd">        Scaling is applied to the optimizer vector in-place.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">driver_scaling</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">vec</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">vec</span><span class="p">:</span>
+            <span class="c1"># Use cached combined scaler/adder - includes both unit conversion and user scaling</span>
+            <span class="n">scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">voi_type</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+            <span class="n">adder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">voi_type</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_adder&#39;</span><span class="p">]</span>
+
+            <span class="c1"># Scale: x_optimizer = (x_model + adder) * scaler</span>
+            <span class="k">if</span> <span class="n">adder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">vec</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">+=</span> <span class="n">adder</span>
+            <span class="k">if</span> <span class="n">scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">vec</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*=</span> <span class="n">scaler</span>
+        <span class="n">vec</span><span class="o">.</span><span class="n">_driver_scaling</span> <span class="o">=</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="Autoscaler.apply_mult_unscaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_mult_unscaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_mult_unscaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">desvar_multipliers</span><span class="p">,</span> <span class="n">con_multipliers</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Unscale the Lagrange multipliers from optimizer space to model space.</span>
+<span class="sd">        </span>
+<span class="sd">        This method transforms Lagrange multipliers of active constraints (including</span>
+<span class="sd">        active design variable bounds) from the scaled optimization space back to </span>
+<span class="sd">        physical (model) space.</span>
+<span class="sd">        </span>
+<span class="sd">        At optimality, we assume the KKT stationarity condition holds:</span>
+<span class="sd">        </span>
+<span class="sd">            ∇ₓf(x) + ∇ₓg(x)^T λ = 0</span>
+<span class="sd">        </span>
+<span class="sd">        where:</span>
+<span class="sd">            - ∇ₓf is the gradient of the objective</span>
+<span class="sd">            - ∇ₓg(x)^T is the Jacobian of all active constraints (each row is ∇ₓg_i^T)</span>
+<span class="sd">            - λ is the vector of Lagrange multipliers (in optimizer-scaled)</span>
+<span class="sd">        </span>
+<span class="sd">        The constraint vector g(x) includes:</span>
+<span class="sd">            - Active design variables (on their bounds, to within some tolerance)</span>
+<span class="sd">            - Equality constraints (always active)</span>
+<span class="sd">            - Active inequality constraints (on their bounds, to within some tolerance)</span>
+<span class="sd">        </span>
+<span class="sd">        Scaling Transformations</span>
+<span class="sd">        -----------------------</span>
+<span class="sd">        Define scaling transformations that map from unscaled (physical) space to</span>
+<span class="sd">        scaled (optimizer) space:</span>
+<span class="sd">        </span>
+<span class="sd">            x_scaled = T_x(x)         (design variables)</span>
+<span class="sd">            g_scaled = T_g(g(x))      (constraints)</span>
+<span class="sd">            f_scaled = T_f(f(x))      (objective)</span>
+<span class="sd">        </span>
+<span class="sd">        Applying the chain rule to the scaled stationarity condition:</span>
+<span class="sd">        </span>
+<span class="sd">            ∇ₓ_scaled f_scaled + ∇ₓ_scaled g_scaled^T λ_scaled = 0</span>
+<span class="sd">        </span>
+<span class="sd">        The gradients in scaled space are:</span>
+<span class="sd">        </span>
+<span class="sd">            ∇ₓ_scaled f_scaled = (dTf/df) * ∇ₓf * (dTₓ/dx)^(-1)</span>
+<span class="sd">            ∇ₓ_scaled g_scaled = (dTg/dg) * ∇ₓg * (dTₓ/dx)^(-1)</span>
+<span class="sd">        </span>
+<span class="sd">        Substituting into the scaled stationarity condition and multiplying by (dTₓ/dx)^T:</span>
+<span class="sd">        </span>
+<span class="sd">            (dTf/df) * ∇ₓf + (dTg/dg) * ∇ₓg^T * λ_scaled = 0</span>
+<span class="sd">        </span>
+<span class="sd">        Dividing by (dTf/df) and comparing with the unscaled condition ∇ₓf + ∇ₓg^T λ = 0:</span>
+<span class="sd">        </span>
+<span class="sd">            λ = (dTg/dg) / (dTf/df) * λ_scaled</span>
+<span class="sd">        </span>
+<span class="sd">        For the Default autoscaler, we have</span>
+<span class="sd">        </span>
+<span class="sd">            T_x(x) = (x + adder_x) * scaler_x</span>
+<span class="sd">            T_g(g) = (g + adder_g) * scaler_g</span>
+<span class="sd">            T_f(f) = (f + adder_f) * scaler_f</span>
+<span class="sd">        </span>
+<span class="sd">        The derivatives are:</span>
+<span class="sd">        </span>
+<span class="sd">            dT_x/dx = scaler_x</span>
+<span class="sd">            dT_g/dg = scaler_g</span>
+<span class="sd">            dT_f/df = scaler_f</span>
+<span class="sd">        </span>
+<span class="sd">        Therefore:</span>
+<span class="sd">        </span>
+<span class="sd">            λ_constraint = (scaler_g / scaler_f) * λ_constraint_scaled</span>
+<span class="sd">    </span>
+<span class="sd">            λ_bound = (scaler_x / scaler_f) * λ_bound_scaled</span>
+<span class="sd">        </span>
+<span class="sd">        The adder terms do not appear in the multiplier transformation</span>
+<span class="sd">        because they are constant offsets that vanish under differentiation.</span>
+<span class="sd">        </span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        desvar_multipliers : dict[str, np.ndarray]</span>
+<span class="sd">            A dict of optimizer-scaled Lagrange multipliers keyed by each active design variable.</span>
+<span class="sd">        con_multipliers : dict[str, np.ndarray]</span>
+<span class="sd">            A dict of optimizer-scaled Lagrange multipliers keyed by each active constraint.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        desvar_multipliers : dict[str, np.ndarray]</span>
+<span class="sd">            A reference to the desvar_multipliers given on input. The values of the multipliers</span>
+<span class="sd">            were unscaled in-place.</span>
+<span class="sd">        con_multipliers : dict[str, np.ndarray]</span>
+<span class="sd">            A reference to the con_multipliers given on input. The values of the multipliers</span>
+<span class="sd">            were unscaled in-place.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">desvar_multipliers</span><span class="p">,</span> <span class="n">con_multipliers</span>
+
+        <span class="c1"># Get the objective scaler from cached combined scalers</span>
+        <span class="n">obj_meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;objective&#39;</span><span class="p">]</span>
+        <span class="n">obj_name</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">obj_meta</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">obj_scaler</span> <span class="o">=</span> <span class="n">obj_meta</span><span class="p">[</span><span class="n">obj_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span> <span class="ow">or</span> <span class="mf">1.0</span>
+
+        <span class="k">if</span> <span class="n">desvar_multipliers</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">mult</span> <span class="ow">in</span> <span class="n">desvar_multipliers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="c1"># Get the design variable scaler from cached combined scalers</span>
+                <span class="n">scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span> <span class="ow">or</span> <span class="mf">1.0</span>
+                <span class="n">mult</span> <span class="o">*=</span> <span class="n">scaler</span> <span class="o">/</span> <span class="n">obj_scaler</span>
+
+        <span class="k">if</span> <span class="n">con_multipliers</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">mult</span> <span class="ow">in</span> <span class="n">con_multipliers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="c1"># Get the constraint scaler from cached combined scalers</span>
+                <span class="n">scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;constraint&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span> <span class="ow">or</span> <span class="mf">1.0</span>
+                <span class="n">mult</span> <span class="o">*=</span> <span class="n">scaler</span> <span class="o">/</span> <span class="n">obj_scaler</span>
+
+        <span class="k">return</span> <span class="n">desvar_multipliers</span><span class="p">,</span> <span class="n">con_multipliers</span></div>
+
+
+<div class="viewcode-block" id="Autoscaler.apply_jac_scaling">
+<a class="viewcode-back" href="../../../../features/building_blocks/drivers/autoscaler_api.html#openmdao.drivers.autoscalers.autoscaler.Autoscaler.apply_jac_scaling">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_jac_scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jac_dict</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scale a Jacobian dictionary from model space to optimizer space.</span>
+
+<span class="sd">        Applies the scaling transformation to convert a Jacobian computed in the model&#39;s</span>
+<span class="sd">        coordinate system to the optimizer&#39;s scaled coordinate system.</span>
+
+<span class="sd">        The scaling transformation for the Jacobian is:</span>
+<span class="sd">            J_scaled = (dT_f/df) * J_model * (dT_x/dx)^-1</span>
+<span class="sd">                     = scaler_f * J_model / scaler_x</span>
+
+<span class="sd">        This accounts for how the scaling transformations affect the derivatives.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        jac_dict : dict</span>
+<span class="sd">            Dictionary of Jacobian blocks. Can be either:</span>
+<span class="sd">            - Nested dict where jac_dict[output_name][input_name] = array</span>
+<span class="sd">            - Flat dict where jac_dict[(output_name, input_name)] = array</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The method modifies the Jacobian dictionary in-place, scaling each partial</span>
+<span class="sd">        derivative block according to the output and input scalers.</span>
+
+<span class="sd">        When a scaler is None (identity transformation), it&#39;s treated as 1.0 for</span>
+<span class="sd">        multiplication and division.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_scaling</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">jac_block</span> <span class="ow">in</span> <span class="n">jac_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="c1"># Handle both nested dict and flat dict formats</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+                <span class="c1"># Flat dict format: key is (output_name, input_name)</span>
+                <span class="n">out_name</span><span class="p">,</span> <span class="n">in_name</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Nested dict format: key is output_name, need to iterate inner dicts</span>
+                <span class="n">out_name</span> <span class="o">=</span> <span class="n">key</span>
+                <span class="k">for</span> <span class="n">in_name</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">jac_block</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="c1"># Determine output scaler</span>
+                    <span class="k">if</span> <span class="n">out_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;objective&#39;</span><span class="p">]:</span>
+                        <span class="n">out_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;objective&#39;</span><span class="p">][</span><span class="n">out_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+                    <span class="k">elif</span> <span class="n">out_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;constraint&#39;</span><span class="p">]:</span>
+                        <span class="n">out_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;constraint&#39;</span><span class="p">][</span><span class="n">out_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># Unknown output, skip scaling this row</span>
+                        <span class="k">continue</span>
+
+                    <span class="c1"># Determine input scaler</span>
+                    <span class="k">if</span> <span class="n">in_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">]:</span>
+                        <span class="n">in_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">][</span><span class="n">in_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># Unknown input, skip scaling this entry</span>
+                        <span class="k">continue</span>
+
+                    <span class="c1"># Scale the Jacobian block in-place: J_scaled = J_model * out_scaler / in_scaler</span>
+                    <span class="c1"># Use in-place operations to preserve view relationship with underlying array</span>
+                    <span class="k">if</span> <span class="n">out_scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">block</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">out_scaler</span> <span class="o">*</span> <span class="n">block</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+                    <span class="k">if</span> <span class="n">in_scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">block</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">in_scaler</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># Handle flat dict format (key is a tuple)</span>
+            <span class="c1"># Determine output scaler</span>
+            <span class="k">if</span> <span class="n">out_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;objective&#39;</span><span class="p">]:</span>
+                <span class="n">out_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;objective&#39;</span><span class="p">][</span><span class="n">out_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="n">out_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;constraint&#39;</span><span class="p">]:</span>
+                <span class="n">out_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;constraint&#39;</span><span class="p">][</span><span class="n">out_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Unknown output, skip scaling this entry</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># Determine input scaler</span>
+            <span class="k">if</span> <span class="n">in_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">]:</span>
+                <span class="n">in_scaler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_meta</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">][</span><span class="n">in_name</span><span class="p">][</span><span class="s1">&#39;total_scaler&#39;</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Unknown input, skip scaling this entry</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># Scale the Jacobian block in-place: J_scaled = J_model * out_scaler / in_scaler</span>
+            <span class="c1"># Must use in-place operations to preserve view relationship with underlying array</span>
+            <span class="k">if</span> <span class="n">out_scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">jac_block</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">out_scaler</span> <span class="o">*</span> <span class="n">jac_block</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+            <span class="k">if</span> <span class="n">in_scaler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">jac_block</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">in_scaler</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

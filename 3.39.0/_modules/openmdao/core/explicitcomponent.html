@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openmdao.core.explicitcomponent &#8212; OpenMDAO</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/myfile.css?v=9678755d" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/openmdao/core/explicitcomponent';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.39.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.39.0/_modules/openmdao/core/explicitcomponent.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../main.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/main.html">Core Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/main.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/main.html">Model Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/experimental/main.html">Experimental Features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for openmdao.core.explicitcomponent</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Define the ExplicitComponent class.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.jacobians.dictionary_jacobian</span><span class="w"> </span><span class="kn">import</span> <span class="n">DictionaryJacobian</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.coloring</span><span class="w"> </span><span class="kn">import</span> <span class="n">_ColSparsityJac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">Component</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.vectors.vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">_full_slice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.class_util</span><span class="w"> </span><span class="kn">import</span> <span class="n">overrides_method</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.recorders.recording_iteration_stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Recording</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">INT_DTYPE</span><span class="p">,</span> <span class="n">_UNDEFINED</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.general_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_undefined</span>
+
+
+<span class="n">_tuplist</span> <span class="o">=</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ExplicitComponent</span><span class="p">(</span><span class="n">Component</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class to inherit from when all output variables are explicit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    **kwargs : dict of keyword arguments</span>
+<span class="sd">        Keyword arguments that will be mapped into the Component options.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    _has_compute_partials : bool</span>
+<span class="sd">        If True, the instance overrides compute_partials.</span>
+<span class="sd">    _vjp_hash : int or None</span>
+<span class="sd">        Hash value for the last set of inputs to the compute_primal function.</span>
+<span class="sd">    _vjp_fun : function or None</span>
+<span class="sd">        The vector-Jacobian product function.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store some bound methods so we can detect runtime overrides.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_has_compute_partials</span> <span class="o">=</span> <span class="n">overrides_method</span><span class="p">(</span><span class="s1">&#39;compute_partials&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">ExplicitComponent</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">undeclare</span><span class="p">(</span><span class="s1">&#39;assembled_jac_type&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_vjp_hash</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_vjp_fun</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nonlinear_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the nonlinear solver for this system.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nonlinear_solver</span>
+
+    <span class="nd">@nonlinear_solver</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nonlinear_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Raise an exception.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="si">}</span><span class="s2">: Explicit components don&#39;t support nonlinear solvers.&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">linear_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the linear solver for this system.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_solver</span>
+
+    <span class="nd">@linear_solver</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">linear_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Raise an exception.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="si">}</span><span class="s2">: Explicit components don&#39;t support linear solvers.&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_configure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Configure this system to assign children settings and detect if matrix_free.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">is_undefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix_free</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">matrix_free</span> <span class="o">=</span> <span class="n">overrides_method</span><span class="p">(</span><span class="s1">&#39;compute_jacvec_product&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">ExplicitComponent</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_jac_wrt_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wrt_matches</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Iterate over (name, start, end, vec, slice, dist_sizes) for each column var in the jacobian.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wrt_matches : set or None</span>
+<span class="sd">            Only include row vars that are contained in this set.  This will determine what</span>
+<span class="sd">            the actual offsets are, i.e. the offsets will be into a reduced jacobian</span>
+<span class="sd">            containing only the matching columns.</span>
+
+<span class="sd">        Yields</span>
+<span class="sd">        ------</span>
+<span class="sd">        str</span>
+<span class="sd">            Absolute name of &#39;wrt&#39; variable.</span>
+<span class="sd">        int</span>
+<span class="sd">            Starting index.</span>
+<span class="sd">        int</span>
+<span class="sd">            Ending index.</span>
+<span class="sd">        Vector</span>
+<span class="sd">            The _inputs vector.</span>
+<span class="sd">        slice</span>
+<span class="sd">            A full slice.</span>
+<span class="sd">        ndarray or None</span>
+<span class="sd">            Distributed sizes if var is distributed else None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">toidx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_allprocs_abs2idx</span>
+        <span class="n">sizes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_sizes</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">wrt</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_abs2meta</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">wrt_matches</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">wrt</span> <span class="ow">in</span> <span class="n">wrt_matches</span><span class="p">:</span>
+                <span class="n">end</span> <span class="o">+=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+                <span class="n">dist_sizes</span> <span class="o">=</span> <span class="n">sizes</span><span class="p">[:,</span> <span class="n">toidx</span><span class="p">[</span><span class="n">wrt</span><span class="p">]]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="k">yield</span> <span class="n">wrt</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="n">_full_slice</span><span class="p">,</span> <span class="n">dist_sizes</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="n">end</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Prevent the user from implementing setup_residuals for explicit components.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">overrides_method</span><span class="p">(</span><span class="s1">&#39;setup_residuals&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">ExplicitComponent</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="si">}</span><span class="s1">: Class overrides setup_residuals but &#39;</span>
+                               <span class="s1">&#39;is an ExplicitComponent. setup_residuals may only be &#39;</span>
+                               <span class="s1">&#39;overridden by ImplicitComponents.&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Call setup_partials in components.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_setup_partials</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix_free</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Note: These declare calls are outside of setup_partials so that users do not have to</span>
+        <span class="c1"># call the super version of setup_partials. This is still in the final setup.</span>
+        <span class="k">for</span> <span class="n">out_abs</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_abs2meta</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+            <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+
+                <span class="c1"># ExplicitComponent jacobians have -1 on the diagonal.</span>
+                <span class="n">arange</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">INT_DTYPE</span><span class="p">)</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">_subjacs_info</span><span class="p">[</span><span class="n">out_abs</span><span class="p">,</span> <span class="n">out_abs</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s1">&#39;rows&#39;</span><span class="p">:</span> <span class="n">arange</span><span class="p">,</span>
+                    <span class="s1">&#39;cols&#39;</span><span class="p">:</span> <span class="n">arange</span><span class="p">,</span>
+                    <span class="s1">&#39;shape&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span>
+                    <span class="s1">&#39;val&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">),</span>
+                    <span class="s1">&#39;dependent&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_jacobians</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set and populate jacobian.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        recurse : bool</span>
+<span class="sd">            If True, setup jacobians in all descendants. (ignored)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_approx</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_use_derivatives</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_set_approx_partials_meta</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">res_units</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+                   <span class="n">lower</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ref0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">res_ref</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                   <span class="n">shape_by_conn</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">copy_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compute_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">distributed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                   <span class="n">primal_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Add an output variable to the component.</span>
+
+<span class="sd">        For ExplicitComponent, res_ref defaults to the value in res unless otherwise specified.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Name of the variable in this component&#39;s namespace.</span>
+<span class="sd">        val : float or list or tuple or ndarray</span>
+<span class="sd">            The initial value of the variable being added in user-defined units. Default is 1.0.</span>
+<span class="sd">        shape : int or tuple or list or None</span>
+<span class="sd">            Shape of this variable, only required if val is not an array.</span>
+<span class="sd">            Default is None.</span>
+<span class="sd">        units : str or None</span>
+<span class="sd">            Units in which the output variables will be provided to the component during execution.</span>
+<span class="sd">            Default is None, which means it has no units.</span>
+<span class="sd">        res_units : str or None</span>
+<span class="sd">            Units in which the residuals of this output will be given to the user when requested.</span>
+<span class="sd">            Default is None, which means it has no units.</span>
+<span class="sd">        desc : str</span>
+<span class="sd">            Description of the variable.</span>
+<span class="sd">        lower : float or list or tuple or ndarray or None</span>
+<span class="sd">            Lower bound(s) in user-defined units. It can be (1) a float, (2) an array_like</span>
+<span class="sd">            consistent with the shape arg (if given), or (3) an array_like matching the shape of</span>
+<span class="sd">            val, if val is array_like. A value of None means this output has no lower bound.</span>
+<span class="sd">            Default is None.</span>
+<span class="sd">        upper : float or list or tuple or ndarray or None</span>
+<span class="sd">            Upper bound(s) in user-defined units. It can be (1) a float, (2) an array_like</span>
+<span class="sd">            consistent with the shape arg (if given), or (3) an array_like matching the shape of</span>
+<span class="sd">            val, if val is array_like. A value of None means this output has no upper bound.</span>
+<span class="sd">            Default is None.</span>
+<span class="sd">        ref : float</span>
+<span class="sd">            Scaling parameter. The value in the user-defined units of this output variable when</span>
+<span class="sd">            the scaled value is 1. Default is 1.</span>
+<span class="sd">        ref0 : float</span>
+<span class="sd">            Scaling parameter. The value in the user-defined units of this output variable when</span>
+<span class="sd">            the scaled value is 0. Default is 0.</span>
+<span class="sd">        res_ref : float</span>
+<span class="sd">            Scaling parameter. The value in the user-defined res_units of this output&#39;s residual</span>
+<span class="sd">            when the scaled value is 1. Default is None, which means residual scaling matches</span>
+<span class="sd">            output scaling.</span>
+<span class="sd">        tags : str or list of strs</span>
+<span class="sd">            User defined tags that can be used to filter what gets listed when calling</span>
+<span class="sd">            list_inputs and list_outputs and also when listing results from case recorders.</span>
+<span class="sd">        shape_by_conn : bool</span>
+<span class="sd">            If True, shape this output to match its connected input(s).</span>
+<span class="sd">        copy_shape : str or None</span>
+<span class="sd">            If a str, that str is the name of a variable. Shape this output to match that of</span>
+<span class="sd">            the named variable.</span>
+<span class="sd">        compute_shape : function or None</span>
+<span class="sd">            If a function, that function is called to determine the shape of this output.</span>
+<span class="sd">        distributed : bool</span>
+<span class="sd">            If True, this variable is a distributed variable, so it can have different sizes/values</span>
+<span class="sd">            across MPI processes.</span>
+<span class="sd">        primal_name : str or None</span>
+<span class="sd">            Valid python name to represent the variable in compute_primal if &#39;name&#39; is not a valid</span>
+<span class="sd">            python name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            Metadata for added variable.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">res_ref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">res_ref</span> <span class="o">=</span> <span class="n">ref</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="n">val</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">,</span>
+                                  <span class="n">res_units</span><span class="o">=</span><span class="n">res_units</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="n">desc</span><span class="p">,</span>
+                                  <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+                                  <span class="n">ref</span><span class="o">=</span><span class="n">ref</span><span class="p">,</span> <span class="n">ref0</span><span class="o">=</span><span class="n">ref0</span><span class="p">,</span> <span class="n">res_ref</span><span class="o">=</span><span class="n">res_ref</span><span class="p">,</span>
+                                  <span class="n">tags</span><span class="o">=</span><span class="n">tags</span><span class="p">,</span> <span class="n">shape_by_conn</span><span class="o">=</span><span class="n">shape_by_conn</span><span class="p">,</span>
+                                  <span class="n">copy_shape</span><span class="o">=</span><span class="n">copy_shape</span><span class="p">,</span> <span class="n">compute_shape</span><span class="o">=</span><span class="n">compute_shape</span><span class="p">,</span>
+                                  <span class="n">distributed</span><span class="o">=</span><span class="n">distributed</span><span class="p">,</span> <span class="n">primal_name</span><span class="o">=</span><span class="n">primal_name</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_approx_subjac_keys_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">is_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">_contains_abs</span>
+        <span class="k">for</span> <span class="n">abs_key</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subjacs_info</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="s1">&#39;method&#39;</span> <span class="ow">in</span> <span class="n">meta</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_output</span><span class="p">(</span><span class="n">abs_key</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="n">method</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;method&#39;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">method</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">method</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_approx_schemes</span><span class="p">):</span>
+                    <span class="k">yield</span> <span class="n">abs_key</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Call compute based on the value of the &quot;run_root_only&quot; option.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_user_function</span><span class="p">(</span><span class="s1">&#39;compute&#39;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_root_only</span><span class="p">():</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">,</span>
+                                     <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">asarray</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">],</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new_outs</span><span class="p">,</span> <span class="n">new_disc_outs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">new_outs</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">new_disc_outs</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">new_disc_outs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">,</span>
+                                 <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_nonlinear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute residuals. The model is assumed to be in a scaled state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span>
+        <span class="n">residuals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_residuals</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="n">outputs</span><span class="p">],</span> <span class="n">residuals</span><span class="o">=</span><span class="p">[</span><span class="n">residuals</span><span class="p">]):</span>
+            <span class="n">residuals</span><span class="o">.</span><span class="n">set_vec</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+            <span class="c1"># Sign of the residual is minus the sign of the output vector.</span>
+            <span class="n">residuals</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_compute_wrapper</span><span class="p">()</span>
+            <span class="n">residuals</span> <span class="o">+=</span> <span class="n">outputs</span>
+            <span class="n">outputs</span> <span class="o">-=</span> <span class="n">residuals</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">iter_count_apply</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_solve_nonlinear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute outputs. The model is assumed to be in a scaled state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="n">Recording</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pathname</span> <span class="o">+</span> <span class="s1">&#39;._solve_nonlinear&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_residuals</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">]):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_compute_wrapper</span><span class="p">()</span>
+
+            <span class="c1"># Iteration counter is incremented in the Recording context manager at exit.</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_jacvec_product_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_resids</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span>
+                                        <span class="n">discrete_inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Call compute_jacvec_product based on the value of the &quot;run_root_only&quot; option.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Nonlinear input vector.</span>
+<span class="sd">        d_inputs : Vector</span>
+<span class="sd">            Linear input vector.</span>
+<span class="sd">        d_resids : Vector</span>
+<span class="sd">            Linear residual vector.</span>
+<span class="sd">        mode : str</span>
+<span class="sd">            Indicates direction of derivative computation, either &#39;fwd&#39; or &#39;rev&#39;.</span>
+<span class="sd">        discrete_inputs : dict or None</span>
+<span class="sd">            Mapping of variable name to discrete value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_root_only</span><span class="p">():</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">discrete_inputs</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute_jacvec_product</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_resids</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute_jacvec_product</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_resids</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="n">d_resids</span><span class="o">.</span><span class="n">asarray</span><span class="p">(),</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>  <span class="c1"># rev</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="n">d_inputs</span><span class="o">.</span><span class="n">asarray</span><span class="p">(),</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+                    <span class="n">d_resids</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">new_vals</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>  <span class="c1"># rev</span>
+                    <span class="n">d_inputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">new_vals</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dochk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem_meta</span><span class="p">[</span><span class="s1">&#39;checking&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;rev&#39;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span>
+
+            <span class="k">if</span> <span class="n">dochk</span><span class="p">:</span>
+                <span class="n">nzdresids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_dist_nz_dresids</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">discrete_inputs</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">compute_jacvec_product</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_resids</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">compute_jacvec_product</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_resids</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">dochk</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_check_consistent_serial_dinputs</span><span class="p">(</span><span class="n">nzdresids</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_linear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jac</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">scope_out</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">scope_in</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute jac-vec product. The model is assumed to be in a scaled state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        jac : Jacobian or None</span>
+<span class="sd">            If None, use local jacobian, else use jac.</span>
+<span class="sd">        mode : str</span>
+<span class="sd">            &#39;fwd&#39; or &#39;rev&#39;.</span>
+<span class="sd">        scope_out : set or None</span>
+<span class="sd">            Set of absolute output names in the scope of this mat-vec product.</span>
+<span class="sd">            If None, all are in the scope.</span>
+<span class="sd">        scope_in : set or None</span>
+<span class="sd">            Set of absolute input names in the scope of this mat-vec product.</span>
+<span class="sd">            If None, all are in the scope.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span> <span class="k">if</span> <span class="n">jac</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">jac</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_matvec_context</span><span class="p">(</span><span class="n">scope_out</span><span class="p">,</span> <span class="n">scope_in</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span> <span class="k">as</span> <span class="n">vecs</span><span class="p">:</span>
+            <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_outputs</span><span class="p">,</span> <span class="n">d_residuals</span> <span class="o">=</span> <span class="n">vecs</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix_free</span><span class="p">:</span>
+                <span class="c1"># if we&#39;re not matrix free, we can skip the rest because</span>
+                <span class="c1"># compute_jacvec_product does nothing.</span>
+
+                <span class="c1"># Jacobian and vectors are all scaled, unitless</span>
+                <span class="n">J</span><span class="o">.</span><span class="n">_apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_outputs</span><span class="p">,</span> <span class="n">d_residuals</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+                <span class="k">return</span>
+
+            <span class="c1"># Jacobian and vectors are all unscaled, dimensional</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">],</span> <span class="n">residuals</span><span class="o">=</span><span class="p">[</span><span class="n">d_residuals</span><span class="p">]):</span>
+
+                <span class="c1"># set appropriate vectors to read_only to help prevent user error</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+                    <span class="n">d_inputs</span><span class="o">.</span><span class="n">read_only</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>  <span class="c1"># rev</span>
+                    <span class="n">d_residuals</span><span class="o">.</span><span class="n">read_only</span> <span class="o">=</span> <span class="kc">True</span>
+
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="c1"># handle identity subjacs (output_or_resid wrt itself)</span>
+                    <span class="k">if</span> <span class="n">J</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="n">DictionaryJacobian</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">d_outputs</span><span class="o">.</span><span class="n">_names</span><span class="p">:</span>
+                            <span class="n">rflat</span> <span class="o">=</span> <span class="n">d_residuals</span><span class="o">.</span><span class="n">_abs_get_val</span>
+                            <span class="n">oflat</span> <span class="o">=</span> <span class="n">d_outputs</span><span class="o">.</span><span class="n">_abs_get_val</span>
+                            <span class="n">subjacs_empty</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_subjacs_info</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+                            <span class="c1"># &#39;val&#39; in the code below is a reference to the part of the</span>
+                            <span class="c1"># output or residual array corresponding to the variable &#39;v&#39;</span>
+                            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+                                <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d_outputs</span><span class="o">.</span><span class="n">_names</span><span class="p">:</span>
+                                    <span class="k">if</span> <span class="n">subjacs_empty</span> <span class="ow">or</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subjacs_info</span><span class="p">:</span>
+                                        <span class="n">val</span> <span class="o">=</span> <span class="n">rflat</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                                        <span class="n">val</span> <span class="o">-=</span> <span class="n">oflat</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>  <span class="c1"># rev</span>
+                                <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d_outputs</span><span class="o">.</span><span class="n">_names</span><span class="p">:</span>
+                                    <span class="k">if</span> <span class="n">subjacs_empty</span> <span class="ow">or</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subjacs_info</span><span class="p">:</span>
+                                        <span class="n">val</span> <span class="o">=</span> <span class="n">oflat</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                                        <span class="n">val</span> <span class="o">-=</span> <span class="n">rflat</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+                    <span class="c1"># We used to negate the residual here, and then re-negate after the hook</span>
+                    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_user_function</span><span class="p">(</span><span class="s1">&#39;compute_jacvec_product&#39;</span><span class="p">):</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_compute_jacvec_product_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_residuals</span><span class="p">,</span>
+                                                             <span class="n">mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">)</span>
+                <span class="k">finally</span><span class="p">:</span>
+                    <span class="n">d_inputs</span><span class="o">.</span><span class="n">read_only</span> <span class="o">=</span> <span class="n">d_residuals</span><span class="o">.</span><span class="n">read_only</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_solve_linear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">scope_out</span><span class="o">=</span><span class="n">_UNDEFINED</span><span class="p">,</span> <span class="n">scope_in</span><span class="o">=</span><span class="n">_UNDEFINED</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply inverse jac product. The model is assumed to be in a scaled state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        mode : str</span>
+<span class="sd">            &#39;fwd&#39; or &#39;rev&#39;.</span>
+<span class="sd">        scope_out : set, None, or _UNDEFINED</span>
+<span class="sd">            Outputs relevant to possible lower level calls to _apply_linear on Components.</span>
+<span class="sd">        scope_in : set, None, or _UNDEFINED</span>
+<span class="sd">            Inputs relevant to possible lower level calls to _apply_linear on Components.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">d_outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doutputs</span>
+        <span class="n">d_residuals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dresiduals</span>
+
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_resid_scaling</span><span class="p">:</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="n">d_outputs</span><span class="p">],</span> <span class="n">residuals</span><span class="o">=</span><span class="p">[</span><span class="n">d_residuals</span><span class="p">]):</span>
+                    <span class="n">d_outputs</span><span class="o">.</span><span class="n">set_vec</span><span class="p">(</span><span class="n">d_residuals</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">d_outputs</span><span class="o">.</span><span class="n">set_vec</span><span class="p">(</span><span class="n">d_residuals</span><span class="p">)</span>
+
+            <span class="c1"># ExplicitComponent jacobian defined with -1 on diagonal.</span>
+            <span class="n">d_outputs</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.0</span>
+
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># rev</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_resid_scaling</span><span class="p">:</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="n">d_outputs</span><span class="p">],</span> <span class="n">residuals</span><span class="o">=</span><span class="p">[</span><span class="n">d_residuals</span><span class="p">]):</span>
+                    <span class="n">d_residuals</span><span class="o">.</span><span class="n">set_vec</span><span class="p">(</span><span class="n">d_outputs</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">d_residuals</span><span class="o">.</span><span class="n">set_vec</span><span class="p">(</span><span class="n">d_outputs</span><span class="p">)</span>
+
+            <span class="c1"># ExplicitComponent jacobian defined with -1 on diagonal.</span>
+            <span class="n">d_residuals</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_partials_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Call compute_partials based on the value of the &quot;run_root_only&quot; option.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_user_function</span><span class="p">(</span><span class="s1">&#39;compute_partials&#39;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_root_only</span><span class="p">():</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">bcast</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_linearize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sub_do_ln</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute jacobian / factorization. The model is assumed to be in a scaled state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        jac : Jacobian or None</span>
+<span class="sd">            Ignored.</span>
+<span class="sd">        sub_do_ln : bool</span>
+<span class="sd">            Flag indicating if the children should call linearize on their linear solvers.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix_free</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_has_compute_partials</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_approx_schemes</span><span class="p">):</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_first_linearize</span><span class="p">()</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unscaled_context</span><span class="p">(</span><span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">],</span> <span class="n">residuals</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_residuals</span><span class="p">]):</span>
+            <span class="c1"># Computing the approximation before the call to compute_partials allows users to</span>
+            <span class="c1"># override FD&#39;d values.</span>
+            <span class="k">for</span> <span class="n">approximation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_approx_schemes</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="n">approximation</span><span class="o">.</span><span class="n">compute_approximations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_compute_partials</span><span class="p">:</span>
+                <span class="c1"># We used to negate the jacobian here, and then re-negate after the hook.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_compute_partials_wrapper</span><span class="p">()</span>
+
+<div class="viewcode-block" id="ExplicitComponent.compute">
+<a class="viewcode-back" href="../../../features/core_features/working_with_components/discrete_variables.html#openmdao.core.explicitcomponent.ExplicitComponent.compute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">discrete_outputs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute outputs given inputs. The model is assumed to be in an unscaled state.</span>
+
+<span class="sd">        An inherited component may choose to either override this function or to define a</span>
+<span class="sd">        compute_primal function.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables read via inputs[key].</span>
+<span class="sd">        outputs : Vector</span>
+<span class="sd">            Unscaled, dimensional output variables read via outputs[key].</span>
+<span class="sd">        discrete_inputs : dict-like or None</span>
+<span class="sd">            If not None, dict-like object containing discrete input values.</span>
+<span class="sd">        discrete_outputs : dict-like or None</span>
+<span class="sd">            If not None, dict-like object containing discrete output values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">global</span> <span class="n">_tuplist</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_primal</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">returns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_primal</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_compute_primal_invals</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">_tuplist</span><span class="p">):</span>
+            <span class="n">returns</span> <span class="o">=</span> <span class="p">(</span><span class="n">returns</span><span class="p">,)</span>
+
+        <span class="k">if</span> <span class="n">discrete_outputs</span><span class="p">:</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">set_vals</span><span class="p">(</span><span class="n">returns</span><span class="p">[:</span><span class="n">outputs</span><span class="o">.</span><span class="n">nvars</span><span class="p">()])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_outputs</span><span class="o">.</span><span class="n">set_vals</span><span class="p">(</span><span class="n">returns</span><span class="p">[</span><span class="n">outputs</span><span class="o">.</span><span class="n">nvars</span><span class="p">():])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">set_vals</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ExplicitComponent.compute_partials">
+<a class="viewcode-back" href="../../../features/core_features/working_with_components/discrete_variables.html#openmdao.core.explicitcomponent.ExplicitComponent.compute_partials">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute sub-jacobian parts. The model is assumed to be in an unscaled state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables read via inputs[key].</span>
+<span class="sd">        partials : Jacobian</span>
+<span class="sd">            Sub-jac components written to partials[output_name, input_name]..</span>
+<span class="sd">        discrete_inputs : dict or None</span>
+<span class="sd">            If not None, dict containing discrete input values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="ExplicitComponent.compute_jacvec_product">
+<a class="viewcode-back" href="../../../features/core_features/working_with_components/discrete_variables.html#openmdao.core.explicitcomponent.ExplicitComponent.compute_jacvec_product">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_jacvec_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">d_inputs</span><span class="p">,</span> <span class="n">d_outputs</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute jac-vector product. The model is assumed to be in an unscaled state.</span>
+
+<span class="sd">        If mode is:</span>
+<span class="sd">            &#39;fwd&#39;: d_inputs \|-&gt; d_outputs</span>
+
+<span class="sd">            &#39;rev&#39;: d_outputs \|-&gt; d_inputs</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables read via inputs[key].</span>
+<span class="sd">        d_inputs : Vector</span>
+<span class="sd">            See inputs; product must be computed only if var_name in d_inputs.</span>
+<span class="sd">        d_outputs : Vector</span>
+<span class="sd">            See outputs; product must be computed only if var_name in d_outputs.</span>
+<span class="sd">        mode : str</span>
+<span class="sd">            Either &#39;fwd&#39; or &#39;rev&#39;.</span>
+<span class="sd">        discrete_inputs : dict or None</span>
+<span class="sd">            If not None, dict containing discrete input values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">pass</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_explicit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return True if this is an explicit component.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            True if this is an explicit component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_compute_primal_invals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">discrete_inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Yield the inputs expected by the compute_primal method.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables Vector.</span>
+<span class="sd">        discrete_inputs : dict or None</span>
+<span class="sd">            If not None, dict containing discrete input values.</span>
+
+<span class="sd">        Yields</span>
+<span class="sd">        ------</span>
+<span class="sd">        any</span>
+<span class="sd">            Inputs expected by the compute_primal method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">inputs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span>
+        <span class="k">if</span> <span class="n">discrete_inputs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">discrete_inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span>
+
+        <span class="k">yield from</span> <span class="n">inputs</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">discrete_inputs</span><span class="p">:</span>
+            <span class="k">yield from</span> <span class="n">discrete_inputs</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_compute_primal_argnames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the expected argnames for the compute_primal method.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list</span>
+<span class="sd">            List of argnames expected by the compute_primal method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_name_map</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_valid_name_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_var_rel_names</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">],</span>
+                                                                  <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">chain</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_var_rel_names</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discrete_inputs</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_fd_sparsity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;fd&#39;</span><span class="p">,</span> <span class="n">num_full_jacs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">perturb_size</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Use finite difference to compute a sparsity matrix.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        method : str</span>
+<span class="sd">            The type of finite difference to perform. Valid options are &#39;fd&#39; for forward difference,</span>
+<span class="sd">            or &#39;cs&#39; for complex step.</span>
+<span class="sd">        num_full_jacs : int</span>
+<span class="sd">            Number of times to repeat jacobian computation using random perturbations.</span>
+<span class="sd">        perturb_size : float</span>
+<span class="sd">            Size of the random perturbation.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        coo_matrix</span>
+<span class="sd">            The sparsity matrix.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">jac</span> <span class="o">=</span> <span class="n">_ColSparsityJac</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_perturbation_iter</span><span class="p">(</span><span class="n">num_full_jacs</span><span class="p">,</span> <span class="n">perturb_size</span><span class="p">,</span>
+                                         <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">,),</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_residuals</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_apply_nonlinear</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compute_fd_jac</span><span class="p">(</span><span class="n">jac</span><span class="o">=</span><span class="n">jac</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jac</span><span class="o">.</span><span class="n">get_sparsity</span><span class="p">()</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

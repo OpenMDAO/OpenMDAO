@@ -1,0 +1,1174 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openmdao.components.submodel_comp &#8212; OpenMDAO</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/myfile.css?v=9678755d" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/openmdao/components/submodel_comp';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.40.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.40.0/_modules/openmdao/components/submodel_comp.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../main.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/main.html">Core Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/main.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/main.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/experimental/main.html">Experimental Features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for openmdao.components.submodel_comp</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Define the SubmodelComp class for evaluating OpenMDAO systems within components.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">_SetupStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.explicitcomponent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExplicitComponent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.total_jac</span><span class="w"> </span><span class="kn">import</span> <span class="n">_TotalJacInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.general_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pattern_filter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.reports_system</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear_reports</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.mpi</span><span class="w"> </span><span class="kn">import</span> <span class="n">MPI</span><span class="p">,</span> <span class="n">FakeComm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.coloring</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_total_coloring</span><span class="p">,</span> <span class="n">ColoringMeta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.indexer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ranges2indexer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.relevance</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_relevance</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_glob</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s1">&#39;*&#39;</span> <span class="ow">in</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">&#39;?&#39;</span> <span class="ow">in</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">&#39;[&#39;</span> <span class="ow">in</span> <span class="n">name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_wild_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">outer_name</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">outer_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_is_glob</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Can&#39;t specify outer_name &#39;</span><span class="si">{</span><span class="n">outer_name</span><span class="si">}</span><span class="s2">&#39; when inner_name &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; has &quot;</span>
+                        <span class="s2">&quot;wildcards.&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_io_namecheck_iter</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">iotype</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="k">yield</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+                <span class="n">_check_wild_name</span><span class="p">(</span><span class="o">*</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">yield</span> <span class="n">name</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Expected </span><span class="si">{</span><span class="n">iotype</span><span class="si">}</span><span class="s1"> of type str or tuple, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s1">.&#39;</span><span class="p">)</span>
+
+
+<span class="n">_allowed_add_output_args</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;val&#39;</span><span class="p">,</span> <span class="s1">&#39;shape&#39;</span><span class="p">,</span> <span class="s1">&#39;units&#39;</span><span class="p">,</span> <span class="s1">&#39;res_units&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">,</span> <span class="s1">&#39;lower&#39;</span><span class="p">,</span> <span class="s1">&#39;upper&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;ref&#39;</span><span class="p">,</span> <span class="s1">&#39;ref0&#39;</span><span class="p">,</span> <span class="s1">&#39;res_ref&#39;</span><span class="p">,</span> <span class="s1">&#39;tags&#39;</span><span class="p">,</span> <span class="s1">&#39;shape_by_conn&#39;</span><span class="p">,</span> <span class="s1">&#39;copy_shape&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;compute_shape&#39;</span><span class="p">,</span> <span class="s1">&#39;distributed&#39;</span><span class="p">}</span>
+
+<span class="n">_allowed_add_input_args</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;val&#39;</span><span class="p">,</span> <span class="s1">&#39;shape&#39;</span><span class="p">,</span> <span class="s1">&#39;units&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">,</span> <span class="s1">&#39;tags&#39;</span><span class="p">,</span> <span class="s1">&#39;shape_by_conn&#39;</span><span class="p">,</span>
+                           <span class="s1">&#39;copy_shape&#39;</span><span class="p">,</span> <span class="s1">&#39;compute_shape&#39;</span><span class="p">,</span> <span class="s1">&#39;distributed&#39;</span><span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SubmodelComp</span><span class="p">(</span><span class="n">ExplicitComponent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    System level container for systems.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    problem : &lt;Problem&gt;</span>
+<span class="sd">        Instantiated problem to use for the model.</span>
+<span class="sd">    inputs : list of str or tuple or None</span>
+<span class="sd">        List of provided input names in str or tuple form. If an element is a str,</span>
+<span class="sd">        then it should be the inner promoted name. If it is a tuple,</span>
+<span class="sd">        then the first element should be the inner promoted name, and the</span>
+<span class="sd">        second element should be the outer name, the name used by everything outside</span>
+<span class="sd">        the subproblem [e.g. (path.to.inner.var, outer_name)].</span>
+<span class="sd">    outputs : list of str or tuple or None</span>
+<span class="sd">        List of provided output names in str or tuple form. If an element is a str,</span>
+<span class="sd">        then it should be the inner promoted name. If it is a tuple,</span>
+<span class="sd">        then the first element should be the inner promoted name, and the</span>
+<span class="sd">        second element should be the outer name, the name used by everything outside</span>
+<span class="sd">        the subproblem [e.g. (path.to.inner.var, outer_name)].</span>
+<span class="sd">    reports : bool</span>
+<span class="sd">        Determines if reports should be included in subproblem. Default is False because</span>
+<span class="sd">        submodelcomp runs faster without reports.</span>
+<span class="sd">    **kwargs : named args</span>
+<span class="sd">        All remaining named args that become options for `SubmodelComp`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    _subprob : &lt;Problem&gt;</span>
+<span class="sd">        Instantiated problem used to run the model.</span>
+<span class="sd">    _submodel_inputs : dict</span>
+<span class="sd">        Mapping of inner promoted input names to outer input names.</span>
+<span class="sd">    _submodel_outputs : dict</span>
+<span class="sd">        Mapping of inner promoted output names to outer output names.</span>
+<span class="sd">    _static_submodel_inputs : dict</span>
+<span class="sd">        Mapping of inner promoted input names to outer input names and kwargs that is populated</span>
+<span class="sd">        outside of setup. These must be bookkept separately from submodel inputs added during setup</span>
+<span class="sd">        because setup can be called multiple times and the submodel inputs dict is reset each time.</span>
+<span class="sd">    _static_submodel_outputs : dict</span>
+<span class="sd">        Mapping of inner promoted output names to outer output names and kwargs that is populated</span>
+<span class="sd">        outside of setup. These must be bookkept separately from submodel outputs added during setup</span>
+<span class="sd">        because setup can be called multiple times and the submodel outputs dict is reset each time.</span>
+<span class="sd">    _sub_coloring_info : ColoringMeta</span>
+<span class="sd">        The coloring information for the submodel.</span>
+<span class="sd">    _ins2sub_outs_idxs : ndarray</span>
+<span class="sd">        Index array that maps our input array into parts of the output array of the submodel.</span>
+<span class="sd">    _sub_outs_idxs : ndarray</span>
+<span class="sd">        Index array that maps parts of the output array of the submodel into our output array.</span>
+<span class="sd">    _zero_partials : set</span>
+<span class="sd">        Set of (output, input) pairs that should have zero partials.</span>
+<span class="sd">    _totjacinfo : _TotalJacInfo or None</span>
+<span class="sd">        Object that computes the total jacobian for the submodel.</span>
+<span class="sd">    _do_opt : bool</span>
+<span class="sd">        True if the submodel has an optimizer.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="SubmodelComp.__init__">
+<a class="viewcode-back" href="../../../features/building_blocks/components/submodel_comp.html#openmdao.components.submodel_comp.SubmodelComp.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reports</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize all attributes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">reports</span><span class="p">:</span>
+            <span class="n">clear_reports</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span> <span class="o">=</span> <span class="n">problem</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sub_coloring_info</span> <span class="o">=</span> <span class="n">ColoringMeta</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ins2sub_outs_idxs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sub_outs_idxs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_zero_partials</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_inputs</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="p">{})</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">outer_name</span> <span class="ow">in</span> <span class="n">_io_namecheck_iter</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="s1">&#39;input&#39;</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_outputs</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="p">{})</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">outer_name</span> <span class="ow">in</span> <span class="n">_io_namecheck_iter</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="s1">&#39;output&#39;</span><span class="p">)</span>
+        <span class="p">}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_declare_options</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Declare options.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_declare_options</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;do_coloring&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;If True, attempt to compute a total coloring for the submodel.&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_add_static_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_prom_name_or_pattern</span><span class="p">,</span> <span class="n">outer_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_inputs</span><span class="p">[</span><span class="n">inner_prom_name_or_pattern</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_add_static_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_prom_name_or_pattern</span><span class="p">,</span> <span class="n">outer_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_outputs</span><span class="p">[</span><span class="n">inner_prom_name_or_pattern</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_outer_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_name</span><span class="p">,</span> <span class="n">absolute</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">absolute</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pathname</span> <span class="o">+</span> <span class="s1">&#39;.&#39;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="p">[</span><span class="n">inner_name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="p">[</span><span class="n">inner_name</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_outer_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_name</span><span class="p">,</span> <span class="n">absolute</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">absolute</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pathname</span> <span class="o">+</span> <span class="s1">&#39;.&#39;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">[</span><span class="n">inner_name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">[</span><span class="n">inner_name</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_valid_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Make an internal, potentially dotted name into a valid component variable name.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            The name to convert.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The converted name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">problem</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Allow user read-only access to the sub-problem.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        &lt;Problem&gt;</span>
+<span class="sd">            Instantiated problem used to run the model.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prom_in</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Add input to model before or after setup.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prom_in : str</span>
+<span class="sd">            Promoted inner name of input.</span>
+<span class="sd">        name : str or None</span>
+<span class="sd">            Name of input relative to this component. If none, it will default to prom_in after</span>
+<span class="sd">            replacing any &#39;.&#39;s with &#39;:&#39;s.</span>
+<span class="sd">        **kwargs : named args</span>
+<span class="sd">            All remaining named args that can become options for `add_input`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_mode</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_add_static_input</span><span class="p">(</span><span class="n">prom_in</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="n">_is_glob</span><span class="p">(</span><span class="n">prom_in</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Can&#39;t add input using wildcard &#39;</span><span class="si">{</span><span class="n">prom_in</span><span class="si">}</span><span class="s2">&#39; during setup. &quot;</span>
+                            <span class="s2">&quot;Use add_static_input outside of setup instead.&quot;</span><span class="p">)</span>
+
+        <span class="c1"># if we get here, our internal setup() is complete, so we can add the input immediately.</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem_meta</span><span class="p">[</span><span class="s1">&#39;setup_status&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">_SetupStatus</span><span class="o">.</span><span class="n">POST_CONFIGURE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">&#39;Cannot call add_input after configure.&#39;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">prom_in</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">indep_vars</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">prom_in</span><span class="si">}</span><span class="s2">&#39; is not an independent variable in the submodel or an &quot;</span>
+                            <span class="s2">&quot;unconnected input variable.&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_valid_name</span><span class="p">(</span><span class="n">prom_in</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">[</span><span class="n">prom_in</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_input_kwargs</span><span class="p">(</span><span class="n">prom_in</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prom_out</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Add output to model before or after setup.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prom_out : str</span>
+<span class="sd">            Promoted name of the inner output.</span>
+<span class="sd">        name : str or None</span>
+<span class="sd">            Name of output relative to this component. If none, it will default to prom_out after</span>
+<span class="sd">            replacing any &#39;.&#39;s with &#39;:&#39;s.</span>
+<span class="sd">        **kwargs : named args</span>
+<span class="sd">            All remaining named args that can become options for `add_output`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_mode</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_add_static_output</span><span class="p">(</span><span class="n">prom_out</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="n">_is_glob</span><span class="p">(</span><span class="n">prom_out</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Can&#39;t add output using wildcard &#39;</span><span class="si">{</span><span class="n">prom_out</span><span class="si">}</span><span class="s2">&#39; during setup. &quot;</span>
+                            <span class="s2">&quot;Use add_static_output outside of setup instead.&quot;</span><span class="p">)</span>
+
+        <span class="c1"># if we get here, our internal setup() is complete, so we can add the output to the</span>
+        <span class="c1"># submodel immediately.</span>
+
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_valid_name</span><span class="p">(</span><span class="n">prom_out</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="p">[</span><span class="n">prom_out</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem_meta</span><span class="p">[</span><span class="s1">&#39;setup_status&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">_SetupStatus</span><span class="o">.</span><span class="n">POST_CONFIGURE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">&#39;Cannot call add_output after configure.&#39;</span><span class="p">)</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_output_kwargs</span><span class="p">(</span><span class="n">prom_out</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Perform some final setup and checks.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_totjacinfo</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span>
+
+        <span class="c1"># make sure comm is correct or at least reasonable.  In cases</span>
+        <span class="c1"># where the submodel comp setup() is being called from the parent</span>
+        <span class="c1"># setup(), our comm will be None, and we don&#39;t want to use the</span>
+        <span class="c1"># parent&#39;s comm because it could be too big if we&#39;re under a ParallelGroup.</span>
+        <span class="c1"># If our comm is not None then we&#39;ll just set the problem comm to ours.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">comm</span> <span class="o">=</span> <span class="n">FakeComm</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">comm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span>
+
+        <span class="c1"># if subprob.setup is called before the top problem setup, we can&#39;t rely</span>
+        <span class="c1"># on using the problem meta data, so default to False</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem_meta</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">force_alloc_complex</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_problem_meta</span><span class="p">[</span><span class="s1">&#39;force_alloc_complex&#39;</span><span class="p">],</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="n">p</span><span class="o">.</span><span class="n">final_setup</span><span class="p">()</span>
+
+        <span class="n">abs2meta_out</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_var_allprocs_abs2meta</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span>
+        <span class="n">abs2meta_local</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_var_abs2meta</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span>
+        <span class="n">abs2discrete_out</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_var_allprocs_discrete</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span>
+        <span class="n">resolver</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_resolver</span>
+
+        <span class="c1"># indep vars is a dict containing promoted names of all indep vars belonging to</span>
+        <span class="c1"># IndepVarComps in the submodel, along with all inputs connected to _auto_ivc vars.</span>
+        <span class="c1"># All SubmodelComp inputs must come from the indep_vars dict, because any other inputs</span>
+        <span class="c1"># in the submodel are dependent on other outputs and would be overwritten when the</span>
+        <span class="c1"># submodel runs, erasing any values set by the SubmodelComp.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">indep_vars</span> <span class="o">=</span> <span class="n">indep_vars</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">(</span><span class="n">abs2meta_out</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">abs2discrete_out</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="n">prom</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">abs2prom</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s1">&#39;output&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">prom</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">indep_vars</span> <span class="ow">and</span> <span class="s1">&#39;openmdao:indep_var&#39;</span> <span class="ow">in</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;tags&#39;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">src</span> <span class="ow">in</span> <span class="n">abs2meta_local</span><span class="p">:</span>
+                    <span class="n">meta</span> <span class="o">=</span> <span class="n">abs2meta_local</span><span class="p">[</span><span class="n">src</span><span class="p">]</span>  <span class="c1"># get local metadata if we have it</span>
+                <span class="n">indep_vars</span><span class="p">[</span><span class="n">prom</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
+
+        <span class="n">submodel_inputs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">inner_prom</span><span class="p">,</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_inputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="c1"># outer_name could still be None here</span>
+            <span class="k">if</span> <span class="n">_is_glob</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">):</span>
+                <span class="n">matches</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pattern_filter</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">,</span> <span class="n">indep_vars</span><span class="p">))</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pattern &#39;</span><span class="si">{</span><span class="n">inner_prom</span><span class="si">}</span><span class="s2">&#39; doesn&#39;t match any independent &quot;</span>
+                                    <span class="s2">&quot;variables in the submodel.&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">inner_prom</span> <span class="ow">in</span> <span class="n">indep_vars</span><span class="p">:</span>
+                <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">inner_prom</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">inner_prom</span><span class="si">}</span><span class="s2">&#39; is not an independent variable in the submodel.&quot;</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+                <span class="n">iname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_valid_name</span><span class="p">(</span><span class="n">match</span> <span class="k">if</span> <span class="n">outer_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">outer_name</span><span class="p">)</span>
+                <span class="n">submodel_inputs</span><span class="p">[</span><span class="n">match</span><span class="p">]</span> <span class="o">=</span> <span class="n">iname</span>
+
+                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="n">iname</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_input_kwargs</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">))</span>
+
+                <span class="k">if</span> <span class="s1">&#39;val&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>  <span class="c1"># val in kwargs overrides internal value</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;val&#39;</span><span class="p">])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">submodel_inputs</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+        <span class="n">submodel_outputs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">inner_prom</span><span class="p">,</span> <span class="p">(</span><span class="n">outer_name</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_submodel_outputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="c1"># outer_name could still be None here</span>
+            <span class="k">if</span> <span class="n">_is_glob</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">):</span>
+                <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">pattern_filter</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">,</span> <span class="n">resolver</span><span class="o">.</span><span class="n">prom_iter</span><span class="p">(</span><span class="s1">&#39;output&#39;</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="n">match</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_auto_ivc.&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">match</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">:</span>
+                        <span class="k">continue</span>
+                    <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">match</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pattern &#39;</span><span class="si">{</span><span class="n">inner_prom</span><span class="si">}</span><span class="s2">&#39; doesn&#39;t match any outputs in the &quot;</span>
+                                    <span class="s2">&quot;submodel.&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">resolver</span><span class="o">.</span><span class="n">is_prom</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">,</span> <span class="s1">&#39;output&#39;</span><span class="p">):</span>
+                <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">inner_prom</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">inner_prom</span><span class="si">}</span><span class="s2">&#39; is not an output in the submodel.&quot;</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+
+                <span class="n">oname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_valid_name</span><span class="p">(</span><span class="n">match</span> <span class="k">if</span> <span class="n">outer_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">outer_name</span><span class="p">)</span>
+                <span class="n">submodel_outputs</span><span class="p">[</span><span class="n">match</span><span class="p">]</span> <span class="o">=</span> <span class="n">oname</span>
+
+                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="n">oname</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_output_kwargs</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">))</span>
+
+                <span class="k">if</span> <span class="s1">&#39;val&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>  <span class="c1"># val in kwargs overrides internal value</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;val&#39;</span><span class="p">])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">submodel_outputs</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_output_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prom</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get updated kwargs based on metadata from the submodel for the given promoted output.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prom : str</span>
+<span class="sd">            Promoted name of the output.</span>
+<span class="sd">        kwargs : dict</span>
+<span class="sd">            Keyword arguments for the add_output call.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            Updated kwargs.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">absname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_resolver</span><span class="o">.</span><span class="n">prom2abs</span><span class="p">(</span><span class="n">prom</span><span class="p">,</span> <span class="s1">&#39;output&#39;</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># look for local metadata first, in case it sets &#39;val&#39;</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_var_abs2meta</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">][</span><span class="n">absname</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="c1"># just use global metadata</span>
+                <span class="n">meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_var_allprocs_abs2meta</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">][</span><span class="n">absname</span><span class="p">]</span>
+            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Output &#39;</span><span class="si">{</span><span class="n">prom</span><span class="si">}</span><span class="s2">&#39; not found in model&quot;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_var_allowed</span><span class="p">(</span><span class="n">absname</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
+
+        <span class="n">final_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">_allowed_add_output_args</span><span class="p">}</span>
+        <span class="n">final_kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">final_kwargs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_input_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prom</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get updated kwargs based on metadata from the submodel for the given promoted input.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prom : str</span>
+<span class="sd">            Promoted name of the input.</span>
+<span class="sd">        kwargs : dict</span>
+<span class="sd">            Keyword arguments for the add_input call.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            Updated kwargs.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">src</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">indep_vars</span><span class="p">[</span><span class="n">prom</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_var_allowed</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
+        <span class="n">final_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">_allowed_add_input_args</span><span class="p">}</span>
+        <span class="n">final_kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">final_kwargs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_var_allowed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">abs_name</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Raise an exception if the variable is not allowed in a SubmodelComp.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        abs_name : str</span>
+<span class="sd">            Absolute name of the variable.</span>
+<span class="sd">        meta : dict</span>
+<span class="sd">            Metadata for the variable.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variable &#39;</span><span class="si">{</span><span class="n">abs_name</span><span class="si">}</span><span class="s2">&#39; is distributed, and  distributed &quot;</span>
+                                   <span class="s2">&quot;variables are not currently supported in SubmodelComp.&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute a coloring and declare partials based on the coloring.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_do_opt</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;gradients&#39;</span><span class="p">]</span>
+
+        <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_rel_names</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">]</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_rel_names</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span>
+
+        <span class="n">ofs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="p">)</span>
+        <span class="n">wrts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">)</span>
+        <span class="n">of_metadata</span><span class="p">,</span> <span class="n">wrt_metadata</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_get_totals_metadata</span><span class="p">(</span><span class="n">driver</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span>
+                                                                    <span class="n">of</span><span class="o">=</span><span class="n">ofs</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sub_coloring_info</span> <span class="o">=</span> <span class="n">coloring_info</span> <span class="o">=</span> <span class="n">ColoringMeta</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;do_coloring&#39;</span><span class="p">]:</span>
+            <span class="n">coloring_info</span><span class="o">.</span><span class="n">set_coloring</span><span class="p">(</span><span class="n">compute_total_coloring</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">of</span><span class="o">=</span><span class="n">ofs</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">,</span> <span class="n">run_model</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                                              <span class="n">driver</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+                                       <span class="n">msginfo</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="p">)</span>
+
+            <span class="n">coloring_info</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+
+        <span class="c1"># save the _TotJacInfo object so we can use it in future calls to compute_partials</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_totjacinfo</span> <span class="o">=</span> <span class="n">_TotalJacInfo</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">of</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="p">,</span>
+                                         <span class="n">return_format</span><span class="o">=</span><span class="s1">&#39;flat_dict&#39;</span><span class="p">,</span> <span class="n">get_remote</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                         <span class="n">approx</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_owns_approx_jac</span><span class="p">,</span>
+                                         <span class="n">coloring_info</span><span class="o">=</span><span class="n">coloring_info</span><span class="p">,</span>
+                                         <span class="n">driver</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="n">coloring</span> <span class="o">=</span> <span class="n">coloring_info</span><span class="o">.</span><span class="n">coloring</span>
+
+        <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># only declare partials where of and wrt are relevant to each other</span>
+            <span class="n">ofs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">([</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">of_metadata</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">relevance</span> <span class="o">=</span> <span class="n">get_relevance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">of_metadata</span><span class="p">,</span> <span class="n">wrt_metadata</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">wrt</span><span class="p">,</span> <span class="n">wrt_meta</span> <span class="ow">in</span> <span class="n">wrt_metadata</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">outer_wrt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_input</span><span class="p">(</span><span class="n">wrt</span><span class="p">)</span>
+                <span class="n">wrtsrc</span> <span class="o">=</span> <span class="n">wrt_meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span>
+                <span class="k">with</span> <span class="n">relevance</span><span class="o">.</span><span class="n">seeds_active</span><span class="p">((</span><span class="n">wrtsrc</span><span class="p">,),</span> <span class="n">ofs</span><span class="p">):</span>
+                    <span class="k">for</span> <span class="n">of</span><span class="p">,</span> <span class="n">of_meta</span> <span class="ow">in</span> <span class="n">of_metadata</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                        <span class="n">outer_of</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_output</span><span class="p">(</span><span class="n">of</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">of_meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]):</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="n">outer_of</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">outer_wrt</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">_zero_partials</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">outer_of</span><span class="p">,</span> <span class="n">outer_wrt</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># get a coloring with outer names for rows and cols to be used as the partial</span>
+            <span class="c1"># coloring for this component</span>
+            <span class="n">row_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">of</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_output</span><span class="p">(</span><span class="n">of</span><span class="p">)</span> <span class="k">for</span> <span class="n">of</span> <span class="ow">in</span> <span class="n">coloring</span><span class="o">.</span><span class="n">_row_vars</span><span class="p">}</span>
+            <span class="n">col_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">wrt</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_input</span><span class="p">(</span><span class="n">wrt</span><span class="p">)</span> <span class="k">for</span> <span class="n">wrt</span> <span class="ow">in</span> <span class="n">coloring</span><span class="o">.</span><span class="n">_col_vars</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="o">.</span><span class="n">coloring</span> <span class="o">=</span> <span class="n">coloring</span><span class="o">.</span><span class="n">get_renamed_copy</span><span class="p">(</span><span class="n">row_map</span><span class="p">,</span> <span class="n">col_map</span><span class="p">)</span>
+            <span class="c1"># prevent config check that will fail due to name changes</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="o">.</span><span class="n">dynamic</span> <span class="o">=</span> <span class="kc">True</span>
+
+            <span class="k">for</span> <span class="n">of</span><span class="p">,</span> <span class="n">wrt</span><span class="p">,</span> <span class="n">nzrows</span><span class="p">,</span> <span class="n">nzcols</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">coloring</span><span class="o">.</span><span class="n">_subjac_sparsity_iter</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_output</span><span class="p">(</span><span class="n">of</span><span class="p">),</span>
+                                      <span class="n">wrt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_input</span><span class="p">(</span><span class="n">wrt</span><span class="p">),</span>
+                                      <span class="n">rows</span><span class="o">=</span><span class="n">nzrows</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">nzcols</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_vectors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_vectors</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute all vectors for all vec names and assign excluded variables lists.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        parent_vectors : dict or None</span>
+<span class="sd">            Parent vectors.  Same structure as root_vectors.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_setup_vectors</span><span class="p">(</span><span class="n">parent_vectors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup_transfer_idxs</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_complex_step_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_set_complex_step_mode</span><span class="p">(</span><span class="n">active</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">set_complex_step_mode</span><span class="p">(</span><span class="n">active</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_subjac_sparsity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sparsity</span><span class="p">):</span>
+        <span class="c1"># do nothing here because if the submodel has a coloring, we&#39;ve already declared the</span>
+        <span class="c1"># partials based on that coloring and they already have the correct sparsity pattern.</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Perform the subproblem system computation at run time.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables read via inputs[key].</span>
+<span class="sd">        outputs : Vector</span>
+<span class="sd">            Unscaled, dimensional output variables read via outputs[key].</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span>
+
+        <span class="c1"># set our inputs into the submodel outputs. We don&#39;t set into the submodel inputs</span>
+        <span class="c1"># because they are all connected to outputs which would overwrite our values when the</span>
+        <span class="c1"># submodel runs. So the only inputs we allow from outside are those that are connected to</span>
+        <span class="c1"># indep vars, which are outputs in the submodel that are not dependent on anything else.</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">inputs</span><span class="o">.</span><span class="n">asarray</span><span class="p">()[</span><span class="bp">self</span><span class="o">.</span><span class="n">_ins_idxs</span><span class="p">()],</span> <span class="n">idxs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_ins2sub_outs_idxs</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_do_opt</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">run_driver</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">run_model</span><span class="p">()</span>
+
+        <span class="c1"># collect outputs from the submodel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">asarray</span><span class="p">()[</span><span class="bp">self</span><span class="o">.</span><span class="n">_sub_outs_idxs</span><span class="p">()],</span>
+                              <span class="n">idxs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_outs_idxs</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">allreduce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="o">.</span><span class="n">asarray</span><span class="p">(),</span> <span class="n">op</span><span class="o">=</span><span class="n">MPI</span><span class="o">.</span><span class="n">SUM</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Update the partials object with updated partial derivatives.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : Vector</span>
+<span class="sd">            Unscaled, dimensional input variables read via inputs[key].</span>
+<span class="sd">        partials : Jacobian</span>
+<span class="sd">            Sub-jac components written to partials[output_name, input_name].</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_do_opt</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Can&#39;t compute partial derivatives of a SubmodelComp with &quot;</span>
+                               <span class="s2">&quot;an internal optimizer.&quot;</span><span class="p">)</span>
+
+        <span class="c1"># we don&#39;t need to set our inputs into the submodel here because we&#39;ve already done it</span>
+        <span class="c1"># in compute.</span>
+
+        <span class="n">tots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_totjacinfo</span><span class="o">.</span><span class="n">compute_totals</span><span class="p">()</span>
+        <span class="n">coloring</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sub_coloring_info</span><span class="o">.</span><span class="n">coloring</span>
+
+        <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">of</span><span class="p">,</span> <span class="n">wrt</span><span class="p">),</span> <span class="n">tot</span> <span class="ow">in</span> <span class="n">tots</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_output</span><span class="p">(</span><span class="n">of</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_input</span><span class="p">(</span><span class="n">wrt</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_zero_partials</span><span class="p">:</span>
+                    <span class="n">partials</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">tot</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">of</span><span class="p">,</span> <span class="n">wrt</span><span class="p">,</span> <span class="n">nzrows</span><span class="p">,</span> <span class="n">nzcols</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">coloring</span><span class="o">.</span><span class="n">_subjac_sparsity_iter</span><span class="p">():</span>
+                <span class="n">partials</span><span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_output</span><span class="p">(</span><span class="n">of</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_outer_input</span><span class="p">(</span><span class="n">wrt</span><span class="p">))]</span> <span class="o">=</span> \
+                    <span class="n">tots</span><span class="p">[</span><span class="n">of</span><span class="p">,</span> <span class="n">wrt</span><span class="p">][</span><span class="n">nzrows</span><span class="p">,</span> <span class="n">nzcols</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_transfer_idxs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set up the transfer indices for input and output variables.</span>
+
+<span class="sd">        These map parts of our input and output arrays to the input and output arrays of the</span>
+<span class="sd">        submodel.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">submod</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subprob</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">subouts</span> <span class="o">=</span> <span class="n">submod</span><span class="o">.</span><span class="n">_outputs</span>
+        <span class="n">subins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pathname</span> <span class="o">+</span> <span class="s1">&#39;.&#39;</span>
+
+        <span class="n">input_ranges</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">sub_out_ranges</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">inner_prom</span><span class="p">,</span> <span class="n">outer_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_inputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">sub_src</span> <span class="o">=</span> <span class="n">submod</span><span class="o">.</span><span class="n">_resolver</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">submod</span><span class="o">.</span><span class="n">_owned_size</span><span class="p">(</span><span class="n">sub_src</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">sub_out_ranges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">subouts</span><span class="o">.</span><span class="n">get_range</span><span class="p">(</span><span class="n">sub_src</span><span class="p">))</span>
+                <span class="n">input_ranges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">subins</span><span class="o">.</span><span class="n">get_range</span><span class="p">(</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">outer_name</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ins_idxs</span> <span class="o">=</span> <span class="n">ranges2indexer</span><span class="p">(</span><span class="n">input_ranges</span><span class="p">,</span> <span class="n">src_shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">),))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ins2sub_outs_idxs</span> <span class="o">=</span> <span class="n">ranges2indexer</span><span class="p">(</span><span class="n">sub_out_ranges</span><span class="p">,</span> <span class="n">src_shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">submod</span><span class="o">.</span><span class="n">_outputs</span><span class="p">),))</span>
+
+        <span class="n">resolver</span> <span class="o">=</span> <span class="n">submod</span><span class="o">.</span><span class="n">_resolver</span>
+        <span class="n">outs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span>
+        <span class="n">sub_out_ranges</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">out_ranges</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">inner_prom</span><span class="p">,</span> <span class="n">outer_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_submodel_outputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">sub_src</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">prom2abs</span><span class="p">(</span><span class="n">inner_prom</span><span class="p">,</span> <span class="s1">&#39;output&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">submod</span><span class="o">.</span><span class="n">_owned_size</span><span class="p">(</span><span class="n">sub_src</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">out_ranges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">outs</span><span class="o">.</span><span class="n">get_range</span><span class="p">(</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">outer_name</span><span class="p">))</span>
+                <span class="n">sub_out_ranges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">subouts</span><span class="o">.</span><span class="n">get_range</span><span class="p">(</span><span class="n">sub_src</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_outs_idxs</span> <span class="o">=</span> <span class="n">ranges2indexer</span><span class="p">(</span><span class="n">out_ranges</span><span class="p">,</span> <span class="n">src_shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">),))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sub_outs_idxs</span> <span class="o">=</span> <span class="n">ranges2indexer</span><span class="p">(</span><span class="n">sub_out_ranges</span><span class="p">,</span> <span class="n">src_shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">submod</span><span class="o">.</span><span class="n">_outputs</span><span class="p">),))</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

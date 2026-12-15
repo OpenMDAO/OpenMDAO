@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openmdao.drivers.modopt_driver &#8212; OpenMDAO</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e4d2302c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/myfile.css?v=9678755d" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/openmdao/drivers/modopt_driver';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.44.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.44.0/_modules/openmdao/drivers/modopt_driver.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../main.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/main.html">Core Features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/components/components.html">Components</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../features/building_blocks/drivers/index.html">Drivers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../features/building_blocks/drivers/autoscaler_api.html">Autoscaler API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/solvers/solvers.html">Solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/surrogates/index.html">SurrogateModels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/func_api.html">Function Metadata API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/building_blocks/jax_subpackage/jax_subpackage.html">Composable functions via <code class="docutils literal notranslate"><span class="pre">jax</span></code> (<code class="docutils literal notranslate"><span class="pre">openmdao.jax</span></code>)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/main.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/main.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/experimental/main.html">Experimental Features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for openmdao.drivers.modopt_driver</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">OpenMDAO Wrapper for the modOpt optimization library.</span>
+
+<span class="sd">modOpt is a modular optimization framework providing interfaces to various</span>
+<span class="sd">gradient-based and gradient-free optimization algorithms.</span>
+
+<span class="sd">Available Optimizers</span>
+<span class="sd">--------------------</span>
+<span class="sd">Gradient-Based:</span>
+<span class="sd">    - SLSQP: Sequential Least Squares Programming (supports all constraint types)</span>
+<span class="sd">    - PySLSQP: Pure Python implementation of SLSQP</span>
+<span class="sd">    - BFGS: Broyden-Fletcher-Goldfarb-Shanno (unconstrained)</span>
+<span class="sd">    - LBFGSB: Limited-memory BFGS with bounds</span>
+<span class="sd">    - TrustConstr: Trust-region constrained algorithm</span>
+<span class="sd">    - SNOPT: Sparse Nonlinear Optimizer (requires license)</span>
+<span class="sd">    - IPOPT: Interior Point Optimizer (requires separate installation)</span>
+<span class="sd">    - OpenSQP: A sequential quadratic programming optimizer built into modOpt</span>
+
+<span class="sd">Gradient-Free:</span>
+<span class="sd">    - COBYLA: Constrained Optimization BY Linear Approximation</span>
+<span class="sd">    - COBYQA: Constrained Optimization BY Quadratic Approximation</span>
+<span class="sd">    - NelderMead: Nelder-Mead simplex algorithm (unconstrained)</span>
+
+<span class="sd">Notes</span>
+<span class="sd">-----</span>
+<span class="sd">- SLSQP is the default optimizer and supports gradients, bounds, and all constraint types</span>
+<span class="sd">- SNOPT and IPOPT offer high performance but require separate installation/licenses</span>
+<span class="sd">- Linear constraints are handled efficiently by pre-computing their Jacobians</span>
+<span class="sd">- Gradient-free methods (COBYLA, COBYQA, NelderMead) are useful when derivatives are unavailable</span>
+
+<span class="sd">See the modOpt documentation at https://modopt.readthedocs.io for detailed information</span>
+<span class="sd">on algorithm-specific options and capabilities.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">,</span> <span class="n">_ReprClass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Driver</span><span class="p">,</span> <span class="n">RecordingDebugging</span><span class="p">,</span> <span class="n">filter_by_meta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.om_warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">issue_warning</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.mpi</span><span class="w"> </span><span class="kn">import</span> <span class="n">MPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># modopt.core.visualization calls matplotlib.use(&#39;TkAgg&#39;) at import time.</span>
+    <span class="c1"># Save and restore the backend so modopt does not permanently change it,</span>
+    <span class="c1"># which would break OpenMDAO visualization tools in headless environments.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_mpl</span>
+        <span class="n">_mpl_backend</span> <span class="o">=</span> <span class="n">_mpl</span><span class="o">.</span><span class="n">get_backend</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="n">_mpl_backend</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">modopt</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mo</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">Problem</span>
+
+    <span class="k">if</span> <span class="n">_mpl_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_mpl</span>
+            <span class="n">_mpl</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">_mpl_backend</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">pass</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">mo</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="nb">object</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+    <span class="n">mo</span> <span class="o">=</span> <span class="n">err</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="nb">object</span>
+
+
+<span class="c1"># Gradient-based algorithms from modOpt</span>
+<span class="n">_gradient_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;BFGS&#39;</span><span class="p">,</span> <span class="s1">&#39;LBFGSB&#39;</span><span class="p">,</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Algorithms that support constraints (inequality and/or equality)</span>
+<span class="n">_constraint_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYLA&#39;</span><span class="p">,</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYQA&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Algorithms that support equality constraints</span>
+<span class="n">_eq_constraint_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;COBYQA&#39;</span><span class="p">,</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Algorithms that support bounds</span>
+<span class="n">_bounds_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;LBFGSB&#39;</span><span class="p">,</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYLA&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;COBYQA&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Gradient-based algorithms that also support constraints (intersection of both sets)</span>
+<span class="n">_constraint_grad_optimizers</span> <span class="o">=</span> <span class="n">_gradient_optimizers</span> <span class="o">&amp;</span> <span class="n">_constraint_optimizers</span>
+
+<span class="c1"># Optimizers that use solver_options argument (different API from others)</span>
+<span class="n">_solver_options_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYLA&#39;</span><span class="p">,</span> <span class="s1">&#39;BFGS&#39;</span><span class="p">,</span> <span class="s1">&#39;LBFGSB&#39;</span><span class="p">,</span> <span class="s1">&#39;NelderMead&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYQA&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;ConvexQPSolvers&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># All available optimizers (excluding CVXOPT and ConvexQPSolvers which require Hessian)</span>
+<span class="n">_all_optimizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;COBYLA&#39;</span><span class="p">,</span> <span class="s1">&#39;BFGS&#39;</span><span class="p">,</span> <span class="s1">&#39;LBFGSB&#39;</span><span class="p">,</span> <span class="s1">&#39;NelderMead&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;COBYQA&#39;</span><span class="p">,</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">,</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;CVXOPT&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;ConvexQPSolvers&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">CITATIONS</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">@article{modopt,</span>
+<span class="s2"> author = {Joshy, Anugrah J. and Hwang, John T.},</span>
+<span class="s2"> title = &quot;{modOpt: A Modular development environment and library for optimization algorithms}&quot;,</span>
+<span class="s2"> journal = {Advances in Engineering Software},</span>
+<span class="s2"> volume = </span><span class="si">{213}</span><span class="s2">,</span>
+<span class="s2"> month = feb,</span>
+<span class="s2"> year = </span><span class="si">{2026}</span><span class="s2">,</span>
+<span class="s2"> articleno = </span><span class="si">{104084}</span><span class="s2">,</span>
+<span class="s2"> doi = {10.1016/j.advengsoft.2025.104084}</span>
+<span class="s2">}</span>
+<span class="s2">&quot;&quot;&quot;</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">modOptProblem</span><span class="p">(</span><span class="n">problem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    modOpt Problem that delegates objective and constraint evaluation to an OpenMDAO driver.</span>
+
+<span class="sd">    This class wraps an OpenMDAO problem as a modOpt optimization problem, translating</span>
+<span class="sd">    between modOpt&#39;s interface and OpenMDAO&#39;s driver interface.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    driver : modOptDriver</span>
+<span class="sd">        The OpenMDAO driver managing the optimization.</span>
+<span class="sd">    x_info : OrderedDict</span>
+<span class="sd">        Dictionary with design variable names as keys and dictionaries containing</span>
+<span class="sd">        &#39;init&#39;, &#39;lower&#39;, and &#39;upper&#39; values as the values.</span>
+<span class="sd">    lin_con_jac : dict or None</span>
+<span class="sd">        Pre-computed Jacobian for linear constraints in dictionary format with</span>
+<span class="sd">        (constraint_name, design_var_name) tuples as keys, or None if no linear constraints.</span>
+<span class="sd">    lin_con_bounds : dict</span>
+<span class="sd">        Dictionary with linear constraint names as keys and dictionaries containing</span>
+<span class="sd">        &#39;lower&#39;, &#39;upper&#39;, and &#39;size&#39; as values.</span>
+<span class="sd">    nl_con_bounds : dict</span>
+<span class="sd">        Dictionary with nonlinear constraint names as keys and dictionaries containing</span>
+<span class="sd">        &#39;lower&#39;, &#39;upper&#39;, and &#39;size&#39; as values.</span>
+<span class="sd">    nl_con_jac_sparsity : dict</span>
+<span class="sd">        Sparsity pattern for nonlinear constraint Jacobian with (constraint_name, design_var_name)</span>
+<span class="sd">        tuples as keys and dictionaries containing &#39;rows&#39; and &#39;cols&#39; arrays as values.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    driver : modOptDriver</span>
+<span class="sd">        Reference to the OpenMDAO driver.</span>
+<span class="sd">    x_info : OrderedDict</span>
+<span class="sd">        Design variable metadata including initial values and bounds.</span>
+<span class="sd">    lin_con_jac : dict or None</span>
+<span class="sd">        Pre-computed linear constraint Jacobian.</span>
+<span class="sd">    lin_con_bounds : dict</span>
+<span class="sd">        Linear constraint bounds.</span>
+<span class="sd">    nl_con_bounds : dict</span>
+<span class="sd">        Nonlinear constraint bounds.</span>
+<span class="sd">    nl_con_jac_sparsity : dict</span>
+<span class="sd">        Sparsity pattern for nonlinear constraint Jacobian.</span>
+<span class="sd">    all_nl_relevant_dvs : set</span>
+<span class="sd">        Set of all design variable names that are relevant to any nonlinear constraint.</span>
+<span class="sd">    obj_name : str</span>
+<span class="sd">        Name of the objective function.</span>
+<span class="sd">    _con_cache : dict or None</span>
+<span class="sd">        Cached constraint values to avoid redundant evaluations.</span>
+<span class="sd">    _all_constraint_names : list of str</span>
+<span class="sd">        Ordered list of all constraint names (linear followed by nonlinear).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">x_info</span><span class="p">,</span> <span class="n">lin_con_jac</span><span class="p">,</span> <span class="n">lin_con_bounds</span><span class="p">,</span>
+                 <span class="n">nl_con_bounds</span><span class="p">,</span> <span class="n">nl_con_jac_sparsity</span><span class="p">,</span> <span class="n">all_nl_relevant_dvs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the modOptProblem.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        driver : modOptDriver</span>
+<span class="sd">            The OpenMDAO driver managing the optimization.</span>
+<span class="sd">        x_info : OrderedDict</span>
+<span class="sd">            Dictionary with design variable names as keys and dictionaries containing</span>
+<span class="sd">            &#39;init&#39;, &#39;lower&#39;, and &#39;upper&#39; values as the values.</span>
+<span class="sd">        lin_con_jac : dict or None</span>
+<span class="sd">            Pre-computed Jacobian for linear constraints in dictionary format with</span>
+<span class="sd">            (constraint_name, design_var_name) tuples as keys.</span>
+<span class="sd">        lin_con_bounds : dict</span>
+<span class="sd">            Dictionary with linear constraint names as keys and dictionaries containing</span>
+<span class="sd">            &#39;lower&#39;, &#39;upper&#39;, and &#39;size&#39; as values.</span>
+<span class="sd">        nl_con_bounds : dict</span>
+<span class="sd">            Dictionary with nonlinear constraint names as keys and dictionaries containing</span>
+<span class="sd">            &#39;lower&#39;, &#39;upper&#39;, and &#39;size&#39; as values.</span>
+<span class="sd">        nl_con_jac_sparsity : dict</span>
+<span class="sd">            Sparsity pattern for nonlinear constraint Jacobian with (constraint_name,</span>
+<span class="sd">            design_var_name) tuples as keys and dictionaries containing &#39;rows&#39; and &#39;cols&#39;</span>
+<span class="sd">            arrays defining the sparse structure.</span>
+<span class="sd">        all_nl_relevant_dvs : set</span>
+<span class="sd">            Set of all design variable names that are relevant to any nonlinear constraint.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">driver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span> <span class="o">=</span> <span class="n">x_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_jac</span> <span class="o">=</span> <span class="n">lin_con_jac</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span> <span class="o">=</span> <span class="n">lin_con_bounds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span> <span class="o">=</span> <span class="n">nl_con_bounds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span> <span class="o">=</span> <span class="n">nl_con_jac_sparsity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">all_nl_relevant_dvs</span> <span class="o">=</span> <span class="n">all_nl_relevant_dvs</span>
+        <span class="c1"># modOpt does not support multiple objectives</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_objs</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_all_constraint_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span><span class="p">)</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the modOpt problem name.</span>
+
+<span class="sd">        Called by the modOpt Problem base class during initialization.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">problem_name</span> <span class="o">=</span> <span class="s1">&#39;modOpt_problem&#39;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Add design variables, constraints, and objective to the modOpt Problem.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;init&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;init&#39;</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_design_variables</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span>
+                <span class="n">lower</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">],</span>
+                <span class="n">upper</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">],</span>
+                <span class="n">vals</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;init&#39;</span><span class="p">],</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_objective</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_constraints</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">],),</span>
+                <span class="n">lower</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">],</span>
+                <span class="n">upper</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">],</span>
+            <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_constraints</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">],),</span>
+                <span class="n">lower</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">],</span>
+                <span class="n">upper</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">],</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_derivatives</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Declare objective and constraint gradients to the modOpt problem.</span>
+
+<span class="sd">        This method informs modOpt about which derivatives are available.</span>
+<span class="sd">        For linear constraints, the Jacobian is provided directly. For nonlinear</span>
+<span class="sd">        constraints, derivatives are computed on-demand, with sparsity information</span>
+<span class="sd">        if available from OpenMDAO. Only relevant Jacobians (based on OpenMDAO&#39;s</span>
+<span class="sd">        relevance analysis) are declared.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">des_var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="c1"># Objective gradient doesnt seem to support sparsity declaration</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">declare_objective_gradient</span><span class="p">(</span><span class="n">wrt</span><span class="o">=</span><span class="n">des_var</span><span class="p">)</span>
+
+            <span class="c1"># Set fixed linear jacobians - only for relevant design variable/constraint pairs</span>
+            <span class="k">for</span> <span class="n">lin_con</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="c1"># Only declare if this pair exists (i.e., is relevant)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">lin_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_jac</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">declare_constraint_jacobian</span><span class="p">(</span>
+                        <span class="n">of</span><span class="o">=</span><span class="n">lin_con</span><span class="p">,</span>
+                        <span class="n">wrt</span><span class="o">=</span><span class="n">des_var</span><span class="p">,</span>
+                        <span class="n">vals</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lin_con_jac</span><span class="p">[</span><span class="n">lin_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span>
+                    <span class="p">)</span>
+
+            <span class="c1"># Declare nonlinear constraint Jacobian with sparsity if available</span>
+            <span class="c1"># Only for relevant design variable/constraint pairs</span>
+            <span class="k">for</span> <span class="n">nl_con</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="c1"># Only declare if this pair exists (i.e., is relevant)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">declare_constraint_jacobian</span><span class="p">(</span>
+                        <span class="n">of</span><span class="o">=</span><span class="n">nl_con</span><span class="p">,</span>
+                        <span class="n">wrt</span><span class="o">=</span><span class="n">des_var</span><span class="p">,</span>
+                        <span class="n">rows</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">][</span><span class="s1">&#39;rows&#39;</span><span class="p">],</span>
+                        <span class="n">cols</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">][</span><span class="s1">&#39;cols&#39;</span><span class="p">],</span>
+                    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_objective</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dvs</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Evaluate the objective function at the given design point.</span>
+
+<span class="sd">        This method updates the OpenMDAO model with new design variables,</span>
+<span class="sd">        runs the model, and retrieves the objective value. Constraint values</span>
+<span class="sd">        are also cached for efficiency.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dvs : &lt;array_manager.core.native_formats.vector.Vector&gt;</span>
+<span class="sd">            Vector with the current design variable names and values.</span>
+<span class="sd">        obj : dict</span>
+<span class="sd">            Dictionary to store the computed objective value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_desvar_values</span><span class="p">(</span><span class="n">dvs</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_run_model</span><span class="p">()</span>
+
+            <span class="c1"># Get the objective function evaluations</span>
+            <span class="n">f_new</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">get_objective_values</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">()</span>
+            <span class="n">obj</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">f_new</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># Clean up solver print stack and store exception for re-raising later</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle_callback_exception</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="n">obj</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dvs</span><span class="p">,</span> <span class="n">cons</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute constraint values.</span>
+
+<span class="sd">        Uses cached constraint values if available, otherwise evaluates model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dvs : &lt;array_manager.core.native_formats.vector.Vector&gt;</span>
+<span class="sd">            Vector with the current design variable names and values.</span>
+<span class="sd">        cons : dict</span>
+<span class="sd">            Dictionary to store the computed constraint values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_desvar_values</span><span class="p">(</span><span class="n">dvs</span><span class="p">)</span>
+
+            <span class="c1"># Use cached constraint values from compute_objective if available</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_run_model</span><span class="p">()</span>
+                <span class="n">vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Clear cache after use</span>
+
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_all_constraint_names</span><span class="p">:</span>
+                <span class="n">cons</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">vals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># Clean up solver print stack and store exception for re-raising later</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle_callback_exception</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_all_constraint_names</span><span class="p">:</span>
+                <span class="n">size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_constraint_size</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">cons</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_objective_gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dvs</span><span class="p">,</span> <span class="n">grad</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute the gradient of the objective function.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dvs : &lt;array_manager.core.native_formats.vector.Vector&gt;</span>
+<span class="sd">            Vector with the current design variable names and values.</span>
+<span class="sd">        grad : dict</span>
+<span class="sd">            Dictionary to store the gradient values. Keys are design variable names,</span>
+<span class="sd">            values are gradient arrays with respect to the objective.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">totals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">compute_totals</span><span class="p">(</span>
+                <span class="n">of</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span><span class="p">],</span>
+                <span class="n">wrt</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="p">),</span>
+            <span class="p">)</span>
+
+            <span class="c1"># First time through, check for zero row/col.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_check_obj_grad</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_total_jac</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">subsys</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">system_iter</span><span class="p">(</span><span class="n">include_self</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="n">Group</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">subsys</span><span class="o">.</span><span class="n">_has_approx</span><span class="p">:</span>
+                        <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">raise_error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;error&#39;</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_total_jac</span><span class="o">.</span><span class="n">check_total_jac</span><span class="p">(</span><span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span>
+                                                           <span class="n">tol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_tol&#39;</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_check_obj_grad</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="k">for</span> <span class="n">des_var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">grad</span><span class="p">[</span><span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">totals</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">obj_name</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># Clean up solver print stack and store exception for re-raising later</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle_callback_exception</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">des_var</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">grad</span><span class="p">[</span><span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;init&#39;</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_constraint_jacobian</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dvs</span><span class="p">,</span> <span class="n">jac</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute the Jacobian of nonlinear constraints.</span>
+
+<span class="sd">        Linear constraint Jacobians are pre-computed and provided during setup.</span>
+<span class="sd">        Only nonlinear constraint Jacobians are computed here. Only computes Jacobians</span>
+<span class="sd">        for relevant design variable/constraint pairs based on relevance analysis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dvs : &lt;array_manager.core.native_formats.vector.Vector&gt;</span>
+<span class="sd">            Vector with the current design variable names and values.</span>
+<span class="sd">        jac : dict</span>
+<span class="sd">            Dictionary to store the computed constraint Jacobians.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Only need derivatives for the nonlinear constraints</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_nl_relevant_dvs</span><span class="p">:</span>
+                <span class="n">totals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">compute_totals</span><span class="p">(</span>
+                    <span class="n">of</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="p">),</span>
+                    <span class="n">wrt</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all_nl_relevant_dvs</span><span class="p">),</span>
+                <span class="p">)</span>
+
+                <span class="c1"># First time through, check for zero row/col.</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_check_nl_jac</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_total_jac</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">subsys</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">system_iter</span><span class="p">(</span><span class="n">include_self</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="n">Group</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">subsys</span><span class="o">.</span><span class="n">_has_approx</span><span class="p">:</span>
+                            <span class="k">break</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">raise_error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;error&#39;</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_total_jac</span><span class="o">.</span><span class="n">check_total_jac</span><span class="p">(</span><span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span>
+                                                            <span class="n">tol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_tol&#39;</span><span class="p">])</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_check_nl_jac</span> <span class="o">=</span> <span class="kc">False</span>
+
+                <span class="c1"># Extract and store Jacobians for relevant (constraint, design_var) pairs</span>
+                <span class="k">for</span> <span class="p">(</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">),</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="n">rows</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;rows&#39;</span><span class="p">]</span>
+                    <span class="n">cols</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;cols&#39;</span><span class="p">]</span>
+
+                    <span class="k">if</span> <span class="n">rows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cols</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">jac</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">totals</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">][</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">jac</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">totals</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># Clean up solver print stack and store exception for re-raising later</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle_callback_exception</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">),</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_jac_sparsity</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">rows</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;rows&#39;</span><span class="p">]</span>
+                <span class="n">cols</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;cols&#39;</span><span class="p">]</span>
+
+                <span class="k">if</span> <span class="n">rows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cols</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">jac</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">con_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="p">[</span><span class="n">nl_con</span><span class="p">][</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+                    <span class="n">dv_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="p">[</span><span class="n">des_var</span><span class="p">][</span><span class="s1">&#39;init&#39;</span><span class="p">])</span>
+                    <span class="n">jac</span><span class="p">[</span><span class="n">nl_con</span><span class="p">,</span> <span class="n">des_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">con_size</span><span class="p">,</span> <span class="n">dv_size</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_desvar_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dvs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Update OpenMDAO design variables from modOpt&#39;s design vector.</span>
+
+<span class="sd">        Sets design variable values in OpenMDAO from modOpt&#39;s design vector.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dvs : &lt;array_manager.core.native_formats.vector.Vector&gt;</span>
+<span class="sd">            Vector with the current design variable names and values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># dvs isn&#39;t a dictionary so we can&#39;t set _vectors[&#39;design_var&#39;] directly</span>
+        <span class="n">dv_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_vectors</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">]</span>
+        <span class="n">x_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dvs</span><span class="p">[</span><span class="n">name</span><span class="p">])</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">keys</span><span class="p">()])</span>
+        <span class="n">dv_vec</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">driver_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_set_design_vars</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x_info</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="n">driver_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_constraint_size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the size of a constraint by name.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Constraint name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Size of the constraint.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lin_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nl_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_model</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Execute the OpenMDAO model with proper recording and relevance handling.</span>
+
+<span class="sd">        On the first iteration relevance filtering is inactive so the full model</span>
+<span class="sd">        is evaluated. On subsequent iterations relevance filtering is active for</span>
+<span class="sd">        efficiency.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+        <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">with</span> <span class="n">model</span><span class="o">.</span><span class="n">_relevance</span><span class="o">.</span><span class="n">nonlinear_active</span><span class="p">(</span><span class="s1">&#39;iter&#39;</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_model_ran</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle_callback_exception</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Handle exceptions for modOpt callbacks.</span>
+
+<span class="sd">        Clears solver print stack and stores exception info for re-raising after</span>
+<span class="sd">        optimization.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        model : System</span>
+<span class="sd">            The model to clear iprint on.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">modOptDriver</span><span class="p">(</span><span class="n">Driver</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Driver wrapper for the modOpt optimization library.</span>
+
+<span class="sd">    modOpt provides interfaces to various gradient-based and gradient-free optimization</span>
+<span class="sd">    algorithms including SLSQP, IPOPT, SNOPT, COBYLA, and others.</span>
+
+<span class="sd">    Inequality and equality constraints are supported by several optimizers.</span>
+<span class="sd">    Refer to the modOpt documentation for algorithm-specific capabilities.</span>
+
+<span class="sd">    modOptDriver supports the following:</span>
+<span class="sd">        - equality_constraints</span>
+<span class="sd">        - inequality_constraints</span>
+<span class="sd">        - two_sided_constraints</span>
+<span class="sd">        - linear_constraints (with pre-computed Jacobians for efficiency)</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    **kwargs : dict of keyword arguments</span>
+<span class="sd">        Keyword arguments that will be mapped into the Driver options.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fail : bool</span>
+<span class="sd">        Flag that indicates failure of most recent optimization.</span>
+<span class="sd">    iter_count : int</span>
+<span class="sd">        Counter for function evaluations.</span>
+<span class="sd">    opt_settings : dict</span>
+<span class="sd">        Dictionary of optimizer-specific options. See the modOpt documentation</span>
+<span class="sd">        for algorithm-specific settings.</span>
+<span class="sd">    _check_obj_grad : bool</span>
+<span class="sd">        Used internally to control when to perform singular checks on computed</span>
+<span class="sd">        objective gradient.</span>
+<span class="sd">    _check_nl_jac : bool</span>
+<span class="sd">        Used internally to control when to perform singular checks on computed</span>
+<span class="sd">        nonlinear constraint jacobian.</span>
+<span class="sd">    _con_cache : dict</span>
+<span class="sd">        Cached result of constraint evaluations.</span>
+<span class="sd">    _lincongrad_cache : np.ndarray or None</span>
+<span class="sd">        Pre-calculated gradients of linear constraints.</span>
+<span class="sd">    _model_ran : bool</span>
+<span class="sd">        Flag indicating whether the model has been evaluated at least once,</span>
+<span class="sd">        used to activate relevance filtering on subsequent iterations.</span>
+<span class="sd">    _total_jac_sparsity : dict or None</span>
+<span class="sd">        User-specified total Jacobian sparsity pattern.</span>
+<span class="sd">    _mo_prob : &lt;modOpt Problem object&gt;</span>
+<span class="sd">        The modOpt problem object that is built and fed to the Optimizer.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="modOptDriver.__init__">
+<a class="viewcode-back" href="../../../features/building_blocks/drivers/modopt_driver.html#openmdao.drivers.modopt_driver.modOptDriver.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the modOptDriver.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **kwargs : dict of keyword arguments</span>
+<span class="sd">            Keyword arguments that will be mapped into the Driver options.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">mo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;modOptDriver is not available, modOpt is not&#39;</span>
+                               <span class="s1">&#39; installed.&#39;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+            <span class="c1"># there is some other issue with the modOpt installation</span>
+            <span class="k">raise</span> <span class="n">mo</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="c1"># What we support</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;optimization&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;inequality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;equality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;two_sided_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;linear_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;simultaneous_derivatives&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;linear_only_designvars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;total_jac_sparsity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># What we don&#39;t support</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;multiple_objectives&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;active_set&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;integer_design_vars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;distributed_design_vars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># The user places optimizer-specific settings in here.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_obj_grad</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_nl_jac</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mo_prob</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">cite</span> <span class="o">=</span> <span class="n">CITATIONS</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_declare_options</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Declare options before kwargs are processed in the init method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;optimizer&#39;</span><span class="p">,</span> <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">_all_optimizers</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Name of optimizer to use&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;maxiter&#39;</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Maximum number of iterations.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;disp&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">),</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Controls optimizer output verbosity. Can be bool (True/False) &#39;</span>
+                                  <span class="s1">&#39;or int for fine control (0=quiet, higher=more verbose). &#39;</span>
+                                  <span class="s1">&#39;Automatically maps to optimizer-specific settings. If &#39;</span>
+                                  <span class="s1">&#39;optimizer specific verbosity settings are provided in the &#39;</span>
+                                  <span class="s1">&#39;&quot;opt_settings&quot; attribute, then this option will be ignored &#39;</span>
+                                  <span class="s1">&#39;and those settings will be used instead.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;warn&#39;</span><span class="p">,</span>
+                             <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">,</span> <span class="s1">&#39;ignore&#39;</span><span class="p">],</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Defines behavior of a zero row/col check after first call to &#39;</span>
+                             <span class="s1">&#39;compute_totals: &#39;</span>
+                             <span class="s1">&#39;error - raise an error. &#39;</span>
+                             <span class="s1">&#39;warn - raise a warning. &#39;</span>
+                             <span class="s2">&quot;ignore - don&#39;t perform check.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;singular_jac_tol&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1e-16</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Tolerance for zero row/column check.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;turn_off_outputs&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;If True, prevents modOpt from generating any output files.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;output_dir&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">_ReprClass</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">,</span>
+                             <span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;The directory to store all the output files generated &#39;</span>
+                                  <span class="s1">&#39;from the optimization.&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the name of this driver.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            Driver name in the format &#39;modOpt_&lt;optimizer_name&gt;&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;modOpt_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_verbosity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opt</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Configure optimizer-specific verbosity settings based on the driver&#39;s disp option.</span>
+
+<span class="sd">        Different optimizers use different option names and scales for controlling output</span>
+<span class="sd">        verbosity. This method translates the driver&#39;s &#39;disp&#39; option to the appropriate</span>
+<span class="sd">        optimizer-specific settings if user hasn&#39;t set them already.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        opt : str</span>
+<span class="sd">            Name of the optimizer being used.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">disp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;disp&#39;</span><span class="p">]</span>
+        <span class="n">opt_keys_lower</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">]</span>
+
+        <span class="c1"># Map disp option to optimizer-specific settings, skipping if the user</span>
+        <span class="c1"># has already specified the relevant key in opt_settings. Optimizer</span>
+        <span class="c1"># specific display setting by the user takes precedence over &quot;disp&quot; option.</span>
+        <span class="c1"># CVXOPT and ConvexQPSolvers are rejected at runtime due to Hessian requirements</span>
+        <span class="k">if</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;print_level&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;print_level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">12</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;print_level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="k">elif</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;major print level&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span> \
+                    <span class="ow">and</span> <span class="s1">&#39;minor print level&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="n">level</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;Major print level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">level</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;Minor print level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">level</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;Major print level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="mi">0</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;Minor print level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">elif</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;TrustConstr&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;verbose&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;verbose&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;verbose&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="k">elif</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;PySLSQP&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;iprint&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;iprint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;iprint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="k">elif</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;LBFGSB&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;iprint&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;iprint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;iprint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="k">elif</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;OpenSQP&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;verbosity&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;verbosity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;verbosity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">disp</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Most SciPy-based optimizers (SLSQP, COBYLA, COBYQA, BFGS, NelderMead)</span>
+            <span class="c1"># use &#39;disp&#39; as boolean</span>
+            <span class="k">if</span> <span class="s1">&#39;disp&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">opt_keys_lower</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;disp&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span> <span class="o">&gt;</span> <span class="mi">0</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;disp&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_driver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Prepare the driver for execution.</span>
+
+<span class="sd">        This method configures optimizer-specific support flags based on the selected</span>
+<span class="sd">        algorithm&#39;s capabilities, validates the problem formulation, and sets up sparsity</span>
+<span class="sd">        structures. Called during problem setup.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        problem : Problem</span>
+<span class="sd">            The OpenMDAO Problem being optimized.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_setup_driver</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+        <span class="n">opt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span>
+
+        <span class="c1"># Update support flags based on optimizer capabilities</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;gradients&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_gradient_optimizers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;inequality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_constraint_optimizers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;two_sided_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_constraint_optimizers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;equality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_eq_constraint_optimizers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># Validate problem formulation</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;multiple_objectives&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_objs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1"> currently does not support multiple objectives.&#39;</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="p">))</span>
+
+        <span class="c1"># CVXOPT and ConvexQPSolvers require Hessian information which is not yet supported</span>
+        <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;convexqpsolvers&quot;</span><span class="p">,</span> <span class="s1">&#39;cvxopt&#39;</span><span class="p">]:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1"> currently does not support CVXOPT and ConvexQPSolvers &#39;</span>
+                   <span class="s1">&#39;due to the requirement of Hessian information.&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">MPI</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1"> currently does not support running under MPI.&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msginfo</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup_tot_jac_sparsity</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Optimize the problem using the selected modOpt optimizer.</span>
+
+<span class="sd">        The optimization process performs the following steps:</span>
+<span class="sd">        1. Initial model evaluation</span>
+<span class="sd">        2. Extract and format design variables, bounds, and constraints</span>
+<span class="sd">        3. Pre-compute linear constraint Jacobians for efficiency</span>
+<span class="sd">        4. Create modOptProblem wrapper around the OpenMDAO problem</span>
+<span class="sd">        5. Instantiate and run the selected optimizer</span>
+<span class="sd">        6. Extract optimal design variables and update the model</span>
+<span class="sd">        7. Perform final evaluation at the optimal point</span>
+
+<span class="sd">        The optimization uses modOpt&#39;s Problem API, which handles callbacks for</span>
+<span class="sd">        objective and constraint evaluations as well as derivative computations.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            Success flag; True if optimization succeeded, False if it failed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+        <span class="n">prob</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span>
+        <span class="n">opt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_linear</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_for_missing_objective</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_for_invalid_desvar_values</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_obj_grad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_nl_jac</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">]</span>
+
+        <span class="c1"># Perform initial model evaluation</span>
+        <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+            <span class="n">model_ran</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="n">model_ran</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="o">.</span><span class="n">run_model</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">model_ran</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_con_cache</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">()</span>
+        <span class="n">desvar_vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_design_var_values</span><span class="p">()</span>
+
+        <span class="c1"># Configure optimizer-specific verbosity settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup_verbosity</span><span class="p">(</span><span class="n">opt</span><span class="p">)</span>
+
+        <span class="c1"># Set maxiter for optimizer (unless already specified in opt_settings)</span>
+        <span class="k">if</span> <span class="s1">&#39;maxiter&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">opt</span> <span class="o">==</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">:</span>
+                <span class="c1"># IPOPT uses &#39;max_iter&#39; instead of &#39;maxiter&#39;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;max_iter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;maxiter&#39;</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="s1">&#39;maxiter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;maxiter&#39;</span><span class="p">]</span>
+
+        <span class="c1"># Determine total number of design variables</span>
+        <span class="n">ndesvar</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;global_size&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+            <span class="n">ndesvar</span> <span class="o">+=</span> <span class="n">size</span>
+
+        <span class="k">if</span> <span class="n">ndesvar</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;Problem has no design variables.&#39;</span><span class="p">)</span>
+
+        <span class="c1"># Collect design variable information (initial values and bounds)</span>
+        <span class="n">x_info</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+        <span class="n">lower_dv</span><span class="p">,</span> <span class="n">upper_dv</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_autoscaler</span><span class="o">.</span><span class="n">get_bounds_scaling</span><span class="p">(</span><span class="s1">&#39;design_var&#39;</span><span class="p">)</span>
+        <span class="n">use_bounds</span> <span class="o">=</span> <span class="p">(</span><span class="n">opt</span> <span class="ow">in</span> <span class="n">_bounds_optimizers</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;init&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">desvar_vals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+            <span class="k">if</span> <span class="n">use_bounds</span><span class="p">:</span>
+                <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;lower&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lower_dv</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;upper&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">upper_dv</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;lower&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">x_info</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">&#39;upper&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># compute dynamic simul deriv coloring</span>
+        <span class="n">prob</span><span class="o">.</span><span class="n">get_total_coloring</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="p">,</span> <span class="n">run_model</span><span class="o">=</span><span class="ow">not</span> <span class="n">model_ran</span><span class="p">)</span>
+
+        <span class="c1"># Check for constraints that don&#39;t depend on any design variables</span>
+        <span class="c1"># relevance._no_dv_responses contains outputs that are not affected by any design variables</span>
+        <span class="n">relevance</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">_relevance</span>
+        <span class="n">bad_resps</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">relevance</span><span class="o">.</span><span class="n">_no_dv_responses</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="p">]</span>
+        <span class="n">bad_cons</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">bad_resps</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">bad_cons</span><span class="p">:</span>
+            <span class="n">issue_warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Constraint(s) </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad_cons</span><span class="p">)</span><span class="si">}</span><span class="s2"> do not depend on any design &quot;</span>
+                          <span class="s2">&quot;variables and were not added to the optimization.&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">bad_cons</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_responses</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+        <span class="c1"># Collect constraint information</span>
+        <span class="n">lincongrad</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">nl_con_bounds</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">lin_con_bounds</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">nl_con_jac_sparsity</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">all_nl_relevant_dvs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_constraint_optimizers</span><span class="p">:</span>
+            <span class="c1"># Identify linear constraints and pre-compute their Jacobians if optimizer</span>
+            <span class="c1"># uses gradients</span>
+            <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_constraint_grad_optimizers</span><span class="p">:</span>
+                <span class="n">lincons</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;linear&#39;</span><span class="p">)]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">lincons</span> <span class="o">=</span> <span class="p">[]</span>
+
+            <span class="c1"># Use relevance to determine which design variables affect linear constraints</span>
+            <span class="c1"># Relevance works by setting a &quot;seed&quot; (the output we care about) and then checking</span>
+            <span class="c1"># which inputs (design variables) are &quot;relevant&quot; (affect that output).</span>
+            <span class="c1"># This is like reverse-mode AD: start from output, trace back to find affecting inputs.</span>
+            <span class="k">if</span> <span class="n">lincons</span><span class="p">:</span>
+                <span class="c1"># Collect all design variables that affect any linear constraint</span>
+                <span class="n">all_relevant_dvs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;linear&#39;</span><span class="p">):</span>
+                        <span class="c1"># Set this constraint as a reverse seed to find relevant design variables</span>
+                        <span class="c1"># meta[&#39;source&#39;] is the absolute path of the constraint output variable</span>
+                        <span class="k">with</span> <span class="n">relevance</span><span class="o">.</span><span class="n">seeds_active</span><span class="p">(</span><span class="n">rev_seeds</span><span class="o">=</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">],)):</span>
+                            <span class="c1"># Check each design variable to see if it affects this constraint</span>
+                            <span class="c1"># dv_meta[&#39;source&#39;] is the absolute path of the design variable</span>
+                            <span class="k">for</span> <span class="n">dv_name</span><span class="p">,</span> <span class="n">dv_meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                                <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">dv_meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]):</span>
+                                    <span class="n">all_relevant_dvs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dv_name</span><span class="p">)</span>
+
+                <span class="c1"># Compute Jacobians only for relevant design variables</span>
+                <span class="k">if</span> <span class="n">all_relevant_dvs</span><span class="p">:</span>
+                    <span class="n">lincongrad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lincongrad_cache</span> <span class="o">=</span> \
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_compute_totals</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="n">lincons</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">all_relevant_dvs</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">lincongrad</span> <span class="o">=</span> <span class="p">{}</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_lincongrad_cache</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_lincongrad_cache</span> <span class="o">=</span> <span class="kc">None</span>
+
+            <span class="c1"># Process constraints and organize into linear and nonlinear categories</span>
+            <span class="n">lower_con</span><span class="p">,</span> <span class="n">upper_con</span><span class="p">,</span> <span class="n">equals_con</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_autoscaler</span><span class="o">.</span><span class="n">get_bounds_scaling</span><span class="p">(</span><span class="s1">&#39;constraint&#39;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;indices&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;indices&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">indexed_src_size</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;global_size&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+
+                <span class="c1"># Separate linear and nonlinear constraints</span>
+                <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;linear&#39;</span><span class="p">]:</span>
+                    <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">lin_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s1">&#39;lower&#39;</span><span class="p">:</span> <span class="n">equals_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;upper&#39;</span><span class="p">:</span> <span class="n">equals_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="n">size</span>
+                        <span class="p">}</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">lin_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s1">&#39;lower&#39;</span><span class="p">:</span> <span class="n">lower_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;upper&#39;</span><span class="p">:</span> <span class="n">upper_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="n">size</span>
+                        <span class="p">}</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">nl_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s1">&#39;lower&#39;</span><span class="p">:</span> <span class="n">equals_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;upper&#39;</span><span class="p">:</span> <span class="n">equals_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="n">size</span>
+                        <span class="p">}</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">nl_con_bounds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s1">&#39;lower&#39;</span><span class="p">:</span> <span class="n">lower_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;upper&#39;</span><span class="p">:</span> <span class="n">upper_con</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="n">size</span>
+                        <span class="p">}</span>
+
+                    <span class="c1"># Initialize sparsity structure for nonlinear constraint Jacobians</span>
+                    <span class="c1"># Use relevance to only include design variables that affect this constraint.</span>
+                    <span class="c1"># For each nonlinear constraint, set it as a reverse seed and check which</span>
+                    <span class="c1"># design variables are relevant (i.e., affect this constraint).</span>
+                    <span class="k">with</span> <span class="n">relevance</span><span class="o">.</span><span class="n">seeds_active</span><span class="p">(</span><span class="n">rev_seeds</span><span class="o">=</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">],)):</span>
+                        <span class="k">for</span> <span class="n">x_name</span><span class="p">,</span> <span class="n">x_meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="c1"># Only declare Jacobian if this design variable affects this constraint</span>
+                            <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">x_meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]):</span>
+                                <span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">x_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+                                <span class="c1"># Populate sparsity information from OpenMDAO&#39;s coloring</span>
+                                <span class="c1"># Sparsity (rows/cols) describes which specific elements are nonzero</span>
+                                <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span> <span class="ow">and</span> <span class="n">x_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+                                    <span class="c1"># Extract rows/cols from COO format sparsity data</span>
+                                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">x_name</span><span class="p">][</span><span class="s1">&#39;coo&#39;</span><span class="p">]</span>
+                                    <span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">x_name</span><span class="p">][</span><span class="s1">&#39;rows&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rows</span>
+                                    <span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">x_name</span><span class="p">][</span><span class="s1">&#39;cols&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cols</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="c1"># No sparsity info available - use dense (None means dense</span>
+                                    <span class="c1"># to modOpt)</span>
+                                    <span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">x_name</span><span class="p">][</span><span class="s1">&#39;rows&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                                    <span class="n">nl_con_jac_sparsity</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">x_name</span><span class="p">][</span><span class="s1">&#39;cols&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+                                <span class="c1"># Track all design variables relevant to any nonlinear constraint</span>
+                                <span class="n">all_nl_relevant_dvs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x_name</span><span class="p">)</span>
+
+        <span class="c1"># Run optimization</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Build modOpt Problem wrapper</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mo_prob</span> <span class="o">=</span> <span class="n">modOptProblem</span><span class="p">(</span>
+                <span class="n">driver</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
+                <span class="n">x_info</span><span class="o">=</span><span class="n">x_info</span><span class="p">,</span>
+                <span class="n">lin_con_jac</span><span class="o">=</span><span class="n">lincongrad</span><span class="p">,</span>
+                <span class="n">lin_con_bounds</span><span class="o">=</span><span class="n">lin_con_bounds</span><span class="p">,</span>
+                <span class="n">nl_con_bounds</span><span class="o">=</span><span class="n">nl_con_bounds</span><span class="p">,</span>
+                <span class="n">nl_con_jac_sparsity</span><span class="o">=</span><span class="n">nl_con_jac_sparsity</span><span class="p">,</span>
+                <span class="n">all_nl_relevant_dvs</span><span class="o">=</span><span class="n">all_nl_relevant_dvs</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Resolve output directory. modOpt raises ValueError if out_dir is set</span>
+            <span class="c1"># while turn_off_outputs=True, so pass None in that case.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;turn_off_outputs&#39;</span><span class="p">]:</span>
+                <span class="n">out_dir</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;output_dir&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">):</span>
+                <span class="n">out_dir</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">get_outputs_dir</span><span class="p">(</span><span class="n">mkdir</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">out_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;output_dir&#39;</span><span class="p">]</span>
+
+            <span class="c1"># Instantiate and run optimizer</span>
+            <span class="n">optimizer_cls</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">opt</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_solver_options_optimizers</span><span class="p">:</span>
+                <span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizer_cls</span><span class="p">(</span>
+                    <span class="n">problem</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mo_prob</span><span class="p">,</span>
+                    <span class="n">turn_off_outputs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;turn_off_outputs&#39;</span><span class="p">],</span>
+                    <span class="n">out_dir</span><span class="o">=</span><span class="n">out_dir</span><span class="p">,</span>
+                    <span class="n">solver_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizer_cls</span><span class="p">(</span>
+                    <span class="n">problem</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mo_prob</span><span class="p">,</span>
+                    <span class="n">turn_off_outputs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;turn_off_outputs&#39;</span><span class="p">],</span>
+                    <span class="n">out_dir</span><span class="o">=</span><span class="n">out_dir</span><span class="p">,</span>
+                    <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">optimizer</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+
+            <span class="c1"># Extract optimal design variables and success flag from optimizer result</span>
+            <span class="c1"># Different optimizers return results in different formats</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">):</span>
+                <span class="n">x_opt</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">x</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span>
+            <span class="k">elif</span> <span class="s1">&#39;x&#39;</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+                <span class="n">x_opt</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;success&#39;</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Fallback for optimizers with non-standard result format</span>
+                <span class="n">x_opt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mo_prob</span><span class="o">.</span><span class="n">dvs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="s2">&quot;-&quot;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">40</span><span class="si">}</span><span class="se">\n</span><span class="s1"> </span><span class="si">{</span><span class="n">opt</span><span class="si">}</span><span class="s1"> does not return success status in &#39;</span>
+                        <span class="sa">f</span><span class="s1">&#39;a consistent, easily readable way, so defaulting to &#39;</span>
+                        <span class="sa">f</span><span class="s1">&#39;self.fail=False. </span><span class="se">\n</span><span class="si">{</span><span class="s2">&quot;-&quot;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">40</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+
+            <span class="c1"># Update OpenMDAO design variables with optimal values</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">[</span><span class="s1">&#39;design_var&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">x_opt</span><span class="p">,</span> <span class="n">driver_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_set_design_vars</span><span class="p">(</span><span class="n">desvar_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">x_info</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="n">driver_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="c1"># Final model evaluation at optimal point</span>
+            <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="n">model_ran</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;disp&#39;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">prob</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Optimization Complete&#39;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;-&#39;</span> <span class="o">*</span> <span class="mi">35</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># If an exception occurred in one of our callbacks, re-raise it with</span>
+            <span class="c1"># the original context rather than modOpt&#39;s generic exception message</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reraise</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fail</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_tot_jac_sparsity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coloring</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set up total Jacobian sub-Jacobian sparsity pattern.</span>
+
+<span class="sd">        This method extracts sparsity information from coloring objects or user-specified</span>
+<span class="sd">        sparsity patterns and stores it for use during optimization.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coloring : Coloring or None</span>
+<span class="sd">            Coloring object containing sparsity information, or None to use</span>
+<span class="sd">            user-specified _total_jac_sparsity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">total_sparsity</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">coloring</span> <span class="o">=</span> <span class="n">coloring</span> <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_static_coloring</span><span class="p">()</span>
+
+        <span class="c1"># Extract sparsity from coloring or user-specified sparsity</span>
+        <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">total_sparsity</span> <span class="o">=</span> <span class="n">coloring</span><span class="o">.</span><span class="n">get_subjac_sparsity</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Total jac sparsity was set in both _total_coloring&quot;</span>
+                                   <span class="s2">&quot; and _setup_tot_jac_sparsity.&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Load sparsity from file if provided as string path</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">total_sparsity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span>
+
+        <span class="k">if</span> <span class="n">total_sparsity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">use_approx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_owns_approx_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+        <span class="n">nl_dvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_nl_dvs</span><span class="p">()</span>
+
+        <span class="c1"># Build sparsity structure for nonlinear constraints only</span>
+        <span class="c1"># (linear constraints have pre-computed Jacobians)</span>
+        <span class="k">for</span> <span class="n">con</span><span class="p">,</span> <span class="n">conmeta</span> <span class="ow">in</span> <span class="n">filter_by_meta</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">con</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">consrc</span> <span class="o">=</span> <span class="n">conmeta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">dv</span><span class="p">,</span> <span class="n">dvmeta</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">use_approx</span><span class="p">:</span>
+                    <span class="n">dvsrc</span> <span class="o">=</span> <span class="n">dvmeta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span>
+                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">total_sparsity</span><span class="p">[</span><span class="n">consrc</span><span class="p">][</span><span class="n">dvsrc</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">total_sparsity</span><span class="p">[</span><span class="n">con</span><span class="p">][</span><span class="n">dv</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">con</span><span class="p">][</span><span class="n">dv</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s1">&#39;coo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">size</span><span class="p">)],</span>
+                    <span class="s1">&#39;shape&#39;</span><span class="p">:</span> <span class="n">shape</span><span class="p">,</span>
+                <span class="p">}</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1544 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openmdao.drivers.pyoptsparse_driver &#8212; OpenMDAO</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/om-theme.css?v=c4c57914" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e4d2302c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/myfile.css?v=9678755d" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/openmdao/drivers/pyoptsparse_driver';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/OpenMDAO/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.43.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
+        </script>
+    <link rel="canonical" href="https://openmdao.github.io/OpenMDAO/3.43.0/_modules/openmdao/drivers/pyoptsparse_driver.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container"><form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
+  </div>
+`);
+</script></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../main.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-light" alt="OpenMDAO - Home"/>
+    <script>document.write(`<img src="../../../_static/OpenMDAO_Logo.png" class="logo__image only-dark" alt="OpenMDAO - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/OpenMDAO/OpenMDAO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/pixi_environment.html">Using Pixi for reproducible environments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../basic_user_guide/basic_user_guide.html">Basic User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/component_types.html">How OpenMDAO Represents Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html">Paraboloid - A Single-Discipline Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_optimization.html">Optimization of Paraboloid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html">Sellar - A Two-Discipline Problem with a Nonlinear Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/linking_vars.html">Linking Variables with Promotion vs. Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar_opt.html">Optimizing the Sellar Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/check_setup.html">Sanity Checking Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/command_line/make_n2.html">Visualizing The Structure of Your Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../basic_user_guide/reading_recording/basic_recording_example.html">Basic Recording Example</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced_user_guide/advanced_user_guide.html">Advanced User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/models_with_solvers_implicit.html">Building Models with Solvers and Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/models_implicit_components/implicit_with_balancecomp.html">Using BalanceComp to Create Implicit Relationships in Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/derivs_of_coupled_systems.html">Computing Total Derivatives of Coupled Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_implicit.html">Defining Partial Derivatives on Implicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analytic_derivatives/partial_derivs_explicit.html">Defining Partial Derivatives on Explicit Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/recording/advanced_case_recording.html">Advanced Recording Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/example/euler_integration_example.html">Cannonball Example with Euler Integration and an External Optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/complex_step.html">A Guide to Using Complex Step to Compute Derivatives</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced_user_guide/analysis_errors/analysis_error.html">Raising an AnalysisError</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory_manual/theory_manual.html">Theory Manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/class_structure.html">OpenMDAO Class Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/implicit_transformation_of_vars.html">Understanding How Variables Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_stack.html">The System Setup Stack: Understanding When to Use setup and configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/solver_api.html">OpenMDAO Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/scaling.html">Scaling Variables in OpenMDAO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/iter_count.html">Determining How Many Times a System was Executed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/total_derivs_theory.html">How Total Derivatives are Computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/setup_linear_solvers.html">Setting Up a Model for Efficient Linear Solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/advanced_linear_solvers_special_cases/advanced_linear_solvers_special_cases.html">Advanced Linear Solver Algorithms for Special Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory_manual/mpi.html">Using OpenMDAO with MPI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../features/features.html">Features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/core_features/main.html">Core Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/building_blocks/building_blocks.html">Building Blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/recording/main.html">Recording Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/model_visualization/main.html">Model Visualization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../features/debugging/debugging.html">Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/mpi_debugging.html">MPI Debugging with VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/listing_variables.html">Listing Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_solvers.html">Solver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_your_optimizations.html">Debugging Your Optimizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/newton_solver_not_converging.html">The Newton Solver Isn’t Converging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/controlling_mpi.html">Controlling MPI Detection</a></li>
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/debugging_drivers.html">Driver Debug Printing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../features/debugging/profiling/index.html">Profiling and Tracing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/warning_control/warnings.html">Warning Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/units.html">Units Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../features/experimental/main.html">Experimental Features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tldr_paraboloid.html">Optimizing a Paraboloid – The TL;DR Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/paraboloid.html">Simple Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/betz_limit.html">Wind Turbine Actuator Disc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/hohmann_transfer/hohmann_transfer.html">Hohmann Transfer Example - Optimizing a Spacecraft Manuever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/keplers_equation.html">Kepler’s Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/circuit_analysis_examples.html">Converging an Implicit Model: Nonlinear circuit analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example.html">Optimizing the Thickness Distribution of a Cantilever Beam Using the Adjoint Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/beam_optimization_example_part_2.html">Revisiting the Beam Problem - Minimizing Stress with KS Constraints and BSplines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/simul_deriv_example.html">Simple Optimization using Simultaneous Derivatives</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Useful Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/om_command.html">Command Line Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other/citing.html">How to Cite OpenMDAO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/building_a_tool.html">Building a Tool on Top of OpenMDAO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/repository_structure.html">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/building_a_tool/release_process.html">Release Your Project on pypi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/auto_ivc_api_translation.html">Conversion Guide for the Auto-IVC (IndepVarComp) Feature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/api_translation.html">Upgrading from OpenMDAO 2.10 to OpenMDAO 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/environment_vars.html">Quick Reference: OpenMDAO-Related Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../other_useful_docs/file_wrap.html">File Wrapping</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../other_useful_docs/developer_docs/developer_docs.html">Developer Docs (if you’re going to contribute code)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/signing_commits.html">Signing GitHub Commits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/unit_testing.html">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/ci_testing.html">Continuous Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_build.html">Local Building of OpenMDAO Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/doc_style_guide.html">OpenMDAO Docs Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/sphinx_decorators.html">Sphinx and Decorated Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../other_useful_docs/developer_docs/writing_plugins.html">Writing Plugins</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+        
+        <div class="sbt-scroll-pixel-helper"></div>
+
+        <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for openmdao.drivers.pyoptsparse_driver</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">OpenMDAO Wrapper for pyoptsparse.</span>
+
+<span class="sd">pyoptsparse is based on pyOpt, which is an object-oriented framework for</span>
+<span class="sd">formulating and solving nonlinear constrained optimization problems, with</span>
+<span class="sd">additional MPI capability.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_spec</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ilmd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">signal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="kn">import</span> <span class="n">Version</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">coo_matrix</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">,</span> <span class="n">_ReprClass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.analysis_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Driver</span><span class="p">,</span> <span class="n">RecordingDebugging</span><span class="p">,</span> <span class="n">filter_by_meta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.core.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.class_util</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeakMethodWrapper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.mpi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeComm</span><span class="p">,</span> <span class="n">MPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.utils.om_warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">issue_warning</span><span class="p">,</span> <span class="n">warn_deprecation</span>
+
+<span class="c1"># what version of pyoptspare are we working with</span>
+<span class="k">if</span> <span class="n">find_spec</span><span class="p">(</span><span class="s1">&#39;pyoptsparse&#39;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">pyoptsparse_version</span> <span class="o">=</span> <span class="n">Version</span><span class="p">(</span><span class="n">ilmd</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="s1">&#39;pyoptsparse&#39;</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">pyoptsparse_version</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># All optimizers in pyoptsparse</span>
+<span class="n">optlist</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;ALPSO&#39;</span><span class="p">,</span> <span class="s1">&#39;CONMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;NLPQLP&#39;</span><span class="p">,</span> <span class="s1">&#39;NSGA2&#39;</span><span class="p">,</span> <span class="s1">&#39;ParOpt&#39;</span><span class="p">,</span> <span class="s1">&#39;PSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">}</span>
+
+<span class="k">if</span> <span class="n">pyoptsparse_version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pyoptsparse_version</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;2.6.0&#39;</span><span class="p">):</span>
+    <span class="n">optlist</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;NOMAD&#39;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">pyoptsparse_version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pyoptsparse_version</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;2.1.2&#39;</span><span class="p">):</span>
+    <span class="n">optlist</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;FSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;NLPY_AUGLAG&#39;</span><span class="p">})</span>
+
+<span class="c1"># names of optimizers that use gradients</span>
+<span class="n">grad_drivers</span> <span class="o">=</span> <span class="n">optlist</span><span class="o">.</span><span class="n">intersection</span><span class="p">({</span><span class="s1">&#39;CONMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;FSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;NLPQLP&#39;</span><span class="p">,</span> <span class="s1">&#39;PSQP&#39;</span><span class="p">,</span>
+                                     <span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">,</span> <span class="s1">&#39;NLPY_AUGLAG&#39;</span><span class="p">,</span> <span class="s1">&#39;ParOpt&#39;</span><span class="p">})</span>
+
+<span class="c1"># names of optimizers that allow multiple objectives</span>
+<span class="n">multi_obj_drivers</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;NSGA2&#39;</span><span class="p">}</span>
+
+<span class="c1"># All optimizers that require an initial run</span>
+<span class="n">run_required</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;NSGA2&#39;</span><span class="p">}</span>
+<span class="k">if</span> <span class="n">pyoptsparse_version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pyoptsparse_version</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;2.9.4&#39;</span><span class="p">):</span>
+    <span class="n">run_required</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;ALPSO&#39;</span><span class="p">)</span>  <span class="c1"># ALPSO bug fixed in v2.9.4</span>
+
+<span class="c1"># The pyoptsparse API provides for an optional &#39;fail&#39; flag in the return value of</span>
+<span class="c1"># objective and gradient functions, but this flag is only used by a subset of the</span>
+<span class="c1"># available optimizers. If the flag is not respected by the optimizer, we have to</span>
+<span class="c1"># return NaN values to indicate a bad evaluation.</span>
+<span class="n">respects_fail_flag</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># Currently supported optimizers (v2.9.0)</span>
+    <span class="s1">&#39;ALPSO&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;CONMIN&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;IPOPT&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;NLPQLP&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;NSGA2&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;PSQP&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;ParOpt&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s1">&#39;SLSQP&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">&#39;SNOPT&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>           <span class="c1"># as of v2.0.0, requires SNOPT 7.7</span>
+    <span class="s1">&#39;FSQP&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>           <span class="c1"># no longer supported as of v2.1.2</span>
+    <span class="s1">&#39;NLPY_AUGLAG&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>    <span class="c1"># no longer supported as of v2.1.2</span>
+    <span class="s1">&#39;NOMAD&#39;</span><span class="p">:</span> <span class="kc">False</span>           <span class="c1"># no longer supported as of v2.6.0</span>
+<span class="p">}</span>
+
+<span class="n">DEFAULT_OPT_SETTINGS</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">DEFAULT_OPT_SETTINGS</span><span class="p">[</span><span class="s1">&#39;IPOPT&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;hessian_approximation&#39;</span><span class="p">:</span> <span class="s1">&#39;limited-memory&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;nlp_scaling_method&#39;</span><span class="p">:</span> <span class="s1">&#39;user-scaling&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;linear_solver&#39;</span><span class="p">:</span> <span class="s1">&#39;mumps&#39;</span>
+<span class="p">}</span>
+
+<span class="n">CITATIONS</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;@article{Wu_pyoptsparse_2020,</span>
+<span class="s2">    author = {Ella Wu and Gaetan Kenway and Charles A. Mader and John Jasa and</span>
+<span class="s2">     Joaquim R. R. A. Martins},</span>
+<span class="s2">    title = {{pyOptSparse:} A </span><span class="si">{Python}</span><span class="s2"> framework for large-scale constrained</span>
+<span class="s2">     nonlinear optimization of sparse systems},</span>
+<span class="s2">    journal = {Journal of Open Source Software},</span>
+<span class="s2">    volume = </span><span class="si">{5}</span><span class="s2">,</span>
+<span class="s2">    number = </span><span class="si">{54}</span><span class="s2">,</span>
+<span class="s2">    month = </span><span class="si">{October}</span><span class="s2">,</span>
+<span class="s2">    year = </span><span class="si">{2020}</span><span class="s2">,</span>
+<span class="s2">    pages = </span><span class="si">{2564}</span><span class="s2">,</span>
+<span class="s2">    doi = {10.21105/joss.02564},</span>
+<span class="s2">    publisher = {The Open Journal},</span>
+<span class="s2">}</span>
+
+<span class="s2">@article{Hwang_maud_2018</span>
+<span class="s2">    author = {Hwang, John T. and Martins, Joaquim R.R.A.},</span>
+<span class="s2">    title = &quot;{A Computational Architecture for Coupling Heterogeneous</span>
+<span class="s2">             Numerical Models and Computing Coupled Derivatives}&quot;,</span>
+<span class="s2">    journal = &quot;{ACM Trans. Math. Softw.}&quot;,</span>
+<span class="s2">    volume = </span><span class="si">{44}</span><span class="s2">,</span>
+<span class="s2">    number = </span><span class="si">{4}</span><span class="s2">,</span>
+<span class="s2">    month = jun,</span>
+<span class="s2">    year = </span><span class="si">{2018}</span><span class="s2">,</span>
+<span class="s2">    pages = {37:1--37:39},</span>
+<span class="s2">    articleno = </span><span class="si">{37}</span><span class="s2">,</span>
+<span class="s2">    numpages = </span><span class="si">{39}</span><span class="s2">,</span>
+<span class="s2">    doi = {10.1145/3182393},</span>
+<span class="s2">    publisher = </span><span class="si">{ACM}</span><span class="s2">,</span>
+<span class="s2">}</span>
+<span class="s2">&quot;&quot;&quot;</span>
+
+<span class="n">DEFAULT_SIGNAL</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UserRequestedException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    User Requested Exception.</span>
+
+<span class="sd">    This exception indicates that the user has requested that SNOPT/pyoptsparse ceases</span>
+<span class="sd">    model execution and reports to SNOPT that execution should be terminated.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">pyOptSparseDriver</span><span class="p">(</span><span class="n">Driver</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Driver wrapper for pyoptsparse.</span>
+
+<span class="sd">    Pyoptsparse is based on pyOpt, which</span>
+<span class="sd">    is an object-oriented framework for formulating and solving nonlinear</span>
+<span class="sd">    constrained optimization problems, with additional MPI capability.</span>
+<span class="sd">    pypptsparse has interfaces to the following optimizers:</span>
+<span class="sd">    ALPSO, CONMIN, FSQP, IPOPT, NLPQLP, NSGA2, PSQP, SLSQP,</span>
+<span class="sd">    SNOPT, NLPY_AUGLAG, NOMAD, ParOpt.</span>
+<span class="sd">    Note that some of these are not open source and therefore not included</span>
+<span class="sd">    in the pyoptsparse source code.</span>
+
+<span class="sd">    pyOptSparseDriver supports the following:</span>
+<span class="sd">        equality_constraints</span>
+
+<span class="sd">        inequality_constraints</span>
+
+<span class="sd">        two_sided_constraints</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    **kwargs : dict of keyword arguments</span>
+<span class="sd">        Keyword arguments that will be mapped into the Driver options.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fail : bool</span>
+<span class="sd">        Flag that indicates failure of most recent optimization.</span>
+<span class="sd">    opt_settings : dict</span>
+<span class="sd">        Dictionary for setting optimizer-specific options.</span>
+<span class="sd">    pyopt_solution : Solution</span>
+<span class="sd">        Pyopt_sparse solution object.</span>
+<span class="sd">    _fill_NANs : bool</span>
+<span class="sd">        Used internally to control when to return NANs for a bad evaluation.</span>
+<span class="sd">    _check_jac : bool</span>
+<span class="sd">        Used internally to control when to perform singular checks on computed total derivs.</span>
+<span class="sd">    _in_user_function :bool</span>
+<span class="sd">        This is set to True at the start of a pyoptsparse callback to _objfunc and _gradfunc, and</span>
+<span class="sd">        restored to False at the finish of each callback.</span>
+<span class="sd">    _nl_responses : list</span>
+<span class="sd">        Contains the objectives plus nonlinear constraints.</span>
+<span class="sd">    _signal_cache : &lt;Function&gt;</span>
+<span class="sd">        Cached function pointer that was assigned as handler for signal defined in option</span>
+<span class="sd">        user_terminate_signal.</span>
+<span class="sd">    _total_jac_sparsity : dict, str, or None</span>
+<span class="sd">        Specifies sparsity of sub-jacobians of the total jacobian.</span>
+<span class="sd">    _user_termination_flag : bool</span>
+<span class="sd">        This is set to True when the user sends a signal to terminate the job.</span>
+<span class="sd">    _model_ran : bool</span>
+<span class="sd">        This is set to True after the full model has been run at least once.</span>
+<span class="sd">    _Optimization: class</span>
+<span class="sd">        The pyoptsparse Optimization class, lazily imported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="pyOptSparseDriver.__init__">
+<a class="viewcode-back" href="../../../features/building_blocks/drivers/pyoptsparse_driver.html#openmdao.drivers.pyoptsparse_driver.pyOptSparseDriver.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize pyopt.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">pyoptsparse</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_Optimization</span> <span class="o">=</span> <span class="n">pyoptsparse</span><span class="o">.</span><span class="n">Optimization</span>
+        <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+            <span class="n">pyoptsparse</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">pyoptsparse</span> <span class="o">=</span> <span class="n">err</span>
+
+        <span class="k">if</span> <span class="n">pyoptsparse</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># pyoptsparse is not installed</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">&#39;pyOptSparseDriver is not available, pyOptsparse is not installed.&#39;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pyoptsparse</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+            <span class="c1"># there is some other issue with the pyoptsparse installation</span>
+            <span class="k">raise</span> <span class="n">pyoptsparse</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="c1"># What we support</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;optimization&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;inequality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;equality_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;multiple_objectives&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;two_sided_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;linear_constraints&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;linear_only_designvars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;simultaneous_derivatives&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;total_jac_sparsity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># What we don&#39;t support yet</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;active_set&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;integer_design_vars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;distributed_design_vars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># The user places optimizer-specific settings in here.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># We save the pyopt_solution so that it can be queried later on.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pyopt_solution</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># we have to return NANs in order for some optimizers that don&#39;t respect</span>
+        <span class="c1"># the fail flag (e.g. IPOPT) to recognize a bad point and respond accordingly</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fill_NANs</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_user_termination_flag</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_jac</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_format</span> <span class="o">=</span> <span class="s1">&#39;dict&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">cite</span> <span class="o">=</span> <span class="n">CITATIONS</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_declare_options</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Declare options before kwargs are processed in the init method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;optimizer&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;SLSQP&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">optlist</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Name of optimizers to use&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;Optimization using pyOpt_sparse&#39;</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Title of this optimization run&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;print_opt_prob&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Print the opt problem summary before running the optimization&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;print_results&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Print pyOpt results if True&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;gradient_method&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;openmdao&#39;</span><span class="p">,</span>
+                             <span class="n">values</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;openmdao&#39;</span><span class="p">,</span> <span class="s1">&#39;pyopt_fd&#39;</span><span class="p">,</span> <span class="s1">&#39;snopt_fd&#39;</span><span class="p">},</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Finite difference implementation to use&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;user_terminate_signal&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_SIGNAL</span><span class="p">,</span> <span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;OS signal that triggers a clean user-termination. &#39;</span>
+                                  <span class="s1">&#39;Only SNOPT supports this option.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;warn&#39;</span><span class="p">,</span>
+                             <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">,</span> <span class="s1">&#39;ignore&#39;</span><span class="p">],</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Defines behavior of a zero row/col check after first call to&#39;</span>
+                                  <span class="s1">&#39;compute_totals:&#39;</span>
+                                  <span class="s1">&#39;error - raise an error.&#39;</span>
+                                  <span class="s1">&#39;warn - raise a warning.&#39;</span>
+                                  <span class="s2">&quot;ignore - don&#39;t perform check.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;singular_jac_tol&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1e-16</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Tolerance for zero row/column check.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;hist_file&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;File location for saving pyopt_sparse optimization history. &#39;</span>
+                                  <span class="s1">&#39;Default is None for no output.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;File location of a pyopt_sparse optimization history to use &#39;</span>
+                                  <span class="s1">&#39;to hot start the optimization. Default is None.&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">declare</span><span class="p">(</span><span class="s1">&#39;output_dir&#39;</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">_ReprClass</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">,</span>
+                             <span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Directory location of pyopt_sparse output files.&#39;</span>
+                             <span class="s1">&#39;Default is </span><span class="si">{prob_name}</span><span class="s1">_out/reports.&#39;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hist_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the &#39;hist_file&#39; option for this driver.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">warn_deprecation</span><span class="p">(</span><span class="s2">&quot;The &#39;hist_file&#39; attribute is deprecated. &quot;</span>
+                         <span class="s2">&quot;Use the &#39;hist_file&#39; option instead.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hist_file&#39;</span><span class="p">]</span>
+
+    <span class="nd">@hist_file</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hist_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the &#39;hist_file&#39; option for this driver.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">warn_deprecation</span><span class="p">(</span><span class="s2">&quot;The &#39;hist_file&#39; attribute is deprecated. &quot;</span>
+                         <span class="s2">&quot;Use the &#39;hist_file&#39; option instead.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hist_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">file_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hotstart_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the &#39;hotstart_file&#39; option for this driver.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">warn_deprecation</span><span class="p">(</span><span class="s2">&quot;The &#39;hotstart_file&#39; attribute is deprecated. &quot;</span>
+                         <span class="s2">&quot;Use the &#39;hotstart_file&#39; option instead.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">]</span>
+
+    <span class="nd">@hotstart_file</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hotstart_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the &#39;hotstart_file&#39; option for this driver.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">warn_deprecation</span><span class="p">(</span><span class="s2">&quot;The &#39;hotstart_file&#39; attribute is deprecated. &quot;</span>
+                         <span class="s2">&quot;Use the &#39;hotstart_file&#39; option instead.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">file_name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_driver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Prepare the driver for execution.</span>
+
+<span class="sd">        This is the final thing to run during setup.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        problem : &lt;Problem&gt;</span>
+<span class="sd">            Pointer to the containing problem.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_setup_driver</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">[</span><span class="s1">&#39;gradients&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">grad_drivers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="o">.</span><span class="n">_read_only</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_objs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">multi_obj_drivers</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;Multiple objectives have been added to pyOptSparseDriver&#39;</span>
+                               <span class="s1">&#39; but the selected optimizer (</span><span class="si">{0}</span><span class="s1">) does not support&#39;</span>
+                               <span class="s1">&#39; multiple objectives.&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup_tot_jac_sparsity</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Excute pyOptsparse.</span>
+
+<span class="sd">        Note that pyOpt controls the execution, and the individual optimizers</span>
+<span class="sd">        (e.g., SNOPT) control the iteration.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            Failure flag; True if failed to converge, False is successful.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">relevance</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">_relevance</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">pyopt_solution</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_linear</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="n">optimizer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fill_NANs</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">respects_fail_flag</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_for_missing_objective</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_for_invalid_desvar_values</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_jac</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">]</span>
+
+        <span class="n">linear_constraints</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">con</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">con</span><span class="p">[</span><span class="s1">&#39;linear&#39;</span><span class="p">]]</span>
+
+        <span class="c1"># Only need initial run if we have linear constraints or if we are using an optimizer that</span>
+        <span class="c1"># doesn&#39;t perform one initially.</span>
+        <span class="n">model_ran</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">model_ran</span> <span class="ow">and</span> <span class="p">(</span><span class="n">optimizer</span> <span class="ow">in</span> <span class="n">run_required</span> <span class="ow">or</span> <span class="n">linear_constraints</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span> <span class="k">as</span> <span class="n">rec</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+                <span class="n">rec</span><span class="o">.</span><span class="n">abs</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">rec</span><span class="o">.</span><span class="n">rel</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">model_ran</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="n">model_ran</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="o">.</span><span class="n">run_model</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">model_ran</span>
+
+        <span class="n">comm</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">comm</span><span class="p">,</span> <span class="n">FakeComm</span><span class="p">)</span> <span class="k">else</span> <span class="n">problem</span><span class="o">.</span><span class="n">comm</span>
+        <span class="n">opt_prob</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Optimization</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">],</span> <span class="n">WeakMethodWrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_objfunc&#39;</span><span class="p">),</span>
+                                      <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
+
+        <span class="n">input_vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_design_var_values</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="c1"># translate absolute var names to promoted names for pyoptsparse</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;global_size&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">pyoptsparse_version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pyoptsparse_version</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;2.6.1&#39;</span><span class="p">):</span>
+                <span class="n">opt_prob</span><span class="o">.</span><span class="n">addVarGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;c&#39;</span><span class="p">,</span>
+                                     <span class="n">value</span><span class="o">=</span><span class="n">input_vals</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                     <span class="n">lower</span><span class="o">=</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">],</span> <span class="n">upper</span><span class="o">=</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">opt_prob</span><span class="o">.</span><span class="n">addVarGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">varType</span><span class="o">=</span><span class="s1">&#39;c&#39;</span><span class="p">,</span>
+                                     <span class="n">value</span><span class="o">=</span><span class="n">input_vals</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                     <span class="n">lower</span><span class="o">=</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">],</span> <span class="n">upper</span><span class="o">=</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="n">pyoptsparse_version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pyoptsparse_version</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;2.5.1&#39;</span><span class="p">):</span>
+            <span class="n">opt_prob</span><span class="o">.</span><span class="n">finalizeDesignVariables</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">opt_prob</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+
+        <span class="c1"># Add all objectives</span>
+        <span class="n">objs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_objective_values</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">objs</span><span class="p">:</span>
+            <span class="n">opt_prob</span><span class="o">.</span><span class="n">addObj</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="n">lin_dvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_lin_dvs</span><span class="p">()</span>
+        <span class="n">nl_dvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_nl_dvs</span><span class="p">()</span>
+
+        <span class="c1"># compute dynamic simul deriv coloring</span>
+        <span class="n">problem</span><span class="o">.</span><span class="n">get_total_coloring</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coloring_info</span><span class="p">,</span> <span class="n">run_model</span><span class="o">=</span><span class="ow">not</span> <span class="n">model_ran</span><span class="p">)</span>
+
+        <span class="c1"># Calculate and save derivatives for any linear constraints.</span>
+        <span class="k">if</span> <span class="n">linear_constraints</span><span class="p">:</span>
+            <span class="n">_lin_jacs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_totals</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="n">linear_constraints</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">lin_dvs</span><span class="p">),</span>
+                                             <span class="n">return_format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_format</span><span class="p">)</span>
+            <span class="n">_con_vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">(</span><span class="n">lintype</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">)</span>
+            <span class="c1"># convert all of our linear constraint jacs to COO format. Otherwise pyoptsparse will</span>
+            <span class="c1"># do it for us and we&#39;ll end up with a fully dense COO matrix and very slow evaluation</span>
+            <span class="c1"># of linear constraints!</span>
+            <span class="n">_y_intercepts</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">jacdct</span> <span class="ow">in</span> <span class="n">_lin_jacs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">_con_vals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">subjac</span> <span class="ow">in</span> <span class="n">jacdct</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subjac</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+                        <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">-=</span> <span class="n">subjac</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">input_vals</span><span class="p">[</span><span class="n">n</span><span class="p">])</span>
+                        <span class="c1"># we can safely use coo_matrix to automatically convert the ndarray</span>
+                        <span class="c1"># since our linear constraint jacs are constant, so zeros won&#39;t become</span>
+                        <span class="c1"># nonzero during the optimization.</span>
+                        <span class="n">mat</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">(</span><span class="n">subjac</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="c1"># convert to &#39;coo&#39; format here to avoid an emphatic warning</span>
+                            <span class="c1"># by pyoptsparse.</span>
+                            <span class="n">jacdct</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;coo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">mat</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">mat</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">mat</span><span class="o">.</span><span class="n">data</span><span class="p">],</span> <span class="s1">&#39;shape&#39;</span><span class="p">:</span> <span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">}</span>
+
+        <span class="n">bad_resps</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">relevance</span><span class="o">.</span><span class="n">_no_dv_responses</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="p">]</span>
+        <span class="n">bad_cons</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">bad_resps</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">bad_cons</span><span class="p">:</span>
+            <span class="n">issue_warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Equality constraint(s) </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad_cons</span><span class="p">)</span><span class="si">}</span><span class="s2"> do not depend on any design &quot;</span>
+                          <span class="s2">&quot;variables and were not added to the optimization.&quot;</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">bad_cons</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_responses</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+        <span class="n">eqcons</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">m</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">eqcons</span><span class="p">:</span>
+            <span class="c1"># Add all equality constraints</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">eqcons</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;global_size&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+                <span class="n">lower</span> <span class="o">=</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span>
+
+                <span class="c1"># set equality constraints as reverse seeds to see what dvs are relevant</span>
+                <span class="k">with</span> <span class="n">relevance</span><span class="o">.</span><span class="n">seeds_active</span><span class="p">(</span><span class="n">rev_seeds</span><span class="o">=</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]):</span>
+
+                    <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;linear&#39;</span><span class="p">]:</span>
+                        <span class="n">wrts</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lin_dvs</span>
+                                <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">lin_dvs</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="s1">&#39;source&#39;</span><span class="p">])]</span>
+                        <span class="n">jac</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">_lin_jacs</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wrts</span><span class="p">}</span>
+                        <span class="n">opt_prob</span><span class="o">.</span><span class="n">addConGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span>
+                                             <span class="n">lower</span><span class="o">=</span><span class="n">lower</span> <span class="o">-</span> <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                             <span class="n">upper</span><span class="o">=</span><span class="n">upper</span> <span class="o">-</span> <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                             <span class="n">linear</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="n">jac</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">wrts</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">nl_dvs</span>
+                                <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">nl_dvs</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="s1">&#39;source&#39;</span><span class="p">])]</span>
+
+                        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">:</span>
+                            <span class="n">resjac</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                            <span class="n">jac</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">resjac</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">wrts</span><span class="p">}</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">jac</span> <span class="o">=</span> <span class="kc">None</span>
+
+                        <span class="n">opt_prob</span><span class="o">.</span><span class="n">addConGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">,</span>
+                                             <span class="n">jac</span><span class="o">=</span><span class="n">jac</span><span class="p">)</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="n">ineqcons</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">m</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">ineqcons</span><span class="p">:</span>
+            <span class="c1"># Add all inequality constraints</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">ineqcons</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">size</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;global_size&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;distributed&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
+
+                <span class="c1"># Bounds - double sided is supported</span>
+                <span class="n">lower</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;lower&#39;</span><span class="p">]</span>
+                <span class="n">upper</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;upper&#39;</span><span class="p">]</span>
+
+                <span class="c1"># set inequality constraints as reverse seeds to see what dvs are relevant</span>
+                <span class="k">with</span> <span class="n">relevance</span><span class="o">.</span><span class="n">seeds_active</span><span class="p">(</span><span class="n">rev_seeds</span><span class="o">=</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">],)):</span>
+
+                    <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;linear&#39;</span><span class="p">]:</span>
+                        <span class="n">wrts</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">lin_dvs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                                <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">])]</span>
+                        <span class="n">jac</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">_lin_jacs</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wrts</span><span class="p">}</span>
+                        <span class="n">opt_prob</span><span class="o">.</span><span class="n">addConGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span>
+                                             <span class="n">upper</span><span class="o">=</span><span class="n">upper</span> <span class="o">-</span> <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                             <span class="n">lower</span><span class="o">=</span><span class="n">lower</span> <span class="o">-</span> <span class="n">_y_intercepts</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                                             <span class="n">linear</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="n">jac</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">wrts</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                                <span class="k">if</span> <span class="n">relevance</span><span class="o">.</span><span class="n">is_relevant</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">])]</span>
+                        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">:</span>
+                            <span class="n">resjac</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                            <span class="n">jac</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">resjac</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">wrts</span><span class="p">}</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">jac</span> <span class="o">=</span> <span class="kc">None</span>
+
+                        <span class="n">opt_prob</span><span class="o">.</span><span class="n">addConGroup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span>
+                                             <span class="n">wrt</span><span class="o">=</span><span class="n">wrts</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="n">jac</span><span class="p">)</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="c1"># Instantiate the requested optimizer</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_tmp</span> <span class="o">=</span> <span class="nb">__import__</span><span class="p">(</span><span class="s1">&#39;pyoptsparse&#39;</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="nb">locals</span><span class="p">(),</span> <span class="p">[</span><span class="n">optimizer</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">opt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_tmp</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">)()</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># Change whatever pyopt gives us to an ImportError, give it a readable message,</span>
+            <span class="c1"># but raise with the original traceback.</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;Optimizer </span><span class="si">%s</span><span class="s2"> is not available in this installation.&quot;</span> <span class="o">%</span> <span class="n">optimizer</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+        <span class="c1"># Need to tell optimizer where to put its .out files</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;output_dir&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">_DEFAULT_REPORTS_DIR</span><span class="p">):</span>
+            <span class="n">output_dir</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">get_outputs_dir</span><span class="p">(</span><span class="n">mkdir</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">output_dir</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;output_dir&#39;</span><span class="p">])</span>
+
+        <span class="n">optimizers_and_output_files</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="c1"># ALPSO uses a single option `filename` to determine name of both output files</span>
+            <span class="s1">&#39;ALPSO&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;filename&#39;</span><span class="p">,</span> <span class="s1">&#39;ALPSO.out&#39;</span><span class="p">)],</span>
+            <span class="s1">&#39;CONMIN&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;IFILE&#39;</span><span class="p">,</span> <span class="s1">&#39;CONMIN.out&#39;</span><span class="p">)],</span>
+            <span class="s1">&#39;IPOPT&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;output_file&#39;</span><span class="p">,</span> <span class="s1">&#39;IPOPT.out&#39;</span><span class="p">)],</span>
+            <span class="s1">&#39;PSQP&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;IFILE&#39;</span><span class="p">,</span> <span class="s1">&#39;PSQP.out&#39;</span><span class="p">)],</span>
+            <span class="s1">&#39;SLSQP&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;IFILE&#39;</span><span class="p">,</span> <span class="s1">&#39;SLSQP.out&#39;</span><span class="p">)],</span>
+            <span class="s1">&#39;SNOPT&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;Print file&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT_print.out&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;Summary file&#39;</span><span class="p">,</span> <span class="s1">&#39;SNOPT_summary.out&#39;</span><span class="p">)]</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">optimizer</span> <span class="ow">in</span> <span class="n">optimizers_and_output_files</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">opt_setting_name</span><span class="p">,</span> <span class="n">output_file_name</span> <span class="ow">in</span> <span class="n">optimizers_and_output_files</span><span class="p">[</span><span class="n">optimizer</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="n">opt_setting_name</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s1">&#39;</span>
+
+        <span class="c1"># Process any default optimizer-specific settings.</span>
+        <span class="k">if</span> <span class="n">optimizer</span> <span class="ow">in</span> <span class="n">DEFAULT_OPT_SETTINGS</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">DEFAULT_OPT_SETTINGS</span><span class="p">[</span><span class="n">optimizer</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
+        <span class="c1"># Set optimization options</span>
+        <span class="k">for</span> <span class="n">option</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opt_settings</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">opt</span><span class="o">.</span><span class="n">setOption</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+        <span class="c1"># Print the pyoptsparse optimization problem summary before running the optimization.</span>
+        <span class="c1"># This allows users to confirm their optimization setup.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;print_opt_prob&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">MPI</span> <span class="ow">or</span> <span class="n">model</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">opt_prob</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+
+            <span class="c1"># Execute the optimization problem</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;gradient_method&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;pyopt_fd&#39;</span><span class="p">:</span>
+
+                <span class="c1"># Use pyOpt&#39;s internal finite difference</span>
+                <span class="c1"># TODO: Need to get this from OpenMDAO</span>
+                <span class="c1"># fd_step = problem.model.deriv_options[&#39;step_size&#39;]</span>
+                <span class="n">fd_step</span> <span class="o">=</span> <span class="mf">1e-6</span>
+                <span class="n">sol</span> <span class="o">=</span> <span class="n">opt</span><span class="p">(</span><span class="n">opt_prob</span><span class="p">,</span> <span class="n">sens</span><span class="o">=</span><span class="s1">&#39;FD&#39;</span><span class="p">,</span> <span class="n">sensStep</span><span class="o">=</span><span class="n">fd_step</span><span class="p">,</span>
+                          <span class="n">storeHistory</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hist_file&#39;</span><span class="p">],</span>
+                          <span class="n">hotStart</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">])</span>
+
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;gradient_method&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;snopt_fd&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;SNOPT&#39;</span><span class="p">:</span>
+
+                    <span class="c1"># Use SNOPT&#39;s internal finite difference</span>
+                    <span class="c1"># TODO: Need to get this from OpenMDAO</span>
+                    <span class="c1"># fd_step = problem.model.deriv_options[&#39;step_size&#39;]</span>
+                    <span class="n">fd_step</span> <span class="o">=</span> <span class="mf">1e-6</span>
+                    <span class="n">sol</span> <span class="o">=</span> <span class="n">opt</span><span class="p">(</span><span class="n">opt_prob</span><span class="p">,</span> <span class="n">sens</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sensStep</span><span class="o">=</span><span class="n">fd_step</span><span class="p">,</span>
+                              <span class="n">storeHistory</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hist_file&#39;</span><span class="p">],</span>
+                              <span class="n">hotStart</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">])</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;SNOPT&#39;s internal finite difference can only be used with SNOPT&quot;</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">(</span><span class="n">msg</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+
+                <span class="c1"># Use OpenMDAO&#39;s differentiator for the gradient</span>
+                <span class="n">sol</span> <span class="o">=</span> <span class="n">opt</span><span class="p">(</span><span class="n">opt_prob</span><span class="p">,</span> <span class="n">sens</span><span class="o">=</span><span class="n">WeakMethodWrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_gradfunc&#39;</span><span class="p">),</span>
+                          <span class="n">storeHistory</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hist_file&#39;</span><span class="p">],</span>
+                          <span class="n">hotStart</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;hotstart_file&#39;</span><span class="p">])</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">exc_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">exc_info</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">exc_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="n">exc_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">exc_info</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+        <span class="c1"># Print results</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;print_results&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">MPI</span> <span class="ow">or</span> <span class="n">model</span><span class="o">.</span><span class="n">comm</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;print_results&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;minimal&#39;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sol</span><span class="p">,</span> <span class="s1">&#39;summary_str&#39;</span><span class="p">):</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">summary_str</span><span class="p">(</span><span class="n">minimal_print</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;minimal_print is not available for this solution&#39;</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="n">sol</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">sol</span><span class="p">)</span>
+
+        <span class="c1"># Pull optimal parameters back into framework and re-run, so that</span>
+        <span class="c1"># framework is left in the right final state</span>
+        <span class="n">dv_dict</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">getDVs</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_design_var</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">dv_dict</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+
+        <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span> <span class="k">as</span> <span class="n">rec</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+            <span class="k">except</span> <span class="n">AnalysisError</span><span class="p">:</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+
+            <span class="n">rec</span><span class="o">.</span><span class="n">abs</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">rec</span><span class="o">.</span><span class="n">rel</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="c1"># Save the most recent solution.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pyopt_solution</span> <span class="o">=</span> <span class="n">sol</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">sol</span><span class="o">.</span><span class="n">optInform</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">exit_status</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">optInform</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># For optimimizers that don&#39;t provide inform</span>
+                <span class="c1"># in newer versions of pyoptsparse.</span>
+                <span class="n">exit_status</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="c1"># These are various failed statuses.</span>
+            <span class="k">if</span> <span class="n">optimizer</span> <span class="o">==</span> <span class="s1">&#39;IPOPT&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">exit_status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">}:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">elif</span> <span class="n">optimizer</span> <span class="o">==</span> <span class="s1">&#39;PSQP&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">exit_status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># exit status may be the empty string for optimizers that don&#39;t support it</span>
+                <span class="k">if</span> <span class="n">exit_status</span> <span class="ow">and</span> <span class="n">exit_status</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
+            <span class="c1"># optimizers other than pySNOPT may not populate this dict</span>
+            <span class="c1"># for some optimizers, sol is None and not subscriptable.</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># revert signal handler to cached version</span>
+        <span class="n">sigusr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;user_terminate_signal&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">sigusr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">sigusr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># to prevent memory leak test from failing</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fail</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_objfunc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dv_dict</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute the objective function and constraints.</span>
+
+<span class="sd">        This function is passed to pyOpt&#39;s Optimization object and is called</span>
+<span class="sd">        from its optimizers.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dv_dict : dict</span>
+<span class="sd">            Dictionary of design variable values.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        func_dict : dict</span>
+<span class="sd">            Dictionary of all functional variables evaluated at design point.</span>
+
+<span class="sd">        fail : int</span>
+<span class="sd">            0 for successful function evaluation</span>
+<span class="sd">            1 for unsuccessful function evaluation</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">fail</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># Note: we place our handler as late as possible so that codes that run in the</span>
+        <span class="c1"># workflow can place their own handlers.</span>
+        <span class="n">sigusr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;user_terminate_signal&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">sigusr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">getsignal</span><span class="p">(</span><span class="n">sigusr</span><span class="p">)</span>
+            <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">sigusr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signal_handler</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_designvars</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">set_design_var</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">dv_dict</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+
+            <span class="c1"># print(&quot;Setting DV&quot;)</span>
+            <span class="c1"># print(dv_dict)</span>
+
+            <span class="c1"># Check if we caught a termination signal while SNOPT was running.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_user_termination_flag</span><span class="p">:</span>
+                <span class="n">func_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_objective_values</span><span class="p">()</span>
+                <span class="n">func_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">(</span><span class="n">lintype</span><span class="o">=</span><span class="s1">&#39;nonlinear&#39;</span><span class="p">))</span>
+                <span class="k">return</span> <span class="n">func_dict</span><span class="p">,</span> <span class="mi">2</span>
+
+            <span class="c1"># Execute the model</span>
+            <span class="k">with</span> <span class="n">RecordingDebugging</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span> <span class="k">as</span> <span class="n">rec</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">iter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="c1"># deactivate the relevance if we haven&#39;t run the full model yet, so that</span>
+                    <span class="c1"># the full model will run at least once.</span>
+                    <span class="k">with</span> <span class="n">model</span><span class="o">.</span><span class="n">_relevance</span><span class="o">.</span><span class="n">nonlinear_active</span><span class="p">(</span><span class="s1">&#39;iter&#39;</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span><span class="p">):</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_run_solve_nonlinear</span><span class="p">()</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_model_ran</span> <span class="o">=</span> <span class="kc">True</span>
+
+                <span class="c1"># Let the optimizer try to handle the error</span>
+                <span class="k">except</span> <span class="n">AnalysisError</span><span class="p">:</span>
+                    <span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+                    <span class="n">fail</span> <span class="o">=</span> <span class="mi">1</span>
+
+                <span class="c1"># User requested termination</span>
+                <span class="k">except</span> <span class="n">UserRequestedException</span><span class="p">:</span>
+                    <span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+                    <span class="n">fail</span> <span class="o">=</span> <span class="mi">2</span>
+
+                <span class="c1"># Record after getting obj and constraint to assure they have</span>
+                <span class="c1"># been gathered in MPI.</span>
+                <span class="n">rec</span><span class="o">.</span><span class="n">abs</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">rec</span><span class="o">.</span><span class="n">rel</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># avoid overwriting an earlier exception</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()</span>
+            <span class="n">fail</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="n">func_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_objective_values</span><span class="p">()</span>
+        <span class="n">func_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_constraint_values</span><span class="p">(</span><span class="n">lintype</span><span class="o">=</span><span class="s1">&#39;nonlinear&#39;</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">fail</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fill_NANs</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">func_dict</span><span class="p">:</span>
+                <span class="n">func_dict</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+        <span class="c1"># print(&quot;Functions calculated&quot;)</span>
+        <span class="c1"># print(dv_dict)</span>
+        <span class="c1"># print(func_dict, flush=True)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">func_dict</span><span class="p">,</span> <span class="n">fail</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_gradfunc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dv_dict</span><span class="p">,</span> <span class="n">func_dict</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute the gradient of the objective function and constraints.</span>
+
+<span class="sd">        This function is passed to pyOpt&#39;s Optimization object and is called</span>
+<span class="sd">        from its optimizers.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dv_dict : dict</span>
+<span class="sd">            Dictionary of design variable values. Keys are user facing names.</span>
+<span class="sd">        func_dict : dict</span>
+<span class="sd">            Dictionary of all functional variables evaluated at design point. Keys are</span>
+<span class="sd">            sources and aliases.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sens_dict : dict</span>
+<span class="sd">            Dictionary of dictionaries for gradient of each dv/func pair</span>
+
+<span class="sd">        fail : int</span>
+<span class="sd">            0 for successful function evaluation</span>
+<span class="sd">            1 for unsuccessful function evaluation</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">prob</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">fail</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">sens_dict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">nl_dvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_nl_dvs</span><span class="p">()</span>
+
+        <span class="k">try</span><span class="p">:</span>
+
+            <span class="c1"># Check if we caught a termination signal while SNOPT was running.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_user_termination_flag</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">{},</span> <span class="mi">2</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">sens_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_totals</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="n">nl_dvs</span><span class="p">,</span>
+                                                 <span class="n">return_format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_format</span><span class="p">)</span>
+
+                <span class="c1"># First time through, check for zero row/col.</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_jac</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">subsys</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">system_iter</span><span class="p">(</span><span class="n">include_self</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="n">Group</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">subsys</span><span class="o">.</span><span class="n">_has_approx</span><span class="p">:</span>
+                            <span class="k">break</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">raise_error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_behavior&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;error&#39;</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac</span><span class="o">.</span><span class="n">check_total_jac</span><span class="p">(</span><span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span>
+                                                        <span class="n">tol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;singular_jac_tol&#39;</span><span class="p">])</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_check_jac</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="c1"># Let the optimizer try to handle the error</span>
+            <span class="k">except</span> <span class="n">AnalysisError</span><span class="p">:</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+                <span class="n">fail</span> <span class="o">=</span> <span class="mi">1</span>
+
+            <span class="c1"># User requested termination</span>
+            <span class="k">except</span> <span class="n">UserRequestedException</span><span class="p">:</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_clear_iprint</span><span class="p">()</span>
+                <span class="n">fail</span> <span class="o">=</span> <span class="mi">2</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># if we don&#39;t convert to &#39;coo&#39; here, pyoptsparse will do a</span>
+                <span class="c1"># conversion of our dense array into a fully dense &#39;coo&#39;, which is bad.</span>
+                <span class="c1"># TODO: look into getting rid of all of these conversions!</span>
+                <span class="n">new_sens</span> <span class="o">=</span> <span class="p">{}</span>
+                <span class="n">con_subjacs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span>
+
+                <span class="k">for</span> <span class="n">okey</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="p">:</span>
+                    <span class="n">new_sens</span><span class="p">[</span><span class="n">okey</span><span class="p">]</span> <span class="o">=</span> <span class="n">newdv</span> <span class="o">=</span> <span class="p">{}</span>
+                    <span class="k">if</span> <span class="n">okey</span> <span class="ow">in</span> <span class="n">con_subjacs</span><span class="p">:</span>
+                        <span class="n">con_outs</span> <span class="o">=</span> <span class="n">con_subjacs</span><span class="p">[</span><span class="n">okey</span><span class="p">]</span>
+                        <span class="k">for</span> <span class="n">ikey</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="n">ikey</span> <span class="ow">in</span> <span class="n">con_outs</span><span class="p">:</span>
+                                <span class="n">arr</span> <span class="o">=</span> <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">][</span><span class="n">ikey</span><span class="p">]</span>
+                                <span class="n">coo</span> <span class="o">=</span> <span class="n">con_outs</span><span class="p">[</span><span class="n">ikey</span><span class="p">]</span>
+                                <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">coo</span><span class="p">[</span><span class="s1">&#39;coo&#39;</span><span class="p">]</span>
+                                <span class="n">coo</span><span class="p">[</span><span class="s1">&#39;coo&#39;</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+                                <span class="n">newdv</span><span class="p">[</span><span class="n">ikey</span><span class="p">]</span> <span class="o">=</span> <span class="n">coo</span>
+                    <span class="k">elif</span> <span class="n">okey</span> <span class="ow">in</span> <span class="n">sens_dict</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">ikey</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="p">:</span>
+                            <span class="n">newdv</span><span class="p">[</span><span class="n">ikey</span><span class="p">]</span> <span class="o">=</span> <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">][</span><span class="n">ikey</span><span class="p">]</span>
+                <span class="n">sens_dict</span> <span class="o">=</span> <span class="n">new_sens</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># avoid overwriting an earlier exception</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_exc_info</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()</span>
+            <span class="n">fail</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="n">fail</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># We need to cobble together a sens_dict of the correct size.</span>
+            <span class="c1"># Best we can do is return zeros or NaNs.</span>
+            <span class="k">for</span> <span class="n">okey</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nl_responses</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">okey</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sens_dict</span><span class="p">:</span>
+                    <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+                <span class="n">oval</span> <span class="o">=</span> <span class="n">func_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">]</span>
+                <span class="n">osize</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">oval</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">ikey</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                    <span class="n">ival</span> <span class="o">=</span> <span class="n">dv_dict</span><span class="p">[</span><span class="n">ikey</span><span class="p">]</span>
+                    <span class="n">isize</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ival</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">ikey</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fill_NANs</span><span class="p">:</span>
+                        <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">][</span><span class="n">ikey</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">osize</span><span class="p">,</span> <span class="n">isize</span><span class="p">))</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fill_NANs</span><span class="p">:</span>
+                            <span class="n">sens_dict</span><span class="p">[</span><span class="n">okey</span><span class="p">][</span><span class="n">ikey</span><span class="p">]</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+        <span class="c1"># print(&quot;Derivatives calculated&quot;)</span>
+        <span class="c1"># print(dv_dict)</span>
+        <span class="c1"># print(sens_dict, flush=True)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">sens_dict</span><span class="p">,</span> <span class="n">fail</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get name of current optimizer.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The name of the current optimizer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;pyOptSparse_&quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;optimizer&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_ordered_nl_responses</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the names of nonlinear responses in the order used by the driver.</span>
+
+<span class="sd">        Default order is objectives followed by nonlinear constraints.  This is used for</span>
+<span class="sd">        simultaneous derivative coloring and sparsity determination.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of str</span>
+<span class="sd">            The nonlinear response names in order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">nl_order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_objs</span><span class="p">)</span>
+        <span class="n">neq_order</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="s1">&#39;linear&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;linear&#39;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;equals&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">nl_order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">neq_order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="n">nl_order</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">neq_order</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">nl_order</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_tot_jac_sparsity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coloring</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set up total jacobian subjac sparsity.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coloring : Coloring or None</span>
+<span class="sd">            Current coloring.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">total_sparsity</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">coloring</span> <span class="o">=</span> <span class="n">coloring</span> <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_static_coloring</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">coloring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">total_sparsity</span> <span class="o">=</span> <span class="n">coloring</span><span class="o">.</span><span class="n">get_subjac_sparsity</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Total jac sparsity was set in both _total_coloring&quot;</span>
+                                   <span class="s2">&quot; and _setup_tot_jac_sparsity.&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">total_sparsity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_jac_sparsity</span>
+
+        <span class="k">if</span> <span class="n">total_sparsity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">use_approx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">()</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_owns_approx_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+        <span class="n">nl_dvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_nl_dvs</span><span class="p">()</span>
+
+        <span class="c1"># exclude linear cons and dvs that only impact linear cons</span>
+        <span class="k">for</span> <span class="n">con</span><span class="p">,</span> <span class="n">conmeta</span> <span class="ow">in</span> <span class="n">filter_by_meta</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cons</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">con</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">consrc</span> <span class="o">=</span> <span class="n">conmeta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">dv</span><span class="p">,</span> <span class="n">dvmeta</span> <span class="ow">in</span> <span class="n">nl_dvs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">use_approx</span><span class="p">:</span>
+                    <span class="n">dvsrc</span> <span class="o">=</span> <span class="n">dvmeta</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span>
+                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">total_sparsity</span><span class="p">[</span><span class="n">consrc</span><span class="p">][</span><span class="n">dvsrc</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">total_sparsity</span><span class="p">[</span><span class="n">con</span><span class="p">][</span><span class="n">dv</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_con_subjacs</span><span class="p">[</span><span class="n">con</span><span class="p">][</span><span class="n">dv</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s1">&#39;coo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">size</span><span class="p">)],</span>
+                    <span class="s1">&#39;shape&#39;</span><span class="p">:</span> <span class="n">shape</span><span class="p">,</span>
+                <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_signal_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signum</span><span class="p">,</span> <span class="n">frame</span><span class="p">):</span>
+        <span class="c1"># Subsystems (particularly external codes) may declare their own signal handling, so</span>
+        <span class="c1"># execute the cached handler first.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">signal</span><span class="o">.</span><span class="n">Handlers</span><span class="o">.</span><span class="n">SIG_DFL</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_cache</span><span class="p">(</span><span class="n">signum</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_user_termination_flag</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_in_user_function</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">UserRequestedException</span><span class="p">(</span><span class="s1">&#39;User requested termination.&#39;</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The OpenMDAO Development Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
