@@ -5,10 +5,14 @@
     "url": "/OpenMDAO/latest/"
   },
   {
-    "version": "3.45.2",
-    "url": "/OpenMDAO/3.45.2/",
-    "name": "3.45.2 (stable)",
+    "version": "3.46.0",
+    "url": "/OpenMDAO/3.46.0/",
+    "name": "3.46.0 (stable)",
     "preferred": true
+  },
+  {
+    "version": "3.45.2",
+    "url": "/OpenMDAO/3.45.2/"
   },
   {
     "version": "3.45.1",
@@ -41,10 +45,6 @@
   {
     "version": "3.39.0",
     "url": "/OpenMDAO/3.39.0/"
-  },
-  {
-    "version": "3.38.0",
-    "url": "/OpenMDAO/3.38.0/"
   },
   {
     "name": "Older releases",
