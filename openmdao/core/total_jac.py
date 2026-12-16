@@ -2017,7 +2017,8 @@ class _TotalJacInfo(object):
         metadata : dict
             Dictionary containing execution metadata.
         """
-        self.model._recording_iter.push((requester._get_name(), requester.iter_count))
+        iteration = requester._get_derivative_iteration()
+        self.model._recording_iter.push((requester._get_name(), iteration))
 
         try:
             totals = self._get_dict_J(self.J, self.input_meta['fwd'], self.output_meta['fwd'],

@@ -202,7 +202,7 @@ class TestSqliteRecorder(unittest.TestCase):
 
         coordinate = [0, 'ScipyOptimize_SLSQP', (4, )]
 
-        expected_desvars = {"p1.x": [7.16706813], "p2.y": [-7.83293187]}
+        expected_desvars = {"p1.x": [7.16666667], "p2.y": [-7.83333333]}
         expected_objectives = {"comp.f_xy": [-27.0833]}
         expected_constraints = {"con.c": [-15.0]}
 
@@ -224,8 +224,8 @@ class TestSqliteRecorder(unittest.TestCase):
                                      self.eps)
 
         expected_derivs = {
-            "f_xy!x": np.array([[0.50120438]]),
-            "f_xy!y": np.array([[-0.49879562]]),
+            "f_xy!x": np.array([[0.5]]),
+            "f_xy!y": np.array([[-0.5]]),
             "c!x": np.array([[-1.0]]),
             "c!y": np.array([[1.0]])
         }
@@ -682,7 +682,7 @@ class TestSqliteRecorder(unittest.TestCase):
         run1_coord = [0, 'ScipyOptimize_SLSQP', (4, )]  # 1st run, 5 iterations
         run2_coord = [0, 'ScipyOptimize_SLSQP', (0, )]  # 2nd run, 1 iteration
 
-        expected_desvars = {"p1.x": [7.16706813], "p2.y": [-7.83293187]}
+        expected_desvars = {"p1.x": [7.16666667], "p2.y": [-7.83333333]}
         expected_objectives = {"comp.f_xy": [-27.0833]}
         expected_constraints = {"con.c": [-15.0]}
 
@@ -710,8 +710,8 @@ class TestSqliteRecorder(unittest.TestCase):
                                      expected_data, self.eps, prefix='Run2')
 
         expected_derivs = {
-            "f_xy!x": np.array([[0.50120438]]),
-            "f_xy!y": np.array([[-0.49879562]]),
+            "f_xy!x": np.array([[0.5]]),
+            "f_xy!y": np.array([[-0.5]]),
             "c!x": np.array([[-1.0]]),
             "c!y": np.array([[1.0]])
         }

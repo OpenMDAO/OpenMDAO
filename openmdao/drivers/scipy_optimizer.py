@@ -200,6 +200,19 @@ class ScipyOptimizeDriver(Driver):
         """
         return "ScipyOptimize_" + self.options['optimizer']
 
+    def _get_derivative_iteration(self):
+        """
+        Return the iteration recorded for the last objective evaluation.
+
+        Returns
+        -------
+        int
+            Iteration number for the current gradient.
+        """
+        # The objective callback increments iter_count inside RecordingDebugging,
+        # before SciPy requests a gradient at the same design point.
+        return max(0, self.iter_count - 1)
+
     def _setup_driver(self, problem):
         """
         Prepare the driver for execution.
