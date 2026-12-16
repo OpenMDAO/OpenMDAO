@@ -170,6 +170,10 @@ bibtex_bibfiles = ['references.bib']
 
 # Sitemap
 sitemap_filename = 'sitemap.xml'
+# html_baseurl already ends in the version directory. The default scheme,
+# '{lang}{version}{link}', would add 'en/' (Sphinx's default language), a path that
+# does not exist on the site.
+sitemap_url_scheme = '{link}'
 
 # Autodoc / autosummary
 autosummary_generate = True

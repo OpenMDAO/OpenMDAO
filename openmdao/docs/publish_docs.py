@@ -9,11 +9,13 @@ Site layout on gh-pages:
     /latest/          docs built from master
     /X.Y.Z/           docs for the MAX_HOSTED_RELEASES newest releases
 
-gh-pages is kept as a single commit with no parent. Each publish checks out the current
-site in a temporary worktree, updates it, commits the result as a new parentless commit
-and force-pushes it (with a lease, so a concurrent publish is never silently discarded).
-Old builds therefore never accumulate in the repository's history. The full docs for
-every release stay available as the openmdao-<tag>-docs.tar.gz asset on its GitHub
+Each publish checks out the current site in a temporary worktree, updates it, and pushes
+the result as a new commit on top of gh-pages. The branch is never force-pushed, so its
+history records every publish and any earlier state of the site can be restored by
+reverting. History does not count toward the GitHub Pages size limit, which applies to
+the published site only. If another publish lands first, the push is rejected as a
+non-fast-forward and the publish is retried on top of the new tip. The full docs for
+every release are also available as the openmdao-<tag>-docs.tar.gz asset on its GitHub
 Release, which is what the archive page links to.
 
 Usage (from the repository root):
@@ -52,6 +54,10 @@ MAX_HOSTED_RELEASES = 10
 MIN_ARCHIVE_VERSION = Version('3.33.0')
 
 GH_PAGES = 'refs/heads/gh-pages'
+
+# How many times to try a publish whose push is rejected because another publish (e.g. a
+# release and a master merge building at the same time) updated gh-pages first.
+PUSH_ATTEMPTS = 3
 
 INDEX_HTML = '''<!DOCTYPE html>
 <html lang="en">
@@ -289,6 +295,10 @@ def publish(repo_root, version, html_dir, dry_run=False):
     """
     Publish one version's docs to the gh-pages branch of the 'origin' remote.
 
+    The new commit is a child of the current gh-pages tip and is pushed without force. If
+    the push is rejected because gh-pages moved, the publish is redone on the new tip, up to
+    PUSH_ATTEMPTS times.
+
     Parameters
     ----------
     repo_root : Path
@@ -301,6 +311,38 @@ def publish(repo_root, version, html_dir, dry_run=False):
         If True, make the new gh-pages commit but do not push it.
     """
     tags = get_release_tags(repo_root)
+    for attempt in range(1, PUSH_ATTEMPTS + 1):
+        try:
+            _publish_once(repo_root, version, html_dir, tags, dry_run)
+            return
+        except _PushRejected:
+            if attempt == PUSH_ATTEMPTS:
+                raise
+            print(f'  push failed (attempt {attempt} of {PUSH_ATTEMPTS}), probably because '
+                  'another publish updated gh-pages first; retrying on the new tip', flush=True)
+
+
+class _PushRejected(subprocess.CalledProcessError):
+    """Raised when the push of a new gh-pages commit fails."""
+
+
+def _publish_once(repo_root, version, html_dir, tags, dry_run):
+    """
+    Make one attempt to add a version to gh-pages and push it.
+
+    Parameters
+    ----------
+    repo_root : Path
+        The repository whose 'origin' remote is published to.
+    version : str
+        'latest', or the release the docs were built for.
+    html_dir : Path
+        The built HTML to publish.
+    tags : list of Version
+        All release tags, newest first.
+    dry_run : bool
+        If True, make the new gh-pages commit but do not push it.
+    """
     with tempfile.TemporaryDirectory(prefix='gh-pages-') as tmp:
         site = Path(tmp) / 'site'
 
@@ -321,14 +363,18 @@ def publish(repo_root, version, html_dir, dry_run=False):
             if old and tree == _git(['rev-parse', f'{old}^{{tree}}'], site, capture=True):
                 print('No changes to publish.')
                 return
-            # No parent: the new commit replaces the branch's history.
-            commit = _git(['commit-tree', tree, '-m', f'Publish docs for {version}'], site,
-                          capture=True)
+            # The new commit extends gh-pages, so the history records every publish.
+            parent = ['-p', old] if old else []
+            commit = _git(['commit-tree', tree, *parent, '-m', f'Publish docs for {version}'],
+                          site, capture=True)
             if dry_run:
                 print(f'--dry-run: not pushing new gh-pages commit {commit}')
                 return
-            _git(['push', f'--force-with-lease={GH_PAGES}:{old}', 'origin', f'{commit}:{GH_PAGES}'],
-                 site)
+            # No force: a push that would drop another publish's commit is rejected.
+            try:
+                _git(['push', 'origin', f'{commit}:{GH_PAGES}'], site)
+            except subprocess.CalledProcessError as err:
+                raise _PushRejected(err.returncode, err.cmd) from err
         finally:
             _git(['worktree', 'remove', '--force', str(site)], repo_root)
 

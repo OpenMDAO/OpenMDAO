@@ -1,6 +1,7 @@
 """Tests for publish_docs.py, run against a local bare repository standing in for GitHub."""
 
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -29,6 +30,13 @@ class TestPublishDocs(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
 
+        # Ignore the developer's global and system git config (e.g. commit or tag signing),
+        # for the test's own git calls and for those made by publish_docs.
+        env = mock.patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': os.devnull,
+                                           'GIT_CONFIG_NOSYSTEM': '1'})
+        env.start()
+        self.addCleanup(env.stop)
+
         # 'remote' plays the part of GitHub; 'work' is the checkout publishing to it.
         self.remote = self.tmp / 'remote.git'
         self.work = self.tmp / 'work'
@@ -56,13 +64,17 @@ class TestPublishDocs(unittest.TestCase):
     def remote_dirs(self):
         return set(git('ls-tree', '--name-only', 'gh-pages', cwd=self.remote).split())
 
-    def test_publish_creates_and_replaces_branch(self):
+    def log(self):
+        return git('log', '--format=%s', 'gh-pages', cwd=self.remote).splitlines()
+
+    def test_publish_creates_and_extends_branch(self):
         self.publish('latest')
         self.publish('3.40.0')
         self.publish('3.41.0')
 
-        # The branch is always a single commit with no parent.
-        self.assertEqual(git('rev-list', '--count', 'gh-pages', cwd=self.remote), '1')
+        # Each publish is a new commit on top of the previous one.
+        self.assertEqual(self.log(), ['Publish docs for 3.41.0', 'Publish docs for 3.40.0',
+                                      'Publish docs for latest'])
         self.assertEqual(self.remote_dirs(),
                          {'.nojekyll', '404.html', 'index.html', 'switcher.json', 'archive',
                           'latest', '3.40.0', '3.41.0'})
@@ -92,7 +104,9 @@ class TestPublishDocs(unittest.TestCase):
         self.publish('latest', 'old')
         self.publish('latest', 'new')
         self.assertEqual(self.remote_file('latest/index.html'), 'new')
-        self.assertEqual(git('rev-list', '--count', 'gh-pages', cwd=self.remote), '1')
+        self.assertEqual(git('rev-list', '--count', 'gh-pages', cwd=self.remote), '2')
+        # The earlier build is still in the history.
+        self.assertEqual(git('show', 'gh-pages~1:latest/index.html', cwd=self.remote), 'old')
 
     def test_no_change_makes_no_commit(self):
         self.publish('latest')
@@ -111,25 +125,44 @@ class TestPublishDocs(unittest.TestCase):
         publish_docs.publish(self.work, 'latest', make_html(self.tmp, 'latest'), dry_run=True)
         self.assertEqual(git('ls-remote', str(self.remote), cwd=self.tmp), '')
 
-    def test_push_is_rejected_if_branch_moved(self):
-        # Another publish lands between this one's fetch and push: its push must fail
-        # rather than silently discard the other publish.
-        self.publish('latest')
+    def concurrent_publisher(self, times):
+        # Simulates another publish landing between this one's fetch and push, the first
+        # `times` times update_site is called.
         real_update_site = publish_docs.update_site
+        calls = []
 
-        def concurrent_publish(*args):
-            other = self.tmp / 'other'
-            git('clone', '--quiet', str(self.remote), str(other), cwd=self.tmp)
-            git('config', 'user.name', 'Test', cwd=other)
-            git('config', 'user.email', 'test@example.com', cwd=other)
-            with mock.patch.object(publish_docs, 'update_site', real_update_site):
-                publish_docs.publish(other, '3.40.0', make_html(self.tmp, '3.40.0'))
+        def update_site(*args):
+            if len(calls) < times:
+                calls.append(None)
+                other = self.tmp / f'other{len(calls)}'
+                git('clone', '--quiet', str(self.remote), str(other), cwd=self.tmp)
+                git('config', 'user.name', 'Test', cwd=other)
+                git('config', 'user.email', 'test@example.com', cwd=other)
+                with mock.patch.object(publish_docs, 'update_site', real_update_site):
+                    publish_docs.publish(other, 'latest',
+                                         make_html(self.tmp, f'concurrent{len(calls)}'))
             real_update_site(*args)
 
-        with mock.patch.object(publish_docs, 'update_site', concurrent_publish):
+        return mock.patch.object(publish_docs, 'update_site', update_site)
+
+    def test_rejected_push_is_retried_on_new_tip(self):
+        self.publish('3.40.0')
+        with self.concurrent_publisher(times=1):
+            self.publish('3.41.0')
+        # Neither publish is lost, and nothing was force-pushed.
+        self.assertEqual(self.log(), ['Publish docs for 3.41.0', 'Publish docs for latest',
+                                      'Publish docs for 3.40.0'])
+        self.assertEqual(self.remote_file('latest/index.html'), 'concurrent1')
+        self.assertEqual(self.remote_file('3.41.0/index.html'), '3.41.0')
+
+    def test_gives_up_after_push_attempts(self):
+        self.publish('3.40.0')
+        with self.concurrent_publisher(times=publish_docs.PUSH_ATTEMPTS):
             with self.assertRaises(subprocess.CalledProcessError):
                 self.publish('3.41.0')
-        self.assertIn('3.40.0', self.remote_dirs())
+        # The other publishes all landed; this one did not overwrite them.
+        self.assertNotIn('3.41.0', self.remote_dirs())
+        self.assertEqual(len(self.log()), 1 + publish_docs.PUSH_ATTEMPTS)
 
     def test_out_dir(self):
         out = self.tmp / 'site'
