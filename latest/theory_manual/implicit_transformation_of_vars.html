@@ -610,8 +610,8 @@ If we say we want to evaluate the numerical model at <span class="math notransla
 <p>In OpenMDAO, all three of these variables would be defined as the output of one or more <code class="docutils literal notranslate"><span class="pre">Component</span></code> instances.
 There are two main component types:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/explicitcomponent.py">ExplicitComponent</a></p></li>
-<li><p><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/implicitcomponent.py">ImplicitComponent</a></p></li>
+<li><p><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/explicitcomponent.py">ExplicitComponent</a></p></li>
+<li><p><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/implicitcomponent.py">ImplicitComponent</a></p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">ExplicitComponent</span></code> allows you to define your equations in the explicit form (e.g. <span class="math notranslate nohighlight">\(z = \sin(y)\)</span>) and it computes the implicit transformation for you in order to compute the residuals.
 The <code class="docutils literal notranslate"><span class="pre">ImplicitComponent</span></code> expects you to compute all the residuals yourself in the <code class="docutils literal notranslate"><span class="pre">apply_linear</span></code> method.

@@ -584,7 +584,7 @@ document.write(`
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Problem.</span></span><span class="sig-name descname"><span class="pre">check_totals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rel_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_only_incorrect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rich_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/core/problem.py#L1493-L1799"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Problem.</span></span><span class="sig-name descname"><span class="pre">check_totals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_OUT_STREAM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rel_err_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_only_incorrect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rich_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/problem.py#L1493-L1799"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Check total derivatives for the model vs. finite difference.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -740,25 +740,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vi { color: #19177C } /* Name.Variable.Instance */
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SellarDerivatives</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Group containing the Sellar MDA. This version uses the disciplines with derivatives.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;d1&#39;</span><span class="p">,</span> <span class="n">SellarDis1withDerivatives</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;y2&#39;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;d2&#39;</span><span class="p">,</span> <span class="n">SellarDis2withDerivatives</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;y2&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'d1'</span><span class="p">,</span> <span class="n">SellarDis1withDerivatives</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">,</span> <span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'y2'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'d2'</span><span class="p">,</span> <span class="n">SellarDis2withDerivatives</span><span class="p">(),</span> <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'z'</span><span class="p">,</span> <span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'y2'</span><span class="p">])</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;obj_cmp&#39;</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">&#39;obj = x**2 + z[1] + y1 + exp(-y2)&#39;</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'obj_cmp'</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">'obj = x**2 + z[1] + y1 + exp(-y2)'</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
                                                   <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
-                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;obj&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;y2&#39;</span><span class="p">])</span>
+                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">,</span> <span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'y2'</span><span class="p">])</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;con_cmp1&#39;</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">&#39;con1 = 3.16 - y1&#39;</span><span class="p">,</span> <span class="n">con1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
-                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;con1&#39;</span><span class="p">,</span> <span class="s1">&#39;y1&#39;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">&#39;con_cmp2&#39;</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">&#39;con2 = y2 - 24.0&#39;</span><span class="p">,</span> <span class="n">con2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
-                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;con2&#39;</span><span class="p">,</span> <span class="s1">&#39;y2&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'con_cmp1'</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">'con1 = 3.16 - y1'</span><span class="p">,</span> <span class="n">con1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'con1'</span><span class="p">,</span> <span class="s1">'y1'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_subsystem</span><span class="p">(</span><span class="s1">'con_cmp2'</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">ExecComp</span><span class="p">(</span><span class="s1">'con2 = y2 - 24.0'</span><span class="p">,</span> <span class="n">con2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+                           <span class="n">promotes</span><span class="o">=</span><span class="p">[</span><span class="s1">'con2'</span><span class="p">,</span> <span class="s1">'y2'</span><span class="p">])</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_input_defaults</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_input_defaults</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_input_defaults</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_input_defaults</span><span class="p">(</span><span class="s1">'z'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]))</span>
 </pre></div>
 </span></p>
 </div>
@@ -881,18 +881,18 @@ Total Derivatives
   'rel error': _ErrorData(forward=None, reverse=3.3000887981113948e-06, fwd_rev=None)},
  ('obj', 'x'): {'J_fd': array([[2.98061732]]),
   'J_rev': array([[2.98061391]]),
-  'tol violation': _ErrorData(forward=None, reverse=4.242007869324598e-07, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.0, reverse=2.9806139134842877, fd=2.980617318302393),
-  'vals_at_max_error': _ErrorData(forward=None, reverse=(np.float64(2.9806139134842877), np.float64(2.980617318302393)), fwd_rev=None),
-  'abs error': _ErrorData(forward=None, reverse=3.4048181052348525e-06, fwd_rev=None),
-  'rel error': _ErrorData(forward=None, reverse=1.1423197752786536e-06, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=None, reverse=4.2420078826472744e-07, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.0, reverse=2.9806139134842864, fd=2.980617318302393),
+  'vals_at_max_error': _ErrorData(forward=None, reverse=(np.float64(2.9806139134842864), np.float64(2.980617318302393)), fwd_rev=None),
+  'abs error': _ErrorData(forward=None, reverse=3.40481810656712e-06, fwd_rev=None),
+  'rel error': _ErrorData(forward=None, reverse=1.1423197757256306e-06, fwd_rev=None)},
  ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]),
   'J_rev': array([[9.61001056, 1.78448534]]),
-  'tol violation': _ErrorData(forward=None, reverse=8.053505846221045e-07, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.0, reverse=9.610010556989947, fd=9.61001417413354),
-  'vals_at_max_error': _ErrorData(forward=None, reverse=(np.float64(1.7844853356313652), np.float64(1.7844879254698753)), fwd_rev=None),
-  'abs error': _ErrorData(forward=None, reverse=2.5898385100919796e-06, fwd_rev=None),
-  'rel error': _ErrorData(forward=None, reverse=1.4513062672643452e-06, fwd_rev=None)}}
+  'tol violation': _ErrorData(forward=None, reverse=8.053505855102829e-07, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.0, reverse=9.610010556989941, fd=9.61001417413354),
+  'vals_at_max_error': _ErrorData(forward=None, reverse=(np.float64(1.7844853356313644), np.float64(1.7844879254698753)), fwd_rev=None),
+  'abs error': _ErrorData(forward=None, reverse=2.589838510980158e-06, fwd_rev=None),
+  'rel error': _ErrorData(forward=None, reverse=1.4513062677620668e-06, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1045,18 +1045,18 @@ Total Derivatives
 </pre>
 </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-0.98061688]]),
   'J_fwd': array([[-0.98061448]]),
-  'tol violation': _ErrorData(forward=1.4266315502574757e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.980616882443428),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.4072484327009036e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.454830704834187e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=1.4266315505905426e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.980616882443428),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.4072484330339705e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.4548307051738375e-06, reverse=None, fwd_rev=None)},
  ('con1', 'z'): {'J_fd': array([[-9.61002547, -0.78449417]]),
   'J_fwd': array([[-9.61002186, -0.78449158]]),
-  'tol violation': _ErrorData(forward=1.804406250763435e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=9.610025472939014),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559957), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.5889004198198506e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=3.3000887985359573e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=1.8044062506524128e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=9.610025472939014),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559958), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.5889004197088283e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=3.3000887983944363e-06, reverse=None, fwd_rev=None)},
  ('con2', 'x'): {'J_fd': array([[0.09692786]]),
   'J_fwd': array([[0.09692762]]),
   'tol violation': _ErrorData(forward=1.4166150573102778e-07, reverse=None, fwd_rev=None),
@@ -1066,25 +1066,25 @@ Total Derivatives
   'rel error': _ErrorData(forward=2.461514799873363e-06, reverse=None, fwd_rev=None)},
  ('con2', 'z'): {'J_fd': array([[1.94989099, 1.07754236]]),
   'J_fwd': array([[1.94989072, 1.0775421 ]]),
-  'tol violation': _ErrorData(forward=-8.196156364985682e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.949890986084938),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.07754235714674)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.579267206481717e-07, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.393657371679981e-07, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=-8.196156367206128e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.949890986084938),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.07754235714674)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.579267204261271e-07, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.3936573696193233e-07, reverse=None, fwd_rev=None)},
  ('obj', 'x'): {'J_fd': array([[2.98061732]]),
   'J_fwd': array([[2.98061391]]),
-  'tol violation': _ErrorData(forward=4.242007864883706e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=2.980617318302393),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(2.980613913484288), np.float64(2.980617318302393)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=3.4048181047907633e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.1423197751296612e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=4.24200787376549e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=2.980617318302393),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(2.9806139134842873), np.float64(2.980617318302393)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=3.4048181056789417e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.1423197754276459e-06, reverse=None, fwd_rev=None)},
  ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]),
   'J_fwd': array([[9.61001056, 1.78448534]]),
-  'tol violation': _ErrorData(forward=8.053505857323275e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=9.61001417413354),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313641), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.5898385112022027e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.4513062678864972e-06, reverse=None, fwd_rev=None)}}
+  'tol violation': _ErrorData(forward=8.053505855102829e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=9.61001417413354),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313644), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.589838510980158e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.4513062677620668e-06, reverse=None, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1237,18 +1237,18 @@ Total Derivatives
 </pre>
 </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-65.37445883]]),
   'J_fwd': array([[-65.37429835]]),
-  'tol violation': _ErrorData(forward=9.510877000976356e-05, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=65.37429834633302, reverse=0.0, fd=65.37445882956186),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-65.37429834633302), np.float64(-65.37445882956186)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=0.00016048322883932542, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.4548307047209705e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=9.510877003818527e-05, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=65.37429834633299, reverse=0.0, fd=65.37445882956186),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-65.37429834633299), np.float64(-65.37445882956186)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=0.00016048322886774713, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.4548307051557233e-06, reverse=None, fwd_rev=None)},
  ('con1', 'z'): {'J_fd': array([[-3.20334182, -0.26149806]]),
   'J_fwd': array([[-3.20334062, -0.26149719]]),
-  'tol violation': _ErrorData(forward=6.014687502729821e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=3.2033406189703166, reverse=0.0, fd=3.2033418243130045),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.2614971933853319), np.float64(-0.2614980563521385)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=8.629668066251206e-07, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=3.3000887986067176e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=6.01468750217471e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=3.203340618970316, reverse=0.0, fd=3.2033418243130045),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.26149719338533195), np.float64(-0.2614980563521385)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=8.629668065696094e-07, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=3.3000887983944363e-06, reverse=None, fwd_rev=None)},
  ('con2', 'x'): {'J_fd': array([[0.96927863]]),
   'J_fwd': array([[0.96927624]]),
   'tol violation': _ErrorData(forward=1.4166150571437442e-06, reverse=None, fwd_rev=None),
@@ -1258,25 +1258,25 @@ Total Derivatives
   'rel error': _ErrorData(forward=2.4615147997015513e-06, reverse=None, fwd_rev=None)},
  ('con2', 'z'): {'J_fd': array([[0.09749455, 0.05387712]]),
   'J_fwd': array([[0.09749454, 0.0538771 ]]),
-  'tol violation': _ErrorData(forward=-4.0980781823540635e-08, reverse=None, fwd_rev=None),
+  'tol violation': _ErrorData(forward=-4.098078183741842e-08, reverse=None, fwd_rev=None),
   'magnitude': _MagnitudeData(forward=0.09749453577226219, reverse=0.0, fd=0.0974945493042469),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(0.05387710496100097), np.float64(0.053877117857337)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=1.2896336033796363e-08, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.393657371937563e-07, reverse=None, fwd_rev=None)},
+  'vals_at_max_error': _ErrorData(forward=(np.float64(0.05387710496100098), np.float64(0.053877117857337)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=1.2896336019918575e-08, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.3936573693617406e-07, reverse=None, fwd_rev=None)},
  ('obj', 'x'): {'J_fd': array([[596.12346366]]),
   'J_fwd': array([[596.1227827]]),
-  'tol violation': _ErrorData(forward=8.484015733320124e-05, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=596.1227826968576, reverse=0.0, fd=596.1234636604786),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(596.1227826968576), np.float64(596.1234636604786)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=0.0006809636209936798, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.1423197751892582e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=8.484015744688808e-05, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=596.1227826968575, reverse=0.0, fd=596.1234636604786),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(596.1227826968575), np.float64(596.1234636604786)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=0.0006809636211073666, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.1423197753799683e-06, reverse=None, fwd_rev=None)},
  ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]),
   'J_fwd': array([[9.61001056, 1.78448534]]),
-  'tol violation': _ErrorData(forward=8.053505857323275e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=9.61001417413354),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313641), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.5898385112022027e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.4513062678864972e-06, reverse=None, fwd_rev=None)}}
+  'tol violation': _ErrorData(forward=8.053505855102829e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=9.61001417413354),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313644), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.589838510980158e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.4513062677620668e-06, reverse=None, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1349,18 +1349,18 @@ Total Derivatives
 </pre>
 </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-0.98061688]]),
   'J_fwd': array([[-0.98061448]]),
-  'tol violation': _ErrorData(forward=1.4266315502574757e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.980616882443428),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.4072484327009036e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.454830704834187e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=1.4266315505905426e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.980616882443428),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.4072484330339705e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.4548307051738375e-06, reverse=None, fwd_rev=None)},
  ('con1', 'z'): {'J_fd': array([[-9.61002547, -0.78449417]]),
   'J_fwd': array([[-9.61002186, -0.78449158]]),
-  'tol violation': _ErrorData(forward=1.804406250763435e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=9.610025472939014),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559957), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.5889004198198506e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=3.3000887985359573e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=1.8044062506524128e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=9.610025472939014),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559958), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.5889004197088283e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=3.3000887983944363e-06, reverse=None, fwd_rev=None)},
  ('con2', 'x'): {'J_fd': array([[0.09692786]]),
   'J_fwd': array([[0.09692762]]),
   'tol violation': _ErrorData(forward=1.4166150573102778e-07, reverse=None, fwd_rev=None),
@@ -1370,25 +1370,25 @@ Total Derivatives
   'rel error': _ErrorData(forward=2.461514799873363e-06, reverse=None, fwd_rev=None)},
  ('con2', 'z'): {'J_fd': array([[1.94989099, 1.07754236]]),
   'J_fwd': array([[1.94989072, 1.0775421 ]]),
-  'tol violation': _ErrorData(forward=-8.196156364985682e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.949890986084938),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.07754235714674)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.579267206481717e-07, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.393657371679981e-07, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=-8.196156367206128e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.949890986084938),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.07754235714674)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.579267204261271e-07, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=2.3936573696193233e-07, reverse=None, fwd_rev=None)},
  ('obj', 'x'): {'J_fd': array([[2.98061732]]),
   'J_fwd': array([[2.98061391]]),
-  'tol violation': _ErrorData(forward=4.242007864883706e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=2.980617318302393),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(2.980613913484288), np.float64(2.980617318302393)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=3.4048181047907633e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.1423197751296612e-06, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=4.24200787376549e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=2.980617318302393),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(2.9806139134842873), np.float64(2.980617318302393)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=3.4048181056789417e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.1423197754276459e-06, reverse=None, fwd_rev=None)},
  ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]),
   'J_fwd': array([[9.61001056, 1.78448534]]),
-  'tol violation': _ErrorData(forward=8.053505857323275e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=9.61001417413354),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313641), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.5898385112022027e-06, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.4513062678864972e-06, reverse=None, fwd_rev=None)}}
+  'tol violation': _ErrorData(forward=8.053505855102829e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=9.61001417413354),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313644), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=2.589838510980158e-06, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.4513062677620668e-06, reverse=None, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1436,9 +1436,9 @@ Total Derivatives
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NLBGS Converged in 7 iterations
-NL: NLBGS Converged in 7 iterations
-NL: NLBGS Converged in 7 iterations
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NLBGS Converged in 6 iterations
+NL: NLBGS Converged in 6 iterations
+NL: NLBGS Converged in 6 iterations
 </pre></div>
 </div>
 <div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">-----------------
@@ -1447,9 +1447,9 @@ Total Derivatives
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'con1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.805931e-07)
-      abs error: 2.139111e-11
-      rel error: 2.181399e-11
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.805559e-07)
+      abs error: 5.852840e-11
+      rel error: 5.968544e-11
       fwd value @ max viol: -9.806145e-01
       fd value @ max viol: -9.806145e-01 (cs:None)
 
@@ -1457,15 +1457,15 @@ Total Derivatives
     [[-9.806144751950e-01]]
 
     Raw CS Derivative (Jfd)
-    [[-9.806144752164e-01]]
+    [[-9.806144751365e-01]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'con1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'z'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-7.844625e-07)
-      abs error: 2.905076e-11
-      rel error: 3.703132e-11
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-7.838409e-07)
+      abs error: 6.506689e-10
+      rel error: 8.294147e-10
       fwd value @ max viol: -7.844916e-01
       fd value @ max viol: -7.844916e-01 (cs:None)
 
@@ -1473,15 +1473,15 @@ Total Derivatives
     [[-9.610021856911e+00 -7.844915801560e-01]]
 
     Raw CS Derivative (Jfd)
-    [[-9.610021866524e+00 -7.844915801850e-01]]
+    [[-9.610021855734e+00 -7.844915795053e-01]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'con2'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.682657e-08)
-      abs error: 1.010579e-10
-      rel error: 1.042612e-09
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-9.692183e-08)
+      abs error: 5.790007e-12
+      rel error: 5.973537e-11
       fwd value @ max viol: 9.692762e-02
       fd value @ max viol: 9.692762e-02 (cs:None)
 
@@ -1489,15 +1489,15 @@ Total Derivatives
     [[ 9.692762402502e-02]]
 
     Raw CS Derivative (Jfd)
-    [[ 9.692762392397e-02]]
+    [[ 9.692762401923e-02]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'con2'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'z'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-1.077462e-06)
-      abs error: 7.966583e-11
-      rel error: 7.393292e-11
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-1.077478e-06)
+      abs error: 6.431811e-11
+      rel error: 5.968965e-11
       fwd value @ max viol: 1.077542e+00
       fd value @ max viol: 1.077542e+00 (cs:None)
 
@@ -1505,15 +1505,15 @@ Total Derivatives
     [[ 1.949890715445e+00  1.077542099220e+00]]
 
     Raw CS Derivative (Jfd)
-    [[ 1.949890715384e+00  1.077542099140e+00]]
+    [[ 1.949890715329e+00  1.077542099156e+00]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'obj'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'x'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-2.971015e-06)
-      abs error: 9.598639e-09
-      rel error: 3.220356e-09
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-2.980555e-06)
+      abs error: 5.852918e-11
+      rel error: 1.963662e-11
       fwd value @ max viol: 2.980614e+00
       fd value @ max viol: 2.980614e+00 (cs:None)
 
@@ -1521,15 +1521,15 @@ Total Derivatives
     [[ 2.980613913484e+00]]
 
     Raw CS Derivative (Jfd)
-    [[ 2.980613923083e+00]]
+    [[ 2.980613913426e+00]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">Full Model</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'obj'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'z'</span>
 
-    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-1.784456e-06)
-      abs error: 2.914491e-11
-      rel error: 1.633239e-11
+    Max Tolerance Violation (Jfwd - Jfd) - (atol + rtol * Jfd) : (-1.783835e-06)
+      abs error: 6.506682e-10
+      rel error: 3.646251e-10
       fwd value @ max viol: 1.784485e+00
       fd value @ max viol: 1.784485e+00 (cs:None)
 
@@ -1537,53 +1537,53 @@ Total Derivatives
     [[ 9.610010556990e+00  1.784485335631e+00]]
 
     Raw CS Derivative (Jfd)
-    [[ 9.610010566603e+00  1.784485335661e+00]]
+    [[ 9.610010555813e+00  1.784485334981e+00]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 </pre>
 </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-0.98061448]]),
   'J_fwd': array([[-0.98061448]]),
-  'tol violation': _ErrorData(forward=-9.805930841052818e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.9806144752163864),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.9806144752163864)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.139111110466274e-11, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=2.18139866841579e-11, reverse=None, fwd_rev=None)},
- ('con1', 'z'): {'J_fd': array([[-9.61002187, -0.78449158]]),
+  'tol violation': _ErrorData(forward=-9.805559467321213e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.9806144751364666),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.9806144751364666)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=5.852840434528161e-11, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=5.968543788539991e-11, reverse=None, fwd_rev=None)},
+ ('con1', 'z'): {'J_fd': array([[-9.61002186, -0.78449158]]),
   'J_fwd': array([[-9.61002186, -0.78449158]]),
-  'tol violation': _ErrorData(forward=-7.844625294232503e-07, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=9.610021866524106),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559957), np.float64(-0.7844915801850465)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.905076179615662e-11, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=3.703132389171609e-11, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=-7.838409106531957e-07, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=9.610021855733526),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559958), np.float64(-0.784491579505327)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=6.506688521312753e-10, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=8.29414705179582e-10, reverse=None, fwd_rev=None)},
  ('con2', 'x'): {'J_fd': array([[0.09692762]]),
   'J_fwd': array([[0.09692762]]),
-  'tol violation': _ErrorData(forward=-9.682656603968395e-08, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=0.09692762402502489, reverse=0.0, fd=0.096927623923967),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(0.09692762402502489), np.float64(0.096927623923967)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=1.0105788428305118e-10, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.0426117982869784e-09, reverse=None, fwd_rev=None)},
+  'tol violation': _ErrorData(forward=-9.692183401187243e-08, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=0.09692762402502489, reverse=0.0, fd=0.09692762401923488),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(0.09692762402502489), np.float64(0.09692762401923488)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=5.790007362449501e-12, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=5.973536874586442e-11, reverse=None, fwd_rev=None)},
  ('con2', 'z'): {'J_fd': array([[1.94989072, 1.0775421 ]]),
   'J_fwd': array([[1.94989072, 1.0775421 ]]),
-  'tol violation': _ErrorData(forward=-1.0774624333108645e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.9498907153843554),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.0775420991403535)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=7.966582948881751e-11, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=7.393291598757365e-11, reverse=None, fwd_rev=None)},
- ('obj', 'x'): {'J_fd': array([[2.98061392]]),
+  'tol violation': _ErrorData(forward=-1.077477781049305e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.9498907153288152),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.0775420991557014)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=6.431810639639934e-11, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=5.968964595146234e-11, reverse=None, fwd_rev=None)},
+ ('obj', 'x'): {'J_fd': array([[2.98061391]]),
   'J_fwd': array([[2.98061391]]),
-  'tol violation': _ErrorData(forward=-2.971015283866137e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=2.9806139230829274),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(2.980613913484288), np.float64(2.9806139230829274)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=9.598639216790161e-09, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=3.2203564314233746e-09, reverse=None, fwd_rev=None)},
- ('obj', 'z'): {'J_fd': array([[9.61001057, 1.78448534]]),
+  'tol violation': _ErrorData(forward=-2.9805553842442566e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=2.980613913425758),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(2.9806139134842873), np.float64(2.980613913425758)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=5.852918150139885e-11, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=1.963661956946599e-11, reverse=None, fwd_rev=None)},
+ ('obj', 'z'): {'J_fd': array([[9.61001056, 1.78448533]]),
   'J_fwd': array([[9.61001056, 1.78448534]]),
-  'tol violation': _ErrorData(forward=-1.7844561907518003e-06, reverse=None, fwd_rev=None),
-  'magnitude': _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=9.61001056660327),
-  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313641), np.float64(1.784485335660509)), reverse=None, fwd_rev=None),
-  'abs error': _ErrorData(forward=2.9144908708644834e-11, reverse=None, fwd_rev=None),
-  'rel error': _ErrorData(forward=1.633238902344756e-11, reverse=None, fwd_rev=None)}}
+  'tol violation': _ErrorData(forward=-1.7838346667946985e-06, reverse=None, fwd_rev=None),
+  'magnitude': _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=9.61001055581252),
+  'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313644), np.float64(1.7844853349806962)), reverse=None, fwd_rev=None),
+  'abs error': _ErrorData(forward=6.506681859974606e-10, reverse=None, fwd_rev=None),
+  'rel error': _ErrorData(forward=3.646251236939973e-10, reverse=None, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1714,7 +1714,7 @@ NL: NLBGS Converged in 5 iterations
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-0.98061688]]), 'J_fwd': array([[-0.98061448]]), 'tol violation': _ErrorData(forward=1.4266315502574757e-06, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.980616882443428), 'vals_at_max_error': _ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.4072484327009036e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.454830704834187e-06, reverse=None, fwd_rev=None)}, ('con1', 'z'): {'J_fd': array([[-9.61002547, -0.78449417]]), 'J_fwd': array([[-9.61002186, -0.78449158]]), 'tol violation': _ErrorData(forward=1.804406250763435e-06, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=9.610025472939014), 'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559957), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.5889004198198506e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=3.3000887985359573e-06, reverse=None, fwd_rev=None)}, ('con2', 'x'): {'J_fd': array([[0.09692786]]), 'J_fwd': array([[0.09692762]]), 'tol violation': _ErrorData(forward=1.4166150573102778e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=0.09692762402502489, reverse=0.0, fd=0.09692786261439323), 'vals_at_max_error': _ErrorData(forward=(np.float64(0.09692762402502489), np.float64(0.09692786261439323)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.38589368345421e-07, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.461514799873363e-06, reverse=None, fwd_rev=None)}, ('con2', 'z'): {'J_fd': array([[1.94989099, 1.07754236]]), 'J_fwd': array([[1.94989072, 1.0775421 ]]), 'tol violation': _ErrorData(forward=-8.196156364985682e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.949890986084938), 'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.07754235714674)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.579267206481717e-07, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.393657371679981e-07, reverse=None, fwd_rev=None)}, ('obj', 'x'): {'J_fd': array([[2.98061732]]), 'J_fwd': array([[2.98061391]]), 'tol violation': _ErrorData(forward=4.242007864883706e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=2.980617318302393), 'vals_at_max_error': _ErrorData(forward=(np.float64(2.980613913484288), np.float64(2.980617318302393)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=3.4048181047907633e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=1.1423197751296612e-06, reverse=None, fwd_rev=None)}, ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]), 'J_fwd': array([[9.61001056, 1.78448534]]), 'tol violation': _ErrorData(forward=8.053505857323275e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=9.61001417413354), 'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313641), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.5898385112022027e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=1.4513062678864972e-06, reverse=None, fwd_rev=None)}}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': array([[-0.98061688]]), 'J_fwd': array([[-0.98061448]]), 'tol violation': _ErrorData(forward=1.4266315505905426e-06, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.980616882443428), 'vals_at_max_error': _ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.980616882443428)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.4072484330339705e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.4548307051738375e-06, reverse=None, fwd_rev=None)}, ('con1', 'z'): {'J_fd': array([[-9.61002547, -0.78449417]]), 'J_fwd': array([[-9.61002186, -0.78449158]]), 'tol violation': _ErrorData(forward=1.8044062506524128e-06, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=9.610025472939014), 'vals_at_max_error': _ErrorData(forward=(np.float64(-0.7844915801559958), np.float64(-0.7844941690564156)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.5889004197088283e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=3.3000887983944363e-06, reverse=None, fwd_rev=None)}, ('con2', 'x'): {'J_fd': array([[0.09692786]]), 'J_fwd': array([[0.09692762]]), 'tol violation': _ErrorData(forward=1.4166150573102778e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=0.09692762402502489, reverse=0.0, fd=0.09692786261439323), 'vals_at_max_error': _ErrorData(forward=(np.float64(0.09692762402502489), np.float64(0.09692786261439323)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.38589368345421e-07, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.461514799873363e-06, reverse=None, fwd_rev=None)}, ('con2', 'z'): {'J_fd': array([[1.94989099, 1.07754236]]), 'J_fwd': array([[1.94989072, 1.0775421 ]]), 'tol violation': _ErrorData(forward=-8.196156367206128e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.949890986084938), 'vals_at_max_error': _ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.07754235714674)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.579267204261271e-07, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=2.3936573696193233e-07, reverse=None, fwd_rev=None)}, ('obj', 'x'): {'J_fd': array([[2.98061732]]), 'J_fwd': array([[2.98061391]]), 'tol violation': _ErrorData(forward=4.24200787376549e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=2.980617318302393), 'vals_at_max_error': _ErrorData(forward=(np.float64(2.9806139134842873), np.float64(2.980617318302393)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=3.4048181056789417e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=1.1423197754276459e-06, reverse=None, fwd_rev=None)}, ('obj', 'z'): {'J_fd': array([[9.61001417, 1.78448793]]), 'J_fwd': array([[9.61001056, 1.78448534]]), 'tol violation': _ErrorData(forward=8.053505855102829e-07, reverse=None, fwd_rev=None), 'magnitude': _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=9.61001417413354), 'vals_at_max_error': _ErrorData(forward=(np.float64(1.7844853356313644), np.float64(1.7844879254698753)), reverse=None, fwd_rev=None), 'abs error': _ErrorData(forward=2.589838510980158e-06, reverse=None, fwd_rev=None), 'rel error': _ErrorData(forward=1.4513062677620668e-06, reverse=None, fwd_rev=None)}}
 </pre></div>
 </div>
 </div>
@@ -1925,23 +1925,23 @@ Total Derivatives
 </div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{('con1', 'x'): {'J_fd': [array([[-0.99993686]]), array([[-0.99998001]])],
   'steps': [10000000.0, 100000000.0],
   'J_fwd': array([[-0.98061448]]),
-  'tol violation': [_ErrorData(forward=0.019321380403791503, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.019364534939412054, reverse=None, fwd_rev=None)],
-  'magnitude': [_MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.9999800101144175),
-   _MagnitudeData(forward=0.9806144751949953, reverse=0.0, fd=0.9999800101144175)],
-  'vals_at_max_error': [_ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.9999368555356424)), reverse=None, fwd_rev=None),
-   _ErrorData(forward=(np.float64(-0.9806144751949953), np.float64(-0.9999800101144175)), reverse=None, fwd_rev=None)],
-  'abs error': [_ErrorData(forward=0.01932238034064704, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.019365534919422167, reverse=None, fwd_rev=None)],
-  'rel error': [_ErrorData(forward=0.019323600519051274, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.019365922041987987, reverse=None, fwd_rev=None)]},
+  'tol violation': [_ErrorData(forward=0.019321380403791836, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.019364534939412387, reverse=None, fwd_rev=None)],
+  'magnitude': [_MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.9999800101144175),
+   _MagnitudeData(forward=0.980614475194995, reverse=0.0, fd=0.9999800101144175)],
+  'vals_at_max_error': [_ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.9999368555356424)), reverse=None, fwd_rev=None),
+   _ErrorData(forward=(np.float64(-0.980614475194995), np.float64(-0.9999800101144175)), reverse=None, fwd_rev=None)],
+  'abs error': [_ErrorData(forward=0.01932238034064737, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.0193655349194225, reverse=None, fwd_rev=None)],
+  'rel error': [_ErrorData(forward=0.019323600519051607, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.01936592204198832, reverse=None, fwd_rev=None)]},
  ('con1',
   'z'): {'J_fd': [array([[-1.00000096e+07, -7.99943535e-01]]),
    array([[-1.00000010e+08, -7.99982122e-01]])], 'steps': [10000000.0,
    100000000.0], 'J_fwd': array([[-9.61002186, -0.78449158]]), 'tol violation': [_ErrorData(forward=9999989.989968548, reverse=None, fwd_rev=None),
-   _ErrorData(forward=99999899.98996854, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=100000009.6),
-   _MagnitudeData(forward=9.61002185691095, reverse=0.0, fd=100000009.6)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(-9.61002185691095), np.float64(-10000009.600000005)), reverse=None, fwd_rev=None),
-   _ErrorData(forward=(np.float64(-9.61002185691095), np.float64(-100000009.6)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=9999999.989978148, reverse=None, fwd_rev=None),
+   _ErrorData(forward=99999899.98996854, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=100000009.6),
+   _MagnitudeData(forward=9.610021856910949, reverse=0.0, fd=100000009.6)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(-9.610021856910949), np.float64(-10000009.600000005)), reverse=None, fwd_rev=None),
+   _ErrorData(forward=(np.float64(-9.610021856910949), np.float64(-100000009.6)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=9999999.989978148, reverse=None, fwd_rev=None),
    _ErrorData(forward=99999999.98997813, reverse=None, fwd_rev=None)], 'rel error': [_ErrorData(forward=0.9999990389987368, reverse=None, fwd_rev=None),
    _ErrorData(forward=0.9999999038997907, reverse=None, fwd_rev=None)]},
  ('con2', 'x'): {'J_fd': [array([[0.00031571]]), array([[9.99484284e-05]])],
@@ -1960,28 +1960,28 @@ Total Derivatives
  ('con2',
   'z'): {'J_fd': [array([[1.99999997, 1.00028233]]),
    array([[2.        , 1.00008939]])], 'steps': [10000000.0,
-   100000000.0], 'J_fwd': array([[1.94989072, 1.0775421 ]]), 'tol violation': [_ErrorData(forward=0.07725877160363001, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.07745170798153438, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.9999999974151186),
-   _MagnitudeData(forward=1.9498907154452438, reverse=0.0, fd=1.9999999974151186)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.000282327334062)), reverse=None, fwd_rev=None),
-   _ErrorData(forward=(np.float64(1.0775420992200193), np.float64(1.0000893911490938)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=0.07725977188595734, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.07745270807092552, reverse=None, fwd_rev=None)], 'rel error': [_ErrorData(forward=0.07723796549707018, reverse=None, fwd_rev=None),
-   _ErrorData(forward=0.07744578510320267, reverse=None, fwd_rev=None)]},
+   100000000.0], 'J_fwd': array([[1.94989072, 1.0775421 ]]), 'tol violation': [_ErrorData(forward=0.07725877160363023, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.0774517079815346, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.9999999974151186),
+   _MagnitudeData(forward=1.9498907154452436, reverse=0.0, fd=1.9999999974151186)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.000282327334062)), reverse=None, fwd_rev=None),
+   _ErrorData(forward=(np.float64(1.0775420992200195), np.float64(1.0000893911490938)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=0.07725977188595756, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.07745270807092575, reverse=None, fwd_rev=None)], 'rel error': [_ErrorData(forward=0.0772379654970704, reverse=None, fwd_rev=None),
+   _ErrorData(forward=0.0774457851032029, reverse=None, fwd_rev=None)]},
  ('obj',
   'x'): {'J_fd': [array([[10000002.99993685]]),
    array([[1.00000003e+08]])], 'steps': [10000000.0,
    100000000.0], 'J_fwd': array([[2.98061391]]), 'tol violation': [_ErrorData(forward=9999990.01931994, reverse=None, fwd_rev=None),
-   _ErrorData(forward=99999900.01936309, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=100000002.99998),
-   _MagnitudeData(forward=2.980613913484288, reverse=0.0, fd=100000002.99998)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(2.980613913484288), np.float64(10000002.999936854)), reverse=None, fwd_rev=None),
-   _ErrorData(forward=(np.float64(2.980613913484288), np.float64(100000002.99998)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=10000000.019322941, reverse=None, fwd_rev=None),
+   _ErrorData(forward=99999900.01936309, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=100000002.99998),
+   _MagnitudeData(forward=2.9806139134842873, reverse=0.0, fd=100000002.99998)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(2.9806139134842873), np.float64(10000002.999936854)), reverse=None, fwd_rev=None),
+   _ErrorData(forward=(np.float64(2.9806139134842873), np.float64(100000002.99998)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=10000000.019322941, reverse=None, fwd_rev=None),
    _ErrorData(forward=100000000.01936609, reverse=None, fwd_rev=None)], 'rel error': [_ErrorData(forward=0.999999701938698, reverse=None, fwd_rev=None),
    _ErrorData(forward=0.9999999701938618, reverse=None, fwd_rev=None)]},
  ('obj',
   'z'): {'J_fd': [array([[1.00000096e+07, 1.79994353e+00]]),
    array([[1.00000010e+08, 1.79998212e+00]])], 'steps': [10000000.0,
    100000000.0], 'J_fwd': array([[9.61001056, 1.78448534]]), 'tol violation': [_ErrorData(forward=9999989.989979848, reverse=None, fwd_rev=None),
-   _ErrorData(forward=99999899.98997983, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=100000009.6),
-   _MagnitudeData(forward=9.610010556989947, reverse=0.0, fd=100000009.6)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(9.610010556989947), np.float64(10000009.600000005)), reverse=None, fwd_rev=None),
-   _ErrorData(forward=(np.float64(9.610010556989947), np.float64(100000009.6)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=9999999.989989448, reverse=None, fwd_rev=None),
+   _ErrorData(forward=99999899.98997983, reverse=None, fwd_rev=None)], 'magnitude': [_MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=100000009.6),
+   _MagnitudeData(forward=9.610010556989945, reverse=0.0, fd=100000009.6)], 'vals_at_max_error': [_ErrorData(forward=(np.float64(9.610010556989945), np.float64(10000009.600000005)), reverse=None, fwd_rev=None),
+   _ErrorData(forward=(np.float64(9.610010556989945), np.float64(100000009.6)), reverse=None, fwd_rev=None)], 'abs error': [_ErrorData(forward=9999999.989989448, reverse=None, fwd_rev=None),
    _ErrorData(forward=99999999.98998943, reverse=None, fwd_rev=None)], 'rel error': [_ErrorData(forward=0.9999990389998669, reverse=None, fwd_rev=None),
    _ErrorData(forward=0.9999999038999036, reverse=None, fwd_rev=None)]}}
 </pre></div>

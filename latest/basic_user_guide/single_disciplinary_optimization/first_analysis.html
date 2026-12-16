@@ -663,7 +663,7 @@ can be accessed via “om.ExplicitComponent” when we need it. As you progress 
 </section>
 <section id="defining-a-component">
 <h2>Defining a Component<a class="headerlink" href="#defining-a-component" title="Link to this heading">#</a></h2>
-<p>The component is the basic building block of a model. You will always define components as a subclass of either <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/explicitcomponent.py">ExplicitComponent</a> or <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/implicitcomponent.py">ImplicitComponent</a>. Since our simple paraboloid function is explicit, we’ll use the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/explicitcomponent.py">ExplicitComponent</a>. You see three methods defined:</p>
+<p>The component is the basic building block of a model. You will always define components as a subclass of either <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/explicitcomponent.py">ExplicitComponent</a> or <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/implicitcomponent.py">ImplicitComponent</a>. Since our simple paraboloid function is explicit, we’ll use the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/explicitcomponent.py">ExplicitComponent</a>. You see three methods defined:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">setup</span></code>: define all your inputs and outputs here</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">setup_partials</span></code>: declare partial derivatives</p></li>
@@ -720,11 +720,11 @@ The start of the run script is denoted by the following statement:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 </pre></div>
 </div>
-<p>All OpenMDAO models are built up from a hierarchy of <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/group.py">Group</a> instances that organize the components.
+<p>All OpenMDAO models are built up from a hierarchy of <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/group.py">Group</a> instances that organize the components.
 In this example, the hierarchy is very simple, consisting of a single root group that holds a single component that is an
 instance of the <code class="docutils literal notranslate"><span class="pre">Paraboloid</span></code> class that we just defined.</p>
 <p>Once the model hierarchy is defined,
-we pass it to the constructor of the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/master/openmdao/core/problem.py">Problem</a> class.
+we pass it to the constructor of the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/problem.py">Problem</a> class.
 Then we call the <code class="docutils literal notranslate"><span class="pre">setup()</span></code> method on that problem, which tells the framework to do some initial work to get the data structures in place for execution.
 In this case, we call <code class="docutils literal notranslate"><span class="pre">run_model()</span></code> to actually perform the computation. Later, we’ll see how to explicitly set drivers and will be calling <code class="docutils literal notranslate"><span class="pre">run_driver()</span></code> instead.</p>
 <p>Here we called run_model twice.

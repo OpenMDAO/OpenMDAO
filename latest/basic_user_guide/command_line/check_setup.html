@@ -933,20 +933,20 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization terminated successfully    (Exit mode 0)
-            Current function value: 3.1870337508697792
+            Current function value: 3.1870337508710627
             Iterations: 9
             Function evaluations: 10
             Gradient evaluations: 9
 Optimization Complete
 -----------------------------------
 minimum found at
-8.646704892324609e-16
-[1.83303028e+00 3.45462129e-13]
+0.0
+[1.83303028e+00 1.06402336e-12]
 minumum objective
-3.1870337508697792
+3.1870337508710627
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/rfalck/Codes/openmdao.git/openmdao/core/driver.py:834: DriverWarning:The following design variable initial conditions are out of their specified bounds:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/core/driver.py:912: DriverWarning:The following design variable initial conditions are out of their specified bounds:
   z
     val: [-1. -1.]
     lower: 0.0
@@ -965,31 +965,31 @@ Set the initial value of the design variable to a valid value or set the driver 
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO: checking all_unserializable_options...
-INFO:     all_unserializable_options check complete (0.000092 sec).
+INFO:     all_unserializable_options check complete (0.000184 sec).
 INFO: checking comp_has_no_outputs...
-INFO:     comp_has_no_outputs check complete (0.000010 sec).
+INFO:     comp_has_no_outputs check complete (0.000021 sec).
 INFO: checking cycles...
-INFO:     cycles check complete (0.000045 sec).
+INFO:     cycles check complete (0.000075 sec).
 INFO: checking dup_inputs...
-INFO:     dup_inputs check complete (0.000012 sec).
+INFO:     dup_inputs check complete (0.000021 sec).
 INFO: checking missing_recorders...
 WARNING: The Problem has no recorder of any kind attached
-INFO:     missing_recorders check complete (0.000047 sec).
+INFO:     missing_recorders check complete (0.000033 sec).
 INFO: checking out_of_order...
-INFO:     out_of_order check complete (0.000230 sec).
+INFO:     out_of_order check complete (0.000113 sec).
 INFO: checking promotions...
-INFO:     promotions check complete (0.000034 sec).
+INFO:     promotions check complete (0.000027 sec).
 INFO: checking solvers...
-INFO:     solvers check complete (0.000069 sec).
+INFO:     solvers check complete (0.000077 sec).
 INFO: checking sparsity...
-INFO:     sparsity check complete (0.007346 sec).
+INFO:     sparsity check complete (0.006016 sec).
 INFO: checking system...
-INFO:     system check complete (0.000014 sec).
+INFO:     system check complete (0.000010 sec).
 INFO: checking unconnected_inputs...
 WARNING: The following inputs are connected to Auto IVC output variables:
   cycle.d1.y2 (cycle.d1.y2)
 
-INFO:     unconnected_inputs check complete (0.000031 sec).
+INFO:     unconnected_inputs check complete (0.000034 sec).
 </pre></div>
 </div>
 </div>

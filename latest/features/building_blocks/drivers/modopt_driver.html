@@ -739,9 +739,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 Driver:  modOptDriver
   success     : True
   iterations  : 6
-  runtime     : 5.5693E-02 s
+  runtime     : 4.3084E-02 s
   model_evals : 6
-  model_time  : 2.5088E-04 s
+  model_time  : 4.1792E-04 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
@@ -820,7 +820,7 @@ are available through SciPy and are included with the base modOpt installation.<
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">disp</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;int&#x27;, &#x27;bool&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Controls optimizer output verbosity. Can be bool (True/False) or int for fine control (0=quiet, higher=more verbose). Automatically maps to optimizer-specific settings. If optimizer specific verbosity settings are provided in the &quot;opt_settings&quot; attribute, then this option will be ignored and those settings will be used instead.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">invalid_desvar_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;warn&#x27;, &#x27;raise&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Behavior of driver if the initial value of a design variable exceeds its bounds. The default value may beset using the `OPENMDAO_INVALID_DESVAR_BEHAVIOR` environment variable to one of the valid options.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">maxiter</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">200</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Maximum number of iterations.</td></tr>
-       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;ConvexQPSolvers&#x27;, &#x27;SNOPT&#x27;, &#x27;COBYQA&#x27;, &#x27;LBFGSB&#x27;, &#x27;Egor&#x27;, &#x27;OpenSQP&#x27;, &#x27;BFGS&#x27;, &#x27;IPOPT&#x27;, &#x27;TrustConstr&#x27;, &#x27;PySLSQP&#x27;, &#x27;NelderMead&#x27;, &#x27;CVXOPT&#x27;, &#x27;SLSQP&#x27;, &#x27;COBYLA&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;PySLSQP&#x27;, &#x27;Egor&#x27;, &#x27;COBYQA&#x27;, &#x27;IPOPT&#x27;, &#x27;TrustConstr&#x27;, &#x27;BFGS&#x27;, &#x27;COBYLA&#x27;, &#x27;CVXOPT&#x27;, &#x27;OpenSQP&#x27;, &#x27;NelderMead&#x27;, &#x27;SNOPT&#x27;, &#x27;ConvexQPSolvers&#x27;, &#x27;LBFGSB&#x27;, &#x27;SLSQP&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">output_dir</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">DEFAULT_REPORTS_DIR</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;str&#x27;, &#x27;_ReprClass&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">The directory to store all the output files generated from the optimization.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">singular_jac_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;error&#x27;, &#x27;warn&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Defines behavior of a zero row/col check after first call to compute_totals: error - raise an error. warn - raise a warning. ignore - don&#x27;t perform check.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">singular_jac_tol</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1e-16</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Tolerance for zero row/column check.</td></tr>
@@ -837,7 +837,7 @@ are available through SciPy and are included with the base modOpt installation.<
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">modOptDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/drivers/modopt_driver.py#L581-L626"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">modOptDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/modopt_driver.py#L581-L626"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the modOptDriver.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -889,9 +889,9 @@ are available through SciPy and are included with the base modOpt installation.<
 Driver:  modOptDriver
   success     : True
   iterations  : 6
-  runtime     : 4.8255E-03 s
+  runtime     : 4.7460E-03 s
   model_evals : 6
-  model_time  : 2.4467E-04 s
+  model_time  : 3.3728E-04 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
@@ -968,9 +968,9 @@ Driver:  modOptDriver
 Driver:  modOptDriver
   success     : True
   iterations  : 6
-  runtime     : 3.2397E-03 s
+  runtime     : 1.4438E-02 s
   model_evals : 6
-  model_time  : 1.9404E-04 s
+  model_time  : 4.6834E-04 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS

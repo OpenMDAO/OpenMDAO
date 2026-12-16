@@ -733,11 +733,11 @@ Optimization Complete
 Driver:  ScipyOptimizeDriver
   success     : True
   iterations  : 5
-  runtime     : 5.7377E-02 s
+  runtime     : 3.6495E-02 s
   model_evals : 5
-  model_time  : 2.6283E-04 s
+  model_time  : 4.0342E-04 s
   deriv_evals : 3
-  deriv_time  : 5.5325E-02 s
+  deriv_time  : 3.3431E-02 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -789,7 +789,7 @@ Driver:  ScipyOptimizeDriver
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">disp</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;int&#x27;, &#x27;bool&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Value of &quot;disp&quot; argument provided to scipy.optimize.minimize which controls the verbosity of the optimization.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">invalid_desvar_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;warn&#x27;, &#x27;raise&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Behavior of driver if the initial value of a design variable exceeds its bounds. The default value may beset using the `OPENMDAO_INVALID_DESVAR_BEHAVIOR` environment variable to one of the valid options.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">maxiter</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">200</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Maximum number of iterations.</td></tr>
-       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;shgo&#x27;, &#x27;TNC&#x27;, &#x27;Powell&#x27;, &#x27;COBYLA&#x27;, &#x27;Newton-CG&#x27;, &#x27;differential_evolution&#x27;, &#x27;CG&#x27;, &#x27;BFGS&#x27;, &#x27;L-BFGS-B&#x27;, &#x27;trust-constr&#x27;, &#x27;dual_annealing&#x27;, &#x27;Nelder-Mead&#x27;, &#x27;basinhopping&#x27;, &#x27;SLSQP&#x27;, &#x27;COBYQA&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;differential_evolution&#x27;, &#x27;basinhopping&#x27;, &#x27;trust-constr&#x27;, &#x27;Newton-CG&#x27;, &#x27;COBYQA&#x27;, &#x27;Powell&#x27;, &#x27;shgo&#x27;, &#x27;Nelder-Mead&#x27;, &#x27;COBYLA&#x27;, &#x27;dual_annealing&#x27;, &#x27;BFGS&#x27;, &#x27;SLSQP&#x27;, &#x27;L-BFGS-B&#x27;, &#x27;TNC&#x27;, &#x27;CG&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">singular_jac_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;error&#x27;, &#x27;warn&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Defines behavior of a zero row/col check after first call tocompute_totals:error - raise an error.warn - raise a warning.ignore - don&#x27;t perform check.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">singular_jac_tol</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1e-16</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Tolerance for zero row/column check.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">tol</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1e-06</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Tolerance for termination. For detailed control, use solver-specific options.</td></tr>
@@ -805,7 +805,7 @@ Driver:  ScipyOptimizeDriver
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">ScipyOptimizeDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/drivers/scipy_optimizer.py#L129-L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ScipyOptimizeDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/scipy_optimizer.py#L129-L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the ScipyOptimizeDriver.</p>
 </dd></dl>
 
@@ -846,10 +846,10 @@ Here we pass the optimizer option as a keyword argument.
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Return from COBYLA because the trust region radius reaches its lower bound.
-Number of function values = 83   Least value of F = -27.333333333333186   Constraint violation = 0.0
-The corresponding X is: [ 6.66666672 -7.33333374]
+Number of function values = 76   Least value of F = -27.333333333332494   Constraint violation = 0.0
+The corresponding X is: [ 6.66666772 -7.33333381]
 The constraint value is:
-[-56.66666672 -42.66666626 -43.33333328 -57.33333374]
+[-56.66666772 -42.66666619 -43.33333228 -57.33333381]
 
 Optimization Complete
 -----------------------------------
@@ -858,10 +858,10 @@ Optimization Complete
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Problem: problem2
 Driver:  ScipyOptimizeDriver
   success     : True
-  iterations  : 84
-  runtime     : 9.5398E-02 s
-  model_evals : 84
-  model_time  : 4.2555E-03 s
+  iterations  : 77
+  runtime     : 8.2464E-02 s
+  model_evals : 77
+  model_time  : 4.3074E-03 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
@@ -876,7 +876,7 @@ Driver:  ScipyOptimizeDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.6666671]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.66666826]
 </pre></div>
 </div>
 </div>
@@ -888,7 +888,7 @@ Driver:  ScipyOptimizeDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-7.33333282]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-7.33333297]
 </pre></div>
 </div>
 </div>
@@ -937,11 +937,11 @@ Optimization Complete
 Driver:  ScipyOptimizeDriver
   success     : True
   iterations  : 5
-  runtime     : 3.2329E-03 s
+  runtime     : 3.8817E-03 s
   model_evals : 5
-  model_time  : 4.1100E-04 s
+  model_time  : 4.1708E-04 s
   deriv_evals : 3
-  deriv_time  : 5.8117E-04 s
+  deriv_time  : 1.1686E-03 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -1015,11 +1015,11 @@ Optimization Complete
 Driver:  ScipyOptimizeDriver
   success     : True
   iterations  : 5
-  runtime     : 1.9018E-03 s
+  runtime     : 3.2467E-03 s
   model_evals : 5
-  model_time  : 1.5033E-04 s
+  model_time  : 3.3306E-04 s
   deriv_evals : 3
-  deriv_time  : 7.0375E-04 s
+  deriv_time  : 9.1242E-04 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -1101,10 +1101,10 @@ Driver:  ScipyOptimizeDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/rfalck/Codes/openmdao.git/openmdao/core/total_jac.py:1925: DerivativesWarning:The following constraints or objectives cannot be impacted by the design variables of the problem at the current design point:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/core/total_jac.py:1925: DerivativesWarning:The following constraints or objectives cannot be impacted by the design variables of the problem at the current design point:
   f, inds=[0]
 
-/Users/rfalck/Codes/openmdao.git/openmdao/core/total_jac.py:1953: DerivativesWarning:The following design variables have no impact on the constraints or objective at the current design point:
+/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/core/total_jac.py:1953: DerivativesWarning:The following design variables have no impact on the constraints or objective at the current design point:
   x, inds=[0, 1, 2]
 </pre></div>
 </div>
@@ -1112,11 +1112,11 @@ Driver:  ScipyOptimizeDriver
 Driver:  ScipyOptimizeDriver
   success     : True
   iterations  : 50
-  runtime     : 2.5619E-02 s
+  runtime     : 2.5977E-02 s
   model_evals : 50
-  model_time  : 3.3863E-03 s
+  model_time  : 3.8280E-03 s
   deriv_evals : 15
-  deriv_time  : 3.7423E-03 s
+  deriv_time  : 5.9595E-03 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -1130,6 +1130,9 @@ Driver:  ScipyOptimizeDriver
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0. 0. 0.]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 </div>

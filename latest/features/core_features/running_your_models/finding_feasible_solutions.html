@@ -585,7 +585,7 @@ Under the hood, it utilizes <a class="reference external" href="https://docs.sci
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Problem.</span></span><span class="sig-name descname"><span class="pre">find_feasible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_iter_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_desvars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'trf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ftol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'linear'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nfev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/core/problem.py#L750-L874"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Problem.</span></span><span class="sig-name descname"><span class="pre">find_feasible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_iter_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_desvars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'trf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ftol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'linear'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nfev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/problem.py#L750-L874"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Attempt to find design variable values which minimize the constraint violation.</p>
 <p>If the problem is feasible, this method should find the solution for which the
 violation of each constraint is zero.</p>
@@ -662,8 +662,8 @@ Use 1 for a convergence summary, and 0 to suppress output.</p>
 
 </div></blockquote>
 <p>Consider the following optimization problem. It contains two constraints which are in conflict with each other.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d6e5a5ed-3e7c-42aa-93ef-d3b634dec526">
-<span class="eqno">(1)<a class="headerlink" href="#equation-d6e5a5ed-3e7c-42aa-93ef-d3b634dec526" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f91a91c2-3645-496c-80ed-0cea53c6e050">
+<span class="eqno">(1)<a class="headerlink" href="#equation-f91a91c2-3645-496c-80ed-0cea53c6e050" title="Permalink to this equation">#</a></span>\[\begin{align}
     \mathrm{Minimize}: \\
     y = x_1^2 - x_2^2 \\
     \mathrm{Subject\,to:} \\
@@ -736,7 +736,7 @@ Use 1 for a convergence summary, and 0 to suppress output.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/a2dab2372cba40435a7c8b2b6933321b74441926295898c115b16bcf51349a40.png" src="../../../_images/a2dab2372cba40435a7c8b2b6933321b74441926295898c115b16bcf51349a40.png" />
+<img alt="../../../_images/2c3e07a3530a89f2cb2191bb31aec2f9997ea30ffad802ed6ce0fbc472b14ef3.png" src="../../../_images/2c3e07a3530a89f2cb2191bb31aec2f9997ea30ffad802ed6ce0fbc472b14ef3.png" />
 </div>
 </div>
 <p>If we perform an optimization with the driver, it will fail due to the incompatible constraints.</p>
@@ -755,10 +755,10 @@ Use 1 for a convergence summary, and 0 to suppress output.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Positive directional derivative for linesearch    (Exit mode 8)
-            Current function value: -98.99999999986814
-            Iterations: 9
-            Function evaluations: 23
-            Gradient evaluations: 5
+            Current function value: -98.99999999997303
+            Iterations: 10
+            Function evaluations: 26
+            Gradient evaluations: 6
 Optimization FAILED.
 Positive directional derivative for linesearch
 -----------------------------------
@@ -787,7 +787,7 @@ name  val     size  indices
 y     [-99.]  1     None     
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/rfalck/Codes/openmdao.git/openmdao/utils/coloring.py:425: DerivativesWarning:'c1' &lt;class ExecComp&gt;: Coloring was deactivated.  Improvement of 0.0% was less than min allowed (5.0%).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/utils/coloring.py:425: DerivativesWarning:'c1' &lt;class ExecComp&gt;: Coloring was deactivated.  Improvement of 0.0% was less than min allowed (5.0%).
 </pre></div>
 </div>
 </div>
@@ -816,16 +816,16 @@ Infeasibilities minimized
     iterations: 7
     model evals: 7
     gradient evals: 7
-    elapsed time: 0.00329633 s
-    max violation: g2[0] = -5.00000000
+    elapsed time: 0.00401840 s
+    max violation: g1[0] = -5.00000000
 
 -------------------------
 Design Variables (scaled)
 -------------------------
-name  val               size  indices  lower   upper  
-----  ----------------  ----  -------  ------  ----- 
-x1    [3.86053014e-16]  1     None     [-10.]  [10.]  
-x2    [5.]              1     None     [-10.]  [10.]  
+name  val                size  indices  lower   upper  
+----  -----------------  ----  -------  ------  ----- 
+x1    [-2.93033752e-16]  1     None     [-10.]  [10.]  
+x2    [5.]               1     None     [-10.]  [10.]  
 
 --------------------
 Constraints (scaled)
@@ -874,7 +874,7 @@ y     [-25.]  1     None
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/2e9fb1e5a78b85f9cdf5a3875800bd81d1caff86ddb02524c891dac05e3ce9f3.png" src="../../../_images/2e9fb1e5a78b85f9cdf5a3875800bd81d1caff86ddb02524c891dac05e3ce9f3.png" />
+<img alt="../../../_images/978e9f57bbf678f334c2debffea235ffca59aedfb16d85ff8bea72fe54e64e9d.png" src="../../../_images/978e9f57bbf678f334c2debffea235ffca59aedfb16d85ff8bea72fe54e64e9d.png" />
 </div>
 </div>
 <section id="omitting-one-or-more-design-variables-from-the-feasibility-search">
@@ -899,7 +899,7 @@ Infeasibilities minimized
     iterations: 1
     model evals: 1
     gradient evals: 1
-    elapsed time: 0.00058512 s
+    elapsed time: 0.00130431 s
     max violation: g2[0] = -15.00000000
 
 -------------------------
@@ -957,7 +957,7 @@ y     [3.97903932e-13]  1     None
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/c2c805ba58b27f043ab4bf3fca8639111426d5a2238c6a52056cc9cc1f5520bc.png" src="../../../_images/c2c805ba58b27f043ab4bf3fca8639111426d5a2238c6a52056cc9cc1f5520bc.png" />
+<img alt="../../../_images/94ec6219d86399c726c90e5ec87a466d36e37dce166b5170f6111738a04ec030.png" src="../../../_images/94ec6219d86399c726c90e5ec87a466d36e37dce166b5170f6111738a04ec030.png" />
 </div>
 </div>
 </section>
@@ -1016,7 +1016,7 @@ Feasible point found
     iterations: 6
     model evals: 6
     gradient evals: 6
-    elapsed time: 0.00430191 s
+    elapsed time: 0.00424418 s
     max violation: N/A
 </pre></div>
 </div>
@@ -1070,9 +1070,9 @@ f     [27.273805]  1     None
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization terminated successfully    (Exit mode 0)
-            Current function value: 5.885332754578859
-            Iterations: 15
-            Function evaluations: 14
+            Current function value: 5.885332763239856
+            Iterations: 14
+            Function evaluations: 25
             Gradient evaluations: 14
 Optimization Complete
 -----------------------------------
@@ -1084,23 +1084,23 @@ name  val             size  indices  lower     upper
 d1    [0.77816864]    1     None     [0.0625]  None      
 d2    [0.38464916]    1     None     [0.0625]  [6.1875]  
 r     [40.31961871]   1     None     [10.]     None      
-L     [199.99999929]  1     None     [1.]      [200.]    
+L     [199.99999965]  1     None     [1.]      [200.]    
 
 --------------------
 Constraints (scaled)
 --------------------
 name  val                size  indices  alias  lower  upper  
 ----  -----------------  ----  -------  -----  -----  ----- 
-g1    [-1.64008696e-10]  1     None     None   None   [0.]   
-g2    [-9.64451297e-11]  1     None     None   None   [0.]   
-g3    [4.75838268e-09]   1     None     None   None   [0.]   
+g1    [-8.26616553e-11]  1     None     None   None   [0.]   
+g2    [-4.55800397e-11]  1     None     None   None   [0.]   
+g3    [2.56155431e-09]   1     None     None   None   [0.]   
 
 -------------------
 Objectives (scaled)
 -------------------
 name  val           size  indices  
 ----  ------------  ----  ------- 
-f     [5.88533275]  1     None     
+f     [5.88533276]  1     None     
 </pre></div>
 </div>
 </div>

@@ -582,7 +582,7 @@ document.write(`
 <p>We will assume that the first impulse is performed at the ascending node in LEO. Thus perigee of the transfer orbit is coincident with the ascending node of the transfer orbit. Apogee of the transfer orbit is thus coincident with the descending node, where we will perform the second impulse.</p>
 <p>After the first impulse, the spacecraft coasts to apogee. Once there it performs a second impulsive burn along the velocity vector to raise perigee radius to the radius of GEO, thus circularizing the orbit.</p>
 <p>Simple, right? The issue is that, unless they launch from the equator, launch vehicles do not put satellites in a low Earth parking orbit with the same inclination as geostationary orbit. For instance, a due-east launch from Kennedy Space Center will result in a parking orbit with an inclination of 28.5 degrees. We therefore need to change the inclination of our satellite during its two impulsive burn maneuvers. The question is, what change in inclination at each burn will result in the minimum possible delta-V?</p>
-<img alt="../../_images/hohmann_transfer.png" class="align-center" src="../../_images/hohmann_transfer.png" />
+<center><img src="hohmann_transfer.png"/></center>
 <div align="center"><b>An inclined Hohmann Transfer diagram</b></div>
 <br><p>The trajectory optimization problem can thus be stated as:</p>
 <div class="math notranslate nohighlight">
@@ -594,7 +594,7 @@ document.write(`
     \end{align*}
 \end{split}\]</div>
 <p>The total <span class="math notranslate nohighlight">\({\Delta} V\)</span> is the sum of the two impulsive <span class="math notranslate nohighlight">\({\Delta Vs}\)</span>.</p>
-<img alt="../../_images/hohmann_dv1.png" class="align-center" src="../../_images/hohmann_dv1.png" />
+<center><img src="hohmann_dv1.png"/></center>
 <div align="center"><b>Vector diagram of the first impulsive &Delta;V</b></div>
 <br><p>The component of the <span class="math notranslate nohighlight">\({\Delta V}\)</span> in the orbital plane is along the
 local horizontal plane.  The orbit-normal component is in the
@@ -642,7 +642,7 @@ radii of the transfer orbit, and the gravitational parameter of the central body
 final orbit, which can be computed in the same way as the circular velocity
 of the initial orbit.  The initial velocity at the second impulse is the
 apoapsis velocity of the transfer orbit, which is:</p>
-<img alt="../../_images/hohmann_dv2.png" class="align-center" src="../../_images/hohmann_dv2.png" />
+<center><img src="hohmann_dv2.png"/></center>
 <div align="center"><b>Vector diagram of the second impulsive &Delta;V</b></div>
 <br><div class="math notranslate nohighlight">
 \[    \Delta V = \sqrt{ v_a^2 + v_c^2 - 2 v_a v_c \cos{\Delta i} } \]</div>
@@ -919,11 +919,11 @@ Optimization Complete
 Driver:  ScipyOptimizeDriver
   success     : True
   iterations  : 7
-  runtime     : 6.1518E-02 s
+  runtime     : 3.8448E-02 s
   model_evals : 7
-  model_time  : 6.5325E-04 s
+  model_time  : 1.0850E-03 s
   deriv_evals : 6
-  deriv_time  : 5.9087E-02 s
+  deriv_time  : 3.3234E-02 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -948,7 +948,7 @@ Driver:  ScipyOptimizeDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Inclination change split (deg): 2.2221312589107196 26.27786874108928
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Inclination change split (deg): 2.2221312589107187 26.27786874108928
 </pre></div>
 </div>
 </div>

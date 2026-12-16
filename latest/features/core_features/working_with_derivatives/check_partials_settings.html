@@ -582,7 +582,7 @@ document.write(`
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Component.</span></span><span class="sig-name descname"><span class="pre">set_check_partial_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/core/component.py#L1352-L1410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Component.</span></span><span class="sig-name descname"><span class="pre">set_check_partial_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/component.py#L1352-L1410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Set options that will be used for checking partial derivatives.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -703,32 +703,32 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vi { color: #19177C } /* Name.Variable.Instance */
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ParaboloidMatVec</span><span class="p">(</span><span class="n">Paraboloid</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; Use matrix-vector product.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" Use matrix-vector product."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Analytical derivatives.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Analytical derivatives."""</span>
         <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_jacvec_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">dinputs</span><span class="p">,</span> <span class="n">doutputs</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the product of the incoming vector with the Jacobian.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the product of the incoming vector with the Jacobian."""</span>
 
-        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;fwd&#39;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s1">&#39;x&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
-                <span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
-            <span class="k">if</span> <span class="s1">&#39;y&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
-                <span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'fwd'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">'x'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s1">'y'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">doutputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">dinputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;rev&#39;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s1">&#39;x&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
-                <span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span>
-            <span class="k">if</span> <span class="s1">&#39;y&#39;</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
-                <span class="n">dinputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'rev'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">'x'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s1">'y'</span> <span class="ow">in</span> <span class="n">dinputs</span><span class="p">:</span>
+                <span class="n">dinputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">doutputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span>
 </pre></div>
 </span></p>
 </div>
@@ -810,42 +810,42 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vi { color: #19177C } /* Name.Variable.Instance */
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ParaboloidTricky</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Evaluates the equation f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e-7</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">'*'</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3</span>
 
 <span class="sd">        Optimal solution (minimum): x = 6.6667; y = -7.3333</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">sc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span><span class="o">*</span><span class="n">sc</span>
 
-        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="mf">4.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">3.0</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="mf">4.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">3.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Jacobian for our paraboloid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">sc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
 
-        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">-</span> <span class="mf">6.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
-        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="mf">8.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">-</span> <span class="mf">6.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">y</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="mf">8.0</span><span class="o">*</span><span class="n">sc</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">sc</span><span class="o">*</span><span class="n">sc</span>
 </pre></div>
 </span></p>
 </div>
@@ -1140,34 +1140,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span> <span class="o">=</span> <span class="n">J1</span><span class="o">.</span><span class="n">T</span>
 
         <span class="c1"># Inputs</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x1&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x2&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;bb&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x1'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x2'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'bb'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
 
         <span class="c1"># Outputs</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">'y1'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">4</span><span class="p">]))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">exec_count</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="s1">&#39;x*&#39;</span><span class="p">,</span> <span class="n">directional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_check_partial_options</span><span class="p">(</span><span class="s1">'x*'</span><span class="p">,</span> <span class="n">directional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="n">of</span><span class="o">=</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">wrt</span><span class="o">=</span><span class="s1">'*'</span><span class="p">)</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Execution.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;y1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x1&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x2&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;bb&#39;</span><span class="p">])</span>
+<span class="sd">        """</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'y1'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'x1'</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'x2'</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s1">'bb'</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">exec_count</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Analytical derivatives.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;x1&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span>
-        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;x2&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span>
-        <span class="n">partials</span><span class="p">[(</span><span class="s1">&#39;y1&#39;</span><span class="p">,</span> <span class="s1">&#39;bb&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span>
+<span class="sd">        """</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'x1'</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J1</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'x2'</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">J2</span>
+        <span class="n">partials</span><span class="p">[(</span><span class="s1">'y1'</span><span class="p">,</span> <span class="s1">'bb'</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Jb</span>
 </pre></div>
 </span></p>
 </div>
@@ -1322,94 +1322,94 @@ Component: ArrayCompMatrixFree '<span style="color: #00ffff; text-decoration-col
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'bb'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-1.327764e-06)
-      abs error: 6.661338e-16
-      rel error: 5.016959e-16
-      rev value @ max viol: 1.327764e+00
-      fd value @ max viol: 1.327764e+00 (fd:forward)
-
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-1.327764e-06)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-2.756000e-06)
       abs error: 0.000000e+00
       rel error: 0.000000e+00
-      rev value @ max viol: 1.327764e+00
-      fwd value @ max viol: 1.327764e+00
+      rev value @ max viol: 2.756000e+00
+      fd value @ max viol: 2.756000e+00 (fd:forward)
+
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-2.756000e-06)
+      abs error: 4.440892e-16
+      rel error: 1.611354e-16
+      rev value @ max viol: 2.756000e+00
+      fwd value @ max viol: 2.756000e+00
 
     Directional Derivative (Jfwd)
-    [[ 2.50779184]
-     [-3.00183241]
-     [ 9.70054092]
-     [-4.95246654]]
+    [[ 0.36393173]
+     [-2.937853  ]
+     [ 3.06535473]
+     [-4.93248127]]
 
     Directional Derivative (Jrev)
-    [[-7.2963162  -4.63481879 -7.32208678 -5.02082298]]
+    [[ -6.00301987 -10.39727118  -5.89037354  -3.78065235]]
 
     Directional FD Derivative (Jfd)
-    [[ 2.50779184]
-     [-3.00183241]
-     [ 9.70054092]
-     [-4.95246654]]
+    [[ 0.36393173]
+     [-2.937853  ]
+     [ 3.06535473]
+     [-4.93248127]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x1'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-8.409281e-06)
-      abs error: 0.000000e+00
-      rel error: 0.000000e+00
-      rev value @ max viol: -8.409281e+00
-      fd value @ max viol: -8.409281e+00 (fd:forward)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-1.292974e-05)
+      abs error: 1.776357e-15
+      rel error: 1.373854e-16
+      rev value @ max viol: -1.292974e+01
+      fd value @ max viol: -1.292974e+01 (fd:forward)
 
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-8.409281e-06)
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-1.292974e-05)
       abs error: 0.000000e+00
       rel error: 0.000000e+00
-      rev value @ max viol: -8.409281e+00
-      fwd value @ max viol: -8.409281e+00
+      rev value @ max viol: -1.292974e+01
+      fwd value @ max viol: -1.292974e+01
 
     Directional Derivative (Jfwd)
-    [[8.48645335]
-     [3.9497024 ]
-     [1.94525703]
-     [7.9304534 ]]
+    [[ 9.60450744]
+     [ 1.95676149]
+     [-5.02584226]
+     [12.13112721]]
 
     Directional Derivative (Jrev)
-    [[-5.0312717  -4.56654233 -3.90507508 -6.63492989]]
+    [[ -4.79444383  -6.64878891  -2.4967484  -12.77084632]]
 
     Directional FD Derivative (Jfd)
-    [[8.48645335]
-     [3.9497024 ]
-     [1.94525703]
-     [7.9304534 ]]
+    [[ 9.60450744]
+     [ 1.95676149]
+     [-5.02584226]
+     [12.13112721]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x2'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-3.388908e-06)
-      abs error: 1.332268e-15
-      rel error: 3.931259e-16
-      rev value @ max viol: -3.388908e+00
-      fd value @ max viol: -3.388908e+00 (fd:forward)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-2.601577e-05)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: 2.601577e+01
+      fd value @ max viol: 2.601577e+01 (fd:forward)
 
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-3.388908e-06)
-      abs error: 1.776357e-15
-      rel error: 5.241679e-16
-      rev value @ max viol: -3.388908e+00
-      fwd value @ max viol: -3.388908e+00
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-2.601577e-05)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: 2.601577e+01
+      fwd value @ max viol: 2.601577e+01
 
     Directional Derivative (Jfwd)
-    [[-6.01101132]
-     [ 9.40043562]
-     [-8.37960575]
-     [-1.63915671]]
+    [[-11.13919667]
+     [-16.53656587]
+     [  0.47547417]
+     [ -9.92439964]]
 
     Directional Derivative (Jrev)
-    [[-16.60319661 -15.0695897  -12.88674776 -21.89526865]]
+    [[-15.82166466 -21.94100339  -8.23926971 -42.14379284]]
 
     Directional FD Derivative (Jfd)
-    [[-6.01101132]
-     [ 9.40043562]
-     [-8.37960575]
-     [-1.63915671]]
+    [[-11.13919667]
+     [-16.53656587]
+     [  0.47547417]
+     [ -9.92439964]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

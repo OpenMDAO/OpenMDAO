@@ -656,39 +656,39 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vi { color: #19177C } /* Name.Variable.Instance */
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Paraboloid</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">ExplicitComponent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Evaluates the equation f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setup_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3</span>
 
 <span class="sd">        Optimal solution (minimum): x = 6.6667; y = -7.3333</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
 
-        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="mf">4.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">3.0</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">3.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="mf">4.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">3.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_partials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">partials</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Jacobian for our paraboloid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
 
-        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span>
-        <span class="n">partials</span><span class="p">[</span><span class="s1">&#39;f_xy&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="n">y</span>
+        <span class="n">partials</span><span class="p">[</span><span class="s1">'f_xy'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="n">x</span>
 </pre></div>
 </span></p>
 </div>
@@ -726,9 +726,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 Driver:  pymooDriver
   success     : True
   iterations  : 10002
-  runtime     : 3.2406E+00 s
+  runtime     : 3.0438E+00 s
   model_evals : 10002
-  model_time  : 3.7193E-01 s
+  model_time  : 4.7459E-01 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
@@ -794,7 +794,7 @@ details per algorithm. Also note that there are some algorithms available in pym
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">debug_print</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;desvars&#x27;, &#x27;nl_cons&#x27;, &#x27;ln_cons&#x27;, &#x27;objs&#x27;, &#x27;totals&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;list&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">List of what type of Driver variables to print at each iteration.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">disp</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;int&#x27;, &#x27;bool&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Controls optimizer output verbosity. Not used if &quot;verbose&quot; is manually set in &quot;self.run_settings&quot;.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">invalid_desvar_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;warn&#x27;, &#x27;raise&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Behavior of driver if the initial value of a design variable exceeds its bounds. The default value may beset using the `OPENMDAO_INVALID_DESVAR_BEHAVIOR` environment variable to one of the valid options.</td></tr>
-       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">GA</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;SPEA2&#x27;, &#x27;CTAEA&#x27;, &#x27;NSGA2&#x27;, &#x27;RVEA&#x27;, &#x27;DE&#x27;, &#x27;RNSGA3&#x27;, &#x27;EPPSO&#x27;, &#x27;SMSEMOA&#x27;, &#x27;RandomSearch&#x27;, &#x27;Optuna&#x27;, &#x27;CMOPSO&#x27;, &#x27;AGEMOEA&#x27;, &#x27;RNSGA2&#x27;, &#x27;NelderMead&#x27;, &#x27;UNSGA3&#x27;, &#x27;CMAES&#x27;, &#x27;DIRECT&#x27;, &#x27;DNSGA2&#x27;, &#x27;GA&#x27;, &#x27;AGEMOEA2&#x27;, &#x27;SRES&#x27;, &#x27;NRBO&#x27;, &#x27;PatternSearch&#x27;, &#x27;NicheGA&#x27;, &#x27;BRKGA&#x27;, &#x27;MixedVariableGA&#x27;, &#x27;MOEAD&#x27;, &#x27;MOPSO_CD&#x27;, &#x27;PSO&#x27;, &#x27;KGB&#x27;, &#x27;NSGA3&#x27;, &#x27;ISRES&#x27;, &#x27;PINSGA2&#x27;, &#x27;ES&#x27;, &#x27;G3PCX&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">GA</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;ES&#x27;, &#x27;CMAES&#x27;, &#x27;NelderMead&#x27;, &#x27;AGEMOEA&#x27;, &#x27;PINSGA2&#x27;, &#x27;SPEA2&#x27;, &#x27;SRES&#x27;, &#x27;Optuna&#x27;, &#x27;RNSGA3&#x27;, &#x27;PSO&#x27;, &#x27;CTAEA&#x27;, &#x27;KGB&#x27;, &#x27;RVEA&#x27;, &#x27;NSGA3&#x27;, &#x27;GA&#x27;, &#x27;UNSGA3&#x27;, &#x27;AGEMOEA2&#x27;, &#x27;RNSGA2&#x27;, &#x27;MixedVariableGA&#x27;, &#x27;PatternSearch&#x27;, &#x27;DNSGA2&#x27;, &#x27;DE&#x27;, &#x27;MOPSO_CD&#x27;, &#x27;NSGA2&#x27;, &#x27;SMSEMOA&#x27;, &#x27;G3PCX&#x27;, &#x27;BRKGA&#x27;, &#x27;ISRES&#x27;, &#x27;CMOPSO&#x27;, &#x27;EPPSO&#x27;, &#x27;MOEAD&#x27;, &#x27;NicheGA&#x27;, &#x27;DIRECT&#x27;, &#x27;RandomSearch&#x27;, &#x27;NRBO&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizer to use</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">procs_per_model</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of processors to give each model under MPI.</td></tr>
     </table>
 </body>
@@ -808,7 +808,7 @@ details per algorithm. Also note that there are some algorithms available in pym
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">pymooDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/408d9c3e70676bfe771f116137983e0f6dc1f53b/openmdao/drivers/pymoo_driver.py#L585-L637"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pymooDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/pymoo_driver.py#L585-L637"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the pymooDriver.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -880,9 +880,9 @@ n_gen  |  n_eval  |     f_avg     |     f_min
 Driver:  pymooDriver
   success     : True
   iterations  : 502
-  runtime     : 3.1571E-01 s
+  runtime     : 1.2186E-01 s
   model_evals : 502
-  model_time  : 3.4053E-02 s
+  model_time  : 2.0650E-02 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
@@ -925,8 +925,8 @@ Driver:  pymooDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.66615777]
-[-7.33324877]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.66946593]
+[-7.33235093]
 </pre></div>
 </div>
 </div>
@@ -974,8 +974,8 @@ Driver:  pymooDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.66666666]
-[-7.33333332]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[6.66666667]
+[-7.33333335]
 </pre></div>
 </div>
 </div>
@@ -1020,9 +1020,9 @@ Driver:  pymooDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[14.6983216]
-[0.30173739]
-x + y = [15.00005899]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[14.84206237]
+[0.15793763]
+x + y = [15.]
 </pre></div>
 </div>
 </div>
@@ -1127,9 +1127,9 @@ n = 3
 Driver:  pymooDriver
   success     : True
   iterations  : 20001
-  runtime     : 3.5162E+00 s
+  runtime     : 5.8222E+00 s
   model_evals : 20001
-  model_time  : 4.1977E-01 s
+  model_time  : 8.3514E-01 s
   deriv_evals : 0
   deriv_time  : 0.0000E+00 s
   exit_status : SUCCESS
