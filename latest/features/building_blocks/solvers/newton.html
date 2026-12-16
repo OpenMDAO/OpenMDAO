@@ -889,7 +889,7 @@ checked to see if termination has been satisfied.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">NewtonSolver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/nonlinear/newton.py#L30-L37"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">NewtonSolver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/nonlinear/newton.py#L30-L37"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize all attributes.</p>
 </dd></dl>
 
@@ -1486,7 +1486,7 @@ NL: NewtonSolver 'NL: Newton' on system '' stalled after 4 iterations.
 </section>
 <section id="specifying-a-linear-solver">
 <h2>Specifying a Linear Solver<a class="headerlink" href="#specifying-a-linear-solver" title="Link to this heading">#</a></h2>
-<p>We can choose a different linear solver for calculating the Newton step by setting the <code class="docutils literal notranslate"><span class="pre">linear_solver</span></code> attribute. The default is to use the linear solver that was specified on the containing system, which by default is LinearBlockGS. In the following example, we modify the model to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/direct.py">DirectSolver</a> instead.</p>
+<p>We can choose a different linear solver for calculating the Newton step by setting the <code class="docutils literal notranslate"><span class="pre">linear_solver</span></code> attribute. The default is to use the linear solver that was specified on the containing system, which by default is LinearBlockGS. In the following example, we modify the model to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/direct.py">DirectSolver</a> instead.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.sellar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SellarDis1withDerivatives</span><span class="p">,</span> <span class="n">SellarDis2withDerivatives</span>
@@ -1583,7 +1583,7 @@ let’s set up a problem that has implicit bounds on one of its states.</p>
 gradients and the solution will diverge. Additionally, the jacobian becomes singular at y = 20. To address
 both of these problems, a lower and upper bound are added on y so that a solver with a BoundsEnforceLS does not
 allow it to stray into problematic regions. Without the linsearch, Newton is unable to solve this problem unless you start very close to the solution.</p>
-<p>Here, we specify <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linesearch/backtracking.py">BoundsEnforceLS</a>
+<p>Here, we specify <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linesearch/backtracking.py">BoundsEnforceLS</a>
 as our line search algorithm, and we get the expected solution for “y”.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

@@ -577,7 +577,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="setting-and-getting-component-variables">
 <h1>Setting and Getting Component Variables<a class="headerlink" href="#setting-and-getting-component-variables" title="Link to this heading">#</a></h1>
 <p>You will both set and get the values in the dimensional and unscaled form via the
-<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/problem.py">Problem</a> class.
+<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/problem.py">Problem</a> class.
 If you have promoted both inputs and outputs to the same name,
 then the output takes precedence and it determines the units you should work in.</p>
 <section id="outputs-and-independent-variables">
@@ -586,7 +586,7 @@ then the output takes precedence and it determines the units you should work in.
 In the regular <a class="reference internal" href="../../../basic_user_guide/multidisciplinary_optimization/sellar.html"><span class="doc std std-doc">Sellar</span></a> problem, all the variables
 have been promoted to the top of the model.
 So to get the value of the “y1” output defined in the
-<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/test_suite/components/sellar.py">SellarDis1WithDerivatives</a> component, you would do
+<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/test_suite/components/sellar.py">SellarDis1WithDerivatives</a> component, you would do
 the following:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -713,7 +713,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </div>
 </div>
-<p>You use the same syntax when working with the independent variables of your problem. Independent variables can be used as design variables by a <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/driver.py">Driver</a> or set directly by a user. OpenMDAO requires that every input variable must have a source.  The ultimate source for any flow of data in an OpenMDAO model is a special component, <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/indepvarcomp.py">IndepVarComp</a>, that does not have any inputs.  You can leave some of your inputs unconnected and OpenMDAO will automatically create an <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/indepvarcomp.py">IndepVarComp</a> called <code class="docutils literal notranslate"><span class="pre">_auto_ivc</span></code> with an output that connects to each input, or you can create your own <code class="docutils literal notranslate"><span class="pre">IndepVarComp</span></code> manually. For example, consider our paraboloid tutorial problem which has two independent variables: <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p>You use the same syntax when working with the independent variables of your problem. Independent variables can be used as design variables by a <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/driver.py">Driver</a> or set directly by a user. OpenMDAO requires that every input variable must have a source.  The ultimate source for any flow of data in an OpenMDAO model is a special component, <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/indepvarcomp.py">IndepVarComp</a>, that does not have any inputs.  You can leave some of your inputs unconnected and OpenMDAO will automatically create an <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/indepvarcomp.py">IndepVarComp</a> called <code class="docutils literal notranslate"><span class="pre">_auto_ivc</span></code> with an output that connects to each input, or you can create your own <code class="docutils literal notranslate"><span class="pre">IndepVarComp</span></code> manually. For example, consider our paraboloid tutorial problem which has two independent variables: <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
 <p>These could be defined manually and set as follows:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -862,7 +862,7 @@ named as they are created and are of the form <code class="docutils literal notr
 those names.  You can just interact with the inputs that those outputs are connected to
 and the framework will ensure that the proper values are set into the outputs (and into any other
 inputs connected to the same output).  Here’s what the paraboloid tutorial problem looks like
-without declaring the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/indepvarcomp.py">IndepVarComp</a>:</p>
+without declaring the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/indepvarcomp.py">IndepVarComp</a>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openmdao.test_suite.components.paraboloid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Paraboloid</span>
@@ -1324,9 +1324,6 @@ your units and/or values:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2000.]
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 </div>

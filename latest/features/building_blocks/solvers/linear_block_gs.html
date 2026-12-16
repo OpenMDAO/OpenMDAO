@@ -581,7 +581,7 @@ residual is below a tolerance, or the maximum number of iterations has been exce
 it is generally usable for any system topology, and can handle cycles and implicit states
 alike. It is not always the best solver to choose, however, and is known to diverge or plateau
 on some problems. In such a case, you may need to use a solver such as
-<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/scipy_iter_solver.py">ScipyKrylov</a>.</p>
+<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/scipy_iter_solver.py">ScipyKrylov</a>.</p>
 <p>LinearBlockGS is a block solver, so you can specify different linear solvers in the subsystems and they
 will be utilized to solve the subsystem linear problem.</p>
 <p>Note that systems without cycles or implicit states will converge in one iteration of Block Gauss-Seidel.</p>
@@ -881,7 +881,7 @@ LN: LNBGS Converged in 7 iterations
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">LinearBlockGS.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/linear_block_gs.py#L29-L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">LinearBlockGS.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/linear_block_gs.py#L29-L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize all attributes.</p>
 </dd></dl>
 
@@ -1056,9 +1056,7 @@ initial residual norm is lower than the relative tolerance <code class="docutils
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NLBGS Converged in 8 iterations
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>LN: LNBGS Converged in 3 iterations
+LN: LNBGS Converged in 3 iterations
 </pre></div>
 </div>
 </div>

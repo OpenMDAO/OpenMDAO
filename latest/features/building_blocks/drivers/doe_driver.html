@@ -586,7 +586,7 @@ document.write(`
 <li><p>CSVGenerator</p></li>
 <li><p>ListGenerator</p></li>
 </ul>
-<p>See the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/doe_generators.py">source documentation</a> of these generators for details.</p>
+<p>See the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/doe_generators.py">source documentation</a> of these generators for details.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code class="docutils literal notranslate"><span class="pre">FullFactorialGenerator</span></code>, <code class="docutils literal notranslate"><span class="pre">PlackettBurmanGenerator</span></code>, <code class="docutils literal notranslate"><span class="pre">BoxBehnkenGenerator</span></code> and <code class="docutils literal notranslate"><span class="pre">LatinHypercubeGenerator</span></code> are provided via the <a class="reference external" href="https://pypi.org/project/pydoe/">pydoe</a> package, the actively maintained continuation of pyDOE2 and pyDOE3. See the <a class="reference external" href="https://pydoe.github.io/pydoe/">PyDOE documentation</a> for information on those algorithms.</p>
@@ -627,7 +627,7 @@ document.write(`
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">DOEDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/doe_driver.py#L42-L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">DOEDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/doe_driver.py#L42-L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Construct A DOEDriver.</p>
 </dd></dl>
 
@@ -635,7 +635,7 @@ document.write(`
 </section>
 <section id="simple-example">
 <h2>Simple Example<a class="headerlink" href="#simple-example" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">UniformGenerator</span></code> implements the simplest method and will generate a requested number of samples randomly selected from a uniform distribution across the valid range for each design variable. This example demonstrates its use with a model built on the <a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html"><span class="doc std std-doc">Paraboloid</span></a> Component. An <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/recorders/sqlite_recorder.py">SqliteRecorder</a> is used to capture the cases that were generated. We can see that that the model was evaluated at random values of x and y between -10 and 10, per the lower and upper bounds of those design variables.</p>
+<p><code class="docutils literal notranslate"><span class="pre">UniformGenerator</span></code> implements the simplest method and will generate a requested number of samples randomly selected from a uniform distribution across the valid range for each design variable. This example demonstrates its use with a model built on the <a class="reference internal" href="../../../basic_user_guide/single_disciplinary_optimization/first_analysis.html"><span class="doc std std-doc">Paraboloid</span></a> Component. An <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/recorders/sqlite_recorder.py">SqliteRecorder</a> is used to capture the cases that were generated. We can see that that the model was evaluated at random values of x and y between -10 and 10, per the lower and upper bounds of those design variables.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Paraboloid</span></code> class definition</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -817,11 +817,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x: -8.31, y:  2.53, f_xy: 146.60
-x:  7.90, y:  2.76, f_xy:  88.66
-x:  6.96, y:  4.98, f_xy: 127.90
-x:  3.73, y:  5.65, f_xy: 111.76
-x:  0.46, y: -0.71, f_xy:  13.95
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x: -9.84, y: -4.98, f_xy: 211.89
+x: -4.07, y: -9.19, f_xy: 111.34
+x: -1.19, y:  0.36, f_xy:  33.10
+x:  2.93, y: -5.76, f_xy: -16.80
+x:  9.20, y: -2.08, f_xy:  20.08
 </pre></div>
 </div>
 </div>
@@ -976,13 +976,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </pre></div>
 </div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: SqliteRecorder is running on multiple processors. Cases from rank 0 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_0.
 Note: Metadata is being recorded separately as /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_meta.
-Note: SqliteRecorder is running on multiple processors. Cases from rank 1 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_1.
 Note: SqliteRecorder is running on multiple processors. Cases from rank 2 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_2.
+Note: SqliteRecorder is running on multiple processors. Cases from rank 1 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_1.
 Note: SqliteRecorder is running on multiple processors. Cases from rank 3 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/doe_driver.sql_3.
-['rank0:DOEDriver_FullFactorial|0', 'rank0:DOEDriver_FullFactorial|1']
-
-x:  0.50, y:  0.00, f_xy:  19.25
-x:  1.00, y:  0.50, f_xy:  21.75
 ['rank0:DOEDriver_FullFactorial|0', 'rank0:DOEDriver_FullFactorial|1']
 
 x:  0.00, y:  0.50, f_xy:  26.25
@@ -991,6 +987,10 @@ x:  0.50, y:  1.00, f_xy:  28.75
 
 x:  1.00, y:  0.00, f_xy:  17.00
 x:  0.00, y:  1.00, f_xy:  31.00
+['rank0:DOEDriver_FullFactorial|0', 'rank0:DOEDriver_FullFactorial|1']
+
+x:  0.50, y:  0.00, f_xy:  19.25
+x:  1.00, y:  0.50, f_xy:  21.75
 ['rank0:DOEDriver_FullFactorial|0', 'rank0:DOEDriver_FullFactorial|1', 'rank0:DOEDriver_FullFactorial|2']
 
 x:  0.00, y:  0.00, f_xy:  22.00

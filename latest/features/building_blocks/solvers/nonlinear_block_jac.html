@@ -577,13 +577,13 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="nonlinearblockjac">
 <h1>NonlinearBlockJac<a class="headerlink" href="#nonlinearblockjac" title="Link to this heading">#</a></h1>
 <p>NonlinearBlockJac is a nonlinear solver that uses the block Jacobi method to solve
-the system. When to choose this solver over <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/nonlinear/nonlinear_block_gs.py">NonlinearBlockGS</a> is an advanced topic, but it is valid for systems that satisfy the same conditions:</p>
+the system. When to choose this solver over <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/nonlinear/nonlinear_block_gs.py">NonlinearBlockGS</a> is an advanced topic, but it is valid for systems that satisfy the same conditions:</p>
 <ol class="arabic simple">
 <li><p>System (or subsystem) contains a cycle, though subsystems may.</p></li>
 <li><p>System does not contain any implicit states, though subsystems may.</p></li>
 </ol>
 <p>Note that you may not know if you satisfy the second condition, so choosing a solver can be “trial and error.” If
-NonlinearBlockJac doesn’t work, then you will need to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/nonlinear/newton.py">NewtonSolver</a></p>
+NonlinearBlockJac doesn’t work, then you will need to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/nonlinear/newton.py">NewtonSolver</a></p>
 <p>The main difference over <code class="docutils literal notranslate"><span class="pre">NonlinearBlockGS</span></code> is that data passing is delayed until after all subsystems have been
 executed.</p>
 <p>Here, we choose NonlinearBlockJac to solve the Sellar problem, which has two components with a
@@ -874,7 +874,7 @@ checked to see if termination has been satisfied.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">NonlinearBlockJac.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/solver.py#L635-L643"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">NonlinearBlockJac.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/solver.py#L635-L643"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize all attributes.</p>
 </dd></dl>
 

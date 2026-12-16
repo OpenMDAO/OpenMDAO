@@ -618,7 +618,7 @@ it with an equation or a list of equations.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">ExecComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exprs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/exec_comp.py#L123-L245"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ExecComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exprs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/exec_comp.py#L123-L245"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Create a &lt;Component&gt; using only an expression string.</p>
 <p>Given a list of assignment statements, this component creates
 input and output variables at construction time.  All variables
@@ -911,7 +911,7 @@ whether the metadata is appropriate for input variables, output variables, or bo
 </table>
 </div>
 <p>These metadata are passed to the <code class="docutils literal notranslate"><span class="pre">Component</span></code> methods <code class="docutils literal notranslate"><span class="pre">add_input</span></code> and <code class="docutils literal notranslate"><span class="pre">add_output</span></code>.
-For more information about these metadata, see the documentation for the arguments to these methods on <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/component.py">Component</a>.</p>
+For more information about these metadata, see the documentation for the arguments to these methods on <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/component.py">Component</a>.</p>
 </section>
 <section id="registering-user-functions">
 <h2>Registering User Functions<a class="headerlink" href="#registering-user-functions" title="Link to this heading">#</a></h2>
@@ -920,7 +920,7 @@ from within an ExecComp expression, you can use the <code class="docutils litera
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ExecComp.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callable_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complex_safe</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/exec_comp.py#L277-L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ExecComp.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callable_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complex_safe</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/exec_comp.py#L277-L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Register a callable to be usable within ExecComp expressions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1296,9 +1296,6 @@ Here is a simple model in which no constants are used. Notice the names of the i
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['C1.b']
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 </div>

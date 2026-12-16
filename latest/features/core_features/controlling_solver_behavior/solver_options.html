@@ -1417,7 +1417,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
 +  |  LN: SCIPY 0 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
 +  |  LS: BCHK 0 ; 5.60143795e-05 0.897344311
 +  NL: Newton 5 ; 5.60143795e-05 5.15857997e-06
 +  |  | precon:
@@ -1651,7 +1653,9 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LN: LNBGSSolver 'LN: LNBGS' on system 'sub1.sub2.g1' failed to converge in 10 iterations.
-+  
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  
 +  ==
 +  g2
 +  ==
@@ -1900,9 +1904,7 @@ NL: Newton 0 ; 2.37397296 1
 |  LN: SCIPY 1 ; 0.069369618 0.705264654
 |  LN: SCIPY 2 ; 0.0140631673 0.142976927
 |  LN: SCIPY 3 ; 2.49673036e-16 2.53836726e-15
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>|  LS: BCHK 0 ; 0.00515047967 0.00216956121
+|  LS: BCHK 0 ; 0.00515047967 0.00216956121
 NL: Newton 1 ; 0.00515047967 0.00216956121
 |  LN: SCIPY 0 ; 43.4785647 1
 |  LN: SCIPY 1 ; 31.5021075 0.72454341
@@ -1972,15 +1974,11 @@ NL: Newton Converged
 +  NL: Newton 2 ; 0.00675771797 0.0229065527
 +  |  LS: BCHK 0 ; 7.20504587e-05 0.0106619511
 +  NL: Newton 3 ; 7.20504587e-05 0.000244228546
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LS: BCHK 0 ; 1.04347169e-06 0.0144825128
++  |  LS: BCHK 0 ; 1.04347169e-06 0.0144825128
 +  NL: Newton 4 ; 1.04347169e-06 3.53704303e-06
 +  |  LS: BCHK 0 ; 2.34603612e-06 2.24829878
 +  NL: Newton 5 ; 2.34603612e-06 7.95232953e-06
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LS: BCHK 0 ; 3.01358217e-08 0.012845421
++  |  LS: BCHK 0 ; 3.01358217e-08 0.012845421
 +  NL: Newton 6 ; 3.01358217e-08 1.02151021e-07
 +  |  LS: BCHK 0 ; 1.36617051e-09 0.0453337733
 +  NL: Newton 7 ; 1.36617051e-09 4.63089123e-09
@@ -2036,6 +2034,10 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
+  change = bounded - u_data
+</pre></div>
+</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NewtonSolver 'NL: Newton' on system '': residuals contain 'inf' or 'NaN' after 2 iterations.
 
 # Inputs and outputs at start of iteration 'rank0:root._solve_nonlinear|0':
@@ -2062,10 +2064,6 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
  'sub1.sub2.g1.d2.y2': array([1.])}
 
 Inputs and outputs at start of iteration have been saved to 'solver_errors.0.out'.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
-  change = bounded - u_data
 </pre></div>
 </div>
 </div>

@@ -633,12 +633,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/modopt/external_libraries/cvxopt/cvxopt.py:237: SyntaxWarning: invalid escape sequence '\c'
-  z_0 \nabla^2f_0(x) + z_1 \nabla^2f_1(x) + \cdots + z_m \nabla^2f_m(x).
-</pre></div>
-</div>
-</div>
 </div>
 <p>In this component, <code class="docutils literal notranslate"><span class="pre">x</span></code> is an output, and you take derivatives with respect to it. This might seem a bit strange to you if you’re used to thinking about things from an <a class="reference internal" href="partial_derivs_explicit.html"><span class="std std-doc">ExplicitComponent</span></a> perspective. But for implicit components it is necessary, because the values of those outputs are determined by a solver, like <a class="reference internal" href="../../features/building_blocks/solvers/newton.html"><span class="std std-doc">NewtonSolver</span></a>, which will need to know those derivatives. They are also necessary for the total derivative computations across the whole model. So if your residual is a function of one or more of the component outputs, make sure you provide those partials to OpenMDAO.</p>
 <section id="check-that-your-derivatives-are-correct">

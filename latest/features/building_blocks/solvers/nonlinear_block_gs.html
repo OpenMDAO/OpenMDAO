@@ -586,7 +586,7 @@ should try this solver for systems that satisfy the following conditions:</p>
 <p>NonlinearBlockGS is a block solver, so you can specify different nonlinear solvers in the subsystems and they
 will be utilized to solve the subsystem nonlinear problem.</p>
 <p>Note that you may not know if you satisfy the second condition, so choosing a solver can be a trial-and-error proposition. If
-NonlinearBlockGS doesn’t work, then you will need to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/nonlinear/newton.py">NewtonSolver</a>.</p>
+NonlinearBlockGS doesn’t work, then you will need to use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/nonlinear/newton.py">NewtonSolver</a>.</p>
 <p>Here, we choose NonlinearBlockGS to solve the Sellar problem, which has two components with a
 cyclic dependency, has no implicit states, and works very well with Gauss-Seidel.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -967,7 +967,7 @@ checked to see if termination has been satisfied.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">NonlinearBlockGS.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/nonlinear/nonlinear_block_gs.py#L29-L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">NonlinearBlockGS.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/nonlinear/nonlinear_block_gs.py#L29-L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize all attributes.</p>
 </dd></dl>
 

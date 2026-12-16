@@ -630,7 +630,7 @@ that python will treat it all as a single expression.  For example:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;openmdao.func_api.OMWrappedFunc at 0x7f2ecd38d6e0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;openmdao.func_api.OMWrappedFunc at 0x7f599159d810&gt;
 </pre></div>
 </div>
 </div>
@@ -681,7 +681,7 @@ execution.  These can be specified using the <code class="docutils literal notra
 </div>
 </div>
 <p>The arguments that are passable to <code class="docutils literal notranslate"><span class="pre">declare_option</span></code> are the same as those that are allowed when
-declaring option variables in an OpenMDAO component using the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/utils/options_dictionary.py">OptionsDictionary</a> <code class="docutils literal notranslate"><span class="pre">declare</span></code> method.</p>
+declaring option variables in an OpenMDAO component using the <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/utils/options_dictionary.py">OptionsDictionary</a> <code class="docutils literal notranslate"><span class="pre">declare</span></code> method.</p>
 </section>
 <section id="setting-metadata-for-multiple-variables">
 <h3>Setting metadata for multiple variables<a class="headerlink" href="#setting-metadata-for-multiple-variables" title="Link to this heading">#</a></h3>
@@ -881,7 +881,7 @@ For example:</p>
 </div>
 </div>
 <p>The arguments for the <code class="docutils literal notranslate"><span class="pre">declare_partials</span></code> and <code class="docutils literal notranslate"><span class="pre">declare_coloring</span></code> methods match those
-of the same methods on <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/component.py">Component</a>.  Multiple calls
+of the same methods on <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/component.py">Component</a>.  Multiple calls
 can be made to <code class="docutils literal notranslate"><span class="pre">declare_partials</span></code> to set up different partials, but <code class="docutils literal notranslate"><span class="pre">declare_coloring</span></code> may only
 be called once.</p>
 <p>Note that all nonzero partial derivatives <em>must</em> be declared or OpenMDAO will assume they are zero.</p>
