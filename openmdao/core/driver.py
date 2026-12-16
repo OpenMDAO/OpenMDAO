@@ -1621,6 +1621,17 @@ class Driver(object, metaclass=DriverMetaclass):
 
         return totals
 
+    def _get_derivative_iteration(self):
+        """
+        Return the driver iteration associated with the current derivatives.
+
+        Returns
+        -------
+        int
+            Iteration number used to record the corresponding model evaluation.
+        """
+        return self.iter_count
+
     def record_derivatives(self):
         """
         Record the current total jacobian.

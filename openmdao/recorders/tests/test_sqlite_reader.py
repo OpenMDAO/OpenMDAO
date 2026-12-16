@@ -235,6 +235,30 @@ class TestSqliteCaseReader(unittest.TestCase):
         with self.assertRaisesRegex(TypeError, "Source parameter must be a string, 999 is type int"):
             cr.list_cases(999)
 
+    def test_scipy_derivatives_match_design_point(self):
+        """Check recorded gradients against the design variables in the same case."""
+        prob = om.Problem()
+        prob.model.add_subsystem('comp', om.ExecComp('y=(x-3)**2', x=0.5), promotes=['*'])
+        prob.model.add_design_var('x')
+        prob.model.add_objective('y')
+        prob.driver = om.ScipyOptimizeDriver(optimizer='SLSQP', disp=False)
+        prob.driver.recording_options['record_derivatives'] = True
+        prob.driver.add_recorder(self.recorder)
+        prob.setup()
+        prob.run_driver()
+        prob.cleanup()
+
+        reader = om.CaseReader(prob.get_outputs_dir() / self.filename)
+        points = []
+        for case in reader.get_cases('driver', recurse=False):
+            if case.derivatives is not None:
+                x = case.get_design_vars()['x'].item()
+                points.append(x)
+                assert_near_equal(case.derivatives['y', 'x'].item(), 2 * (x - 3))
+
+        self.assertGreaterEqual(len(points), 2)
+        np.testing.assert_allclose([points[0], points[-1]], [0.5, 3.0])
+
     def test_reading_driver_cases(self):
         """ Tests that the reader returns params correctly. """
         prob = SellarProblem(SellarDerivativesGrouped, nonlinear_solver=om.NonlinearRunOnce,
@@ -279,9 +303,13 @@ class TestSqliteCaseReader(unittest.TestCase):
         np.testing.assert_almost_equal(seventh_slsqp_iteration_case.outputs['z'],
                                        [1.97846296, -2.21388305e-13], decimal=2)
 
-        deriv_case = cr.get_case('rank0:ScipyOptimize_SLSQP|4')
+        # Each derivative belongs to the design point in the same recorded case.
+        deriv_case = cr.get_case('rank0:ScipyOptimize_SLSQP|3')
         np.testing.assert_almost_equal(deriv_case.derivatives['obj', 'z'],
                                        [[3.8178954, 1.73971323]], decimal=2)
+        next_case = cr.get_case('rank0:ScipyOptimize_SLSQP|4')
+        np.testing.assert_almost_equal(next_case.derivatives['obj', 'z'],
+                                       [[3.52050015, 1.72948429]], decimal=2)
 
         # While thinking about derivatives, let's get them all.
         derivs = deriv_case.derivatives
@@ -3472,8 +3500,9 @@ class TestFeatureSqliteReader(unittest.TestCase):
 
         cr = om.CaseReader(prob.get_outputs_dir() / 'cases.sql')
 
-        # Get derivatives associated with the last iteration.
-        derivs = cr.get_case(-1).derivatives
+        # Line searches can end with an evaluation that did not request a gradient.
+        cases = cr.get_cases('driver', recurse=False)
+        derivs = next(c.derivatives for c in reversed(cases) if c.derivatives is not None)
 
         # check that derivatives have been recorded.
         self.assertEqual(set(derivs.keys()), set([
@@ -3941,7 +3970,13 @@ class TestPromAbsDict(unittest.TestCase):
         cr = om.CaseReader(prob.get_outputs_dir() / "cases.sql")
 
         driver_cases = cr.list_cases('driver', out_stream=None)
-        driver_case = cr.get_case(driver_cases[-1])
+        # Use the last case for which the optimizer requested derivatives.
+        cases = (cr.get_case(name) for name in reversed(driver_cases))
+        driver_case = next(c for c in cases if c.derivatives is not None)
+
+        # Compute the reference totals at the same point, even if a line search followed.
+        prob.load_case(driver_case)
+        prob.run_model()
 
         dvs = driver_case.get_design_vars()
         derivs = driver_case.derivatives
