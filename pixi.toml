@@ -249,6 +249,15 @@ install-openmdao-latest = { cmd = "pip install --no-deps openmdao", description 
 install-openmdao-master = { cmd = "pip install --no-deps git+https://github.com/OpenMDAO/OpenMDAO.git@master", description = "Install OpenMDAO from GitHub master branch" }
 
 
+# Documentation workflow. Extra arguments are passed through to the underlying script,
+# e.g. `pixi run -e dev docs-build --fast`.
+docs-build = { cmd = "python -m openmdao.devtools.build_docs build", description = "Build the documentation (executes notebooks, then runs Sphinx). Extra options: --no-exec, --fast, --no-mpi, --no-serial, --workers N, --no-rich" }
+docs-build-fast = { cmd = "python -m openmdao.devtools.build_docs build --fast", description = "Build the documentation with parallel Sphinx and without warnings-as-errors" }
+docs-clean = { cmd = "python -m openmdao.devtools.build_docs clean", description = "Remove all generated documentation files" }
+docs-view = { cmd = "python -m openmdao.devtools.build_docs view", description = "Serve the built documentation on a local HTTP server. Extra options: --port N, --path <built docs dir or CI artifact>" }
+docs-publish = { cmd = "python openmdao/docs/publish_docs.py --html-dir openmdao/docs/_executed_book/_build/html", description = "Publish the built docs to the gh-pages branch of origin. Usage: pixi run docs-publish latest|X.Y.Z [--dry-run | --out-dir <dir>]" }
+docs-backfill = { cmd = "python openmdao/docs/backfill_doc_versions.py", description = "Rebuild and publish docs for existing release tags (default 3.45.0 to 3.45.2). Needs Julia installed. Options: --tags X.Y.Z ..., --dry-run, --out-dir <dir> to assemble the site locally without pushing." }
+
 # Build the SNOPT module for pyoptsparse
 [tasks.build-snopt]
 description = "Build SNOPT module. Usage: pixi run build-snopt <path_to_snopt_source>"

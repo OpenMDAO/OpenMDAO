@@ -7,7 +7,7 @@ on:
   pull_request:
     branches: [ master ]
 
-  # Trigger on release, to publish release versioned docs to openmdao.org
+  # Trigger on release, to publish a versioned docs build to gh-pages
   release:
     types: [published]
 
@@ -149,13 +149,57 @@ jobs:
           eval "$(pixi shell-hook -e ${{ matrix.PIXI_ENVIRONMENT }})"
           python -m build_pyoptsparse.snopt_module SNOPT/src
 
-      - name: 'Build and Optionally Publish Docs'
+      - name: 'Build Docs'
         id: build_docs
         uses: ./.github/actions/build_docs
         with:
           matrix_name: ${{ matrix.NAME }}
           use_snopt: ${{ format('{0}', matrix.SNOPT != '') }}
-          SECRET_docs_location: ${{ secrets.DOCS_LOCATION }}
           SECRET_slack_webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
           publish: ${{ matrix.PUBLISH }}
           use_pixi: 'true'
+
+  # Publish only master (as /latest/) and releases, so that running this workflow by
+  # hand on another branch cannot overwrite the published docs.
+  publish-docs:
+    needs: tests
+    if: >-
+      needs.tests.result == 'success' &&
+      (github.event_name == 'release' ||
+       (github.event_name != 'pull_request' && github.ref == 'refs/heads/master'))
+
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 'Setup OpenMDAO pixi Environment'
+        uses: ./.github/actions/setup_openmdao_pixi
+        with:
+          environment: dev
+          openmdao_install_from: none
+
+      # Place the built docs where the pixi docs-publish task expects them.
+      - name: Download built docs
+        uses: actions/download-artifact@v7
+        with:
+          name: built-docs-artifact
+          path: openmdao/docs/_executed_book/_build/html
+
+      - name: Publish docs to gh-pages
+        env:
+          DOCS_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || 'latest' }}
+        run: pixi run -e dev docs-publish "$DOCS_VERSION"

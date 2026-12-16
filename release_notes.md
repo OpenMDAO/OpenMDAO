@@ -1,5 +1,55 @@
 ***********************************
 
+Dec 16, 2026
+
+OpenMDAO 3.46.0 adds a HessianAutoscaler for Hessian-based design variable scaling, support for the Egor
+optimizer in pyOptSparseDriver, and a number of bug fixes in solvers, BalanceComp, assembled Jacobians,
+and check_partials. It also includes security improvements in the pixi environment based on recently disovered
+vulnerabilities in the python ecosystem. The documentation is now published to GitHub Pages, with a version
+switcher for moving between the latest docs and recent releases.
+
+Thank you to [Idrishab](https://github.com/Idrishab) for the HessianAutoscaler, [relf](https://github.com/relf)
+for adding Egor to pyOptSparseDriver, [inayatku](https://github.com/inayatku) for the sparse factorization
+of the Lagrange multiplier solve, [CAOShurong](https://github.com/CAOShurong) for compiling the JAX
+`compute_primal` ahead of derivative requests, and [ewu63](https://github.com/ewu63) for fixing fixed total
+coloring with approx_totals.
+
+## New Features
+
+- Add HessianAutoscaler for Hessian-based design-variable scaling, with support in pyOptSparseDriver [#3853](https://github.com/OpenMDAO/OpenMDAO/pull/3853)
+- Add Egor to pyOptSparseDriver [#3854](https://github.com/OpenMDAO/OpenMDAO/pull/3854)
+- Solve for the Lagrange multipliers with a sparse factorization [#3860](https://github.com/OpenMDAO/OpenMDAO/pull/3860)
+- Compile JAX compute_primal before derivatives are requested [#3850](https://github.com/OpenMDAO/OpenMDAO/pull/3850)
+
+## Bug Fixes
+
+- Fix multidimensional normalization derivatives in BalanceComp [#3843](https://github.com/OpenMDAO/OpenMDAO/pull/3843)
+- Fix assembled Jacobian mapping for negative source indices [#3848](https://github.com/OpenMDAO/OpenMDAO/pull/3848)
+- Detect duplicate manual connections through promoted names [#3831](https://github.com/OpenMDAO/OpenMDAO/pull/3831)
+- Place outputs exactly on their bounds in BoundsEnforceLS [#3832](https://github.com/OpenMDAO/OpenMDAO/pull/3832)
+- check_partials: do not write finite difference values into the component's partials [#3835](https://github.com/OpenMDAO/OpenMDAO/pull/3835)
+- Fix ArmijoGoldsteinLS scalar bound enforcement after a large overshoot [#3862](https://github.com/OpenMDAO/OpenMDAO/pull/3862)
+- Fix openmdao summary crash under MPI with NumPy 2.5 [#3852](https://github.com/OpenMDAO/OpenMDAO/pull/3852)
+- Fix max tree depth formatting in config summary [#3865](https://github.com/OpenMDAO/OpenMDAO/pull/3865)
+- Fix the sigma and V0 units [#3868](https://github.com/OpenMDAO/OpenMDAO/pull/3868)
+- Fix tooltips in the generated inputs report [#3866](https://github.com/OpenMDAO/OpenMDAO/pull/3866)
+- Small fix for viewing kriging metamodels [#3873](https://github.com/OpenMDAO/OpenMDAO/pull/3873)
+- Fix fixed total coloring when using approx_totals [#3876](https://github.com/OpenMDAO/OpenMDAO/pull/3876)
+
+## Miscellaneous
+
+- Update pixi lock to secure against eMudhra CA compromise [#3846](https://github.com/OpenMDAO/OpenMDAO/pull/3846)
+- Add setup_mpi_ci composite action with retrying MPI test [#3855](https://github.com/OpenMDAO/OpenMDAO/pull/3855)
+- Add a regression test for check_partials with a sparse matrix val [#3833](https://github.com/OpenMDAO/OpenMDAO/pull/3833)
+- Name documented parameters as the signatures define them [#3856](https://github.com/OpenMDAO/OpenMDAO/pull/3856)
+- Attach a compressed docs tarball to each GitHub release automatically [#3864](https://github.com/OpenMDAO/OpenMDAO/pull/3864)
+- Publish versioned docs to GitHub Pages with a version switcher [#3878](https://github.com/OpenMDAO/OpenMDAO/pull/3878)
+- Update GitHub Actions, fix Dependabot configuration, remove external download [#3871](https://github.com/OpenMDAO/OpenMDAO/pull/3871)
+- Remove unopy version pin and exclude pyoptsparse versions incompatible with unopy 0.4.15+ [#3872](https://github.com/OpenMDAO/OpenMDAO/pull/3872)
+- Add a pixi audit workflow that reports known vulnerabilities in pixi.lock [#3870](https://github.com/OpenMDAO/OpenMDAO/pull/3870)
+
+***********************************
+
 Oct 27, 2026
 
 OpenMDAO 3.45.2 continues to add some bug fixes and performance improvemnts. It contains a number of

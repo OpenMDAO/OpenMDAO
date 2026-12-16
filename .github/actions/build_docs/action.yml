@@ -7,9 +7,6 @@ inputs:
   use_snopt:
     description: '"true" or "false" depending on whether SNOPT is being used.'
     required: false
-  SECRET_docs_location:
-    description: 'Location to which the docs should be published'
-    required: false
   SECRET_slack_webhook_url:
     description: 'URL for posting version build failure to slack'
     required: false
@@ -60,12 +57,15 @@ runs:
       id: build_docs
       continue-on-error: true
       shell: bash -l {0}
+      env:
+        OPENMDAO_DOCS_COMMIT: ${{ github.sha }}
+        OPENMDAO_DOCS_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || 'latest' }}
       run: |
         if [[ "${{ inputs.use_pixi }}" == "true" ]]; then
-          eval "$(pixi shell-hook -e ${{ inputs.pixi_env }})"
+          pixi run -e ${{ inputs.pixi_env }} docs-build --no-rich --workers 3
+        else
+          python -m openmdao.devtools.build_docs build --no-rich --workers 3
         fi
-
-        python -m openmdao.devtools.build_docs build --no-rich --workers 3
 
     - name: Display doc build reports
       if: steps.build_docs.outcome == 'failure'
@@ -113,46 +113,6 @@ runs:
           --transform "s|^html|openmdao-${TAG}-docs|" \
           html
         gh release upload "${TAG}" "${ARCHIVE}" --clobber --repo "${GITHUB_REPOSITORY}"
-
-    - name: Publish docs (conda)
-      if: github.event_name != 'pull_request' && inputs.publish == 'true' && inputs.SECRET_docs_location != '' && inputs.use_pixi != 'true'
-      shell: bash -l {0}
-      run: |
-        if [[ "${#DOCS_LOCATION}" ]]; then
-          echo "============================================================="
-          echo "Create env with openssl compatible with hosting service"
-          echo "============================================================="
-          conda create -n upload python=3.11 packaging openssl=3
-          conda activate upload
-
-          echo "============================================================="
-          echo "Publish docs"
-          echo "============================================================="
-          cd openmdao/docs
-          python upload_doc_version.py _executed_book/_build/html/ ${{ inputs.SECRET_docs_location }}
-        else
-          echo "Docs destination not available."
-        fi
-
-    - name: Publish docs (pixi)
-      if: github.event_name != 'pull_request' && inputs.publish == 'true' && inputs.SECRET_docs_location != '' && inputs.use_pixi == 'true'
-      shell: bash -l {0}
-      run: |
-        if [[ "${#DOCS_LOCATION}" ]]; then
-          echo "============================================================="
-          echo "Add openssl to pixi environment"
-          echo "============================================================="
-          pixi add -e ${{ inputs.pixi_env }} openssl=3
-
-          echo "============================================================="
-          echo "Publish docs"
-          echo "============================================================="
-          eval "$(pixi shell-hook -e ${{ inputs.pixi_env }})"
-          cd openmdao/docs
-          python upload_doc_version.py _executed_book/_build/html/ ${{ inputs.SECRET_docs_location }}
-        else
-          echo "Docs destination not available."
-        fi
 
     - name: Slack doc build failure
       if: steps.build_docs.outcome == 'failure'
