@@ -577,7 +577,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="linearblockjac">
 <h1>LinearBlockJac<a class="headerlink" href="#linearblockjac" title="Link to this heading">#</a></h1>
 <p>LinearBlockJac uses the block Jacobi method to solve the linear system. The method is similar to that used by the
-<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/linear_block_gs.py">LinearBlockGS</a> solver, except that it propagates the derivatives from outputs to inputs only once per iteration. When to choose this solver over the other ones is an advanced topic.</p>
+<a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/linear_block_gs.py">LinearBlockGS</a> solver, except that it propagates the derivatives from outputs to inputs only once per iteration. When to choose this solver over the other ones is an advanced topic.</p>
 <p>LinearBlockJac is a block solver, so you can specify different linear solvers in the subsystems and they
 will be utilized to solve the subsystem linear problem.</p>
 <p>Here, we calculate the total derivatives across the Sellar system.</p>
@@ -872,7 +872,7 @@ LN: LNBJSolver 'LN: LNBJ' on system '' failed to converge in 10 iterations.
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">LinearBlockJac.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/solver.py#L1183-L1188"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">LinearBlockJac.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/solver.py#L1183-L1188"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize attributes.</p>
 </dd></dl>
 
@@ -982,9 +982,7 @@ each iteration, the norm of the linear residuals is calculated by calling <code 
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NLBGS Converged in 8 iterations
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>LN: LNBJ Converged in 7 iterations
+LN: LNBJ Converged in 7 iterations
 </pre></div>
 </div>
 </div>

@@ -581,7 +581,7 @@ The default method is “gmres”, or the Generalized Minimal RESidual method. S
 <code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg</span></code> solvers will be added over time. This linear solver is capable of handling any
 system topology very effectively. It also solves all subsystems below it in the hierarchy, so
 assigning different solvers to subsystems will have no effect on the solution at this level.</p>
-<p>This is a serial solver, so it should never be used under MPI; use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/petsc_ksp.py">PETScKrylov</a> instead.</p>
+<p>This is a serial solver, so it should never be used under MPI; use <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/petsc_ksp.py">PETScKrylov</a> instead.</p>
 <p>Here, we calculate the total derivatives across the Sellar system.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -862,7 +862,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">ScipyKrylov.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/solvers/linear/scipy_iter_solver.py#L39-L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ScipyKrylov.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/solvers/linear/scipy_iter_solver.py#L39-L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Declare the solver option.</p>
 </dd></dl>
 

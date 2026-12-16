@@ -755,14 +755,14 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <span class="n">assert_near_equal</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">get_remote</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">7.</span><span class="p">,</span> <span class="mf">12.</span><span class="p">,</span> <span class="mf">19.</span><span class="p">,</span> <span class="mf">28.</span><span class="p">,</span> <span class="mf">39.</span><span class="p">,</span> <span class="mf">52.</span><span class="p">,</span> <span class="mf">67.</span><span class="p">]))</span>
 </pre></div>
-</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [9.]
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [5. 6.]
+D1.out_dist [19. 28.]
+indep.x_dist [9.]
 D1.out_dist [67.]
 indep.x_dist [7. 8.]
 D1.out_dist [39. 52.]
 indep.x_dist [3. 4.]
 D1.out_dist [ 7. 12.]
-indep.x_dist [5. 6.]
-D1.out_dist [19. 28.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
@@ -772,7 +772,6 @@ D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
 
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
-
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
 </pre></div>
 </div>
@@ -935,20 +934,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <span class="n">assert_near_equal</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">get_remote</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">7.</span><span class="p">,</span> <span class="mf">12.</span><span class="p">,</span> <span class="mf">19.</span><span class="p">,</span> <span class="mf">28.</span><span class="p">,</span> <span class="mf">39.</span><span class="p">,</span> <span class="mf">52.</span><span class="p">,</span> <span class="mf">67.</span><span class="p">]))</span>
 </pre></div>
-</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [7. 8.]
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [9.]
+D1.out_dist [67.]
+indep.x_dist [3. 4.]
+D1.out_dist [ 7. 12.]
+indep.x_dist [7. 8.]
 D1.out_dist [39. 52.]
 indep.x_dist [5. 6.]
 D1.out_dist [19. 28.]
-indep.x_dist [3. 4.]
-D1.out_dist [ 7. 12.]
-indep.x_dist [9.]
-D1.out_dist [67.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
-
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
 
 D1.out_dist [ 7. 12. 19. 28. 39. 52. 67.]
@@ -1120,28 +1118,30 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <span class="n">assert_near_equal</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">get_remote</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">24.53604616</span><span class="p">,</span> <span class="mf">29.53604616</span><span class="p">,</span> <span class="mf">36.53604616</span><span class="p">,</span> <span class="mf">45.53604616</span><span class="p">,</span> <span class="mf">56.53604616</span><span class="p">,</span> <span class="mf">69.53604616</span><span class="p">,</span> <span class="mf">84.53604616</span><span class="p">]),</span> <span class="mf">1e-6</span><span class="p">)</span>
 </pre></div>
-</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [3. 4.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-D1.out_dist [24.53604616 29.53604616]
-indep.x_dist [7. 8.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-D1.out_dist [56.53604616 69.53604616]
-indep.x_dist [9.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-D1.out_dist [84.53604616]
-indep.x_dist [5. 6.]
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [5. 6.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
 D1.out_dist [36.53604616 45.53604616]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_dist [9.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [84.53604616]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_dist [7. 8.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [56.53604616 69.53604616]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_dist [3. 4.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [24.53604616 29.53604616]
 indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
 D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
- 84.53604616]D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
+ 84.53604616]
+
+D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
  84.53604616]
 
 D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
@@ -1336,44 +1336,46 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <span class="n">assert_near_equal</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">get_remote</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">15.89178696</span><span class="p">,</span> <span class="mf">29.89178696</span><span class="p">,</span> <span class="mf">51.89178696</span><span class="p">,</span> <span class="mf">81.89178696</span><span class="p">,</span> <span class="mf">119.89178696</span><span class="p">,</span> <span class="mf">165.89178696</span><span class="p">,</span> <span class="mf">219.89178696</span><span class="p">]),</span> <span class="mf">1e-6</span><span class="p">)</span>
 </pre></div>
-</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [5. 6.]
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>indep.x_dist [9.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [84.53604616]
+D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
+ 165.89178696 219.89178696]
 indep.x_dist [7. 8.]
 indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_dist [9.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_dist [3. 4.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-D1.out_dist [24.53604616 29.53604616]
-D1.out_dist [84.53604616]
 D1.out_dist [56.53604616 69.53604616]
 D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
  165.89178696 219.89178696]
+indep.x_dist [3. 4.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [24.53604616 29.53604616]
+D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
+ 165.89178696 219.89178696]
+indep.x_dist [5. 6.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
 D1.out_dist [36.53604616 45.53604616]
 D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
  165.89178696 219.89178696]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
+indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
+D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
+ 84.53604616]
+D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
+ 84.53604616]
+D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
+ 84.53604616]D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
+ 84.53604616]
+
 D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
  165.89178696 219.89178696]
+
 D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
- 165.89178696 219.89178696]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
-indep.x_dist [3. 4. 5. 6. 7. 8. 9.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-indep.x_nd [ 1.  3.  5.  7.  9. 11. 13.]
-D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
- 84.53604616]
-D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
- 84.53604616]
-D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
- 84.53604616]
-D1.out_dist [24.53604616 29.53604616 36.53604616 45.53604616 56.53604616 69.53604616
- 84.53604616]
-D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
- 165.89178696 219.89178696]D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696
  165.89178696 219.89178696]
 
 D1.out_nd [ 15.89178696  29.89178696  51.89178696  81.89178696 119.89178696

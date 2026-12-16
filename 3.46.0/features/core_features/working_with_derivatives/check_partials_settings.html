@@ -582,7 +582,7 @@ document.write(`
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Component.</span></span><span class="sig-name descname"><span class="pre">set_check_partial_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/component.py#L1352-L1410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Component.</span></span><span class="sig-name descname"><span class="pre">set_check_partial_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_calc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/component.py#L1352-L1410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Set options that will be used for checking partial derivatives.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1322,94 +1322,94 @@ Component: ArrayCompMatrixFree '<span style="color: #00ffff; text-decoration-col
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'bb'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-1.898399e-06)
-      abs error: 1.554312e-15
-      rel error: 8.187490e-16
-      rev value @ max viol: -1.898399e+00
-      fd value @ max viol: -1.898399e+00 (fd:forward)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-4.008007e-07)
+      abs error: 3.330669e-16
+      rel error: 8.310038e-16
+      rev value @ max viol: 4.008007e-01
+      fd value @ max viol: 4.008007e-01 (fd:forward)
 
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-1.898399e-06)
-      abs error: 8.881784e-16
-      rel error: 4.678566e-16
-      rev value @ max viol: -1.898399e+00
-      fwd value @ max viol: -1.898399e+00
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-4.008007e-07)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: 4.008007e-01
+      fwd value @ max viol: 4.008007e-01
 
     Directional Derivative (Jfwd)
-    [[-5.26579698]
-     [ 0.54358276]
-     [-0.66448227]
-     [ 1.84748994]]
+    [[-4.37631498]
+     [-1.38484191]
+     [ 1.63105405]
+     [-0.90990853]]
 
     Directional Derivative (Jrev)
-    [[-2.13170345  1.0207905   2.94335976 -3.83911551]]
+    [[-3.42005803  2.26554965  6.26509427 -5.63037813]]
 
     Directional FD Derivative (Jfd)
-    [[-5.26579698]
-     [ 0.54358276]
-     [-0.66448227]
-     [ 1.84748994]]
+    [[-4.37631498]
+     [-1.38484191]
+     [ 1.63105405]
+     [-0.90990853]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x1'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-1.867481e-07)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-4.237322e-06)
       abs error: 0.000000e+00
       rel error: 0.000000e+00
-      rev value @ max viol: 1.867481e-01
-      fd value @ max viol: 1.867481e-01 (fd:forward)
+      rev value @ max viol: 4.237322e+00
+      fd value @ max viol: 4.237322e+00 (fd:forward)
 
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-1.867481e-07)
-      abs error: 1.110223e-16
-      rel error: 5.945031e-16
-      rev value @ max viol: 1.867481e-01
-      fwd value @ max viol: 1.867481e-01
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-4.237322e-06)
+      abs error: 0.000000e+00
+      rel error: 0.000000e+00
+      rev value @ max viol: 4.237322e+00
+      fwd value @ max viol: 4.237322e+00
 
     Directional Derivative (Jfwd)
-    [[-3.40285195]
-     [-0.6122807 ]
-     [ 1.76947934]
-     [-4.49224781]]
+    [[-7.89486017]
+     [-7.97743193]
+     [ 4.45900976]
+     [-9.8216166 ]]
 
     Directional Derivative (Jrev)
-    [[-3.22734126 -0.54442434  1.70487435  0.09253042]]
+    [[-0.57891061 -0.26939713  7.92481223  1.15075639]]
 
     Directional FD Derivative (Jfd)
-    [[-3.40285195]
-     [-0.6122807 ]
-     [ 1.76947934]
-     [-4.49224781]]
+    [[-7.89486017]
+     [-7.97743193]
+     [ 4.45900976]
+     [-9.8216166 ]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   <span style="color: #00ffff; text-decoration-color: #00ffff; font-weight: bold">mycomp</span>: <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">'y1'</span> wrt <span style="color: #00ff00; text-decoration-color: #00ff00; font-weight: bold">(d)'x2'</span>
 
-    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-4.496401e-06)
-      abs error: 0.000000e+00
-      rel error: 0.000000e+00
-      rev value @ max viol: -4.496401e+00
-      fd value @ max viol: -4.496401e+00 (fd:forward)
+    Max Tolerance Violation ([rev, fd] Dot Product Test) : (-6.418910e-06)
+      abs error: 1.776357e-15
+      rel error: 2.767381e-16
+      rev value @ max viol: 6.418910e+00
+      fd value @ max viol: 6.418910e+00 (fd:forward)
 
-    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-4.496401e-06)
-      abs error: 3.552714e-15
-      rel error: 7.901238e-16
-      rev value @ max viol: -4.496401e+00
-      fwd value @ max viol: -4.496401e+00
+    Max Tolerance Violation ([rev, fwd] Dot Product Test) : (-6.418910e-06)
+      abs error: 8.881784e-16
+      rel error: 1.383691e-16
+      rev value @ max viol: 6.418910e+00
+      fwd value @ max viol: 6.418910e+00
 
     Directional Derivative (Jfwd)
-    [[-17.39623944]
-     [ 14.70321304]
-     [ 18.28352345]
-     [-21.00064731]]
+    [[-19.86638126]
+     [  1.80656478]
+     [  4.94610224]
+     [-24.72654686]]
 
     Directional Derivative (Jrev)
-    [[-10.65022617  -1.79660034   5.62608535   0.30535039]]
+    [[-1.91040501 -0.88901053 26.15188034  3.7974961 ]]
 
     Directional FD Derivative (Jfd)
-    [[-17.39623944]
-     [ 14.70321304]
-     [ 18.28352345]
-     [-21.00064731]]
+    [[-19.86638126]
+     [  1.80656478]
+     [  4.94610224]
+     [-24.72654686]]
 
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

@@ -799,7 +799,7 @@ match their non-smooth counterparts.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/cd38d6651e5427e08eb2924f856644b1258db8938cbb4443af87291ea6bb11ac.png" src="../../../_images/cd38d6651e5427e08eb2924f856644b1258db8938cbb4443af87291ea6bb11ac.png" />
+<img alt="../../../_images/217843a5d49016f978838594c5e747d4696146a6c6924d7ada28540c18a868c4.png" src="../../../_images/217843a5d49016f978838594c5e747d4696146a6c6924d7ada28540c18a868c4.png" />
 </div>
 </div>
 <div class="cell tag_hide-input docutils container">
@@ -830,7 +830,7 @@ match their non-smooth counterparts.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/c183fce9ba0a5588204d8a402a734a692a9f0f3d3faab5f5c91aaf6601e0523c.png" src="../../../_images/c183fce9ba0a5588204d8a402a734a692a9f0f3d3faab5f5c91aaf6601e0523c.png" />
+<img alt="../../../_images/03b0dd9ec6c1d4bb4a56bd3713a2a8e1f4154f7dc44e826e407891aab134defa.png" src="../../../_images/03b0dd9ec6c1d4bb4a56bd3713a2a8e1f4154f7dc44e826e407891aab134defa.png" />
 </div>
 </div>
 </section>
@@ -841,8 +841,8 @@ match their non-smooth counterparts.</p>
 Rather than provide a component to wrap a <code class="docutils literal notranslate"><span class="pre">jax</span></code> function and provide derivatives automatically, consider the following example as a template for how to utilize <code class="docutils literal notranslate"><span class="pre">jax</span></code> in combination with OpenMDAO components.</p>
 <p>The following component uses the <code class="docutils literal notranslate"><span class="pre">jax</span></code> library’s numpy implementation to compute the root-mean-square (rms) of an array of data.  It then passes this data through the <code class="docutils literal notranslate"><span class="pre">openmdao.jax.act_tanh</span></code> activation function.</p>
 <p>The arguments to <code class="docutils literal notranslate"><span class="pre">act_tanh</span></code> are such that it will return a value of approximately 1.0 if the rms is greater than a threshold value of 0.5, or approximately 0.0 if the rms is less than this value.  This <code class="docutils literal notranslate"><span class="pre">act_tanh</span></code> function is an activation function that smoothly transitions from 0.0 to 1.0 such that it is differentiable. Near the threhold value it will return some value between 0.0 and 1.0.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-04732001-1c39-4916-b1b6-7100b08c9b98">
-<span class="eqno">(1)<a class="headerlink" href="#equation-04732001-1c39-4916-b1b6-7100b08c9b98" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-16f95351-f2cb-44fd-a3ff-705b031b8f1d">
+<span class="eqno">(1)<a class="headerlink" href="#equation-16f95351-f2cb-44fd-a3ff-705b031b8f1d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \mathrm{rms\_switch} = \mathrm{act\_tanh}\left(\sqrt{\frac{1}{n}\sum{\left(x^2\right)}}\right)
 \end{align}\]</div>
 <section id="compute-primal">

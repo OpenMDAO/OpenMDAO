@@ -859,11 +859,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     Solution: 
 --------------------------------------------------------------------------------
-    Total Time:                    0.1152
-       User Objective Time :       0.0133
-       User Sensitivity Time :     0.0956
-       Interface Time :            0.0045
-       Opt Solver Time:            0.0019
+    Total Time:                    0.0502
+       User Objective Time :       0.0060
+       User Sensitivity Time :     0.0409
+       Interface Time :            0.0025
+       Opt Solver Time:            0.0009
     Calls to Objective Function :       6
     Calls to Sens Function :            6
 
@@ -875,12 +875,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
    Variables (c - continuous, i - integer, d - discrete)
       Index  Name   Type      Lower Bound            Value      Upper Bound     Status
           0  z_0      c    -1.000000E+01     1.977639E+00     1.000000E+01           
-          1  z_1      c     0.000000E+00     2.304694E-15     1.000000E+01          l
-          2  x_0      c     0.000000E+00     0.000000E+00     1.000000E+01          l
+          1  z_1      c     0.000000E+00     0.000000E+00     1.000000E+01          l
+          2  x_0      c     0.000000E+00     7.459756E-16     1.000000E+01          l
 
    Constraints (i - inequality, e - equality)
       Index  Name Type          Lower           Value           Upper    Status  Lagrange Multiplier
-          0  con1    i  -1.000000E+20   -8.335510E-11    0.000000E+00         u    -9.86840E-01
+          0  con1    i  -1.000000E+20   -8.567680E-11    0.000000E+00         u    -9.86840E-01
           1  con2    i  -1.000000E+20   -2.024472E+01    0.000000E+00               0.00000E+00
 
 
@@ -894,11 +894,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 Driver:  pyOptSparseDriver
   success     : True
   iterations  : 7
-  runtime     : 1.2613E-01 s
+  runtime     : 5.4853E-02 s
   model_evals : 7
-  model_time  : 1.0292E-02 s
+  model_time  : 4.5059E-03 s
   deriv_evals : 6
-  deriv_time  : 9.5433E-02 s
+  deriv_time  : 4.0848E-02 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -911,7 +911,7 @@ Driver:  pyOptSparseDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.9776388834865957
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.977638883487249
 </pre></div>
 </div>
 </div>
@@ -935,11 +935,11 @@ Driver:  pyOptSparseDriver
         <table style="border: 1px solid #999; border-collapse: collapse;">
         <tr><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Option</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Default</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Acceptable Values</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Acceptable Types</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Description</th></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">debug_print</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;desvars&#x27;, &#x27;nl_cons&#x27;, &#x27;ln_cons&#x27;, &#x27;objs&#x27;, &#x27;totals&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;list&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">List of what type of Driver variables to print at each iteration.</td></tr>
-       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">gradient_method</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">openmdao</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;pyopt_fd&#x27;, &#x27;openmdao&#x27;, &#x27;snopt_fd&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Finite difference implementation to use</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">gradient_method</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">openmdao</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;snopt_fd&#x27;, &#x27;openmdao&#x27;, &#x27;pyopt_fd&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Finite difference implementation to use</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">hist_file</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;str&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">File location for saving pyopt_sparse optimization history. Default is None for no output.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">hotstart_file</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;str&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">File location of a pyopt_sparse optimization history to use to hot start the optimization. Default is None.</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">invalid_desvar_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;warn&#x27;, &#x27;raise&#x27;, &#x27;ignore&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Behavior of driver if the initial value of a design variable exceeds its bounds. The default value may beset using the `OPENMDAO_INVALID_DESVAR_BEHAVIOR` environment variable to one of the valid options.</td></tr>
-       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;Egor&#x27;, &#x27;SNOPT&#x27;, &#x27;CONMIN&#x27;, &#x27;NSGA2&#x27;, &#x27;ALPSO&#x27;, &#x27;PSQP&#x27;, &#x27;IPOPT&#x27;, &#x27;Uno&#x27;, &#x27;SLSQP&#x27;, &#x27;NLPQLP&#x27;, &#x27;ParOpt&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizers to use</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">optimizer</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SLSQP</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;NSGA2&#x27;, &#x27;Uno&#x27;, &#x27;NLPQLP&#x27;, &#x27;Egor&#x27;, &#x27;SLSQP&#x27;, &#x27;SNOPT&#x27;, &#x27;PSQP&#x27;, &#x27;ALPSO&#x27;, &#x27;IPOPT&#x27;, &#x27;ParOpt&#x27;, &#x27;CONMIN&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Name of optimizers to use</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">output_dir</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">DEFAULT_REPORTS_DIR</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;str&#x27;, &#x27;_ReprClass&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Directory location of pyopt_sparse output files.Default is {prob_name}_out/reports.</td></tr>
        <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">print_opt_prob</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">False</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[True, False]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;bool&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Print the opt problem summary before running the optimization</td></tr>
        <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">print_results</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">N/A</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[&#x27;bool&#x27;, &#x27;str&#x27;]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Print pyOpt results if True</td></tr>
@@ -959,7 +959,7 @@ Driver:  pyOptSparseDriver
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">pyOptSparseDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/pyoptsparse_driver.py#L187-L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pyOptSparseDriver.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/pyoptsparse_driver.py#L187-L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize pyopt.</p>
 </dd></dl>
 
@@ -988,11 +988,11 @@ Driver:  pyOptSparseDriver
 Driver:  pyOptSparseDriver
   success     : True
   iterations  : 7
-  runtime     : 7.1899E-02 s
+  runtime     : 2.5013E-02 s
   model_evals : 7
-  model_time  : 1.3108E-02 s
+  model_time  : 4.3235E-03 s
   deriv_evals : 6
-  deriv_time  : 4.3411E-02 s
+  deriv_time  : 1.3503E-02 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -1005,7 +1005,7 @@ Driver:  pyOptSparseDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.9776388834865957
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.977638883487249
 </pre></div>
 </div>
 </div>
@@ -1038,11 +1038,11 @@ Driver:  pyOptSparseDriver
 
     Solution: 
 --------------------------------------------------------------------------------
-    Total Time:                    0.0463
-       User Objective Time :       0.0124
-       User Sensitivity Time :     0.0288
-       Interface Time :            0.0040
-       Opt Solver Time:            0.0011
+    Total Time:                    0.0192
+       User Objective Time :       0.0049
+       User Sensitivity Time :     0.0116
+       Interface Time :            0.0020
+       Opt Solver Time:            0.0007
     Calls to Objective Function :       6
     Calls to Sens Function :            6
 
@@ -1054,12 +1054,12 @@ Driver:  pyOptSparseDriver
    Variables (c - continuous, i - integer, d - discrete)
       Index  Name   Type      Lower Bound            Value      Upper Bound     Status
           0  z_0      c    -1.000000E+01     1.977639E+00     1.000000E+01           
-          1  z_1      c     0.000000E+00     2.304694E-15     1.000000E+01          l
-          2  x_0      c     0.000000E+00     0.000000E+00     1.000000E+01          l
+          1  z_1      c     0.000000E+00     0.000000E+00     1.000000E+01          l
+          2  x_0      c     0.000000E+00     7.459756E-16     1.000000E+01          l
 
    Constraints (i - inequality, e - equality)
       Index  Name Type          Lower           Value           Upper    Status  Lagrange Multiplier
-          0  con1    i  -1.000000E+20   -8.335510E-11    0.000000E+00         u    -9.86840E-01
+          0  con1    i  -1.000000E+20   -8.567680E-11    0.000000E+00         u    -9.86840E-01
           1  con2    i  -1.000000E+20   -2.024472E+01    0.000000E+00               0.00000E+00
 
 
@@ -1073,11 +1073,11 @@ Driver:  pyOptSparseDriver
 Driver:  pyOptSparseDriver
   success     : True
   iterations  : 7
-  runtime     : 5.2374E-02 s
+  runtime     : 2.2115E-02 s
   model_evals : 7
-  model_time  : 9.2044E-03 s
+  model_time  : 3.9237E-03 s
   deriv_evals : 6
-  deriv_time  : 2.8682E-02 s
+  deriv_time  : 1.1491E-02 s
   exit_status : SUCCESS
 </pre></div>
 </div>
@@ -1090,7 +1090,7 @@ Driver:  pyOptSparseDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.9776388834865957
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.977638883487249
 </pre></div>
 </div>
 </div>
@@ -1118,11 +1118,11 @@ Driver:  pyOptSparseDriver
 
     Solution: 
 --------------------------------------------------------------------------------
-    Total Time:                    0.0626
-       User Objective Time :       0.0216
-       User Sensitivity Time :     0.0371
-       Interface Time :            0.0029
-       Opt Solver Time:            0.0010
+    Total Time:                    0.0128
+       User Objective Time :       0.0033
+       User Sensitivity Time :     0.0076
+       Interface Time :            0.0014
+       Opt Solver Time:            0.0005
     Calls to Objective Function :       4
     Calls to Sens Function :            4
 
@@ -1153,11 +1153,11 @@ Driver:  pyOptSparseDriver
 Driver:  pyOptSparseDriver
   success     : False
   iterations  : 5
-  runtime     : 7.1060E-02 s
+  runtime     : 1.6027E-02 s
   model_evals : 5
-  model_time  : 1.1032E-02 s
+  model_time  : 2.6466E-03 s
   deriv_evals : 4
-  deriv_time  : 3.6984E-02 s
+  deriv_time  : 7.5568E-03 s
   exit_status : FAIL
 </pre></div>
 </div>
@@ -1170,7 +1170,7 @@ Driver:  pyOptSparseDriver
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.983377083309555
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.9833770833077229
 </pre></div>
 </div>
 </div>

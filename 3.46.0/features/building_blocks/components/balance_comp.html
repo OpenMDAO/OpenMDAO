@@ -615,7 +615,7 @@ document.write(`
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">BalanceComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/balance_comp.py#L77-L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">BalanceComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/balance_comp.py#L77-L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize a BalanceComp, optionally creating a new implicit state variable.</p>
 <p>The BalanceComp allows for the creation of one or more implicit state variables,
 and computes the residuals for those variables based on the following equation.</p>
@@ -739,7 +739,7 @@ method:</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">BalanceComp.</span></span><span class="sig-name descname"><span class="pre">add_balance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eq_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lhs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_mult</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lhs_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/balance_comp.py#L296-L410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">BalanceComp.</span></span><span class="sig-name descname"><span class="pre">add_balance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eq_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lhs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_mult</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lhs_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mult_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/balance_comp.py#L296-L410"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add a new state variable and associated equation to be balanced.</p>
 <p>This will create new inputs <cite>lhs:name</cite>, <cite>rhs:name</cite>, and <cite>mult:name</cite> that will
 define the left and right sides of the equation to be balanced, and a
@@ -795,7 +795,7 @@ of the equation, if used (see <cite>add_input</cite> method).</p>
 </div></blockquote>
 <p>Note that the <code class="docutils literal notranslate"><span class="pre">kwargs</span></code> arguments can include any of the keyword arguments normally available
 when creating an output variable with the
-<code class="docutils literal notranslate"><span class="pre">add_output</span></code> method of a <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/component.py">Component</a>.</p>
+<code class="docutils literal notranslate"><span class="pre">add_output</span></code> method of a <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/component.py">Component</a>.</p>
 </section>
 <section id="example-scalar-root-finding">
 <h2>Example:  Scalar Root Finding<a class="headerlink" href="#example-scalar-root-finding" title="Link to this heading">#</a></h2>
@@ -931,31 +931,31 @@ they need not be connected.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-1.94258684e-03 -8.21789943e-03 -3.91709753e-02 -9.75879433e-03
- -1.22745109e-02 -1.38457535e-02 -1.86379047e-03 -2.42895725e-02
- -3.20991129e-02 -6.61386507e-03 -2.25359408e-02 -9.69112200e-03
- -1.93696754e-02 -5.91810236e-04 -1.00941741e-02 -3.17654217e-03
- -4.13059260e-03 -1.30177491e-02 -1.13148157e-02 -3.91942308e-03
- -1.35335070e-02 -5.39598750e-02 -2.35994890e-02 -1.02393973e-02
- -6.49979570e-03 -1.86207404e-02 -1.32824516e-04 -7.01381635e-02
- -6.22768552e-03 -1.01711243e-02 -5.05491822e-03 -2.77597360e-02
- -1.60446469e-02 -1.60042396e-02 -6.93462664e-04 -1.49714986e-02
- -1.84077455e-03 -3.86167058e-02 -3.74654672e-03 -5.16589955e-03
- -5.50587827e-03 -1.70444102e-03 -5.53029626e-04 -4.54639573e-03
- -1.18029692e-02 -2.45269329e-02 -7.24904471e-02 -1.55344352e-02
- -2.26248485e-02 -1.88346804e-02 -1.37712767e-03 -5.60006674e-03
- -3.45775401e-02 -8.92350574e-02 -1.34631011e-02 -1.04207127e-01
- -8.60939482e-04 -8.70993777e-03 -1.52299529e-02 -1.71253999e-02
- -1.11868133e-01 -3.76221735e-02 -9.86322387e-03 -7.36948652e-03
- -2.54912574e-04 -8.25718169e-03 -3.75526819e-02 -1.04355032e-03
- -1.46552734e-02 -1.12796844e-03 -1.84738205e-03 -2.46661315e-01
- -1.06460432e-02 -1.85537639e-02 -4.50115531e-04 -7.02922976e-03
- -3.96137601e-03 -4.76868036e-03 -1.03008694e-02 -9.43476107e-03
- -4.81339724e-03 -3.43412106e-03 -1.19431902e-02 -4.26149978e-03
- -5.97655219e-02 -1.50534645e-02 -2.95682755e-02 -3.63972748e-03
- -1.02692983e-01 -3.00292573e-02 -1.20613948e-02 -1.14613236e-02
- -1.04159669e-02 -9.50282344e-03 -4.52206522e-01 -2.34409276e-03
- -9.17886211e-03 -1.48314216e-02 -2.33462842e-03 -4.20733056e-03]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-8.40348824e-03 -1.47639661e-02 -9.77422818e-03 -3.89662054e-02
+ -2.74608892e-02 -9.76203962e-04 -6.86402333e-02 -9.33037306e-03
+ -1.37286522e-02 -1.43463839e-01 -1.43763498e-02 -4.38456612e-03
+ -1.02423441e-02 -9.44199154e-03 -6.85210388e-03 -3.04336874e-02
+ -2.75325262e-02 -1.11000123e-02 -1.32720594e-03 -2.91981599e-03
+ -5.91257030e-01 -1.40074611e-03 -7.73856783e-03 -7.22280342e-03
+ -2.75153063e-02 -6.79772127e-03 -4.92278054e-04 -7.67071379e-04
+ -1.47278341e-02 -9.76846781e-03 -4.84861455e-02 -1.38166988e-02
+ -1.40357108e-02 -1.40289920e-02 -5.00987530e-02 -3.28711132e-02
+ -2.09589001e-01 -7.77593315e-03 -8.92716115e-04 -4.11483299e-02
+ -4.43785229e-03 -1.84674290e-02 -1.01314884e-02 -4.61046967e-03
+ -9.61968300e-03 -1.11922554e-02 -1.02190141e-02 -2.23777247e-03
+ -3.39483465e-03 -1.06680175e-02 -4.85443331e-02 -1.77110944e-02
+ -6.60237578e-03 -3.92932329e-04 -1.47427757e-02 -3.31507325e-02
+ -6.84971099e-03 -4.47186058e-03 -1.56789038e-02 -1.44511912e-02
+ -2.10167538e-02 -4.53193448e-04 -2.77988615e-03 -1.99816498e-02
+ -2.46907341e-02 -2.57340407e-02 -7.02663089e-03 -3.62548511e-03
+ -1.71800310e-02 -8.57415561e-03 -1.81395228e-03 -1.64487619e-02
+ -2.14618530e-02 -1.67688500e-02 -1.54623192e-02 -5.55925305e-03
+ -8.02148260e-03 -1.97151999e-02 -5.25301749e-02 -2.15790874e-02
+ -1.11064499e-02 -7.34597087e-02 -1.50102136e-02 -2.62336718e-02
+ -3.64824382e-03 -3.83991827e-03 -4.61214772e-03 -7.71923759e-03
+ -5.01361109e-03 -1.99807943e-03 -2.75813997e-02 -5.52971425e-02
+ -9.90912628e-05 -1.77936795e-02 -2.84896803e-04 -3.50987843e-03
+ -3.74957778e-03 -1.38205466e-02 -4.67088432e-02 -1.22843258e-02]
 </pre></div>
 </div>
 </div>
@@ -967,31 +967,31 @@ they need not be connected.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-1.94258684e-03 -8.21789943e-03 -3.91709753e-02 -9.75879433e-03
- -1.22745109e-02 -1.38457535e-02 -1.86379047e-03 -2.42895725e-02
- -3.20991129e-02 -6.61386507e-03 -2.25359408e-02 -9.69112200e-03
- -1.93696754e-02 -5.91810236e-04 -1.00941741e-02 -3.17654217e-03
- -4.13059260e-03 -1.30177491e-02 -1.13148157e-02 -3.91942308e-03
- -1.35335070e-02 -5.39598750e-02 -2.35994890e-02 -1.02393973e-02
- -6.49979570e-03 -1.86207404e-02 -1.32824516e-04 -7.01381635e-02
- -6.22768552e-03 -1.01711243e-02 -5.05491822e-03 -2.77597360e-02
- -1.60446469e-02 -1.60042396e-02 -6.93462664e-04 -1.49714986e-02
- -1.84077455e-03 -3.86167058e-02 -3.74654672e-03 -5.16589955e-03
- -5.50587827e-03 -1.70444102e-03 -5.53029626e-04 -4.54639573e-03
- -1.18029692e-02 -2.45269329e-02 -7.24904471e-02 -1.55344352e-02
- -2.26248485e-02 -1.88346804e-02 -1.37712767e-03 -5.60006674e-03
- -3.45775401e-02 -8.92350574e-02 -1.34631011e-02 -1.04207127e-01
- -8.60939482e-04 -8.70993777e-03 -1.52299529e-02 -1.71253999e-02
- -1.11868133e-01 -3.76221735e-02 -9.86322387e-03 -7.36948652e-03
- -2.54912574e-04 -8.25718169e-03 -3.75526819e-02 -1.04355032e-03
- -1.46552734e-02 -1.12796844e-03 -1.84738205e-03 -2.46661315e-01
- -1.06460432e-02 -1.85537639e-02 -4.50115531e-04 -7.02922976e-03
- -3.96137601e-03 -4.76868036e-03 -1.03008694e-02 -9.43476107e-03
- -4.81339724e-03 -3.43412106e-03 -1.19431902e-02 -4.26149978e-03
- -5.97655219e-02 -1.50534645e-02 -2.95682755e-02 -3.63972748e-03
- -1.02692983e-01 -3.00292573e-02 -1.20613948e-02 -1.14613236e-02
- -1.04159669e-02 -9.50282344e-03 -4.52206522e-01 -2.34409276e-03
- -9.17886211e-03 -1.48314216e-02 -2.33462842e-03 -4.20733056e-03]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[-8.40348824e-03 -1.47639661e-02 -9.77422818e-03 -3.89662054e-02
+ -2.74608892e-02 -9.76203962e-04 -6.86402333e-02 -9.33037306e-03
+ -1.37286522e-02 -1.43463839e-01 -1.43763498e-02 -4.38456612e-03
+ -1.02423441e-02 -9.44199154e-03 -6.85210388e-03 -3.04336874e-02
+ -2.75325262e-02 -1.11000123e-02 -1.32720594e-03 -2.91981599e-03
+ -5.91257030e-01 -1.40074611e-03 -7.73856783e-03 -7.22280342e-03
+ -2.75153063e-02 -6.79772127e-03 -4.92278054e-04 -7.67071379e-04
+ -1.47278341e-02 -9.76846781e-03 -4.84861455e-02 -1.38166988e-02
+ -1.40357108e-02 -1.40289920e-02 -5.00987530e-02 -3.28711132e-02
+ -2.09589001e-01 -7.77593315e-03 -8.92716115e-04 -4.11483299e-02
+ -4.43785229e-03 -1.84674290e-02 -1.01314884e-02 -4.61046967e-03
+ -9.61968300e-03 -1.11922554e-02 -1.02190141e-02 -2.23777247e-03
+ -3.39483465e-03 -1.06680175e-02 -4.85443331e-02 -1.77110944e-02
+ -6.60237578e-03 -3.92932329e-04 -1.47427757e-02 -3.31507325e-02
+ -6.84971099e-03 -4.47186058e-03 -1.56789038e-02 -1.44511912e-02
+ -2.10167538e-02 -4.53193448e-04 -2.77988615e-03 -1.99816498e-02
+ -2.46907341e-02 -2.57340407e-02 -7.02663089e-03 -3.62548511e-03
+ -1.71800310e-02 -8.57415561e-03 -1.81395228e-03 -1.64487619e-02
+ -2.14618530e-02 -1.67688500e-02 -1.54623192e-02 -5.55925305e-03
+ -8.02148260e-03 -1.97151999e-02 -5.25301749e-02 -2.15790874e-02
+ -1.11064499e-02 -7.34597087e-02 -1.50102136e-02 -2.62336718e-02
+ -3.64824382e-03 -3.83991827e-03 -4.61214772e-03 -7.71923759e-03
+ -5.01361109e-03 -1.99807943e-03 -2.75813997e-02 -5.52971425e-02
+ -9.90912628e-05 -1.77936795e-02 -2.84896803e-04 -3.50987843e-03
+ -3.74957778e-03 -1.38205466e-02 -4.67088432e-02 -1.22843258e-02]
 </pre></div>
 </div>
 </div>
@@ -1001,7 +1001,7 @@ they need not be connected.</p>
 <h2>Example:  Providing an Initial Guess for a State Variable<a class="headerlink" href="#example-providing-an-initial-guess-for-a-state-variable" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BalanceComp</span></code> has a <code class="docutils literal notranslate"><span class="pre">guess_func</span></code> option that can be used to supply an initial guess
 value for the state variables.  This option provides the same functionality as the
-<code class="docutils literal notranslate"><span class="pre">guess_nonlinear</span></code> method of <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/core/implicitcomponent.py">ImplicitComponent</a>.</p>
+<code class="docutils literal notranslate"><span class="pre">guess_nonlinear</span></code> method of <a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/core/implicitcomponent.py">ImplicitComponent</a>.</p>
 <p>The Kepler example script shows how <code class="docutils literal notranslate"><span class="pre">guess_func</span></code> can be used.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

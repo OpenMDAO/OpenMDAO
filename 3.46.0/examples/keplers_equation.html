@@ -577,8 +577,8 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="keplers-equation">
 <h1>Kepler’s Equation<a class="headerlink" href="#keplers-equation" title="Link to this heading">#</a></h1>
 <p>This example will demonstrate the use of OpenMDAO for solving an implicit equation commonly found in astrodynamics, Kepler’s Equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b9efbfee-8815-4907-a01c-f5811fe2e5da">
-<span class="eqno">(1)<a class="headerlink" href="#equation-b9efbfee-8815-4907-a01c-f5811fe2e5da" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-38e2d5f3-d6b7-4107-b6f3-6f02ae65faef">
+<span class="eqno">(1)<a class="headerlink" href="#equation-38e2d5f3-d6b7-4107-b6f3-6f02ae65faef" title="Permalink to this equation">#</a></span>\[\begin{align}
 E - e \sin{E} = M
 \end{align}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(M\)</span> is the mean anomaly, <span class="math notranslate nohighlight">\(E\)</span> is the eccentric anomaly, and <span class="math notranslate nohighlight">\(e\)</span> is the eccentricity of the orbit.</p>
@@ -586,8 +586,8 @@ E - e \sin{E} = M
 <section id="using-a-balancecomp-and-newtonsolver">
 <h2>Using a BalanceComp and NewtonSolver<a class="headerlink" href="#using-a-balancecomp-and-newtonsolver" title="Link to this heading">#</a></h2>
 <p>In an effort to simplify things for users, OpenMDAO features a Balance component. For each implicit state variable we assign to the balance, it solves the following equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-81d6ea18-86cf-4a60-8fce-76dded252330">
-<span class="eqno">(2)<a class="headerlink" href="#equation-81d6ea18-86cf-4a60-8fce-76dded252330" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c5833325-5b6b-47fa-b168-daee426bb107">
+<span class="eqno">(2)<a class="headerlink" href="#equation-c5833325-5b6b-47fa-b168-daee426bb107" title="Permalink to this equation">#</a></span>\[\begin{align}
 lhs(var) \cdot mult(var) = rhs(var)
 \end{align}\]</div>
 <p>The <em>mult</em> term is an optional multiplier than can be applied to the left-hand side (LHS) of the equation. For our example, we will assign the right-hand side (RHS) to the mean anomaly (<span class="math notranslate nohighlight">\(M\)</span>), and the left-hand side to <span class="math notranslate nohighlight">\(E - e \sin{E}\)</span>.</p>
@@ -677,8 +677,8 @@ E = [2.02317564]
 <section id="using-fixed-point-iteration-with-an-implicitcomponent">
 <h2>Using Fixed-Point Iteration with an ImplicitComponent<a class="headerlink" href="#using-fixed-point-iteration-with-an-implicitcomponent" title="Link to this heading">#</a></h2>
 <p>One approach to solving Kepler’s Equation is to use fixed-point iteration:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6f6c5cd8-1456-44ca-88a1-74693b0907c7">
-<span class="eqno">(3)<a class="headerlink" href="#equation-6f6c5cd8-1456-44ca-88a1-74693b0907c7" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e887e479-5a19-4ffe-afde-0e4de9a40d74">
+<span class="eqno">(3)<a class="headerlink" href="#equation-e887e479-5a19-4ffe-afde-0e4de9a40d74" title="Permalink to this equation">#</a></span>\[\begin{align}
 E_{n+1} = M + e \sin{E_{n}}
 \end{align}\]</div>
 <p>We can achieve this behavior by defining a simple ImplicitComponent that “solves itself” by overriding its <code class="docutils literal notranslate"><span class="pre">solve_nonlinear</span></code> method.</p>

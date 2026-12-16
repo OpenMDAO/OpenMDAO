@@ -1364,14 +1364,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 3.67161408e-14 1
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 0.0319283088 1.98245239
++  NL: Newton 3 ; 0.0319283088 0.00294040094
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0477630441 1
-+  |  | precon: LNBGS 1 ; 0.00152353297 0.031897736
-+  |  | precon: LNBGS 2 ; 4.5186703e-05 0.000946059947
++  |  | precon: LNBGS 0 ; 0.0477630186 1
++  |  | precon: LNBGS 1 ; 0.00152402863 0.0319081306
++  |  | precon: LNBGS 2 ; 4.52317965e-05 0.000947004561
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
++  |  | precon:
++  |  | precon:==
++  |  | precon:g2
++  |  | precon:==
++  |  | precon: LNBGS 0 ; 0.0636007246 1
++  |  | precon: LNBGS 1 ; 0.00210060606 0.0330280209
++  |  | precon: LNBGS 2 ; 6.23440949e-05 0.000980241897
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1379,40 +1390,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 2 iterations.
-+  |  LS: BCHK 0 ; 4.51938302e-05 0.00280611846
-+  NL: Newton 3 ; 4.51938302e-05 4.1620739e-06
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 6.24223933e-05 0.00195507985
++  NL: Newton 4 ; 6.24223933e-05 5.74871864e-06
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0160150571 1
-+  |  | precon: LNBGS 1 ; 0.000367874166 0.0229705185
-+  |  | precon: LNBGS 2 ; 1.09033143e-05 0.00068081645
++  |  | precon: LNBGS 0 ; 0.0318036218 1
++  |  | precon: LNBGS 1 ; 0.000944341126 0.02969288
++  |  | precon: LNBGS 2 ; 2.79890702e-05 0.000880059209
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0320753026 1
-+  |  | precon: LNBGS 1 ; 0.000736927088 0.0229749068
-+  |  | precon: LNBGS 2 ; 2.18415655e-05 0.000680946513
-+  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 7.78810993e-14 1
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 8.8873458e-05 1
-+  |  | precon: LNBGS 1 ; 2.47346799e-06 0.0278313463
-+  |  | precon: LNBGS 2 ; 7.3310391e-08 0.000824885096
++  |  | precon: LNBGS 0 ; 0.0636695869 1
++  |  | precon: LNBGS 1 ; 0.00188990494 0.0296830094
++  |  | precon: LNBGS 2 ; 5.60143795e-05 0.000879766655
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1420,21 +1416,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 1.05823898e-16 0.00135878793
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 5.60143795e-05 0.897344311
++  NL: Newton 5 ; 5.60143795e-05 5.15857997e-06
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 2 ; 1.05796471e-16 0.00135843577
++  |  | precon: LNBGS 0 ; 0.000174400861 1
++  |  | precon: LNBGS 1 ; 4.54308118e-06 0.0260496488
++  |  | precon: LNBGS 2 ; 1.34650466e-07 0.000772074549
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 4.53404279e-05 1
-+  |  | precon: LNBGS 1 ; 1.18310215e-06 0.026093758
-+  |  | precon: LNBGS 2 ; 3.50656171e-08 0.000773385227
++  |  | precon: LNBGS 0 ; 0.00029279806 1
++  |  | precon: LNBGS 1 ; 7.4259671e-06 0.0253620776
++  |  | precon: LNBGS 2 ; 2.20095106e-07 0.000751695916
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1442,25 +1442,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 3 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 4 iterations.
-+  |  LS: BCHK 0 ; 3.50656168e-08 0.000775893892
-+  NL: Newton 4 ; 3.50656168e-08 3.22932772e-09
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 2.20095107e-07 0.00392926082
++  NL: Newton 6 ; 2.20095107e-07 2.02694062e-08
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 4.526395e-05 1
-+  |  | precon: LNBGS 1 ; 1.1808363e-06 0.0260877872
-+  |  | precon: LNBGS 2 ; 3.49983924e-08 0.000773206765
++  |  | precon: LNBGS 0 ; 5.55741893e-05 1
++  |  | precon: LNBGS 1 ; 1.64714683e-06 0.0296387018
++  |  | precon: LNBGS 2 ; 4.8819206e-08 0.000878451069
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 9.049284e-05 1
-+  |  | precon: LNBGS 1 ; 2.36063203e-06 0.0260863957
-+  |  | precon: LNBGS 2 ; 6.99659439e-08 0.000773165522
++  |  | precon: LNBGS 0 ; 0.000111368474 1
++  |  | precon: LNBGS 1 ; 3.30081888e-06 0.0296387189
++  |  | precon: LNBGS 2 ; 9.7831811e-08 0.000878451574
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1468,65 +1468,54 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 2.83419878e-13 1
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 9.7831812e-08 0.444497896
++  NL: Newton 7 ; 9.7831812e-08 9.00970841e-09
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 1.04866272e-07 1
-+  |  | precon: LNBGS 1 ; 3.1068301e-09 0.0296265906
-+  |  | precon: LNBGS 2 ; 9.20822463e-11 0.000878092114
-+  |  | precon:LN: LNBGS Converged
++  |  | precon: LNBGS 0 ; 4.1575873e-07 1
++  |  | precon: LNBGS 1 ; 1.23244381e-08 0.0296432456
++  |  | precon: LNBGS 2 ; 3.65279695e-10 0.00087858575
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 4.37796773e-16 0.00154469325
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 2 ; 4.3768331e-16 0.00154429292
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 3.48814523e-08 1
-+  |  | precon: LNBGS 1 ; 1.0351036e-09 0.0296748997
-+  |  | precon: LNBGS 2 ; 3.0679072e-11 0.000879523931
-+  |  | precon:LN: LNBGS Converged
++  |  | precon: LNBGS 0 ; 7.33685647e-07 1
++  |  | precon: LNBGS 1 ; 2.17492735e-08 0.0296438585
++  |  | precon: LNBGS 2 ; 6.44619083e-10 0.000878603916
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 3 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 4 iterations.
-+  |  LS: BCHK 0 ; 3.06776826e-11 0.000874865052
-+  NL: Newton 5 ; 3.06776826e-11 2.82522596e-12
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 6.44618581e-10 0.00658904877
++  NL: Newton 8 ; 6.44618581e-10 5.93654081e-11
 +  NL: Newton Converged
 NL: Newton 0 ; 2.37397296 1
-|  LN: SCIPY 0 ; 0.0983596967 1
-|  LN: SCIPY 1 ; 0.0693696178 0.705264657
-|  LN: SCIPY 2 ; 0.0140631673 0.142976929
-|  LN: SCIPY 3 ; 2.28715194e-16 2.32529382e-15
+|  LN: SCIPY 0 ; 0.0983596974 1
+|  LN: SCIPY 1 ; 0.069369618 0.705264654
+|  LN: SCIPY 2 ; 0.0140631673 0.142976927
+|  LN: SCIPY 3 ; 2.49673036e-16 2.53836726e-15
 |  LS: BCHK 0 ; 0.00515047967 0.00216956121
 NL: Newton 1 ; 0.00515047967 0.00216956121
 |  LN: SCIPY 0 ; 43.4785647 1
 |  LN: SCIPY 1 ; 31.5021075 0.72454341
 |  LN: SCIPY 2 ; 6.15996484 0.141678201
-|  LN: SCIPY 3 ; 1.20483718e-13 2.77110614e-15
-|  LS: BCHK 0 ; 7.76418949e-08 1.5074692e-05
-NL: Newton 2 ; 7.76418949e-08 3.27054672e-08
-|  LN: SCIPY 0 ; 47073.4632 1
-|  LN: SCIPY 1 ; 9397.23777 0.199629199
-|  LN: SCIPY 2 ; 6363.98157 0.135192551
-|  LN: SCIPY 3 ; 1.90133145e-11 4.0390728e-16
+|  LN: SCIPY 3 ; 4.63196606e-14 1.06534475e-15
+|  LS: BCHK 0 ; 7.76418953e-08 1.50746921e-05
+NL: Newton 2 ; 7.76418953e-08 3.27054674e-08
+|  LN: SCIPY 0 ; 47073.4629 1
+|  LN: SCIPY 1 ; 9397.23772 0.199629199
+|  LN: SCIPY 2 ; 6363.98153 0.135192551
+|  LN: SCIPY 3 ; 2.28076994e-11 4.84512886e-16
 |  LS: BCHK 0 ; 0 0
 NL: Newton 3 ; 0 0
 NL: Newton Converged
@@ -1595,20 +1584,24 @@ on, as shown above, and then call <code class="docutils literal notranslate"><sp
 +  NL: Newton 1 ; 2.67512104 0.246362201
 +  |  LS: BCHK 0 ; 0.0161054606 0.0060204605
 +  NL: Newton 2 ; 0.0161054606 0.0014832139
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LS: BCHK 0 ; 4.51938302e-05 0.00280611846
-+  NL: Newton 3 ; 4.51938302e-05 4.1620739e-06
-+  |  LS: BCHK 0 ; 3.50656168e-08 0.000775893892
-+  NL: Newton 4 ; 3.50656168e-08 3.22932772e-09
-+  |  LS: BCHK 0 ; 3.06776826e-11 0.000874865052
-+  NL: Newton 5 ; 3.06776826e-11 2.82522596e-12
++  |  LS: BCHK 0 ; 0.0319283088 1.98245239
++  NL: Newton 3 ; 0.0319283088 0.00294040094
++  |  LS: BCHK 0 ; 6.24223933e-05 0.00195507985
++  NL: Newton 4 ; 6.24223933e-05 5.74871864e-06
++  |  LS: BCHK 0 ; 5.60143795e-05 0.897344311
++  NL: Newton 5 ; 5.60143795e-05 5.15857997e-06
++  |  LS: BCHK 0 ; 2.20095107e-07 0.00392926082
++  NL: Newton 6 ; 2.20095107e-07 2.02694062e-08
++  |  LS: BCHK 0 ; 9.7831812e-08 0.444497896
++  NL: Newton 7 ; 9.7831812e-08 9.00970841e-09
++  |  LS: BCHK 0 ; 6.44618581e-10 0.00658904877
++  NL: Newton 8 ; 6.44618581e-10 5.93654081e-11
 +  NL: Newton Converged
 NL: Newton 0 ; 2.37397296 1
 |  LS: BCHK 0 ; 0.00515047967 0.00216956121
 NL: Newton 1 ; 0.00515047967 0.00216956121
-|  LS: BCHK 0 ; 7.76418949e-08 1.5074692e-05
-NL: Newton 2 ; 7.76418949e-08 3.27054672e-08
+|  LS: BCHK 0 ; 7.76418953e-08 1.50746921e-05
+NL: Newton 2 ; 7.76418953e-08 3.27054674e-08
 |  LS: BCHK 0 ; 0 0
 NL: Newton 3 ; 0 0
 NL: Newton Converged
@@ -1767,14 +1760,25 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 3.67161408e-14 1
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 0.0319283088 1.98245239
++  NL: Newton 3 ; 0.0319283088 0.00294040094
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0477630441 1
-+  |  | precon: LNBGS 1 ; 0.00152353297 0.031897736
-+  |  | precon: LNBGS 2 ; 4.5186703e-05 0.000946059947
++  |  | precon: LNBGS 0 ; 0.0477630186 1
++  |  | precon: LNBGS 1 ; 0.00152402863 0.0319081306
++  |  | precon: LNBGS 2 ; 4.52317965e-05 0.000947004561
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
++  |  | precon:
++  |  | precon:==
++  |  | precon:g2
++  |  | precon:==
++  |  | precon: LNBGS 0 ; 0.0636007246 1
++  |  | precon: LNBGS 1 ; 0.00210060606 0.0330280209
++  |  | precon: LNBGS 2 ; 6.23440949e-05 0.000980241897
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1782,40 +1786,25 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 2 iterations.
-+  |  LS: BCHK 0 ; 4.51938302e-05 0.00280611846
-+  NL: Newton 3 ; 4.51938302e-05 4.1620739e-06
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 6.24223933e-05 0.00195507985
++  NL: Newton 4 ; 6.24223933e-05 5.74871864e-06
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0160150571 1
-+  |  | precon: LNBGS 1 ; 0.000367874166 0.0229705185
-+  |  | precon: LNBGS 2 ; 1.09033143e-05 0.00068081645
++  |  | precon: LNBGS 0 ; 0.0318036218 1
++  |  | precon: LNBGS 1 ; 0.000944341126 0.02969288
++  |  | precon: LNBGS 2 ; 2.79890702e-05 0.000880059209
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0.0320753026 1
-+  |  | precon: LNBGS 1 ; 0.000736927088 0.0229749068
-+  |  | precon: LNBGS 2 ; 2.18415655e-05 0.000680946513
-+  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 7.78810993e-14 1
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 8.8873458e-05 1
-+  |  | precon: LNBGS 1 ; 2.47346799e-06 0.0278313463
-+  |  | precon: LNBGS 2 ; 7.3310391e-08 0.000824885096
++  |  | precon: LNBGS 0 ; 0.0636695869 1
++  |  | precon: LNBGS 1 ; 0.00188990494 0.0296830094
++  |  | precon: LNBGS 2 ; 5.60143795e-05 0.000879766655
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1823,21 +1812,25 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 1.05823898e-16 0.00135878793
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 5.60143795e-05 0.897344311
++  NL: Newton 5 ; 5.60143795e-05 5.15857997e-06
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 2 ; 1.05796471e-16 0.00135843577
++  |  | precon: LNBGS 0 ; 0.000174400861 1
++  |  | precon: LNBGS 1 ; 4.54308118e-06 0.0260496488
++  |  | precon: LNBGS 2 ; 1.34650466e-07 0.000772074549
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 4.53404279e-05 1
-+  |  | precon: LNBGS 1 ; 1.18310215e-06 0.026093758
-+  |  | precon: LNBGS 2 ; 3.50656171e-08 0.000773385227
++  |  | precon: LNBGS 0 ; 0.00029279806 1
++  |  | precon: LNBGS 1 ; 7.4259671e-06 0.0253620776
++  |  | precon: LNBGS 2 ; 2.20095106e-07 0.000751695916
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1845,25 +1838,25 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 3 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 4 iterations.
-+  |  LS: BCHK 0 ; 3.50656168e-08 0.000775893892
-+  NL: Newton 4 ; 3.50656168e-08 3.22932772e-09
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 2.20095107e-07 0.00392926082
++  NL: Newton 6 ; 2.20095107e-07 2.02694062e-08
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 4.526395e-05 1
-+  |  | precon: LNBGS 1 ; 1.1808363e-06 0.0260877872
-+  |  | precon: LNBGS 2 ; 3.49983924e-08 0.000773206765
++  |  | precon: LNBGS 0 ; 5.55741893e-05 1
++  |  | precon: LNBGS 1 ; 1.64714683e-06 0.0296387018
++  |  | precon: LNBGS 2 ; 4.8819206e-08 0.000878451069
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 9.049284e-05 1
-+  |  | precon: LNBGS 1 ; 2.36063203e-06 0.0260863957
-+  |  | precon: LNBGS 2 ; 6.99659439e-08 0.000773165522
++  |  | precon: LNBGS 0 ; 0.000111368474 1
++  |  | precon: LNBGS 1 ; 3.30081888e-06 0.0296387189
++  |  | precon: LNBGS 2 ; 9.7831811e-08 0.000878451574
 +  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
@@ -1871,65 +1864,54 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 0 ; 2.83419878e-13 1
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 9.7831812e-08 0.444497896
++  NL: Newton 7 ; 9.7831812e-08 9.00970841e-09
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 1.04866272e-07 1
-+  |  | precon: LNBGS 1 ; 3.1068301e-09 0.0296265906
-+  |  | precon: LNBGS 2 ; 9.20822463e-11 0.000878092114
-+  |  | precon:LN: LNBGS Converged
++  |  | precon: LNBGS 0 ; 4.1575873e-07 1
++  |  | precon: LNBGS 1 ; 1.23244381e-08 0.0296432456
++  |  | precon: LNBGS 2 ; 3.65279695e-10 0.00087858575
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 1 ; 4.37796773e-16 0.00154469325
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 0 0
-+  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 2 ; 4.3768331e-16 0.00154429292
-+  |  | precon:
-+  |  | precon:==
-+  |  | precon:g2
-+  |  | precon:==
-+  |  | precon: LNBGS 0 ; 3.48814523e-08 1
-+  |  | precon: LNBGS 1 ; 1.0351036e-09 0.0296748997
-+  |  | precon: LNBGS 2 ; 3.0679072e-11 0.000879523931
-+  |  | precon:LN: LNBGS Converged
++  |  | precon: LNBGS 0 ; 7.33685647e-07 1
++  |  | precon: LNBGS 1 ; 2.17492735e-08 0.0296438585
++  |  | precon: LNBGS 2 ; 6.44619083e-10 0.000878603916
++  |  | precon:LN: LNBGSSolver 'LN: LNBGS' on system 'g2' failed to converge in 2 iterations.
 +  |  | precon:
 +  |  | precon:==
 +  |  | precon:g2
 +  |  | precon:==
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
-+  |  LN: SCIPY 3 ; 0 0
-+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 4 iterations.
-+  |  LS: BCHK 0 ; 3.06776826e-11 0.000874865052
-+  NL: Newton 5 ; 3.06776826e-11 2.82522596e-12
++  |  LN: SCIPY 0 ; 0 0
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LS: BCHK 0 ; 6.44618581e-10 0.00658904877
++  NL: Newton 8 ; 6.44618581e-10 5.93654081e-11
 +  NL: Newton Converged
 NL: Newton 0 ; 2.37397296 1
-|  LN: SCIPY 0 ; 0.0983596967 1
-|  LN: SCIPY 1 ; 0.0693696178 0.705264657
-|  LN: SCIPY 2 ; 0.0140631673 0.142976929
-|  LN: SCIPY 3 ; 2.28715194e-16 2.32529382e-15
+|  LN: SCIPY 0 ; 0.0983596974 1
+|  LN: SCIPY 1 ; 0.069369618 0.705264654
+|  LN: SCIPY 2 ; 0.0140631673 0.142976927
+|  LN: SCIPY 3 ; 2.49673036e-16 2.53836726e-15
 |  LS: BCHK 0 ; 0.00515047967 0.00216956121
 NL: Newton 1 ; 0.00515047967 0.00216956121
 |  LN: SCIPY 0 ; 43.4785647 1
 |  LN: SCIPY 1 ; 31.5021075 0.72454341
 |  LN: SCIPY 2 ; 6.15996484 0.141678201
-|  LN: SCIPY 3 ; 1.20483718e-13 2.77110614e-15
-|  LS: BCHK 0 ; 7.76418949e-08 1.5074692e-05
-NL: Newton 2 ; 7.76418949e-08 3.27054672e-08
-|  LN: SCIPY 0 ; 47073.4632 1
-|  LN: SCIPY 1 ; 9397.23777 0.199629199
-|  LN: SCIPY 2 ; 6363.98157 0.135192551
-|  LN: SCIPY 3 ; 1.90133145e-11 4.0390728e-16
+|  LN: SCIPY 3 ; 4.63196606e-14 1.06534475e-15
+|  LS: BCHK 0 ; 7.76418953e-08 1.50746921e-05
+NL: Newton 2 ; 7.76418953e-08 3.27054674e-08
+|  LN: SCIPY 0 ; 47073.4629 1
+|  LN: SCIPY 1 ; 9397.23772 0.199629199
+|  LN: SCIPY 2 ; 6363.98153 0.135192551
+|  LN: SCIPY 3 ; 2.28076994e-11 4.84512886e-16
 |  LS: BCHK 0 ; 0 0
 NL: Newton 3 ; 0 0
 NL: Newton Converged
@@ -1992,16 +1974,14 @@ NL: Newton Converged
 +  NL: Newton 4 ; 1.04347169e-06 3.53704303e-06
 +  |  LS: BCHK 0 ; 2.34603612e-06 2.24829878
 +  NL: Newton 5 ; 2.34603612e-06 7.95232953e-06
-+  |  LS: BCHK 0 ; 6.75221352e-08 0.0287813707
-+  NL: Newton 6 ; 6.75221352e-08 2.28878944e-07
-+  |  LS: BCHK 0 ; 6.11918965e-08 0.90624943
-+  NL: Newton 7 ; 6.11918965e-08 2.07421412e-07
-+  |  LS: BCHK 0 ; 4.34274028e-09 0.0709692055
-+  NL: Newton 8 ; 4.34274028e-09 1.47205328e-08
-+  |  LS: BCHK 0 ; 1.49051271e-09 0.3432194
-+  NL: Newton 9 ; 1.49051271e-09 5.05237245e-09
-+  |  LS: BCHK 0 ; 1.5427104e-11 0.0103501996
-+  NL: Newton 10 ; 1.5427104e-11 5.22930631e-11
++  |  LS: BCHK 0 ; 3.01358217e-08 0.012845421
++  NL: Newton 6 ; 3.01358217e-08 1.02151021e-07
++  |  LS: BCHK 0 ; 1.36617051e-09 0.0453337733
++  NL: Newton 7 ; 1.36617051e-09 4.63089123e-09
++  |  LS: BCHK 0 ; 7.65679853e-10 0.56045702
++  NL: Newton 8 ; 7.65679853e-10 2.5954155e-09
++  |  LS: BCHK 0 ; 7.33850758e-11 0.0958430283
++  NL: Newton 9 ; 7.33850758e-11 2.48752481e-10
 +  NL: Newton Converged
 </pre></div>
 </div>
@@ -2050,10 +2030,6 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
-  change = bounded - u_data
-</pre></div>
-</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NewtonSolver 'NL: Newton' on system '': residuals contain 'inf' or 'NaN' after 2 iterations.
 
 # Inputs and outputs at start of iteration 'rank0:root._solve_nonlinear|0':
@@ -2080,6 +2056,10 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
  'sub1.sub2.g1.d2.y2': array([1.])}
 
 Inputs and outputs at start of iteration have been saved to 'solver_errors.0.out'.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
+  change = bounded - u_data
 </pre></div>
 </div>
 </div>

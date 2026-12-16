@@ -690,7 +690,7 @@ whose derivatives are required.</p>
 recorded. When recording derivatives, derivatives will be recorded for all responses.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">AnalysisDriver.</span></span><span class="sig-name descname"><span class="pre">add_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel_deriv_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_linear_solution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/analysis_driver.py#L99-L143"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">AnalysisDriver.</span></span><span class="sig-name descname"><span class="pre">add_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel_deriv_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_linear_solution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/analysis_driver.py#L99-L143"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add a response variable to the model associated with this AnalysisDriver.</p>
 <p>For AnalysisDriver, a response is an “output of interest” that we want to monitor
 as a result of changes made in the various samples.</p>
@@ -796,7 +796,7 @@ outputs to be recorded. Alternatively, providing responses as a dictionary allow
 indices, and other metadata to be added in a manner similar to samples.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">AnalysisDriver.</span></span><span class="sig-name descname"><span class="pre">add_responses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">responses</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/analysis_driver.py#L145-L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">AnalysisDriver.</span></span><span class="sig-name descname"><span class="pre">add_responses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">responses</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/analysis_driver.py#L145-L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add multiple responses to be recorded by the AnalysisDriver.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1116,23 +1116,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <span class="n">f_xy</span> <span class="o">=</span> <span class="n">case</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'f_xy'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">assert_near_equal</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">f_xy</span><span class="p">],</span> <span class="n">expected</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 </pre></div>
-</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: SqliteRecorder is running on multiple processors. Cases from rank 2 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_2.
-Note: SqliteRecorder is running on multiple processors. Cases from rank 1 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_1.
-Note: SqliteRecorder is running on multiple processors. Cases from rank 3 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_3.
-Note: SqliteRecorder is running on multiple processors. Cases from rank 0 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_0.
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: SqliteRecorder is running on multiple processors. Cases from rank 0 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_0.
 Note: Metadata is being recorded separately as /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_meta.
+Note: SqliteRecorder is running on multiple processors. Cases from rank 1 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_1.
+Note: SqliteRecorder is running on multiple processors. Cases from rank 2 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_2.
+Note: SqliteRecorder is running on multiple processors. Cases from rank 3 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_0_out/analysis_driver.sql_3.
 Recorded 2 cases on proc 1.
   x          y         f_xy 
  0.500      0.000     19.250
-Recorded 2 cases on proc 2.
  1.000      0.500     21.750
-  x          y         f_xy 
- 1.000      0.000     17.000
- 0.000      1.000     31.000
 Recorded 2 cases on proc 3.
   x          y         f_xy 
  0.000      0.500     26.250
  0.500      1.000     28.750
+Recorded 2 cases on proc 2.
+  x          y         f_xy 
+ 1.000      0.000     17.000
+ 0.000      1.000     31.000
 Recorded 3 cases on proc 0.
   x          y         f_xy 
  0.000      0.000     22.000
@@ -1292,59 +1292,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">+</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">"x1: </span><span class="si">%5.2f</span><span class="s2">, x2: </span><span class="si">%5.2f</span><span class="s2">, c3.y: </span><span class="si">%6.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]))</span>
 </pre></div>
 </div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: SqliteRecorder is running on multiple processors. Cases from rank 0 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_1_out/cases.sql_0.
-Note: Metadata is being recorded separately as /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_1_out/cases.sql_meta.
 Note: SqliteRecorder is running on multiple processors. Cases from rank 1 are being written to /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_1_out/cases.sql_1.
-
-x1:  0.00, x2:  0.11, c3.y:   3.89
-x1:  0.00, x2:  0.33, c3.y:  11.67
-x1:  0.00, x2:  0.56, c3.y:  19.44
-x1:  0.00, x2:  0.78, c3.y:  27.22
-x1:  0.00, x2:  1.00, c3.y:  35.00
-x1:  0.11, x2:  0.11, c3.y:   3.22
-x1:  0.11, x2:  0.33, c3.y:  11.00
-x1:  0.11, x2:  0.56, c3.y:  18.78
-x1:  0.11, x2:  0.78, c3.y:  26.56
-x1:  0.11, x2:  1.00, c3.y:  34.33
-x1:  0.22, x2:  0.11, c3.y:   2.56
-x1:  0.22, x2:  0.33, c3.y:  10.33
-x1:  0.22, x2:  0.56, c3.y:  18.11
-x1:  0.22, x2:  0.78, c3.y:  25.89
-x1:  0.22, x2:  1.00, c3.y:  33.67
-x1:  0.33, x2:  0.11, c3.y:   1.89
-x1:  0.33, x2:  0.33, c3.y:   9.67
-x1:  0.33, x2:  0.56, c3.y:  17.44
-x1:  0.33, x2:  0.78, c3.y:  25.22
-x1:  0.33, x2:  1.00, c3.y:  33.00
-x1:  0.44, x2:  0.11, c3.y:   1.22
-x1:  0.44, x2:  0.33, c3.y:   9.00
-x1:  0.44, x2:  0.56, c3.y:  16.78
-x1:  0.44, x2:  0.78, c3.y:  24.56
-x1:  0.44, x2:  1.00, c3.y:  32.33
-x1:  0.56, x2:  0.11, c3.y:   0.56
-x1:  0.56, x2:  0.33, c3.y:   8.33
-x1:  0.56, x2:  0.56, c3.y:  16.11
-x1:  0.56, x2:  0.78, c3.y:  23.89
-x1:  0.56, x2:  1.00, c3.y:  31.67
-x1:  0.67, x2:  0.11, c3.y:  -0.11
-x1:  0.67, x2:  0.33, c3.y:   7.67
-x1:  0.67, x2:  0.56, c3.y:  15.44
-x1:  0.67, x2:  0.78, c3.y:  23.22
-x1:  0.67, x2:  1.00, c3.y:  31.00
-x1:  0.78, x2:  0.11, c3.y:  -0.78
-x1:  0.78, x2:  0.33, c3.y:   7.00
-x1:  0.78, x2:  0.56, c3.y:  14.78
-x1:  0.78, x2:  0.78, c3.y:  22.56
-x1:  0.78, x2:  1.00, c3.y:  30.33
-x1:  0.89, x2:  0.11, c3.y:  -1.44
-x1:  0.89, x2:  0.33, c3.y:   6.33
-x1:  0.89, x2:  0.56, c3.y:  14.11
-x1:  0.89, x2:  0.78, c3.y:  21.89
-x1:  0.89, x2:  1.00, c3.y:  29.67
-x1:  1.00, x2:  0.11, c3.y:  -2.11
-x1:  1.00, x2:  0.33, c3.y:   5.67
-x1:  1.00, x2:  0.56, c3.y:  13.44
-x1:  1.00, x2:  0.78, c3.y:  21.22
-x1:  1.00, x2:  1.00, c3.y:  29.00
+Note: Metadata is being recorded separately as /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/building_blocks/drivers/mpi_script_1_out/cases.sql_meta.
 
 x1:  0.00, x2:  0.00, c3.y:   0.00
 x1:  0.00, x2:  0.22, c3.y:   7.78
@@ -1396,6 +1345,57 @@ x1:  1.00, x2:  0.22, c3.y:   1.78
 x1:  1.00, x2:  0.44, c3.y:   9.56
 x1:  1.00, x2:  0.67, c3.y:  17.33
 x1:  1.00, x2:  0.89, c3.y:  25.11
+
+x1:  0.00, x2:  0.11, c3.y:   3.89
+x1:  0.00, x2:  0.33, c3.y:  11.67
+x1:  0.00, x2:  0.56, c3.y:  19.44
+x1:  0.00, x2:  0.78, c3.y:  27.22
+x1:  0.00, x2:  1.00, c3.y:  35.00
+x1:  0.11, x2:  0.11, c3.y:   3.22
+x1:  0.11, x2:  0.33, c3.y:  11.00
+x1:  0.11, x2:  0.56, c3.y:  18.78
+x1:  0.11, x2:  0.78, c3.y:  26.56
+x1:  0.11, x2:  1.00, c3.y:  34.33
+x1:  0.22, x2:  0.11, c3.y:   2.56
+x1:  0.22, x2:  0.33, c3.y:  10.33
+x1:  0.22, x2:  0.56, c3.y:  18.11
+x1:  0.22, x2:  0.78, c3.y:  25.89
+x1:  0.22, x2:  1.00, c3.y:  33.67
+x1:  0.33, x2:  0.11, c3.y:   1.89
+x1:  0.33, x2:  0.33, c3.y:   9.67
+x1:  0.33, x2:  0.56, c3.y:  17.44
+x1:  0.33, x2:  0.78, c3.y:  25.22
+x1:  0.33, x2:  1.00, c3.y:  33.00
+x1:  0.44, x2:  0.11, c3.y:   1.22
+x1:  0.44, x2:  0.33, c3.y:   9.00
+x1:  0.44, x2:  0.56, c3.y:  16.78
+x1:  0.44, x2:  0.78, c3.y:  24.56
+x1:  0.44, x2:  1.00, c3.y:  32.33
+x1:  0.56, x2:  0.11, c3.y:   0.56
+x1:  0.56, x2:  0.33, c3.y:   8.33
+x1:  0.56, x2:  0.56, c3.y:  16.11
+x1:  0.56, x2:  0.78, c3.y:  23.89
+x1:  0.56, x2:  1.00, c3.y:  31.67
+x1:  0.67, x2:  0.11, c3.y:  -0.11
+x1:  0.67, x2:  0.33, c3.y:   7.67
+x1:  0.67, x2:  0.56, c3.y:  15.44
+x1:  0.67, x2:  0.78, c3.y:  23.22
+x1:  0.67, x2:  1.00, c3.y:  31.00
+x1:  0.78, x2:  0.11, c3.y:  -0.78
+x1:  0.78, x2:  0.33, c3.y:   7.00
+x1:  0.78, x2:  0.56, c3.y:  14.78
+x1:  0.78, x2:  0.78, c3.y:  22.56
+x1:  0.78, x2:  1.00, c3.y:  30.33
+x1:  0.89, x2:  0.11, c3.y:  -1.44
+x1:  0.89, x2:  0.33, c3.y:   6.33
+x1:  0.89, x2:  0.56, c3.y:  14.11
+x1:  0.89, x2:  0.78, c3.y:  21.89
+x1:  0.89, x2:  1.00, c3.y:  29.67
+x1:  1.00, x2:  0.11, c3.y:  -2.11
+x1:  1.00, x2:  0.33, c3.y:   5.67
+x1:  1.00, x2:  0.56, c3.y:  13.44
+x1:  1.00, x2:  0.78, c3.y:  21.22
+x1:  1.00, x2:  1.00, c3.y:  29.00
 </pre></div>
 </div>
 </div>

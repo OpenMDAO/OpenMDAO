@@ -587,7 +587,7 @@ User’s wishing to implement their own scaling algorithm with a diagonal, linea
 <blockquote>
 <div><dl class="py attribute">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">has_scaling</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L60-L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">has_scaling</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L60-L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Return True if any scaling is applied to design variables, constraints, or objectives.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -603,7 +603,7 @@ User’s wishing to implement their own scaling algorithm with a diagonal, linea
 <blockquote>
 <div><dl class="py attribute">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">setup_requires_run_model</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L72-L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">setup_requires_run_model</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L72-L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Return True if this autoscaler requires that the model be in an executed state.</p>
 <p>Some autoscaling methods may require computing totals or otherwise inspecting
 various inputs and outputs of the model.</p>
@@ -623,7 +623,7 @@ called before configuring the driver.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Driver</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L22-L58"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Driver</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L22-L58"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Perform setup of autoscaler during final setup of the problem.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -639,7 +639,7 @@ called before configuring the driver.</p>
 <blockquote>
 <div><dl class="py attribute">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">report_after_setup</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L90-L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">report_after_setup</span></span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L90-L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Return True if the scaling report should be generated after setup() is called.</p>
 <p>When False (default), the scaling report is generated after the first nonlinear
 totals computation during optimization (the same timing as on master). This is
@@ -661,7 +661,7 @@ this property to return True so that the report reflects the post-configure scal
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">get_bounds_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voi_type</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L204-L226"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">get_bounds_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voi_type</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L204-L226"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Return the pre-computed BoundMap for the given variable type.</p>
 <p>Returns bounds cached during setup() in driver (optimizer) units. The original
 metadata bounds remain in physical (model) units and are not modified.</p>
@@ -689,7 +689,7 @@ directions return None.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_design_var_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L272-L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_design_var_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L272-L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Scale the design variables from the model space to the optimizer space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -705,7 +705,7 @@ directions return None.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_design_var_unscaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L261-L270"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_design_var_unscaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L261-L270"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Unscale the design variables from the optimizer space to the model space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -721,7 +721,7 @@ directions return None.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_constraint_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L283-L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_constraint_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L283-L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Scale the constraints from the model space to the optimizer space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -737,7 +737,7 @@ directions return None.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_objective_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L294-L311"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_objective_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OptimizerVector</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L294-L311"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Scale the objective from the model space to the optimizer space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -759,7 +759,7 @@ to a maximization or vice-versa.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_mult_unscaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">desvar_multipliers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">con_multipliers</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L333-L438"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_mult_unscaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">desvar_multipliers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">con_multipliers</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L333-L438"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Unscale the Lagrange multipliers from optimizer space to model space.</p>
 <p>This method transforms Lagrange multipliers of active constraints (including
 active design variable bounds) from the scaled optimization space back to 
@@ -852,7 +852,7 @@ because they are constant offsets that vanish under differentiation.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_jac_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jac_dict</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L440-L526"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">apply_jac_scaling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jac_dict</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L440-L526"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Scale a Jacobian dictionary from model space to optimizer space.</p>
 <p>Applies the scaling transformation to convert a Jacobian computed in the model’s
 coordinate system to the optimizer’s scaled coordinate system.</p>
@@ -886,7 +886,7 @@ multiplication and division.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">_compute_scaled_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voi_type</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L162-L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">_compute_scaled_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voi_type</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L162-L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Compute a BoundMap of scaled bounds for design variables or constraints.</p>
 <p>Called once during setup() to build and cache scaled bounds. Bounds are read
 from metadata in physical (model) units and transformed to driver (optimizer)
@@ -912,7 +912,7 @@ and .equals is None for inequality constraints or design variables.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">_scale_bound</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_lower</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/drivers/autoscalers/autoscaler.py#L110-L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">Autoscaler.</span></span><span class="sig-name descname"><span class="pre">_scale_bound</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_lower</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/drivers/autoscalers/autoscaler.py#L110-L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Apply scaling to a single bound value, preserving infinite bounds.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

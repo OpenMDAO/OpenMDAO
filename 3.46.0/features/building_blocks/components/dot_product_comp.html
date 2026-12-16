@@ -628,7 +628,7 @@ point.  The lengths of <span class="math notranslate nohighlight">\(a\)</span> a
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">DotProductComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/dot_product_comp.py#L33-L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">DotProductComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/dot_product_comp.py#L33-L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the Dot Product component.</p>
 </dd></dl>
 
@@ -643,7 +643,7 @@ This is also convenient when the different operations have common inputs.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">DotProductComp.</span></span><span class="sig-name descname"><span class="pre">add_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'a'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'b'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/5ec5c29c1b411155b830beb18cb64cbba269cf73/openmdao/components/dot_product_comp.py#L69-L167"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">DotProductComp.</span></span><span class="sig-name descname"><span class="pre">add_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'a'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'b'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/b5aa436ec5eac7590c683f5cb84f221be310a6a3/openmdao/components/dot_product_comp.py#L69-L167"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add a new output product to the dot product component.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -720,10 +720,10 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.00147757 0.00106558 0.00073054 0.00082245 0.00102064 0.00161339
- 0.00025488 0.00052216 0.00074025 0.00061455 0.00112017 0.00041022
- 0.00088687 0.00120742 0.0004479  0.00077734 0.00020141 0.00017339
- 0.00052571 0.00036563 0.00060745 0.00130375 0.00059743 0.00051316]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.00108563 0.00033046 0.00097123 0.0004846  0.00039236 0.00034258
+ 0.00069855 0.00122193 0.00097747 0.00105805 0.00123642 0.00053578
+ 0.00112712 0.00106283 0.00095883 0.00088894 0.00076467 0.00036984
+ 0.00019903 0.00072696 0.00155995 0.0003061  0.00017349 0.00048266]
 </pre></div>
 </div>
 </div>
@@ -786,10 +786,10 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.00053345 0.00059253 0.00133303 0.00028819 0.00070931 0.00039212
- 0.00101771 0.00109611 0.00104155 0.00033693 0.00138856 0.00036573
- 0.00012968 0.00051942 0.00050424 0.000388   0.00136252 0.00063407
- 0.00119765 0.00148955 0.00032299 0.00089375 0.00085171 0.00090345]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.0007016  0.00134812 0.00064841 0.00036753 0.00184775 0.00020675
+ 0.00054739 0.00079601 0.00045024 0.00093642 0.00107775 0.00028854
+ 0.00075155 0.00066388 0.00025916 0.0005927  0.00039693 0.00067827
+ 0.00080359 0.00059893 0.00021352 0.00067329 0.00048026 0.00129977]
 </pre></div>
 </div>
 </div>
@@ -801,10 +801,10 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.00128425 0.0010396  0.00046045 0.00053526 0.00078602 0.00141062
- 0.00106905 0.00110007 0.00062247 0.00029475 0.00138155 0.00075492
- 0.00018397 0.00047073 0.00136638 0.00068706 0.00084284 0.00073917
- 0.00086427 0.00040948 0.00064563 0.00073087 0.00077142 0.00055027]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.00015467 0.00072386 0.00088095 0.00044607 0.00192356 0.00056276
+ 0.00060584 0.00029017 0.00024373 0.0007765  0.00075763 0.00041042
+ 0.00020968 0.00098105 0.00034256 0.00071065 0.00153794 0.00081194
+ 0.00063288 0.00080287 0.00029472 0.00081623 0.00049781 0.00065861]
 </pre></div>
 </div>
 </div>
