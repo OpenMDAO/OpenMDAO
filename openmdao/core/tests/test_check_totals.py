@@ -1329,7 +1329,14 @@ class TestProblemCheckTotals(unittest.TestCase):
 
         stream = StringIO()
         totals = prob.check_totals(out_stream=stream, show_only_incorrect=True)
-        assert_check_totals(totals)
+
+        with self.assertRaises(ValueError) as cm:
+            assert_check_totals(totals)
+
+        msg = str(cm.exception)
+        self.assertIn("Reverse derivatives of 'C2.y' w.r.t 'badcomp.y1' do not match", msg)
+        self.assertIn("Reverse derivatives of 'C2.y' w.r.t 'badcomp.y2' do not match", msg)
+        self.assertNotIn('goodcomp', msg)
 
     def test_compact_print_exceed_tol_show_only_incorrect(self):
 
