@@ -5,6 +5,7 @@ from copy import deepcopy
 import unittest
 
 import numpy as np
+from scipy.interpolate import Akima1DInterpolator
 
 # Only import openmdao to test using standalone interp in a component with complex step.
 import openmdao.api as om
@@ -559,6 +560,33 @@ class TestInterpNDPython(unittest.TestCase):
             dy = np.array([0.997901, 0.08915])
             interp._d_dx = dy
             assert_near_equal(interp.gradient(x), dy, tolerance=1e-7)
+
+    def test_akima_four_points(self):
+        # In the middle interval of a 4-point grid, the slopes on both sides are extrapolated.
+        grid = np.array([0.0, 1.0, 3.0, 4.0])
+        values = np.array([1.0, 3.0, 2.0, 5.0])
+        x = np.linspace(0.0, 4.0, 21)
+        expected = Akima1DInterpolator(grid, values)(x)
+
+        with self.subTest('spline'):
+            interp = InterpND(method='akima', points=grid, x_interp=x)
+            assert_near_equal(interp.evaluate_spline(values), expected, tolerance=1e-12)
+
+        for method in ('akima', '1D-akima'):
+            with self.subTest(method):
+                interp = InterpND(method=method, points=grid, values=values)
+                assert_near_equal(interp.interpolate(x), expected, tolerance=1e-12)
+
+                # The fixed method is not vectorized for a single point.
+                interp = InterpND(method=method, points=grid, values=values)
+                for x_i, expected_i in zip(x, expected):
+                    assert_near_equal(interp.interpolate(np.array([x_i])), expected_i,
+                                      tolerance=1e-12)
+
+        with self.subTest('semi'):
+            interp = InterpNDSemi(grid.reshape((4, 1)), values, method='akima')
+            assert_near_equal(interp.interpolate(x.reshape((21, 1))).ravel(), expected,
+                              tolerance=1e-12)
 
     def test_akima_interpolating_spline(self):
         n_cp = 80
