@@ -3129,6 +3129,22 @@ class TestFDWithParallelSubGroups(unittest.TestCase):
 
     N_PROCS = 2
 
+    def test_cross_rank_semitotal_blocks(self):
+        for mode in ('fwd', 'rev'):
+            for method in ('fd', 'cs'):
+                with self.subTest(mode=mode, method=method):
+                    prob = _setup_2ivcs_fdgroupwithcrisscrosspars_1sink(size=3)
+                    prob.model.sub.approx_totals(method=method)
+                    prob.setup(mode=mode, force_alloc_complex=(method == 'cs'))
+                    prob.run_model()
+                    c1, c2 = 'sub.par2.C1a.y', 'sub.par2.C2a.y'
+                    totals = prob.compute_totals(of=[c1, c2], wrt=['p.x', 'p2.x'])
+                    for of, wrt in [(c1, 'p2.x'), (c2, 'p.x')]:
+                        np.testing.assert_allclose(totals[of, wrt], 6 * np.eye(3), atol=1e-6)
+                    for of, wrt in [(c1, 'p.x'), (c2, 'p2.x')]:
+                        np.testing.assert_allclose(totals[of, wrt], 0, atol=1e-6)
+                    prob.cleanup()
+
     def test_group_fd_inner_par_fwd(self):
         prob = _setup_1ivc_fdgroupwithpar_1sink(size=7)
         prob.setup(mode='fwd', force_alloc_complex=True)
