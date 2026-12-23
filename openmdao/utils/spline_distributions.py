@@ -46,9 +46,9 @@ def sine_distribution(num_points, start=0.0, end=1.0, phase=np.pi):
     ndarray
         Values to interpolate at.
     """
-    t_vec = np.linspace(start, end, num_points)
+    t_vec = np.linspace(0.0, 1.0, num_points)
 
-    return np.array(0.5 * (1.0 + np.sin(-0.5 * phase + t_vec * phase)))
+    return start + (end - start) * 0.5 * (1.0 + np.sin(-0.5 * phase + t_vec * phase))
 
 
 def node_centered(num_points, start=0.0, end=1.0):
