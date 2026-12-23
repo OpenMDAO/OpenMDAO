@@ -6,6 +6,7 @@ of variables and values to be tested, produce some set of sample values to be ev
 
 """
 
+import ast
 from collections.abc import Iterator
 import csv
 import itertools
@@ -157,6 +158,29 @@ class ProductGenerator(AnalysisGenerator):
         self._iter = itertools.product(*sampler)
 
 
+def _parse_csv_value(text):
+    """
+    Convert the text of a CSV cell to the value it represents.
+
+    Parameters
+    ----------
+    text : str
+        The text of the cell.
+
+    Returns
+    -------
+    object
+        The number or sequence given by the text, or the text itself if it is neither.
+    """
+    # float covers values that are not python literals, e.g. nan and inf.
+    for parser in (ast.literal_eval, float):
+        try:
+            return parser(text)
+        except (ValueError, SyntaxError, TypeError):
+            pass
+    return text
+
+
 class CSVGenerator(AnalysisGenerator):
     """
     A generator which provides cases for AnalysisDriver by pulling rows from a CSV file.
@@ -207,7 +231,7 @@ class CSVGenerator(AnalysisGenerator):
         self._has_indices = has_indices
 
         self._csv_file = open(self._filename, 'r')
-        self._csv_reader = csv.DictReader(self._csv_file)
+        self._csv_reader = csv.DictReader(self._csv_file, skipinitialspace=True)
 
         self._var_names = set(self._csv_reader.fieldnames)
 
@@ -217,13 +241,14 @@ class CSVGenerator(AnalysisGenerator):
         if self._has_units:
             var_units_dict = next(self._csv_reader)
             for var, units in var_units_dict.items():
-                self._ret_val[var]['units'] = None if not units else units
+                self._ret_val[var]['units'] = None if units in (None, '', 'None') else units
 
         if self._has_indices:
             var_idxs_dict = next(self._csv_reader)
             for var, idxs in var_idxs_dict.items():
-                idxs = eval(idxs, {'__builtins__': {}})  # nosec: scope limited
-                self._ret_val[var]['indices'] = idxs
+                if idxs:
+                    idxs = eval(idxs, {'__builtins__': {}})  # nosec: scope limited
+                    self._ret_val[var]['indices'] = idxs
 
     def _get_sampled_vars(self):
         return self._var_names
@@ -235,7 +260,7 @@ class CSVGenerator(AnalysisGenerator):
         try:
             var_val_dict = next(self._csv_reader)
             for var, val in var_val_dict.items():
-                self._ret_val[var]['val'] = val
+                self._ret_val[var]['val'] = _parse_csv_value(val)
             return self._ret_val
         except StopIteration:
             # Close the file and propagate the exception

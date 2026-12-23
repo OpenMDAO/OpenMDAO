@@ -522,6 +522,40 @@ class TestAnalysisDriver(unittest.TestCase):
             self.assertEqual(outputs['x'][0], expected_case['x'][0])
             self.assertEqual(outputs['y'][0], expected_case['y'][0])
 
+    def _run_csv(self, lines, **kwargs):
+        """
+        Run the cases in the given lines of CSV and return x and y, in m, for each case.
+        """
+        with open('samples.csv', 'w') as f:
+            f.write('\n'.join(lines))
+
+        prob = om.Problem()
+        prob.model.add_subsystem('comp', om.ExecComp('f = x + y', units='m'), promotes=['*'])
+        prob.driver = om.AnalysisDriver(om.CSVAnalysisGenerator('samples.csv', **kwargs))
+        prob.driver.add_recorder(om.SqliteRecorder('cases.sql'))
+
+        prob.setup()
+        prob.run_driver()
+        prob.cleanup()
+
+        cr = om.CaseReader(prob.get_outputs_dir() / 'cases.sql')
+        cases = [cr.get_case(c) for c in cr.list_cases('driver', out_stream=None)]
+        return [[case.get_val(name, units='m').item() for name in ('x', 'y')] for case in cases]
+
+    def test_csv_unit_conversion(self):
+        vals = self._run_csv(['x,y', 'ft,cm', '1,2', '3.5,-4e2'], has_units=True)
+        assert_near_equal(vals, [[0.3048, 0.02], [1.0668, -4.0]], 1e-12)
+
+    def test_csv_doc_example(self):
+        # The format shown in the AnalysisDriver docs, with spaces and units of None.
+        vals = self._run_csv(['x, y', 'None, None', '[0], [0]', '0.0, 4.0', '1.0, 5.0'],
+                             has_units=True, has_indices=True)
+        assert_near_equal(vals, [[0.0, 4.0], [1.0, 5.0]], 1e-12)
+
+    def test_csv_blank_metadata(self):
+        vals = self._run_csv(['x,y', 'ft,', ',[0]', '1,2'], has_units=True, has_indices=True)
+        assert_near_equal(vals, [[0.3048, 2.0]], 1e-12)
+
     def test_zip_generator_incompatible_sizes(self):
         """
         Test that ZipGenerator raises if the given value lists do not agree in shape.
