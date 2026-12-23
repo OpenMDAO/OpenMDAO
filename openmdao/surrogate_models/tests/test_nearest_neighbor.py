@@ -16,6 +16,30 @@ class TestNearestNeighbor(unittest.TestCase):
         self.assertEqual(expected_msg, str(cm.exception))
 
 
+class TestRBFDerivatives(unittest.TestCase):
+
+    def test_rbf_family_derivatives(self):
+        step = 1e-6
+        for num_inputs in [1, 3, 5, 7]:
+            rng = np.random.default_rng(11)
+            x_train = rng.random((30, num_inputs))
+            y_train = rng.random((30, 1))
+            x0 = rng.random((1, num_inputs))
+
+            for family in range(-3, 5):
+                with self.subTest(rbf_family=family, num_inputs=num_inputs):
+                    surrogate = NearestNeighbor(interpolant_type='rbf', num_neighbors=5,
+                                                rbf_family=family)
+                    surrogate.train(x_train, y_train)
+
+                    # predict and linearize may reshape their argument, so pass copies.
+                    deriv = surrogate.linearize(x0.copy())
+
+                    for i, dx in enumerate(step * np.eye(num_inputs)):
+                        fd = (surrogate.predict(x0 + dx) - surrogate.predict(x0 - dx)) / (2 * step)
+                        assert_near_equal(deriv[:, i], fd[0], 1e-5)
+
+
 class TestLinearInterpolator1D(unittest.TestCase):
     def setUp(self):
         self.surrogate = NearestNeighbor(interpolant_type='linear')
