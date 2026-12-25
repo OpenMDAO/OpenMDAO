@@ -456,6 +456,17 @@ class IndexerMultiDimTestCase(unittest.TestCase):
         assert_equal(ind.indexed_src_shape, (8,))
         assert_equal(ind.min_src_dim, 1)
 
+    def test_indexed_val_set_non_contiguous(self):
+        for idxs in ([0, 2, 4], slice(1, 4)):
+            carr = np.zeros(5, dtype=complex)
+            arr = carr.real  # this is a non-contiguous view
+            ind = indexer(idxs, src_shape=(5,), flat_src=True)
+            ind.indexed_val_set(arr, np.array([1., 2., 3.]))
+
+            expected = np.zeros(5)
+            expected[idxs] = [1., 2., 3.]
+            assert_equal(carr.real, expected)
+
 
 class TestCombineRanges(unittest.TestCase):
 
