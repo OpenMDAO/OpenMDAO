@@ -229,7 +229,9 @@ class Indexer(object):
             The value to set.
         """
         if self._flat_src:
-            arr.ravel()[self.flat()] = val
+            # use flat instead of ravel(), which returns a copy if arr isn't contiguous, for example
+            # when arr is the real part of a complex array.
+            arr.flat[self.flat()] = val
         else:
             arr[self()] = val
 

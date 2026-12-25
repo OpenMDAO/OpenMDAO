@@ -258,6 +258,36 @@ class TestAllConnGraphUtilityFunctions(unittest.TestCase):
         self.assertFalse(are_compatible_values(5, 5.0, True))
 
 
+class TestSetValSrcIndices(unittest.TestCase):
+
+    def test_set_input_after_final_setup(self):
+        # setting an input that has src_indices must update its source, whether or not the
+        # vectors are allocated as complex.
+        for src_indices, expected_src in (([0, 2, 4], [1., 0., 2., 0., 3.]),
+                                          ([4, 0, 2], [2., 0., 3., 0., 1.]),
+                                          (om.slicer[1:4], [0., 1., 2., 3., 0.])):
+            for force_alloc_complex in (False, True):
+                with self.subTest(src_indices=src_indices,
+                                  force_alloc_complex=force_alloc_complex):
+                    prob = om.Problem()
+                    model = prob.model
+                    model.add_subsystem('indep', om.IndepVarComp('x', np.zeros(5)))
+                    comp = model.add_subsystem('C1', om.ExecComp('y = 2.0 * x', shape=3))
+                    # use fd so that only force_alloc_complex determines the vector allocation
+                    comp.declare_partials('*', '*', method='fd')
+                    model.connect('indep.x', 'C1.x', src_indices=src_indices)
+
+                    prob.setup(force_alloc_complex=force_alloc_complex)
+                    prob.final_setup()
+                    prob.set_val('C1.x', [1., 2., 3.])
+
+                    assert_near_equal(prob.get_val('indep.x'), expected_src)
+
+                    prob.run_model()
+
+                    assert_near_equal(prob.get_val('C1.y'), [2., 4., 6.])
+
+
 @unittest.skipUnless(MPI and PETScVector, "MPI and PETSc are required.")
 class TestMPI(unittest.TestCase):
 
