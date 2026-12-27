@@ -150,6 +150,9 @@ class KrigingSurrogate(SurrogateModel):
                 data_hash = md5()  # nosec: hashed content not sensitive
             data_hash.update(x.flatten())
             data_hash.update(y.flatten())
+            if y.shape[1] > 1:
+                # Old multi-output fits included covariances in the variances.
+                data_hash.update(b'per-output variance')
             training_data_hash = data_hash.hexdigest()
             cache_hash = ''
 
@@ -317,7 +320,7 @@ class KrigingSurrogate(SurrogateModel):
 
         alpha = Vh.T.dot(np.einsum('j,kj,kl->jl', inv_factors, U, Y))
         logdet = -np.sum(np.log(inv_factors))
-        sigma2 = np.dot(Y.T, alpha).sum(axis=0) / self.n_samples
+        sigma2 = np.diag(np.dot(Y.T, alpha)) / self.n_samples
         reduced_likelihood = -(np.log(np.sum(sigma2)) +
                                logdet / self.n_samples)
 

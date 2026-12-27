@@ -165,6 +165,31 @@ class TestKrigingSurrogate(unittest.TestCase):
         jac = surrogate.linearize(np.array([[0.5, 0.5]]))
         assert_near_equal(jac, np.array([[1, 1], [1, -1], [1, 2]]), 1e-3)
 
+    def test_opposite_outputs(self):
+        x = np.array([[0.], [2.], [3.], [4.], [6.]])
+        y = np.array([0., 1., 1.5, .5, -1.])
+        single = KrigingSurrogate(eval_rmse=True)
+        single.train(x, y[:, None])
+        mean, rmse = single.predict([1.])
+
+        paired = KrigingSurrogate(eval_rmse=True)
+        paired.train(x, np.column_stack((y, -y)))
+        paired_mean, paired_rmse = paired.predict([1.])
+        assert_near_equal(paired_mean, np.hstack((mean, -mean)), 1e-5)
+        assert_near_equal(paired_rmse, np.hstack((rmse, rmse)), 1e-5)
+
+    def test_duplicate_output_variance(self):
+        x = np.array([[0.], [2.], [3.], [4.], [6.]])
+        y = np.array([0., 1., 1.5, .5, -1.])
+        single = KrigingSurrogate()
+        single.train(x, y[:, None])
+        paired = KrigingSurrogate()
+        paired.train(x, np.column_stack((y, y)))
+
+        # Hold theta fixed to isolate how the output variances are computed.
+        _, params = paired._calculate_reduced_likelihood_params(single.thetas)
+        assert_near_equal(params['sigma2'], np.repeat(single.sigma2, 2), 1e-10)
+
     def test_cache(self):
         x = np.array([[-2., 0.], [-0.5, 1.5], [1., 3.], [8.5, 4.5],
                       [-3.5, 6.], [4., 7.5], [-5., 9.], [5.5, 10.5],
