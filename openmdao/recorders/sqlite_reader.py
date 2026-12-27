@@ -77,22 +77,18 @@ class _RestrictedUnpicklerForCaseReader(pickle.Unpickler):
                  errors="strict", buffers=None):
         super().__init__(file, fix_imports=fix_imports, encoding=encoding,
                          errors=errors, buffers=buffers)
-        self.error_strings = ''  # Used to document which classes are not available
+        self.error_strings = []  # Used to document which classes are not available
 
     def find_class(self, module, name):
         # Disallow some unsafe function calls during unpickling.
         if (module, name) in _unsafe:
-            if self.error_strings:
-                self.error_strings += ', '
-            self.error_strings += f"Error unpickling global, '{module}.{name}' is forbidden"
+            self.error_strings.append(f"Error unpickling global, '{module}.{name}' is forbidden")
             return UnknownType
 
         try:
             return super().find_class(module, name)
-        except ModuleNotFoundError as e:
-            if self.error_strings:
-                self.error_strings += ', '
-            self.error_strings += str(e)
+        except (ModuleNotFoundError, AttributeError) as e:
+            self.error_strings.append(str(e))
 
         # Returning this acts as a kind of flag to indicate that the unpickler can't
         # generate instances of classes whose class definition is not available
@@ -100,7 +96,7 @@ class _RestrictedUnpicklerForCaseReader(pickle.Unpickler):
 
     def loads_and_return_errors(self):
         unpickled_contents = self.load()
-        return unpickled_contents, self.error_strings
+        return unpickled_contents, ', '.join(dict.fromkeys(self.error_strings))
 
 
 def _safer_unpickle(s, desc, compressed=False):
