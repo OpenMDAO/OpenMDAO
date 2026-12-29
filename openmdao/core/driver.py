@@ -334,6 +334,10 @@ class Driver(object, metaclass=DriverMetaclass):
         Cached total jacobian handling object.
     _total_jac_linear : _TotalJacInfo or None
         Cached linear total jacobian handling object.
+    _last_eval_iter : int or None
+        Iteration number of the most recent model evaluation recorded by RecordingDebugging.
+        Derivatives are recorded under this iteration so that they share a case with the
+        evaluation they were computed at.
     result : DriverResult
         DriverResult object containing information for use in the optimization report.
     _has_scaling : bool
@@ -438,6 +442,7 @@ class Driver(object, metaclass=DriverMetaclass):
         self.supports.declare('distributed_design_vars', types=bool, default=True)
 
         self.iter_count = 0
+        self._last_eval_iter = None
         self.cite = ""
 
         self._coloring_info = coloring_mod.ColoringMeta()
@@ -1630,7 +1635,11 @@ class Driver(object, metaclass=DriverMetaclass):
         int
             Iteration number used to record the corresponding model evaluation.
         """
-        return self.iter_count
+        # Drivers increment iter_count inside or right after the RecordingDebugging block of an
+        # evaluation, so by the time an optimizer asks for a gradient it names the next one.
+        if self._last_eval_iter is None:
+            return self.iter_count
+        return self._last_eval_iter
 
     def record_derivatives(self):
         """
@@ -2755,7 +2764,9 @@ class RecordingDebugging(Recording):
             self
         """
         super().__enter__()
-        self.recording_requester()._pre_run_model_debug_print()
+        driver = self.recording_requester()
+        driver._last_eval_iter = self.iter_count
+        driver._pre_run_model_debug_print()
         return self
 
     def __exit__(self, *args):

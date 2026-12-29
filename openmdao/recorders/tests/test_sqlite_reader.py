@@ -235,13 +235,13 @@ class TestSqliteCaseReader(unittest.TestCase):
         with self.assertRaisesRegex(TypeError, "Source parameter must be a string, 999 is type int"):
             cr.list_cases(999)
 
-    def test_scipy_derivatives_match_design_point(self):
+    def _check_derivatives_match_design_point(self, driver):
         """Check recorded gradients against the design variables in the same case."""
         prob = om.Problem()
         prob.model.add_subsystem('comp', om.ExecComp('y=(x-3)**2', x=0.5), promotes=['*'])
-        prob.model.add_design_var('x')
+        prob.model.add_design_var('x', lower=-10.0, upper=10.0)
         prob.model.add_objective('y')
-        prob.driver = om.ScipyOptimizeDriver(optimizer='SLSQP', disp=False)
+        prob.driver = driver
         prob.driver.recording_options['record_derivatives'] = True
         prob.driver.add_recorder(self.recorder)
         prob.setup()
@@ -257,7 +257,18 @@ class TestSqliteCaseReader(unittest.TestCase):
                 assert_near_equal(case.derivatives['y', 'x'].item(), 2 * (x - 3))
 
         self.assertGreaterEqual(len(points), 2)
-        np.testing.assert_allclose([points[0], points[-1]], [0.5, 3.0])
+        assert_near_equal(points[0], 0.5)
+        assert_near_equal(points[-1], 3.0, tolerance=1e-6)
+
+    def test_scipy_derivatives_match_design_point(self):
+        self._check_derivatives_match_design_point(
+            om.ScipyOptimizeDriver(optimizer='SLSQP', disp=False))
+
+    @unittest.skipIf(OPT is None, "pyoptsparse is not installed")
+    @unittest.skipIf(OPTIMIZER is None, "pyoptsparse is not providing SNOPT or SLSQP")
+    def test_pyoptsparse_derivatives_match_design_point(self):
+        self._check_derivatives_match_design_point(
+            om.pyOptSparseDriver(optimizer='SLSQP', print_results=False))
 
     def test_reading_driver_cases(self):
         """ Tests that the reader returns params correctly. """
