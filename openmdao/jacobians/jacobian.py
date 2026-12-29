@@ -53,6 +53,9 @@ class Jacobian(object):
         A cache dict for key to absolute key.
     _col_mapper : RangeMapper
         Maps variable names to column indices and vice versa.
+    _column_subjacs : dict or None
+        Subjacobians used when setting approximated columns, including those whose input is remote.
+        None if no columns have remote inputs.
     _problem_meta : dict
         Problem metadata.
     _resolver : <Resolver>
