@@ -263,6 +263,65 @@ class TestBrentSolver(unittest.TestCase):
 
         assert_near_equal(prob.get_val('phi')[0], phi_star, 1e-10)
 
+    def test_scaled_state(self):
+        # The residual has roots at 300, 1200 and 2100, and only 1200 is inside the bracket. The
+        # scaling of the state and of the bound outputs must not change which root is found.
+        for ref, ref0 in [(1., 0.), (2., 0.), (0.25, 0.), (1000., 0.), (-2., 0.), (901., 900.)]:
+            for use_targets in (False, True):
+                with self.subTest(ref=ref, ref0=ref0, use_targets=use_targets):
+                    prob = om.Problem()
+                    model = prob.model
+
+                    if use_targets:
+                        model.add_subsystem('bounds',
+                                            om.ExecComp(['low = a', 'high = a + 500.'], a=1000.,
+                                                        low={'ref': 10.},
+                                                        high={'ref': 700., 'ref0': 200.}),
+                                            promotes=['low', 'high'])
+                        bounds = {'lower_bound_target': 'low', 'upper_bound_target': 'high'}
+                    else:
+                        bounds = {'lower_bound': 1000., 'upper_bound': 1500.}
+
+                    model.add_subsystem('resid',
+                                        om.ExecComp('r = 1e-6*(x - 300.)*(x - 1200.)*(x - 2100.)'),
+                                        promotes=['*'])
+                    model.add_subsystem('bal',
+                                        om.BalanceComp('x', val=1100., rhs_val=0., ref=ref,
+                                                       ref0=ref0),
+                                        promotes_outputs=['x'])
+                    model.connect('r', 'bal.lhs:x')
+
+                    model.nonlinear_solver = om.BrentSolver(state_target='x', maxiter=100,
+                                                            atol=1e-10, rtol=1e-12, **bounds)
+
+                    prob.setup()
+                    prob.set_solver_print(level=-1)
+                    prob.run_model()
+
+                    assert_near_equal(prob.get_val('x')[0], 1200., 1e-9)
+
+    def test_scaled_state_in_subgroup(self):
+        # Same as above with an unpromoted state in a subgroup, scaled by set_output_solver_options.
+        prob = om.Problem()
+        sub = prob.model.add_subsystem('sub', om.Group())
+
+        sub.add_subsystem('resid', om.ExecComp('r = 1e-6*(x - 300.)*(x - 1200.)*(x - 2100.)'))
+        sub.add_subsystem('bal', om.BalanceComp('x', val=1100., rhs_val=0.))
+        sub.connect('bal.x', 'resid.x')
+        sub.connect('resid.r', 'bal.lhs:x')
+
+        sub.set_output_solver_options('bal.x', ref=1000., ref0=50.)
+
+        sub.nonlinear_solver = om.BrentSolver(state_target='bal.x', lower_bound=1000.,
+                                              upper_bound=1500., maxiter=100, atol=1e-10,
+                                              rtol=1e-12)
+
+        prob.setup()
+        prob.set_solver_print(level=-1)
+        prob.run_model()
+
+        assert_near_equal(prob.get_val('sub.bal.x')[0], 1200., 1e-9)
+
 
 if __name__ == '__main__':
     unittest.main()

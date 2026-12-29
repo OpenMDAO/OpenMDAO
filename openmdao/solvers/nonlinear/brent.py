@@ -77,9 +77,11 @@ class BrentSolver(NonlinearSolver):
                              desc='Name of the implicit state to be solved')
 
         self.options.declare('lower_bound', default=0.0,
-                             desc='Lower bound for the root search')
+                             desc='Lower bound for the root search, in the physical '
+                             'units of the state')
         self.options.declare('upper_bound', default=100.0,
-                             desc='Upper bound for the root search')
+                             desc='Upper bound for the root search, in the physical '
+                             'units of the state')
 
         self.options.declare('lower_bound_target', allow_none=True, default=None,
                              desc='Openmdao path to the lower bound. When specified, this takes '
@@ -239,17 +241,25 @@ class BrentSolver(NonlinearSolver):
         system = self._system()
 
         lower = self.options['lower_bound']
-        if self.lower_target is not None:
-            lower = system._outputs[self.lower_target][0]
-
         upper = self.options['upper_bound']
-        if self.upper_target is not None:
-            upper = system._outputs[self.upper_target][0]
+
+        # Bounds taken from the model are needed in physical units, like the bounds in the options.
+        with system._unscaled_context(outputs=[system._outputs]):
+            if self.lower_target is not None:
+                lower = system._outputs[self.lower_target][0]
+            if self.upper_target is not None:
+                upper = system._outputs[self.upper_target][0]
+
+        # brentq iterates on the scaled state, so the bounds must be scaled in the same way.
+        abs_name = system._resolver.any2abs(self.state_target, 'output')
+        meta = system._var_abs2meta['output'][abs_name]
+        ref = np.ravel(meta['ref'])[0]
+        ref0 = np.ravel(meta['ref0'])[0]
 
         kwargs = {
             'maxiter': self.options['maxiter'],
-            'a': lower,
-            'b': upper,
+            'a': (lower - ref0) / (ref - ref0),
+            'b': (upper - ref0) / (ref - ref0),
             'full_output': False, # False, because we don't use the info, so just wastes operations
             'args': (system),
             'xtol': self.options['atol'],
