@@ -33,6 +33,20 @@ if OPTIMIZER:
     from openmdao.drivers.pyoptsparse_driver import pyOptSparseDriver, UserRequestedException
 
 
+def require_pyoptsparse_optimizer(optimizer):
+    """
+    Skip the calling test if pyoptsparse can't provide the given optimizer.
+
+    Parameters
+    ----------
+    optimizer : str
+        Name of the pyoptsparse optimizer the test needs.
+    """
+    _, local_opt = set_pyoptsparse_opt(optimizer, fallback=False)
+    if local_opt != optimizer:
+        raise unittest.SkipTest(f'pyoptsparse is not providing {optimizer}')
+
+
 class ParaboloidAE(om.ExplicitComponent):
     """ Evaluates the equation f(x,y) = (x-3)^2 + xy + (y+4)^2 - 3
     This version raises an analysis error 50% of the time.
@@ -1465,6 +1479,8 @@ class TestPyoptSparse(unittest.TestCase):
         ('Uno',),
     ])
     def test_raised_error_objfunc(self, optimizer):
+        # Without this, a missing optimizer raises on import and satisfies assertRaises.
+        require_pyoptsparse_optimizer(optimizer)
 
         # Component fails hard this time during execution, so we expect
         # pyoptsparse to raise.
@@ -2217,6 +2233,7 @@ class TestPyoptSparse(unittest.TestCase):
     ])
     def test_error_objfun_reraise(self, optimizer):
         # Tests that we re-raise any unclassified error encountered during callback eval.
+        require_pyoptsparse_optimizer(optimizer)
 
         class EComp(om.ExplicitComponent):
 
@@ -2251,6 +2268,7 @@ class TestPyoptSparse(unittest.TestCase):
     ])
     def test_error_gradfun_reraise(self, optimizer):
         # Tests that we re-raise any unclassified error encountered during callback eval.
+        require_pyoptsparse_optimizer(optimizer)
 
         class EComp(om.ExplicitComponent):
 
