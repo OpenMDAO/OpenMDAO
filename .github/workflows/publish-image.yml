@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get tags
         run: |
@@ -51,7 +51,7 @@ jobs:
 
       # Login to container registry
       - name: Log into registry ${{ matrix.REGISTRY }}
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ matrix.REGISTRY }}
           username: ${{ github.actor }}
@@ -60,7 +60,7 @@ jobs:
       # Extract metadata (tags, labels)
       - name: Extract Docker metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ matrix.REGISTRY }}/${{ matrix.IMAGE_NAME }}
           tags: |
@@ -68,7 +68,7 @@ jobs:
 
       # Build and push image with Buildx
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           push: true
           file: ${{ matrix.FILE }}

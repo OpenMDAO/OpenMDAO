@@ -3,6 +3,7 @@
 import os
 import unittest
 import warnings
+from math import pi
 
 import openmdao.api as om
 from openmdao.utils.units import NumberDict, PhysicalUnit, _find_unit, import_library, \
@@ -277,6 +278,21 @@ class TestPhysicalUnit(unittest.TestCase):
     def test_MMBtu(self):
         fact = unit_conversion('MMBtu', 'Btu')
         assert_near_equal(fact[0], 1.0E6)
+
+    def test_stefan_boltzmann_constant(self):
+        # sigma = 2 * pi**5 * k**4 / (15 * h**3 * c**2), from the exact SI values of k, h and c
+        k, h, c = 1.380649e-23, 6.62607015e-34, 299792458.
+        sigma = 2 * pi**5 * k**4 / (15 * h**3 * c**2)
+        fact, offset = unit_conversion('sigma', 'W/(m**2*K**4)')
+        assert_near_equal(fact, sigma, 1e-9)
+        self.assertEqual(offset, 0.0)
+
+    def test_ideal_gas_molar_volume(self):
+        # R * T / p at 273.15 K and 101.325 kPa, with R = k * Nav from the exact SI values
+        volume = 1.380649e-23 * 6.02214076e23 * 273.15 / 101325.
+        fact, offset = unit_conversion('V0', 'm**3/mol')
+        assert_near_equal(fact, volume, 1e-9)
+        self.assertEqual(offset, 0.0)
 
     def test_suggest_units(self):
         with self.assertRaises(ValueError) as cm:

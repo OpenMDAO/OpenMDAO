@@ -145,7 +145,7 @@ class LinesearchSolver(NonlinearSolver):
         else:
             self._lower_bounds = self._upper_bounds = None
 
-    def _enforce_bounds(self, step, alpha):
+    def _enforce_bounds(self, step, alpha, u0=None):
         """
         Enforce lower/upper bounds.
 
@@ -157,6 +157,10 @@ class LinesearchSolver(NonlinearSolver):
             Newton step; the backtracking is applied to this vector in-place.
         alpha : float
             Step size parameter.
+        u0 : ndarray or None
+            Output values before the step was added. Used by the scalar method
+            so that clipped entries of the step are computed from the original
+            point rather than from the overshot value.
         """
         system = self._system()
         if not system._has_bounds:
@@ -173,7 +177,7 @@ class LinesearchSolver(NonlinearSolver):
         if method == 'vector':
             _enforce_bounds_vector(system._outputs, step, alpha, lower, upper)
         elif method == 'scalar':
-            _enforce_bounds_scalar(system._outputs, step, alpha, lower, upper)
+            _enforce_bounds_scalar(system._outputs, step, alpha, lower, upper, u0=u0)
         elif method == 'wall':
             _enforce_bounds_wall(system._outputs, step, alpha, lower, upper)
 
@@ -305,9 +309,16 @@ class ArmijoGoldsteinLS(LinesearchSolver):
         self._dir_derivative = -phi0
 
         # Initial step length based on the input step length parameter
+        u0 = None
+        if system._has_bounds and self.options['bound_enforcement'] == 'scalar':
+            # Save the pre-step point so that _enforce_bounds_scalar can set
+            # du from (bound - u0) / alpha. Computing that from the overshot
+            # value injects an error of about eps * |u_bad| (issue #3861).
+            u0 = u.asarray(copy=True)
+
         u.add_scal_vec(alpha, du)
 
-        self._enforce_bounds(step=du, alpha=alpha)
+        self._enforce_bounds(step=du, alpha=alpha, u0=u0)
 
         try:
             cache = self._solver_info.save_cache()
@@ -470,6 +481,43 @@ class ArmijoGoldsteinLS(LinesearchSolver):
             self._mpi_print(self._iter_count, phi, self.alpha)
 
 
+def _clip_to_bounds(u_data, lower_bounds, upper_bounds):
+    """
+    Set each finite entry of u_data that violates a bound to that bound.
+
+    The bound is assigned directly. Adding (bound - u) to u instead can round away
+    from the bound when |u| is much larger than the bound: u = -1e12 and
+    lower = 1e-6 gives 0.
+
+    Parameters
+    ----------
+    u_data : ndarray
+        Output values; modified in place.
+    lower_bounds : ndarray or None
+        Lower bounds array.
+    upper_bounds : ndarray or None
+        Upper bounds array.
+
+    Returns
+    -------
+    ndarray
+        The change applied to u_data.
+    """
+    bounded = u_data
+    if lower_bounds is not None:
+        bounded = np.maximum(bounded, lower_bounds)
+    if upper_bounds is not None:
+        bounded = np.minimum(bounded, upper_bounds)
+    change = bounded - u_data
+
+    # An inf or nan entry gets u + change, which is nan. The solver then sees a nan
+    # norm and stops.
+    finite = np.isfinite(u_data)
+    u_data[~finite] += change[~finite]
+    u_data[finite] = bounded[finite]
+    return change
+
+
 def _enforce_bounds_vector(u, du, alpha, lower_bounds, upper_bounds):
     """
     Enforce lower/upper bounds, backtracking the entire vector together.
@@ -528,12 +576,23 @@ def _enforce_bounds_vector(u, du, alpha, lower_bounds, upper_bounds):
         # We first update u to reflect the required change to du.
         u.add_scal_vec(-d_alpha, du)
 
+        # Rounding in this update can leave an entry that should reach its bound
+        # outside it, far outside when |u| is much larger than the bound (e.g.,
+        # u = -1e12 and lower = 1e-6 gives 0). Place such entries on the bound.
+        # Only entries with a nonzero step are changed.
+        u_data = u.asarray()
+        u_step = u_data[mask]
+        _clip_to_bounds(u_step,
+                        None if lower_bounds is None else lower_bounds[mask],
+                        None if upper_bounds is None else upper_bounds[mask])
+        u_data[mask] = u_step
+
         # At this point, we normalize d_alpha by alpha to figure out the relative
         # amount that the du vector has to be reduced, then apply the reduction.
         du *= 1 - d_alpha / alpha
 
 
-def _enforce_bounds_scalar(u, du, alpha, lower_bounds, upper_bounds):
+def _enforce_bounds_scalar(u, du, alpha, lower_bounds, upper_bounds, u0=None):
     """
     Enforce lower/upper bounds on each scalar separately, then backtrack as a vector.
 
@@ -551,6 +610,12 @@ def _enforce_bounds_scalar(u, du, alpha, lower_bounds, upper_bounds):
         Lower bounds array.
     upper_bounds : ndarray
         Upper bounds array.
+    u0 : ndarray or None
+        Output values before the step was added. If provided, clipped entries
+        of du are set to (bound - u0) / alpha so that backtracking along du
+        returns toward the original point. If not provided, du is updated with
+        (bound - u_bad) / alpha, which is algebraically equivalent but can be
+        inaccurate when |u_bad| is very large.
     """
     # The assumption is that alpha * step has been added to this vector
     # just prior to this method being called. We are currently in the
@@ -560,21 +625,22 @@ def _enforce_bounds_scalar(u, du, alpha, lower_bounds, upper_bounds):
 
     # enforce bounds on step in-place.
     u_data = u.asarray()
+    du_data = du.asarray()
 
-    # If u > lower, we're just adding zero. Otherwise, we're adding
-    # the step required to get up to the lower bound.
-    # For du, we normalize by alpha since du eventually gets
+    # Move each u that violates a bound onto that bound, and change du by the
+    # same amount. For du, we normalize by alpha since du eventually gets
     # multiplied by alpha.
-    change_lower = 0. if lower_bounds is None else np.maximum(u_data, lower_bounds) - u_data
+    change = _clip_to_bounds(u_data, lower_bounds, upper_bounds)
+    du_data += change / alpha
 
-    # If u < upper, we're just adding zero. Otherwise, we're adding
-    # the step required to get down to the upper bound, but normalized
-    # by alpha since du eventually gets multiplied by alpha.
-    change_upper = 0. if upper_bounds is None else np.minimum(u_data, upper_bounds) - u_data
-
-    change = change_lower + change_upper
-    u_data += change
-    du += change / alpha
+    # du += (bound - u_bad) / alpha should equal (bound - u0) / alpha, but
+    # change = bound - u_bad carries an absolute error of about eps * |u_bad|.
+    # When the Newton step overshoots by many orders of magnitude, that error
+    # can be as large as the remaining interval. ArmijoGoldsteinLS backtracks
+    # along this du without re-checking bounds (issue #3861).
+    if u0 is not None:
+        finite_clipped = np.isfinite(u_data) & (change != 0)
+        du_data[finite_clipped] = (u_data[finite_clipped] - u0[finite_clipped]) / alpha
 
 
 def _enforce_bounds_wall(u, du, alpha, lower_bounds, upper_bounds):
@@ -606,20 +672,10 @@ def _enforce_bounds_wall(u, du, alpha, lower_bounds, upper_bounds):
     u_data = u.asarray()
     du_data = du.asarray()
 
-    # If u > lower, we're just adding zero. Otherwise, we're adding
-    # the step required to get up to the lower bound.
-    # For du, we normalize by alpha since du eventually gets
+    # Move each u that violates a bound onto that bound, and change du by the
+    # same amount. For du, we normalize by alpha since du eventually gets
     # multiplied by alpha.
-    change_lower = 0. if lower_bounds is None else np.maximum(u_data, lower_bounds) - u_data
-
-    # If u < upper, we're just adding zero. Otherwise, we're adding
-    # the step required to get down to the upper bound, but normalized
-    # by alpha since du eventually gets multiplied by alpha.
-    change_upper = 0. if upper_bounds is None else np.minimum(u_data, upper_bounds) - u_data
-
-    change = change_lower + change_upper
-
-    u_data += change
+    change = _clip_to_bounds(u_data, lower_bounds, upper_bounds)
     du_data += change / alpha
 
     # Now we ensure that we will backtrack along the wall during the
