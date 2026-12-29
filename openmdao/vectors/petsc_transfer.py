@@ -236,11 +236,27 @@ else:
 
                     iowninput = myrank == group._owning_rank[abs_in]
 
-                    if inp_is_dup and (abs_out not in abs2meta_out or
+                    out_is_local = abs_out in abs2meta_out
+
+                    # For non-distributed variables, there may be ranks that have the output but
+                    # not the input, and there may be no rank that has both.
+                    has_unpaired_out = has_paired_out = False
+                    if not (distrib_in or distrib_out):
+                        has_in = group.get_var_sizes(abs_in, 'input') > 0
+                        has_out = group.get_var_sizes(abs_out, 'output') > 0
+                        has_unpaired_out = np.any(has_out & ~has_in)
+                        has_paired_out = np.any(has_out & has_in)
+
+                    # the owner of a duplicated input must send it to any unpaired outputs, even
+                    # if the output isn't local to the owner.
+                    must_send = iowninput and has_unpaired_out
+
+                    if inp_is_dup and ((not out_is_local and not must_send) or
                                        (distrib_out and not iowninput)):
                         xfer_in[sub_out]
                         xfer_out[sub_out]
-                    elif out_is_dup and inp_missing > 0 and (iowninput or distrib_in):
+                    elif ((out_is_dup or (inp_is_dup and not out_is_local)) and
+                          inp_missing > 0 and (iowninput or distrib_in)):
                         # if this rank owns the input or the input is distributed,
                         # and the output is duplicated, then we send the owning/distrib input
                         # to each duplicated output that doesn't have a corresponding connected
@@ -253,7 +269,8 @@ else:
                         for rnk, osize, isize in zip(range(group.comm.size),
                                                      group.get_var_sizes(abs_out, 'output'),
                                                      group.get_var_sizes(abs_in, 'input')):
-                            if rnk == myrank:  # transfer to output on same rank
+                            if rnk == myrank and (out_is_local or distrib_in):
+                                # transfer to output on same rank
                                 oidxlist.append(output_inds)
                                 iidxlist.append(input_inds)
                                 size += len(input_inds)
@@ -268,9 +285,11 @@ else:
                                 else:
                                     continue
 
-                                if has_par_coloring:
+                                if has_par_coloring and (has_paired_out or distrib_in or
+                                                         rnk != group._owning_rank[abs_out]):
                                     # these transfers will only happen if parallel coloring is
-                                    # not active for the current seed response
+                                    # not active for the current seed response. If no rank has
+                                    # both variables, the output's owner always gets a transfer.
                                     oidxlist_nc.append(oarr)
                                     iidxlist_nc.append(input_inds)
                                     size_nc += len(input_inds)
@@ -280,7 +299,7 @@ else:
                                     iidxlist.append(input_inds)
                                     size += len(input_inds)
 
-                        if len(iidxlist) > 1:
+                        if len(iidxlist) != 1:
                             input_inds = _merge(iidxlist, size)
                             output_inds = _merge(oidxlist, size)
                         else:

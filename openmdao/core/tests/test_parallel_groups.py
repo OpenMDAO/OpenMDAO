@@ -873,6 +873,56 @@ class TestSingleRankRunWithBcast(unittest.TestCase):
                                               wrt=['indep.x'], out_stream=None))
 
 
+class _CrossedParallelGroups(object):
+    # Two ParallelGroups with crossed connections, so that when there are more procs than
+    # subsystems, variables are duplicated and no proc has both ends of a connection.
+
+    def check_crossed_totals(self, mode):
+        prob = om.Problem()
+        model = prob.model
+
+        model.add_subsystem('p0', om.IndepVarComp('x', 1.))
+        model.add_subsystem('p1', om.IndepVarComp('x', 1.))
+
+        g1 = model.add_subsystem('g1', om.ParallelGroup())
+        g1.add_subsystem('c0', om.ExecComp('y = 2. * x'))
+        g1.add_subsystem('c1', om.ExecComp('y = 3. * x'))
+
+        g2 = model.add_subsystem('g2', om.ParallelGroup())
+        g2.add_subsystem('c0', om.ExecComp('y = 2. * x'))
+        g2.add_subsystem('c1', om.ExecComp('y = 5. * x'))
+
+        model.connect('p0.x', 'g1.c0.x')
+        model.connect('p1.x', 'g1.c1.x')
+        model.connect('g1.c0.y', 'g2.c1.x')
+        model.connect('g1.c1.y', 'g2.c0.x')
+
+        prob.setup(mode=mode)
+        prob.run_model()
+
+        J = prob.compute_totals(of=['g2.c0.y', 'g2.c1.y'], wrt=['p0.x', 'p1.x'],
+                                return_format='array')
+        assert_near_equal(J, np.array([[0., 6.], [10., 0.]]), 1e-10)
+
+    def test_crossed_fwd(self):
+        self.check_crossed_totals('fwd')
+
+    def test_crossed_rev(self):
+        self.check_crossed_totals('rev')
+
+
+@unittest.skipUnless(MPI and PETScVector, "MPI and PETSc are required.")
+class TestCrossedParallelGroups3(_CrossedParallelGroups, unittest.TestCase):
+
+    N_PROCS = 3
+
+
+@unittest.skipUnless(MPI and PETScVector, "MPI and PETSc are required.")
+class TestCrossedParallelGroups4(_CrossedParallelGroups, unittest.TestCase):
+
+    N_PROCS = 4
+
+
 if __name__ == "__main__":
     from openmdao.utils.mpi import mpirun_tests
     mpirun_tests()
