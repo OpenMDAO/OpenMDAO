@@ -89,8 +89,7 @@ runs:
         echo "Install Uno optimizer (unopy) for testing"
         echo "============================================================="
         eval "$(pixi shell-hook -e ${{ inputs.PIXI_ENVIRONMENT }})"
-        # unopy 0.5.0 removed ZERO_BASED_INDEXING, which pyoptsparse 2.17.2 still uses.
-        pip install "unopy<0.5"
+        pip install unopy
 
     - name: Check SNOPT availability
       id: check_snopt
