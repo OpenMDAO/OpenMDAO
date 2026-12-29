@@ -758,6 +758,49 @@ class TestSemiTotalsSharedInputs(unittest.TestCase):
                 holder = sub._subjacs_info['sub.c.z', 'sub.c.a']
                 self.assertEqual(len(holder['rows']), 2 * n - 1)
 
+    def test_declared_fd_options(self):
+        # The step declared by the components must still be used when their inputs are linked, and
+        # inputs with different steps must not be perturbed together.
+        class Rounded(om.ExplicitComponent):
+            # y = 3 * x to 5 decimals, so the default step of 1e-6 gives a derivative of 0.
+            def initialize(self):
+                self.options.declare('step')
+
+            def setup(self):
+                self.add_input('x', 1.0)
+                self.add_output('y', 0.0)
+                self.declare_partials('*', '*', method='fd', step=self.options['step'])
+                self.steps = []
+
+            def compute(self, inputs, outputs):
+                self.steps.append(round(inputs['x'][0] - 1.0, 8))
+                outputs['y'] = np.round(3.0 * inputs['x'], 5)
+
+        # (declared steps, step given to approx_totals, steps seen by c0)
+        for steps, group_step, expected in [((1e-2, 1e-2), None, [1e-2]),
+                                            ((1e-2, 1e-1), None, [1e-2, 0.0]),
+                                            ((1e-2, 1e-1), 1e-3, [1e-3])]:
+            for mode in ('fwd', 'rev'):
+                with self.subTest(steps=steps, group_step=group_step, mode=mode):
+                    prob = om.Problem()
+                    prob.model.add_subsystem('ivc', om.IndepVarComp('x', 1.0))
+                    sub = prob.model.add_subsystem('sub', om.Group())
+                    for i, step in enumerate(steps):
+                        sub.add_subsystem(f'c{i}', Rounded(step=step), promotes_inputs=['x'])
+                    prob.model.connect('ivc.x', 'sub.x')
+                    if group_step is None:
+                        sub.approx_totals(method='fd')
+                    else:
+                        sub.approx_totals(method='fd', step=group_step)
+                    prob.setup(mode=mode)
+                    prob.run_model()
+
+                    sub.c0.steps.clear()
+                    J = prob.compute_totals(of=['sub.c0.y', 'sub.c1.y'], wrt=['ivc.x'],
+                                            return_format='array')
+                    assert_near_equal(J, np.array([[3.0], [3.0]]), 1e-6)
+                    self.assertEqual(sub.c0.steps, expected)
+
     def test_issue_3426(self):
         # y = f1(x; alpha), z = f2(x, y; beta), q = f3(z) with f1 and f2 in an approximated group.
         nx, ny = 3, 50

@@ -3432,6 +3432,13 @@ class Group(System):
         get_source = self._resolver.source
         prefix = self.pathname + '.'
         linked = defaultdict(list)
+        info = self._subjacs_info
+        ivcs = self.get_indep_vars(local=False)
+        ofs = [of for of in abs2meta_out if of not in ivcs]
+
+        # Approximation options declared by the components, unless this group overrides them.
+        opt_names = [n for n in ('step', 'form', 'step_calc', 'minimum_step')
+                     if n not in self._owns_approx_jac_meta]
 
         for _, abs_inps in self._resolver.prom2abs_iter('input'):
             if abs_inps[0] in self._conn_abs_in2out:
@@ -3447,19 +3454,21 @@ class Group(System):
                     inds = (inds.shape, inds.tobytes())
                 else:
                     inds = None
-                linked[src, meta['units'], inds].append(wrt)
+                # Inputs with different approximation options can't share a perturbation.
+                declared = next((info[of, wrt] for of in ofs if (of, wrt) in info), {})
+                opts = tuple((n, declared[n]) for n in opt_names if n in declared)
+                linked[src, meta['units'], inds, opts].append(wrt)
 
-        info = self._subjacs_info
-        ivcs = self.get_indep_vars(local=False)
-        ofs = [of for of in abs2meta_out if of not in ivcs]
-
-        for names in linked.values():
+        for (_, _, _, opts), names in linked.items():
             if len(names) < 2:
                 continue
 
+            # Search the graph once per input instead of once per (of, wrt) pair.
+            reachable = {n: nx.descendants(graph, n) if n in graph else () for n in names}
+
             holders = {}
             for of in ofs:
-                connected = [n for n in names if are_connected(graph, n, of)]
+                connected = [n for n in names if of in reachable[n]]
                 if not connected:
                     continue
 
@@ -3473,6 +3482,7 @@ class Group(System):
                     pattern = _union_subjac_pattern([info[of, n] for n in connected])
                 else:
                     pattern = SUBJAC_META_DEFAULTS.copy()
+                pattern.update(opts)
                 key = (of, holder)
                 info[key] = Subjac.get_instance_metadata(
                     pattern, None,
