@@ -25,7 +25,7 @@ jobs:
         shell: bash -l {0}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Display run details
         run: |
@@ -56,7 +56,7 @@ jobs:
         if: (github.event.action == 'opened' || github.event.action == 'reopened') && steps.check_for_poem.outputs.POEM_MESSAGE != ''
         env:
           POEM_MESSAGE: ${{ steps.check_for_poem.outputs.POEM_MESSAGE }}
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           github-token: ${{secrets.GITHUB_TOKEN}}
           script: |

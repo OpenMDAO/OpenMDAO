@@ -808,6 +808,32 @@ class SimulColoringScipyTestCase(unittest.TestCase):
         self.assertEqual(p.model._solve_count, 21)
         self.assertEqual(p_color.model._solve_count, 4)
 
+    def test_fixed_total_coloring_approx_fd(self):
+        # A fixed total coloring on a model with approx_totals used to recurse forever in
+        # final_setup when the coloring config was checked against the model.
+        p_dyn = run_opt(om.ScipyOptimizeDriver, 'fwd', optimizer='SLSQP', disp=False,
+                        has_lin_constraint=False, has_diag_partials=True,
+                        dynamic_total_coloring=True, method='fd')
+        coloring = p_dyn.driver._coloring_info.coloring
+        self.assertIsNotNone(coloring)
+
+        p_fixed = run_opt(om.ScipyOptimizeDriver, 'fwd', color_info=coloring, optimizer='SLSQP',
+                          disp=False, has_lin_constraint=False, has_diag_partials=True,
+                          method='fd')
+
+        assert_almost_equal(p_dyn['circle.area'], np.pi, decimal=7)
+        assert_almost_equal(p_fixed['circle.area'], np.pi, decimal=7)
+
+        p_dyn.model._solve_nl_count = 0
+        p_fixed.model._solve_nl_count = 0
+
+        p_dyn.driver._compute_totals()
+        p_fixed.driver._compute_totals()
+
+        # the fixed coloring must color the FD the same as the dynamic one (5 vs 21 uncolored)
+        self.assertEqual(p_dyn.model._solve_nl_count, 5)
+        self.assertEqual(p_fixed.model._solve_nl_count, 5)
+
     def test_min_improve_pct(self):
         # first, run w/o coloring
         p = run_opt(om.ScipyOptimizeDriver, 'auto', optimizer='SLSQP', disp=False)
