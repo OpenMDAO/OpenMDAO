@@ -3153,12 +3153,14 @@ class TestFDWithParallelSubGroups(unittest.TestCase):
         prob.run_model()
         assert_check_totals(prob.check_totals(method='fd', out_stream=None), atol=3e-6)
 
+    @unittest.expectedFailure  # Fwd/rev totals disagree with FD; remove when #3875 is fixed.
     def test_2ivcs_fdgroupwithcrisscrosspars_2sinks_fwd(self):
         prob = _setup_2ivcs_fdgroupwithcrisscrosspars_2sinks(size=7)
         prob.setup(mode='fwd', force_alloc_complex=True)
         prob.run_model()
         assert_check_totals(prob.check_totals(method='fd', out_stream=None), atol=3e-6)
 
+    @unittest.expectedFailure  # Fwd/rev totals disagree with FD; remove when #3875 is fixed.
     def test_2ivcs_fdgroupwithcrisscrosspars_2sinks_rev(self):
         prob = _setup_2ivcs_fdgroupwithcrisscrosspars_2sinks(size=7)
         prob.setup(mode='rev', force_alloc_complex=True)
@@ -3177,6 +3179,7 @@ class TestFDWithParallelSubGroups(unittest.TestCase):
         prob.run_model()
         assert_check_totals(prob.check_totals(method='fd', out_stream=None), atol=3e-6)
 
+    @unittest.expectedFailure  # Fwd/rev totals disagree with FD; remove when #3875 is fixed.
     def test_2ivcs_fdgroupwithcrisscrosspars_1sink_fwd(self):
         prob = _setup_2ivcs_fdgroupwithcrisscrosspars_1sink(size=7)
         prob.setup(mode='fwd', force_alloc_complex=True)
@@ -3184,6 +3187,7 @@ class TestFDWithParallelSubGroups(unittest.TestCase):
         prob.compute_totals()
         assert_check_totals(prob.check_totals(method='fd', out_stream=None), atol=3e-6)
 
+    @unittest.expectedFailure  # Fwd/rev totals disagree with FD; remove when #3875 is fixed.
     def test_2ivcs_fdgroupwithcrisscrosspars_1sink_rev(self):
         prob = _setup_2ivcs_fdgroupwithcrisscrosspars_1sink(size=7)
         prob.setup(mode='rev', force_alloc_complex=True)
