@@ -26,6 +26,22 @@ def branin_1d(x):
 
 class TestKrigingSurrogate(unittest.TestCase):
 
+    def test_reduced_likelihood(self):
+        # the likelihood used during training must match the one from the final fit
+        rng = np.random.default_rng(0)
+        x = rng.uniform(-1., 1., (30, 3))
+        y = np.column_stack((np.sin(3. * x).sum(axis=1), x[:, 0] * x[:, 1]))
+
+        surrogate = KrigingSurrogate()
+        surrogate.train(x, y)
+
+        sq_dist = np.array([np.square(np.subtract.outer(xi, xi)) for xi in surrogate.X.T])
+        for theta in (.1, 1., 10.):
+            thetas = np.full(3, theta)
+            expected = surrogate._calculate_reduced_likelihood_params(thetas)[0]
+            assert_near_equal(surrogate._calculate_reduced_likelihood(thetas, sq_dist), expected,
+                              1e-8)
+
     def test_1d_training(self):
 
         x = np.array([[0.0], [2.0], [3.0], [4.0], [6.0]])

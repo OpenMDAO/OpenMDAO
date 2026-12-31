@@ -204,10 +204,12 @@ class KrigingSurrogate(SurrogateModel):
         self.X_mean, self.X_std = X_mean, X_std
         self.Y_mean, self.Y_std = Y_mean, Y_std
 
+        # squared distances between training points for each input dimension, independent of thetas
+        sq_dist = np.array([np.square(np.subtract.outer(xi, xi)) for xi in X.T])
+
         def _calcll(thetas):
             """Calculate loglike (callback function)."""
-            loglike = self._calculate_reduced_likelihood_params(np.exp(thetas))[0]
-            return -loglike
+            return -self._calculate_reduced_likelihood(np.exp(thetas), sq_dist)
 
         bounds = [(np.log(1e-5), np.log(1e5)) for _ in range(self.n_dims)]
 
@@ -271,6 +273,38 @@ class KrigingSurrogate(SurrogateModel):
             if not os.path.exists(cache) or cache_hash != training_data_hash:
                 with open(cache, 'wb') as f:
                     np.savez_compressed(f, **data)
+
+    def _calculate_reduced_likelihood(self, thetas, sq_dist):
+        """
+        Calculate only the reduced likelihood for a given theta.
+
+        Parameters
+        ----------
+        thetas : ndarray
+            Given input correlation coefficients.
+        sq_dist : ndarray
+            Squared distances between training points, shape (n_dims, n_samples, n_samples).
+
+        Returns
+        -------
+        float
+            Calculated reduced_likelihood.
+        """
+        R = np.exp(-np.tensordot(thetas, sq_dist, axes=1))
+        R[np.diag_indices_from(R)] = 1. + self.options['nugget']
+
+        # R is symmetric, so its singular values are the absolute values of its eigenvalues and
+        # Vh = sign(eigenvalues) * U.T.
+        w, U = linalg.eigh(R, driver='evd', overwrite_a=True, check_finite=False)
+        S = np.abs(w)
+        h = 1.e-8 * np.max(S)
+        inv_factors = S / (S ** 2. + h ** 2.)
+
+        # sum of sigma2 over the outputs, i.e. the sum of all entries of Y.T.dot(alpha)
+        sigma2 = np.copysign(inv_factors, w).dot(U.T.dot(self.Y.sum(axis=1)) ** 2) / self.n_samples
+        logdet = -np.sum(np.log(inv_factors))
+
+        return -(np.log(sigma2) + logdet / self.n_samples)
 
     def _calculate_reduced_likelihood_params(self, thetas=None):
         """
