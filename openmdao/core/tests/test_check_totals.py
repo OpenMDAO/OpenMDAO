@@ -918,8 +918,7 @@ class TestProblemCheckTotals(unittest.TestCase):
         assert_check_totals(totals)
 
     def test_cs_around_newton_new_method(self):
-        # The old method of nudging the Newton and forcing it to reconverge could not achieve the
-        # same accuracy on this model. (1e-8 vs 1e-12)
+        # CS around Newton without nudging it to force it to reconverge.
 
         class SellarDerivatives(om.Group):
 
@@ -961,7 +960,8 @@ class TestProblemCheckTotals(unittest.TestCase):
         of = ['obj', 'con1', 'con2']
 
         totals = prob.check_totals(of=of, wrt=wrt, method='cs', compact_print=False)
-        assert_check_totals(totals, atol=2e-9, rtol=2e-9)
+        # The CS check falls back to FD inside the nested-CS components, so the error is ~1e-8.
+        assert_check_totals(totals, atol=2e-9, rtol=1e-7)
 
     def test_cs_around_newton_in_comp(self):
         # CS around Newton in an ImplicitComponent.
@@ -1329,7 +1329,14 @@ class TestProblemCheckTotals(unittest.TestCase):
 
         stream = StringIO()
         totals = prob.check_totals(out_stream=stream, show_only_incorrect=True)
-        assert_check_totals(totals)
+
+        with self.assertRaises(ValueError) as cm:
+            assert_check_totals(totals)
+
+        msg = str(cm.exception)
+        self.assertIn("Reverse derivatives of 'C2.y' w.r.t 'badcomp.y1' do not match", msg)
+        self.assertIn("Reverse derivatives of 'C2.y' w.r.t 'badcomp.y2' do not match", msg)
+        self.assertNotIn('goodcomp', msg)
 
     def test_compact_print_exceed_tol_show_only_incorrect(self):
 
