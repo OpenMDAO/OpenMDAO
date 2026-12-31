@@ -329,16 +329,13 @@ def cmd_build(args):
     subprocess.run(
         [sys.executable, 'openmdao_book/other/disable_snopt_cells.py'], check=True)
 
-    _banner('Build source docs (API reference)')
-    subprocess.run([sys.executable, 'build_source_docs.py'], check=True)
-
     _banner('Copy source tree to _executed_book/')
     # Copy all non-notebook supporting files (data files, scripts, static assets)
     # so they are present alongside the notebooks when papermill executes them.
     # Notebooks with code cells are NOT copied here — papermill writes them directly
     # to _executed_book/, which allows _execute_notebooks to use timestamps to skip
     # up-to-date notebooks.
-    # Notebooks with no code cells (markdown-only, e.g. index.ipynb and _srcdocs stubs)
+    # Notebooks with no code cells (markdown-only, e.g. index.ipynb)
     # ARE copied here since papermill never touches them.
     for item in SRC_DIR.rglob('*'):
         if not item.is_file():
