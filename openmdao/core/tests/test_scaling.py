@@ -1726,5 +1726,61 @@ class TestResidualScaling(unittest.TestCase):
         assert_check_partials(partials)
 
 
+class TestOutputScalingWithoutResidualScaling(unittest.TestCase):
+    # An output can be scaled without its residual being scaled, e.g. if only ref0 is given.
+
+    def check_totals(self, comp, solvers, approx, **kwargs):
+        # w = 0.5 * x and z = w, so dz/dx = 0.5
+        for solver in solvers:
+            for mode in ('fwd', 'rev'):
+                with self.subTest(solver=solver.__name__, mode=mode, **kwargs):
+                    p = om.Problem()
+                    model = p.model
+                    model.add_subsystem('ivc', om.IndepVarComp('x', 1.0))
+                    g = model.add_subsystem('g', om.Group())
+                    g.add_subsystem('c', comp(**kwargs))
+                    model.add_subsystem('d', om.ExecComp('z = w'))
+                    model.connect('ivc.x', 'g.c.x')
+                    model.connect('g.c.w', 'd.w')
+                    if approx:
+                        g.approx_totals(method='fd')
+                    model.linear_solver = solver()
+
+                    p.setup(mode=mode)
+                    p.set_solver_print(level=-1)
+                    p.run_model()
+
+                    J = p.compute_totals(of=['d.z'], wrt=['ivc.x'], return_format='array')
+                    assert_near_equal(J, np.array([[0.5]]), 1e-6)
+
+    def test_explicit_comp(self):
+        def comp(**kwargs):
+            return om.ExecComp('w = 0.5 * x', w=kwargs)
+
+        solvers = (om.LinearRunOnce, om.LinearBlockGS, om.ScipyKrylov, om.DirectSolver)
+        for approx in (False, True):
+            self.check_totals(comp, solvers, approx, ref0=5.0)
+            self.check_totals(comp, solvers, approx, ref=10.0, res_ref=1.0)
+
+    def test_implicit_comp_in_approx_group(self):
+        class Half(om.ImplicitComponent):
+            def initialize(self):
+                self.options.declare('ref')
+
+            def setup(self):
+                self.add_input('x', 1.0)
+                self.add_output('w', 1.0, ref=self.options['ref'])
+                self.declare_partials('w', 'w', val=2.0)
+                self.declare_partials('w', 'x', val=-1.0)
+
+            def apply_nonlinear(self, inputs, outputs, residuals):
+                residuals['w'] = 2.0 * outputs['w'] - inputs['x']
+
+            def solve_nonlinear(self, inputs, outputs):
+                outputs['w'] = inputs['x'] / 2.0
+
+        self.check_totals(Half, (om.LinearRunOnce, om.LinearBlockGS), True, ref=10.0)
+
+
 if __name__ == '__main__':
     unittest.main()
