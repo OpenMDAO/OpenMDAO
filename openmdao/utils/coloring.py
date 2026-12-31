@@ -2314,12 +2314,14 @@ def _order_by_ID(col_adj_matrix):
     assert isinstance(col_adj_matrix, csc_matrix)
 
     ncols = col_adj_matrix.shape[1]
+    indptr = col_adj_matrix.indptr
+    indices = col_adj_matrix.indices
     colored_degrees = np.zeros(ncols, dtype=INT_DTYPE)
-    colored_degrees[col_adj_matrix.indices] = 1  # make sure zero cols aren't considered
+    colored_degrees[indices] = 1  # make sure zero cols aren't considered
 
     for _ in range(np.nonzero(colored_degrees)[0].size):
         col = colored_degrees.argmax()
-        colnzrows = col_adj_matrix.getcol(col).indices
+        colnzrows = indices[indptr[col]:indptr[col + 1]]
         colored_degrees[colnzrows] += 1
         colored_degrees[col] = -ncols  # ensure that this col will never have max degree again
         yield col, colnzrows
@@ -2339,31 +2341,10 @@ def _2col_adj_rows_cols(J):
     csc_matrix
         Sparse column adjacency matrix.
     """
-    nrows, ncols = J.shape
-    nzrows, nzcols = J.row, J.col
+    csr = csr_matrix((np.ones(J.row.size, dtype=bool), (J.row, J.col)), shape=J.shape)
 
-    adjrows = []
-    adjcols = []
-
-    csr = csr_matrix((np.ones(nzrows.size, dtype=bool), (nzrows, nzcols)), shape=J.shape)
-
-    # mark col_matrix entries as True when nonzero row entries make them dependent
-    for row in np.unique(nzrows):
-        row_nzcols = csr.getrow(row).indices
-
-        if row_nzcols.size > 0:
-            for c in row_nzcols:
-                adjrows.append(row_nzcols)
-                adjcols.append(np.full(row_nzcols.size, c))
-
-    if adjrows:
-        adjrows = np.hstack(adjrows)
-        adjcols = np.hstack(adjcols)
-    else:
-        adjrows = np.zeros(0, dtype=INT_DTYPE)
-        adjcols = np.zeros(0, dtype=INT_DTYPE)
-
-    return csc_matrix((np.ones(adjrows.size, dtype=bool), (adjrows, adjcols)), shape=(ncols, ncols))
+    # columns are dependent if they have a nonzero entry in the same row
+    return csr.T @ csr
 
 
 def _Jc2col_matrix_direct(J, Jrows, Jcols):
@@ -2386,52 +2367,17 @@ def _Jc2col_matrix_direct(J, Jrows, Jcols):
 
     Returns
     -------
-    tuple
-        (nzrows, nzcols, shape) of column adjacency matrix.
+    csc_matrix
+        Sparse column adjacency matrix.
     """
-    shape = J.shape
-    _, ncols = shape
-    allnzr = []
-    allnzc = []
+    partition = csr_matrix((np.ones(Jrows.size, dtype=bool), (Jrows, Jcols)), shape=J.shape)
+    full = csr_matrix((np.ones(J.row.size, dtype=bool), (J.row, J.col)), shape=J.shape)
 
-    Jrow = np.zeros(ncols, dtype=bool)
-    csr = csr_matrix((np.ones(Jrows.size, dtype=bool), (Jrows, Jcols)), shape=shape)
+    # Columns are dependent if they're both nonzero in some row of the full matrix and at least one
+    # of them is in the partition for that row. Rows outside of the partition contribute nothing.
+    col_adj = partition.T @ full
 
-    for row in np.unique(Jrows):
-        nzr = []
-        nzc = []
-        partrow = csr.getrow(row).indices
-        fullrow = J.getrow(row).indices
-
-        if fullrow.size > 1:
-            Jrow[partrow] = True
-            for col1, col2 in combinations(fullrow, 2):
-                if Jrow[col1] or Jrow[col2]:
-                    nzr.append(col1)
-                    nzc.append(col2)
-            Jrow[partrow] = False
-
-        elif partrow.size == 1:
-            nzr.append(partrow[0])
-            nzc.append(partrow[0])
-
-        if nzr:
-            allnzr.append(nzr)
-            allnzc.append(nzc)
-
-    csr = Jrow = None  # free up memory
-
-    if allnzr:
-        # matrix is symmetric, so duplicate
-        rows = np.hstack(allnzr + allnzc)
-        cols = np.hstack(allnzc + allnzr)
-    else:
-        rows = np.zeros(0, dtype=INT_DTYPE)
-        cols = np.zeros(0, dtype=INT_DTYPE)
-
-    allnzr = allnzc = None
-
-    return csc_matrix((np.ones(rows.size, dtype=bool), (rows, cols)), shape=(ncols, ncols))
+    return (col_adj + col_adj.T).tocsc()
 
 
 def _Jc2col_matrix_substitution(J, part_rows, part_cols, overlap):
@@ -2552,16 +2498,20 @@ def _get_full_disjoint_col_matrix_cols(col_adj_matrix):
     # -1 indicates that a column has not been colored
     colors = np.full(ncols, -1, dtype=INT_DTYPE)
 
+    # extra entry at the end is where uncolored neighbors (color == -1) are marked
+    used = np.zeros(ncols + 1, dtype=bool)
+
     for icol, colnzrows in _order_by_ID(col_adj_matrix):
         neighbor_colors = colors[colnzrows]
-        for color, grp in enumerate(color_groups):
-            if color not in neighbor_colors:
-                grp.append(icol)
-                colors[icol] = color
-                break
-        else:
-            colors[icol] = len(color_groups)
+        used[neighbor_colors] = True
+        color = used.argmin()  # lowest color not used by a neighbor
+        used[neighbor_colors] = False
+
+        colors[icol] = color
+        if color == len(color_groups):
             color_groups.append([icol])
+        else:
+            color_groups[color].append(icol)
 
     return color_groups
 
@@ -2666,20 +2616,21 @@ def MNCO_bidir(J, direct=True):
 
     coloring = Coloring(sparsity=J)
 
-    M_col_nonzeros = np.zeros(ncols, dtype=INT_DTYPE)
-    M_row_nonzeros = np.zeros(nrows, dtype=INT_DTYPE)
-
     sparse = csc_matrix((np.ones(nzrows.size, dtype=bool), (nzrows, nzcols)), shape=J.shape)
-
-    for c in range(ncols):
-        M_col_nonzeros[c] = sparse.getcol(c).size
-    sparse = sparse.tocsr()
-    for r in range(nrows):
-        M_row_nonzeros[r] = sparse.getrow(r).size
-
+    M_col_nonzeros = np.diff(sparse.indptr).astype(INT_DTYPE)
+    M_row_nonzeros = np.diff(sparse.tocsr().indptr).astype(INT_DTYPE)
     sparse = None
 
-    M_rows, M_cols = nzrows, nzcols
+    # nonzero cols of each row and nonzero rows of each col
+    row2cols = np.split(nzcols[np.argsort(nzrows, kind='stable')],
+                        np.cumsum(np.bincount(nzrows, minlength=nrows))[:-1])
+    col2rows = np.split(nzrows[np.argsort(nzcols, kind='stable')],
+                        np.cumsum(np.bincount(nzcols, minlength=ncols))[:-1])
+
+    # rows and cols that haven't been removed from M yet
+    M_has_row = np.ones(nrows, dtype=bool)
+    M_has_col = np.ones(ncols, dtype=bool)
+    M_nnz = nzrows.size
 
     Jf_rows = [None] * nrows
     Jr_cols = [None] * ncols
@@ -2695,7 +2646,7 @@ def MNCO_bidir(J, direct=True):
 
     rowcols = {}
 
-    while M_rows.size > 0:
+    while M_nnz > 0:
         # the algorithm is minimizing the total of the max number of nonzero
         # rows in Jf + the max number of nonzero columns in Jr, so it's basically minimizing
         # the upper bound of the number of colors that will be needed.
@@ -2710,8 +2661,10 @@ def MNCO_bidir(J, direct=True):
 
         if Jr_nz_max + max(Jf_nz_max, nnz_r) < (Jf_nz_max + max(Jr_nz_max, nnz_c)):
 
-            Jf_rows[r] = M_cols[M_rows == r]  # add a row to Jf
-            keep = M_rows != r  # remove row r from M
+            cols = row2cols[r]
+            Jf_rows[r] = cols[M_has_col[cols]]  # add a row to Jf
+            M_has_row[r] = False  # remove row r from M
+            M_nnz -= Jf_rows[r].size  # M gets smaller by one row
             M_row_nonzeros[r] = skip  # make sure we don't pick this row again
             M_col_nonzeros[Jf_rows[r]] -= 1  # -1 all column nonzeros for columns in removed row
 
@@ -2723,8 +2676,10 @@ def MNCO_bidir(J, direct=True):
 
         else:
 
-            Jr_cols[c] = M_rows[M_cols == c]  # add a column to Jr
-            keep = M_cols != c  # remove column c from M
+            rows = col2rows[c]
+            Jr_cols[c] = rows[M_has_row[rows]]  # add a column to Jr
+            M_has_col[c] = False  # remove column c from M
+            M_nnz -= Jr_cols[c].size  # M gets smaller by one column
             M_col_nonzeros[c] = skip  # make sure we don't pick this one again
             M_row_nonzeros[Jr_cols[c]] -= 1  # -1 all row nonzeros for rows in removed column
 
@@ -2734,11 +2689,7 @@ def MNCO_bidir(J, direct=True):
             col_i += 1
             rowcols[c, False] = len(rowcols)
 
-        # M gets smaller by one row or one column
-        M_rows = M_rows[keep]
-        M_cols = M_cols[keep]
-
-    M_row_nonzeros = M_col_nonzeros = None
+    M_row_nonzeros = M_col_nonzeros = row2cols = col2rows = None
 
     nnz_Jf = nnz_Jr = 0
 
@@ -3083,11 +3034,10 @@ def _compute_coloring(J, mode, direct=True):
 
     col2rows = [None] * ncols  # will contain list of nonzero rows for each column
 
-    for r, c in sorted(zip(nzrows, nzcols)):
-        if col2rows[c] is None:
-            col2rows[c] = [r]
-        else:
-            col2rows[c].append(r)
+    order = np.lexsort((nzrows, nzcols))
+    cols, starts = np.unique(nzcols[order], return_index=True)
+    for c, rows in zip(cols, np.split(nzrows[order], starts[1:])):
+        col2rows[c] = rows.tolist()
 
     if rev:
         coloring._rev = (col_groups, col2rows)

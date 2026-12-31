@@ -20,7 +20,8 @@ import openmdao.api as om
 from openmdao.core.problem import _clear_problem_names
 from openmdao.utils.general_utils import set_pyoptsparse_opt
 from openmdao.utils.array_utils import array_viz
-from openmdao.utils.coloring import _compute_coloring, compute_total_coloring, Coloring
+from openmdao.utils.coloring import _compute_coloring, compute_total_coloring, Coloring, \
+    _2col_adj_rows_cols, _Jc2col_matrix_direct
 from openmdao.utils.mpi import MPI, multi_proc_exception_check
 from openmdao.utils.testing_utils import use_tempdirs, set_env_vars
 from openmdao.test_suite.tot_jac_builder import TotJacBuilder, check_sparsity_tot_coloring
@@ -1314,6 +1315,30 @@ def build_multipoint_problem(size=10, num_pts=4):
     model.add_objective('obj.y')
 
     return p
+
+
+class ColumnAdjacencyTestCase(unittest.TestCase):
+    """Compare column adjacency matrices to their definition."""
+
+    def setUp(self):
+        rng = np.random.default_rng(0)
+        self.jacs = [rng.random(shape) < density for shape in [(1, 1), (7, 12), (12, 7), (20, 20)]
+                     for density in (0., .1, .5, 1.)]
+        self.partitions = [J & (rng.random(J.shape) < .5) for J in self.jacs]
+
+    def test_full(self):
+        for J in self.jacs:
+            with self.subTest(shape=J.shape, nnz=np.count_nonzero(J)):
+                adj = _2col_adj_rows_cols(coo_matrix(J)).toarray()
+                expected = (J[:, :, None] & J[:, None, :]).any(axis=0)
+                np.testing.assert_array_equal(adj, expected)
+
+    def test_partition(self):
+        for J, part in zip(self.jacs, self.partitions):
+            with self.subTest(shape=J.shape, nnz=np.count_nonzero(J)):
+                adj = _Jc2col_matrix_direct(coo_matrix(J), *np.nonzero(part)).toarray()
+                expected = (part[:, :, None] & J[:, None, :]).any(axis=0)
+                np.testing.assert_array_equal(adj, expected | expected.T)
 
 
 @use_tempdirs
