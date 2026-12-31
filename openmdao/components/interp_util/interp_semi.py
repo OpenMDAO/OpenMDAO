@@ -156,7 +156,7 @@ class InterpNDSemi(object):
             Value of interpolant at all sample points.
         """
         # cache latest evaluation point for gradient method's use later
-        self._xi = xi
+        self._xi = np.array(xi)
 
         if not self.extrapolate:
             for i, p in enumerate(xi.T):

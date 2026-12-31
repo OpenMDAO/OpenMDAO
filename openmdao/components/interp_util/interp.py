@@ -268,7 +268,7 @@ class InterpND(object):
             x = np.atleast_2d(x)
 
         # cache latest evaluation point for gradient method's use later
-        self._xi = x
+        self._xi = x.copy()
 
         xnew = self._interpolate(x)
 
@@ -493,9 +493,9 @@ class InterpND(object):
         ndarray
             Vector of gradients of the interpolated values with respect to each value in xi.
         """
-        if (self._xi is None) or (not np.array_equal(xi, self._xi)):
-            # If inputs have changed since last computation, then re-interpolate.
-            self.interpolate(xi)
+        if (self._xi is None) or (not np.array_equal(xi, self._xi)) or not self._compute_d_dx:
+            # If inputs have changed or derivatives were not computed, then re-interpolate.
+            self.interpolate(xi, compute_derivative=True)
 
         return self._gradient().reshape(np.asarray(xi).shape)
 

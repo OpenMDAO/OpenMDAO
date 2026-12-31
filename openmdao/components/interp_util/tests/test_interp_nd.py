@@ -3,6 +3,7 @@ Unit tests for the standalone interpolator.
 """
 from copy import deepcopy
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -836,6 +837,49 @@ class TestInterpNDPython(unittest.TestCase):
 
         msg = "Either 'values' or 'x_interp' must be specified."
         self.assertTrue(str(cm.exception).startswith(msg))
+
+    def test_gradient_akima_multi_dim(self):
+        grid = np.linspace(0.0, 4.0, 5)
+        X, Y = np.meshgrid(grid, grid, indexing='ij')
+        values = 2.0 * X + 3.0 * Y
+        x = np.array([[0.5, 1.5], [2.5, 3.5], [1.2, 0.3]])
+        expected = np.tile([2.0, 3.0], (3, 1))
+        empty = np.empty
+
+        def nan_filled(*args, **kwargs):
+            # Fail reliably if gradient returns entries that were never assigned.
+            arr = empty(*args, **kwargs)
+            arr.fill(np.nan)
+            return arr
+
+        fresh = InterpND(method='akima', points=(grid, grid), values=values)
+        used = InterpND(method='akima', points=(grid, grid), values=values)
+        used.interpolate(x)
+
+        with mock.patch.object(np, 'empty', nan_filled):
+            assert_near_equal(fresh.gradient(x), expected, 1e-12)
+            assert_near_equal(used.gradient(x), expected, 1e-12)
+
+    def test_gradient_after_in_place_change(self):
+        grid = np.linspace(0.0, 4.0, 5)
+        X, Y = np.meshgrid(grid, grid, indexing='ij')
+        values = X**2 + 3.0 * Y
+        interps = [InterpND(method='slinear', points=(grid, grid), values=values),
+                   InterpNDSemi(np.column_stack((X.ravel(), Y.ravel())), values.ravel(),
+                                method='slinear')]
+
+        for interp in interps:
+            x = np.array([[0.5, 0.5]])
+            interp.interpolate(x)
+            assert_near_equal(interp.gradient(x), [[1.0, 3.0]], 1e-12)
+
+            x[:] = [[3.5, 0.5]]
+            assert_near_equal(interp.gradient(x), [[7.0, 3.0]], 1e-12)
+
+        # InterpNDSemi documents tuple input.
+        semi = interps[1]
+        assert_near_equal(semi.interpolate((0.5, 0.5)), [2.0], 1e-12)
+        assert_near_equal(semi.gradient((0.5, 0.5)), [[1.0, 3.0]], 1e-12)
 
     def test_derivative_hysteresis_bug(self):
         alt = np.array([-1000, 0, 1000], dtype=float)
