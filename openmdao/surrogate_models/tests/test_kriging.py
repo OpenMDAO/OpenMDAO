@@ -165,6 +165,21 @@ class TestKrigingSurrogate(unittest.TestCase):
         jac = surrogate.linearize(np.array([[0.5, 0.5]]))
         assert_near_equal(jac, np.array([[1, 1], [1, -1], [1, 2]]), 1e-3)
 
+    def test_batch_rmse(self):
+        x = np.array([[0.], [2.], [3.], [4.], [6.]])
+        y = np.array([0., 1., 1.5, .5, -1.])
+        points = np.array([[1.], [3.5], [5.]])
+
+        for values in (y[:, None], np.column_stack((y, x[:, 0] ** 2))):
+            with self.subTest(outputs=values.shape[1]):
+                surrogate = KrigingSurrogate(eval_rmse=True)
+                surrogate.train(x, values)
+                expected = [surrogate.predict(point) for point in points]
+                mean, rmse = surrogate.predict(points)
+                self.assertEqual(rmse.shape, mean.shape)
+                assert_near_equal(mean, np.vstack([m for m, _ in expected]), 1e-10)
+                assert_near_equal(rmse, np.vstack([e for _, e in expected]), 1e-10)
+
     def test_cache(self):
         x = np.array([[-2., 0.], [-0.5, 1.5], [1., 3.], [8.5, 4.5],
                       [-3.5, 6.], [4., 7.5], [-5., 9.], [5.5, 10.5],

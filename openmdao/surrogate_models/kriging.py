@@ -367,8 +367,9 @@ class KrigingSurrogate(SurrogateModel):
         y = self.Y_mean + self.Y_std * y_t
 
         if self.options['eval_rmse']:
-            mse = (1. - np.dot(np.dot(r, self.Vh.T),
-                               np.einsum('j,kj,lk->jl', self.S_inv, self.U, r))) * self.sigma2
+            # Each prediction needs only its own diagonal entry of r @ R_inv @ r.T.
+            projection = np.einsum('ij,j,ij->i', r @ self.Vh.T, self.S_inv, r @ self.U)
+            mse = (1. - projection[:, None]) * self.sigma2
 
             # Forcing negative RMSE to zero if negative due to machine precision
             mse[mse < 0.] = 0.
