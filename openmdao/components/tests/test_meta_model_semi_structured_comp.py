@@ -318,6 +318,22 @@ class TestMetaModelSemiStructured(unittest.TestCase):
         partials = force_check_partials(prob, method='cs', out_stream=None)
         assert_check_partials(partials, rtol=1e-10)
 
+    def test_akima_four_points(self):
+        grid = np.array(list(itertools.product([0.0, 0.3, 0.8, 1.0], repeat=2)))
+
+        comp = om.MetaModelSemiStructuredComp(method='akima', training_data_gradients=True)
+        comp.add_input('x', grid[:, 0], val=0.4)
+        comp.add_input('y', grid[:, 1], val=0.4)
+        comp.add_output('f', training_data=np.random.default_rng(1).uniform(1.0, 2.0, 16))
+
+        prob = om.Problem()
+        prob.model.add_subsystem('comp', comp)
+        prob.setup(force_alloc_complex=True)
+        prob.run_model()
+
+        partials = force_check_partials(prob, method='cs', out_stream=None)
+        assert_check_partials(partials, rtol=1e-10)
+
     def test_vectorized_lagrange3(self):
         # Test using the model we used for the Structured metamodel.
         prob = om.Problem()

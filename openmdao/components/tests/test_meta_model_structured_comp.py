@@ -1136,6 +1136,18 @@ class TestMetaModelStructuredPython(unittest.TestCase):
 
         self.run_and_check_derivs(prob)
 
+    def test_training_gradient_akima_four_points(self):
+        comp = om.MetaModelStructuredComp(training_data_gradients=True, method='akima')
+        for name in ('x', 'y', 'z'):
+            comp.add_input(name, 0.4, training_data=np.array([0.0, 0.3, 0.8, 1.0]))
+        comp.add_output('f', training_data=np.random.default_rng(1).uniform(1.0, 2.0, (4, 4, 4)))
+
+        prob = om.Problem()
+        prob.model.add_subsystem('comp', comp)
+        prob.setup(force_alloc_complex=True)
+
+        self.run_and_check_derivs(prob)
+
     @unittest.skipIf(OPT is None or OPTIMIZER is None, "only run if pyoptsparse is installed.")
     def test_analysis_error_warning_msg(self):
         x_tr = np.linspace(0, 2*np.pi, 100)
