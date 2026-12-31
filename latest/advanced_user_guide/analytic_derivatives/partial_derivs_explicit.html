@@ -669,6 +669,12 @@ document.write(`
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/modopt/external_libraries/cvxopt/cvxopt.py:237: SyntaxWarning: invalid escape sequence '\c'
+  z_0 \nabla^2f_0(x) + z_1 \nabla^2f_1(x) + \cdots + z_m \nabla^2f_m(x).
+</pre></div>
+</div>
+</div>
 </div>
 <p>The calls to <code class="docutils literal notranslate"><span class="pre">declare_partials</span></code> tell OpenMDAO which partial derivatives to expect. This should be done inside the <code class="docutils literal notranslate"><span class="pre">setup_partials</span></code> method.  It’s not illegal to do it in <code class="docutils literal notranslate"><span class="pre">setup</span></code>, but there are some cases where it must be called in <code class="docutils literal notranslate"><span class="pre">setup_partials</span></code>, for example the case where a component has dynamically sized variables. <code class="docutils literal notranslate"><span class="pre">setup_partials</span></code> iscalled after all shapes, even dynamic ones, are known, so it works on all cases.  For the sake of consistency then, it’s best to always call <code class="docutils literal notranslate"><span class="pre">declare_partials</span></code> in <code class="docutils literal notranslate"><span class="pre">setup_partials</span></code>. In this example, not all the outputs depend on all the inputs, and you’ll see that if you look at the derivative declarations. Any partial that is not declared is assumed to be zero. You may declare all the partials in just one line as follows (see the documentation on <a class="reference internal" href="../../features/core_features/working_with_derivatives/specifying_partials.html"><span class="std std-doc">specifying partials</span></a> for more details):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">declare_partials</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">)</span>

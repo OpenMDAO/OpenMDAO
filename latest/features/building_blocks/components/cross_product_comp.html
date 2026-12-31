@@ -632,7 +632,7 @@ CrossProductComp will always have shape <code class="docutils literal notranslat
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrossProductComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/7abb4812bed66e6747aa988715289edce1a13972/openmdao/components/cross_product_comp.py#L39-L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">CrossProductComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/04a7f4c513c6a30e1ac72c63ca8d5c18dcd64706/openmdao/components/cross_product_comp.py#L39-L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the Cross Product component.</p>
 </dd></dl>
 
@@ -647,7 +647,7 @@ This is also convenient when the different operations have common inputs.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrossProductComp.</span></span><span class="sig-name descname"><span class="pre">add_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'a'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'b'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/7abb4812bed66e6747aa988715289edce1a13972/openmdao/components/cross_product_comp.py#L79-L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">CrossProductComp.</span></span><span class="sig-name descname"><span class="pre">add_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'a'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'b'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/04a7f4c513c6a30e1ac72c63ca8d5c18dcd64706/openmdao/components/cross_product_comp.py#L79-L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add a new output product to the cross product component.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -721,30 +721,30 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[-9.17449779e-02 -1.10737130e-01  4.09753235e-01]
- [ 1.46776778e-01  2.20394422e-01 -3.81858728e-01]
- [-4.19687351e-02 -1.35665243e-01  1.42319538e-01]
- [-2.60476622e-01  2.47700802e-01  1.20592689e-01]
- [-4.34932994e-03  3.54398065e-02 -2.95644911e-05]
- [-7.15987831e-02  1.56047849e-01 -3.20904180e-01]
- [ 8.64013092e-02  2.82245029e-02 -2.96958219e-01]
- [ 2.15496825e-01 -2.09785523e-01  9.75921398e-02]
- [ 8.67815664e-02 -4.71004028e-01  1.37804999e-01]
- [ 1.83262223e-01 -6.60658248e-02 -8.80891890e-03]
- [-5.06517325e-02 -2.94429883e-01  4.07230607e-01]
- [ 3.52619130e-02 -5.38486611e-02  7.51020375e-02]
- [ 1.41238638e-01  4.96615458e-04 -1.86928476e-01]
- [-1.10434533e-01  1.05441796e-01 -1.49908050e-01]
- [-2.53257402e-01 -2.04348164e-02  2.73317267e-01]
- [ 3.63650951e-01 -2.31241269e-01 -4.10720207e-01]
- [ 1.22206024e-01 -2.40087500e-01  1.68499832e-01]
- [ 2.48543688e-01 -1.88512773e-01 -2.00148839e-01]
- [ 6.47997540e-02 -2.57797666e-01  2.27439600e-01]
- [ 2.98496733e-01 -1.59193220e-01 -1.07013725e-01]
- [-7.32544449e-02  5.10376587e-01 -2.76586711e-01]
- [ 3.22491236e-02 -5.33597283e-01  5.62133776e-01]
- [ 1.39250250e-01 -1.85270922e-01  1.17873309e-01]
- [-1.07022420e-01 -4.51133808e-02  3.38519864e-01]]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[-0.36805973  0.24472023 -0.00744908]
+ [-0.33674581  0.45938629 -0.07467396]
+ [-0.07227992  0.16216551 -0.12280325]
+ [-0.28400322 -0.08824069  0.29498471]
+ [ 0.21928616 -0.27107101  0.33909973]
+ [-0.15600693  0.1543841  -0.08790492]
+ [ 0.29485244 -0.05022008 -0.02040427]
+ [ 0.18765516 -0.10808271  0.08879728]
+ [-0.06189727  0.23450771 -0.18097455]
+ [ 0.18290497 -0.31920199  0.27416847]
+ [-0.10163995 -0.07858812  0.20296384]
+ [ 0.29195542  0.05987039 -0.48111629]
+ [ 0.04986739 -0.07940957  0.06522863]
+ [-0.1290763   0.11285071 -0.06834163]
+ [ 0.00456878 -0.07951645 -0.00804655]
+ [ 0.03432475  0.31626312 -0.26177442]
+ [-0.25729806  0.30201418 -0.09293164]
+ [ 0.02923444  0.15674541 -0.39547009]
+ [-0.54334396  0.40355478 -0.06676057]
+ [ 0.01952616 -0.17876661  0.2168944 ]
+ [ 0.09902822  0.27293361 -0.20164985]
+ [ 0.10443997  0.13737119 -0.28516192]
+ [-0.10245648  0.46923043 -0.11080242]
+ [ 0.12278439 -0.22002668  0.01010708]]
 </pre></div>
 </div>
 </div>
@@ -806,30 +806,30 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[-0.21699925  0.1890056   0.01392279]
- [-0.19872055  0.04279397  0.10350143]
- [ 0.21668893 -0.26472072  0.15733214]
- [-0.24283761  0.32085128  0.10074381]
- [ 0.25404612 -0.23547995 -0.01936704]
- [-0.30598407  0.55085743 -0.36395631]
- [-0.6602924   0.04636891  0.45012817]
- [-0.51219088  0.48310573 -0.19866186]
- [-0.02555151  0.11095329 -0.05402421]
- [-0.4718234   0.04826117  0.37626421]
- [ 0.01077465  0.00476903 -0.05990281]
- [ 0.7197394   0.61939552 -0.87028697]
- [-0.01670655  0.00696837  0.05306661]
- [-0.1164145  -0.1105128   0.2272259 ]
- [ 0.07570914  0.09585096 -0.26523462]
- [ 0.6786598  -0.25673611 -0.5567955 ]
- [-0.04624611  0.00432904  0.11429624]
- [ 0.01158666  0.23946514 -0.29339736]
- [-0.4417892  -0.43054381  0.4627798 ]
- [ 0.43696349  0.11840563 -0.42714697]
- [-0.50994383  0.28312246  0.22934372]
- [ 0.00638685 -0.11852061  0.01088123]
- [ 0.42430676 -0.38283484  0.05310751]
- [ 0.43515348  0.09650894 -0.7652955 ]]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[-1.23028732e-01  3.13915627e-04  7.44455189e-02]
+ [-6.51808643e-02  3.98167986e-01 -1.70948008e-01]
+ [-2.27809036e-01  1.82730565e-01 -2.37165077e-01]
+ [ 1.67294074e-01 -4.26106148e-01  1.39857443e-01]
+ [-2.88746638e-01  4.78646072e-01 -2.64586093e-01]
+ [ 1.32464334e-01 -7.26569333e-02 -2.21622368e-01]
+ [-5.57469296e-02 -1.29004035e-01  1.87901858e-01]
+ [-1.48656974e-02 -5.32703137e-01  2.09387285e-01]
+ [ 7.35397566e-02  3.23119400e-01 -3.03811973e-01]
+ [-4.86801497e-01  3.07261171e-01  4.86087000e-01]
+ [ 2.43507778e-01 -3.62246632e-01  1.31757075e-01]
+ [-3.90489400e-01  3.74543207e-01 -1.95081420e-02]
+ [ 1.27969269e-01 -7.45548834e-02 -2.77507415e-01]
+ [-7.68264858e-01  1.49210473e-02  5.67403387e-02]
+ [ 4.21813417e-01  1.68343041e-01 -3.07222929e-01]
+ [-1.73817971e-01 -3.05503667e-01  4.28333176e-01]
+ [ 2.81200788e-03  2.30239905e-01 -1.42260212e-03]
+ [-2.05644942e-01  4.63370206e-02  6.61130247e-02]
+ [-6.68781149e-02  5.36373488e-01 -4.75884397e-01]
+ [-9.14470429e-02 -7.80207494e-01  7.47094269e-01]
+ [ 1.48246976e-01 -4.13323472e-01  1.17456329e-01]
+ [-7.55516801e-01  7.09720637e-01 -1.84725178e-01]
+ [ 4.31223443e-01 -4.15103931e-01 -5.55759576e-01]
+ [-6.02441805e-01  6.04099536e-01 -5.55219421e-01]]
 </pre></div>
 </div>
 </div>
@@ -841,30 +841,30 @@ with <code class="docutils literal notranslate"><span class="pre">a_units</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[ 0.01132049 -0.313957    0.167197  ]
- [-0.370991    0.32730322  0.18325277]
- [ 0.10813608 -0.15690776  0.18931898]
- [-0.13537072  0.2382673   0.02336141]
- [ 0.33850189 -0.23829858 -0.22111585]
- [ 0.36099513  0.53325833 -0.38051615]
- [ 0.36789824 -0.05931746 -0.22666199]
- [ 0.40535207 -0.10988616 -0.12234746]
- [-0.06026279  0.01759711  0.00361477]
- [-0.35849164  0.05485092  0.28337207]
- [-0.01613173  0.06979931 -0.23042292]
- [ 0.2356176  -0.06325872  0.0431184 ]
- [-0.01638242 -0.00130296  0.05258827]
- [ 0.8089228  -0.55942712 -0.12300706]
- [ 0.31433153 -0.05144752 -0.01413444]
- [ 0.15048915 -0.02532858 -0.17731769]
- [ 0.0986836  -0.03641665 -0.18268174]
- [-0.02801294  0.28613157 -0.32405158]
- [-0.13333536  0.00811521  0.08564778]
- [ 0.21322237  0.07624397 -0.25118868]
- [-0.47821378  0.60815336  0.20290734]
- [-0.21367387  0.07523619  0.4358436 ]
- [ 0.07005621  0.16139936 -0.50909487]
- [ 0.18974201  0.05972919 -0.38097244]]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[-1.41481872e-01 -3.30397757e-02  9.70279062e-02]
+ [-2.03055648e-01  9.32129437e-02  1.55627869e-01]
+ [ 1.18539739e-01  5.04464123e-02 -1.70372738e-01]
+ [ 1.11595833e-01 -2.77361399e-01  3.02736765e-03]
+ [-1.69270619e-01 -3.68615162e-01  6.27185577e-01]
+ [ 7.10448470e-01 -5.14734464e-01 -3.63013574e-01]
+ [-6.45935988e-03 -1.77211243e-02  2.42924824e-02]
+ [-8.40737257e-02  7.13372968e-02  4.70420237e-01]
+ [-6.83063111e-01  8.05176119e-01 -7.12665112e-01]
+ [-2.85895085e-01  3.64215684e-02  4.20736795e-01]
+ [ 3.46358596e-01 -3.01084891e-01 -2.94524359e-01]
+ [ 2.83464840e-01  3.21234361e-01 -2.74021375e-01]
+ [ 5.37530016e-01 -4.74765401e-01 -9.56517610e-02]
+ [-4.38082856e-01  2.71113229e-01 -4.91440774e-02]
+ [ 5.32019845e-04  6.51987902e-01 -7.76156926e-01]
+ [-6.35520591e-01  2.23381360e-01  3.67803809e-01]
+ [-1.04038203e-01  1.53892750e-01  9.86177307e-03]
+ [-2.21081081e-01  3.50585801e-02  7.23105302e-02]
+ [ 4.61028871e-01 -2.01826686e-01 -2.33720931e-01]
+ [-2.43694058e-01 -1.16810490e-01  7.97868665e-01]
+ [-1.35724551e-01  2.32655197e-01  3.43701269e-03]
+ [-7.26695650e-01  5.05861536e-01 -3.62367657e-02]
+ [ 2.14125923e-01 -2.01074128e-01 -3.37970697e-01]
+ [ 3.94859865e-01  2.49810752e-01 -2.84159272e-01]]
 </pre></div>
 </div>
 </div>

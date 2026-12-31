@@ -625,7 +625,7 @@ It may be vectorized to provide the result at one or more points simultaneously.
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">VectorMagnitudeComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/7abb4812bed66e6747aa988715289edce1a13972/openmdao/components/vector_magnitude_comp.py#L30-L42"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">VectorMagnitudeComp.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/04a7f4c513c6a30e1ac72c63ca8d5c18dcd64706/openmdao/components/vector_magnitude_comp.py#L30-L42"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Initialize the Vector Magnitude component.</p>
 </dd></dl>
 
@@ -640,7 +640,7 @@ This is also convenient when the different operations have common inputs.</p>
 <blockquote>
 <div><dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">VectorMagnitudeComp.</span></span><span class="sig-name descname"><span class="pre">add_magnitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mag_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/7abb4812bed66e6747aa988715289edce1a13972/openmdao/components/vector_magnitude_comp.py#L59-L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-prename descclassname"><span class="pre">VectorMagnitudeComp.</span></span><span class="sig-name descname"><span class="pre">add_magnitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mag_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/OpenMDAO/OpenMDAO/blob/04a7f4c513c6a30e1ac72c63ca8d5c18dcd64706/openmdao/components/vector_magnitude_comp.py#L59-L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Add a new output magnitude to the vector magnitude component.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -705,23 +705,23 @@ given a radius 3-vector at 100 points simultaneously. Note the use of <code clas
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.24644621 2.59821591 2.53690873 2.73458306 2.66906109 2.78057909
- 3.24522825 2.44943375 2.61276259 2.61533304 2.90983799 2.56324608
- 3.12371358 2.4815887  2.82908687 2.7298063  2.94465514 2.50846947
- 2.5931802  2.61966422 2.87597087 2.50538342 2.86363561 2.80612852
- 2.36004155 2.82174778 2.11154576 2.20850232 2.85772918 2.88088696
- 2.2280722  2.51587382 3.11261281 2.73362976 2.64551831 2.54596076
- 2.33489458 2.62967957 2.78961319 2.64029169 2.83105838 2.72082706
- 2.83478412 2.69649372 2.73471539 2.66106865 2.85778337 2.51298187
- 3.27803792 2.72852036 2.8291732  2.86752759 2.88003909 2.25813373
- 2.61829804 2.2568601  2.37058599 2.78389148 3.16002315 2.32546862
- 2.73465487 2.86902331 2.50172567 2.62050652 2.56590515 2.57851987
- 2.57504325 2.55070266 2.99597773 2.29367649 2.78061669 2.41317185
- 2.40476639 2.31880372 2.57237279 2.67674166 2.41826759 2.50112963
- 2.84372878 3.01608505 2.75458782 2.37222066 2.8655682  2.74273611
- 2.59895361 2.13807243 2.28473364 2.87952775 2.07243061 2.69142614
- 2.99716326 3.27448964 2.77531325 2.62542737 2.41426744 2.54026224
- 2.36951629 2.88815709 2.88294015 2.76127526]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.93827243 2.56380903 2.7462303  2.76610043 2.48417416 2.56865361
+ 1.86844881 2.07102    2.44161603 2.92539399 2.19885901 2.65448055
+ 2.05034826 2.81572476 3.31072302 2.6011573  2.38780423 2.54236741
+ 2.94853495 2.85652378 2.92341524 2.23614698 3.0977107  2.09782147
+ 2.53390408 2.20076754 2.68413632 2.26740373 2.99187103 2.51044662
+ 2.56557371 2.66829561 2.53706494 3.03804498 2.53872772 2.61972615
+ 2.72933128 2.83168671 2.44052491 2.44219808 2.88881062 3.17047378
+ 2.72377122 1.89741202 3.12219391 2.23118721 2.75287065 2.53026925
+ 2.53218205 2.86661725 2.53091215 2.59103322 2.60925698 2.42956959
+ 2.68744917 2.59414145 2.54472392 2.9571799  2.74960397 2.11255128
+ 2.97990842 2.87530717 2.2176986  2.44039368 2.97110218 2.19782483
+ 2.79690134 2.41933972 2.86538209 2.77045473 2.65642408 2.3268935
+ 2.38726917 2.75643484 2.88425579 2.43647918 2.38568591 2.54755769
+ 2.80423875 2.67943777 2.74852237 2.54492885 3.15166459 2.27471079
+ 2.70333274 2.35231374 1.98446114 2.49446232 2.95755415 2.36920691
+ 2.56040277 2.77561858 2.84764613 2.9429964  2.91663626 2.79603254
+ 2.72301868 2.95137014 2.34292765 1.87562258]
 </pre></div>
 </div>
 </div>
@@ -777,23 +777,23 @@ given a radius 3-vector at 100 points simultaneously. Note the use of <code clas
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.53623343 2.96520262 2.54488462 2.37447131 2.44833351 2.86922073
- 2.43650007 2.60824915 2.84812612 2.4306871  2.70247282 2.33973788
- 2.98809749 2.9227212  2.674803   2.1476495  2.38919678 2.866782
- 3.27204275 2.84465157 2.41454402 2.92106327 2.28426994 2.9422684
- 2.94613849 2.42628754 2.24431025 2.59553731 2.67782373 2.37492871
- 2.69924511 2.61409073 2.55332142 2.96303261 2.8538369  2.69873809
- 2.69232404 2.67946498 3.13693592 2.61860005 2.26139071 2.87883623
- 2.47242817 3.1088154  2.3202913  2.57526097 2.66599861 2.7170914
- 2.97579316 2.34431605 2.37317603 2.83378253 2.78104785 2.31786857
- 2.36670403 2.5384112  2.62665647 2.54800881 2.65869806 2.62971311
- 3.10025505 2.53067078 2.5155062  2.68625026 2.78508067 2.66789866
- 2.45775297 2.99455753 2.65763059 3.05209292 3.038936   2.15635928
- 2.51395797 2.6518     2.4467816  2.60587029 2.12932863 2.39111433
- 2.32520633 2.2950109  2.73015093 2.76933216 2.66013782 1.95606395
- 2.56163101 2.74333269 2.80589684 2.68699967 3.06974938 2.53575661
- 2.76788923 2.35261891 2.13092637 2.5944902  2.17109304 2.44529816
- 2.46401416 2.47780878 2.62498305 2.99864536]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.83269486 3.06771974 3.06148691 2.80543623 1.9908073  3.06662984
+ 2.30093716 2.55606658 3.15901044 2.55577614 2.63893117 2.36663688
+ 1.94949168 3.19812989 3.20969615 2.17023437 2.19431481 2.87930269
+ 2.40759937 2.52661855 2.70572122 2.33489885 2.52635313 2.42320195
+ 2.88346675 2.60171119 3.14762828 2.98865588 2.41307562 2.21934652
+ 2.54876561 3.37893604 3.04657007 2.34368554 2.75796096 2.76870829
+ 2.75343205 2.49541233 2.42799378 2.61931535 2.55831279 2.72495913
+ 2.42840385 2.57199439 2.45833146 2.69253262 2.67078785 2.23336513
+ 2.85882261 2.11808499 2.391633   2.74748967 2.57004949 2.68834279
+ 2.89414193 2.62391162 2.35871708 2.83541151 3.07277293 2.34483779
+ 2.54317844 2.49235648 2.05560922 2.64900983 3.02603307 2.6847845
+ 2.3050283  2.54394943 2.80601881 2.5138136  2.49071033 2.50887442
+ 2.90581727 2.11013836 2.74912433 3.13896153 2.71857308 2.60428835
+ 2.12465891 2.66774519 2.43777822 2.25926527 2.60002094 2.5997813
+ 2.86631424 2.43089506 2.93219108 2.61283249 2.70014241 2.37423785
+ 3.06374204 3.11814864 2.91735504 2.71642139 3.00311416 2.86503817
+ 2.67083523 2.79183468 2.65105835 2.36508801]
 </pre></div>
 </div>
 </div>
@@ -805,23 +805,23 @@ given a radius 3-vector at 100 points simultaneously. Note the use of <code clas
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.41420819 2.39226496 2.39698701 2.44276515 2.82609998 2.78454334
- 2.85715668 2.73601826 2.92019242 2.69390218 2.66809391 2.34469414
- 2.84420606 2.14647614 2.2645608  2.90424638 2.28249442 2.68452755
- 2.24902415 2.63573463 2.56154941 2.93847558 3.10049374 2.92894027
- 2.8724087  2.21870365 2.42148224 2.40707874 2.67973268 2.65456194
- 3.09892633 2.66323863 2.90185709 2.12579816 2.60530502 2.30121837
- 2.63648439 2.69461769 3.0798058  2.3501542  2.53107267 2.23748398
- 2.74311002 2.91875667 2.53693803 2.58978953 2.71975673 2.57196641
- 2.75877657 2.73486533 2.91564119 2.77809723 1.94747896 2.72059872
- 2.83543743 2.8267592  2.38440502 2.40443989 2.68581816 2.48473439
- 2.25300163 2.48025303 3.00665712 2.7705451  2.45864601 2.93219792
- 2.66930039 2.74221255 2.73041608 3.08714534 2.60679988 2.8059877
- 2.7689528  2.60440508 2.57595473 3.03980785 2.4783945  2.94328874
- 2.33625281 2.86802323 3.25757906 2.11154682 3.18687547 2.6107488
- 2.45138761 2.52323582 2.75757966 2.93591796 2.22364799 2.70853355
- 2.7790318  2.92330566 2.3081187  2.54196923 2.21558547 2.92693232
- 2.6266955  2.37610835 2.72924717 3.09336513]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.91005809 2.69607692 2.79613653 2.69388304 2.0175195  2.49894847
+ 2.44098957 2.49908432 1.87191704 2.53664042 2.15631013 2.81019726
+ 2.66263805 2.07525906 3.00285212 2.87262304 2.31493621 2.62397615
+ 2.79459679 2.47875193 2.70517804 2.48337164 2.81003879 2.36625012
+ 2.30272159 2.25552554 2.61355088 2.65942662 2.75028769 2.24088453
+ 2.21790977 2.73420965 2.94369961 3.10142005 2.80097153 2.74292486
+ 2.3484889  2.41835933 2.23064678 2.72796402 3.27089128 2.73970578
+ 3.00969634 2.84441382 2.51018899 2.4372702  2.73038867 2.27802376
+ 2.63252214 2.75270625 2.9759799  2.23355053 2.74081562 2.30321927
+ 2.50760835 2.12960502 3.24084457 2.87798694 2.89970029 2.57840111
+ 2.20939186 2.54469829 2.51228318 2.8244602  3.0315713  2.07647863
+ 2.7529294  2.74466371 2.45234088 2.56573442 3.06212655 2.62703026
+ 2.93957809 2.89682235 2.62858273 3.08144913 2.85647187 2.81904895
+ 2.98599166 2.61362188 2.57582402 2.81302548 3.12232931 2.34209999
+ 2.76958841 3.1614064  2.67378338 2.79505977 2.25183392 3.08728347
+ 2.35562041 2.27104578 2.98849495 2.39296573 2.36135545 2.75294075
+ 2.25242004 2.93980176 2.98630442 2.59650448]
 </pre></div>
 </div>
 </div>
