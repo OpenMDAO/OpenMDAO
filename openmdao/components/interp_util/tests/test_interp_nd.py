@@ -738,6 +738,20 @@ class TestInterpNDPython(unittest.TestCase):
         self.assertEqual(err.lower, 0)
         self.assertEqual(err.upper, 1)
 
+    def test_negative_grid_endpoints(self):
+        interp = InterpND(method='slinear', points=np.array([-30.0, -20.0, -10.0]),
+                          values=np.array([1.0, 2.0, 3.0]), extrapolate=False)
+
+        assert_near_equal(interp.interpolate(np.array([-30.0])), [1.0], 1e-12)
+        assert_near_equal(interp.interpolate(np.array([-10.0])), [3.0], 1e-12)
+
+        for point in [-30.1, -9.9]:
+            with self.assertRaises(OutOfBoundsError) as cm:
+                interp.interpolate(np.array([point]))
+
+            self.assertEqual((cm.exception.value, cm.exception.lower, cm.exception.upper),
+                             (point, -30.0, -10.0))
+
     def test_interp_1Dflat(self):
 
         x = np.array([0.,1.,2.,3.,4.])
