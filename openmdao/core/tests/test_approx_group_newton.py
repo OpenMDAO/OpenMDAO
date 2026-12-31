@@ -5,6 +5,12 @@ import numpy as np
 
 import openmdao.api as om
 from openmdao.utils.assert_utils import assert_near_equal
+from openmdao.utils.mpi import MPI
+
+try:
+    from openmdao.vectors.petsc_vector import PETScVector
+except ImportError:
+    PETScVector = None
 
 
 class _Lin(om.ExplicitComponent):
@@ -263,6 +269,20 @@ class TestApproxGroupWithNewton(unittest.TestCase):
                     assert_near_equal(p.get_val('G.c1.out'), 16.0 / 7.0, 1e-12)
                     self.assertEqual(G.nonlinear_solver._iter_count, 1)
 
+    def test_newton_with_approximation_declared_after_final_setup(self):
+        # Until the approximation first runs, the group's own Newton solve does not depend on
+        # when approx_totals was called.
+        for linear in ('direct', 'direct_asm', 'krylov'):
+            with self.subTest(linear=linear):
+                p, G = _chain(linear, None, maxiter=1)
+                p.setup()
+                p.final_setup()
+                G.approx_totals(method='fd')
+                p.set_val('ivc.x', 2.0)
+                p.run_model()
+                assert_near_equal(p.get_val('G.state.w'), 1.0, 1e-12)
+                self.assertEqual(G.nonlinear_solver._iter_count, 1)
+
     def test_broyden_inverse_jacobian(self):
         for linear in ('direct', 'direct_asm'):
             for method in ('fd', 'cs'):
@@ -276,6 +296,23 @@ class TestApproxGroupWithNewton(unittest.TestCase):
                     assert_near_equal(p.get_val('G.c1.out'), 8.0 / 7.0, 1e-12)
                     self.assertEqual(G.nonlinear_solver._iter_count,
                                      Gc.nonlinear_solver._iter_count)
+
+    def test_broyden_repeated_totals(self):
+        # The inverse of a sparse assembled jacobian is a sparse matrix.  Broyden must keep an
+        # array, or it cannot go from complex step back to real and to complex step again.
+        # The model is rerun at the same point, so the real solve between the two complex step
+        # totals is already converged and keeps the inverse it was given.
+        for linear in ('direct', 'direct_asm'):
+            for method in ('fd', 'cs'):
+                with self.subTest(linear=linear, method=method):
+                    p, G = _coupled(linear, method, 'broyden')
+                    p.setup(force_alloc_complex=True)
+                    for _ in range(3):
+                        p.run_model()
+                        assert_near_equal(p.get_val('G.c1.out'), 8.0 / 7.0, 1e-12)
+                        J = p.compute_totals(of=['G.c1.out'], wrt=['ivc.x'])
+                        assert_near_equal(J['G.c1.out', 'ivc.x'], [[8.0 / 7.0]], 1e-6)
+                        self.assertIsInstance(G.nonlinear_solver.Gm, np.ndarray)
 
     def test_totals_through_block_solver_parent(self):
         # The approximation's jacobian must survive the Newton solves that its own finite
@@ -546,6 +583,280 @@ class TestApproxGroupPartialsStorage(unittest.TestCase):
                                               [3.0], 1e-15)
                         for name in ('G.H.c1.out', 'G.H.c2.out', 'G.imp.w'):
                             assert_near_equal(p.get_val(name), control.get_val(name), 1e-12)
+
+
+class _Triple(om.ExplicitComponent):
+    """w = 3x, with the partial declared as a constant or computed in compute_partials."""
+
+    def initialize(self):
+        self.options.declare('constant', default=True)
+
+    def setup(self):
+        self.add_input('x', 1.0)
+        self.add_output('w', 1.0)
+        if self.options['constant']:
+            self.declare_partials('w', 'x', val=3.0)
+        else:
+            self.declare_partials('w', 'x')
+
+    def compute(self, inputs, outputs):
+        outputs['w'] = 3.0 * inputs['x']
+
+    def compute_partials(self, inputs, partials):
+        if not self.options['constant']:
+            partials['w', 'x'] = 3.0
+
+
+class TestApproxGroupRelevanceChange(unittest.TestCase):
+    """The approximation's wrt list follows the relevance of each compute_totals call."""
+
+    def _build(self, constant, method, linear, mode):
+        p = om.Problem()
+        model = p.model
+        ivc = model.add_subsystem('ivc', om.IndepVarComp())
+        ivc.add_output('x1', 2.0)
+        ivc.add_output('x2', 5.0)
+        G = model.add_subsystem('G', om.Group())
+        G.add_subsystem('s1', _Triple(constant=constant))
+        G.add_subsystem('s2', _Triple(constant=constant))
+        G.approx_totals(method=method)
+        model.connect('ivc.x1', 'G.s1.x')
+        model.connect('ivc.x2', 'G.s2.x')
+        if linear != 'runonce':
+            model.linear_solver = _LINEAR[linear]()
+        p.setup(mode=mode, force_alloc_complex=True)
+        p.run_model()
+        return p
+
+    def test_totals_with_a_different_of_and_wrt(self):
+        # The second call asks for a response and a variable that were not relevant in the
+        # first one.  The approximation used to keep the wrt list of its first linearize, so
+        # the second total was 0, with no error.
+        for constant in (True, False):
+            for method in ('fd', 'cs'):
+                for linear in ('runonce', 'direct', 'direct_asm', 'krylov'):
+                    for mode in ('fwd', 'rev'):
+                        with self.subTest(constant=constant, method=method, linear=linear,
+                                          mode=mode):
+                            p = self._build(constant, method, linear, mode)
+                            for i in (1, 2, 1, 2):
+                                J = p.compute_totals(of=[f'G.s{i}.w'], wrt=[f'ivc.x{i}'],
+                                                     return_format='array')
+                                assert_near_equal(J, [[3.0]], 1e-6)
+
+    def test_totals_that_grow_and_shrink(self):
+        # one variable, then both, then the other one, then a pair that is not connected
+        for constant in (True, False):
+            for linear in ('runonce', 'direct_asm'):
+                with self.subTest(constant=constant, linear=linear):
+                    p = self._build(constant, 'cs', linear, 'fwd')
+                    J = p.compute_totals(of=['G.s1.w'], wrt=['ivc.x1'], return_format='array')
+                    assert_near_equal(J, [[3.0]], 1e-10)
+                    J = p.compute_totals(of=['G.s1.w', 'G.s2.w'], wrt=['ivc.x1', 'ivc.x2'],
+                                         return_format='array')
+                    assert_near_equal(J, 3.0 * np.eye(2), 1e-10)
+                    J = p.compute_totals(of=['G.s2.w'], wrt=['ivc.x2'], return_format='array')
+                    assert_near_equal(J, [[3.0]], 1e-10)
+                    J = p.compute_totals(of=['G.s1.w'], wrt=['ivc.x2'], return_format='array')
+                    assert_near_equal(J, [[0.0]], 1e-10)
+                    J = p.compute_totals(of=['G.s1.w'], wrt=['ivc.x1'], return_format='array')
+                    assert_near_equal(J, [[3.0]], 1e-10)
+
+    def test_subjac_owners_follow_the_keys(self):
+        # Under MPI the owning rank of each of the approximation's keys is cached.  The cache
+        # is built from the list of keys, so it must be dropped when that list is rebuilt.
+        p = self._build(True, 'cs', 'runonce', 'fwd')
+        G = p.model.G
+        p.compute_totals(of=['G.s1.w'], wrt=['ivc.x1'])
+        self.assertEqual(G._get_subjac_owners(), {})
+        G._key_owner = stale = {('G.old.w', 'G.old.x'): 1}  # a key that nothing looks up
+        p.compute_totals(of=['G.s1.w'], wrt=['ivc.x1'])
+        self.assertIs(G._get_subjac_owners(), stale)  # same relevance, same keys
+        J = p.compute_totals(of=['G.s2.w'], wrt=['ivc.x2'], return_format='array')
+        assert_near_equal(J, [[3.0]], 1e-10)
+        self.assertEqual(G._get_subjac_owners(), {})
+
+    def test_new_point_after_the_relevance_changed(self):
+        # The approximation that was set up again must also be evaluated at the current point.
+        p = om.Problem()
+        model = p.model
+        ivc = model.add_subsystem('ivc', om.IndepVarComp())
+        ivc.add_output('x1', 2.0)
+        ivc.add_output('x2', 5.0)
+        G = model.add_subsystem('G', om.Group())
+        G.add_subsystem('s1', _Poly(c=1.0, k=2))
+        G.add_subsystem('s2', _Poly(c=1.0, k=3))
+        G.approx_totals(method='cs')
+        model.connect('ivc.x1', 'G.s1.x')
+        model.connect('ivc.x2', 'G.s2.x')
+        p.setup(force_alloc_complex=True)
+        for x1, x2 in ((2.0, 5.0), (3.0, 7.0)):
+            p.set_val('ivc.x1', x1)
+            p.set_val('ivc.x2', x2)
+            p.run_model()
+            J = p.compute_totals(of=['G.s1.out'], wrt=['ivc.x1'], return_format='array')
+            assert_near_equal(J, [[1.0 + 2.0 * x1]], 1e-10)
+            J = p.compute_totals(of=['G.s2.out'], wrt=['ivc.x2'], return_format='array')
+            assert_near_equal(J, [[1.0 + 3.0 * x2 ** 2]], 1e-10)
+
+    def test_linear_constraint_then_nonlinear_totals(self):
+        # A driver computes the totals of its linear constraints once, with their own of and
+        # wrt, and then the totals of the objective.  This is the pattern that stopped SLSQP at
+        # a point that was not the optimum.
+        p = om.Problem()
+        model = p.model
+        ivc = model.add_subsystem('ivc', om.IndepVarComp())
+        ivc.add_output('x1', 2.0)
+        ivc.add_output('x2', 5.0)
+        G = model.add_subsystem('G', om.Group())
+        G.add_subsystem('s1', _Triple())
+        G.add_subsystem('s2', _Triple())
+        G.approx_totals(method='cs')
+        model.add_subsystem('obj', om.ExecComp('f = w1 ** 2 + w2 ** 2'))
+        model.connect('ivc.x1', 'G.s1.x')
+        model.connect('ivc.x2', 'G.s2.x')
+        model.connect('G.s1.w', 'obj.w1')
+        model.connect('G.s2.w', 'obj.w2')
+        model.add_design_var('ivc.x1', lower=-10.0, upper=10.0)
+        model.add_design_var('ivc.x2', lower=-10.0, upper=10.0)
+        model.add_objective('obj.f')
+        model.add_constraint('G.s1.w', upper=30.0, linear=True)
+        p.driver = om.ScipyOptimizeDriver(optimizer='SLSQP', tol=1e-10, disp=False)
+        p.setup(force_alloc_complex=True)
+        p.run_driver()
+        assert_near_equal(p.get_val('obj.f'), [0.0], 1e-8)
+
+
+def _assert_broadcasts_matched(test, comm):
+    """
+    Check that no proc is left with a broadcast that the others did not take part in.
+
+    A broadcast that was sent but not received is delivered to the next receive from that root.
+    """
+    for root in range(comm.size):
+        sent = f'from {root}'
+        test.assertEqual(comm.bcast(sent if comm.rank == root else None, root=root), sent)
+
+
+@unittest.skipUnless(MPI and PETScVector, 'MPI and PETSc are required.')
+class TestApproxGroupRelevanceChangeMPI(unittest.TestCase):
+    """
+    The relevance rebuild of an approximating group whose keys are not local on every proc.
+
+    G.par.s1 runs on rank 0 and G.par.s2 on rank 1, while G.c1 and G.c2 are on both.  So each
+    of G's keys has an owning rank, which broadcasts its part of every product to the other
+    one.  The keys, and with them the owners, change when compute_totals is called with a
+    different of and wrt.
+    """
+
+    N_PROCS = 2
+
+    def _build(self, method, linear, mode):
+        p = om.Problem(reports=False)
+        model = p.model
+        ivc = model.add_subsystem('ivc', om.IndepVarComp())
+        ivc.add_output('x1', 2.0)
+        ivc.add_output('x2', 5.0)
+        G = model.add_subsystem('G', om.Group())
+        par = G.add_subsystem('par', om.ParallelGroup())
+        par.add_subsystem('s1', _Triple())
+        par.add_subsystem('s2', _Triple())
+        G.add_subsystem('c1', om.ExecComp('y = 2.0 * w'))
+        G.add_subsystem('c2', om.ExecComp('y = 2.0 * w'))
+        G.connect('par.s1.w', 'c1.w')
+        G.connect('par.s2.w', 'c2.w')
+        G.approx_totals(method=method)
+        model.connect('ivc.x1', 'G.par.s1.x')
+        model.connect('ivc.x2', 'G.par.s2.x')
+        if linear == 'lnbgs':
+            model.linear_solver = om.LinearBlockGS(atol=1e-12, rtol=1e-12, maxiter=100,
+                                                   iprint=-1)
+        elif linear == 'petsc':
+            model.linear_solver = om.PETScKrylov(atol=1e-12, rtol=1e-12, iprint=-1)
+        p.setup(mode=mode, force_alloc_complex=True)
+        p.run_model()
+        return p
+
+    def _owners(self, *nums):
+        # the keys of branch i are owned by the rank that s{i} runs on
+        owners = {}
+        for i in nums:
+            owners['G.par.s%d.w' % i, 'G.par.s%d.x' % i] = i - 1
+            owners['G.c%d.y' % i, 'G.par.s%d.x' % i] = i - 1
+        return owners
+
+    def test_totals_with_a_different_of_and_wrt(self):
+        # Every proc must compute the same total, with the owners of the current keys.  With
+        # the owners of the first call's keys, the rank that does not run s2 missed the
+        # broadcast of the second call and returned 0.
+        for method in ('fd', 'cs'):
+            for linear in ('runonce', 'lnbgs', 'petsc'):
+                for mode in ('fwd', 'rev'):
+                    with self.subTest(method=method, linear=linear, mode=mode):
+                        p = self._build(method, linear, mode)
+                        G = p.model.G
+                        for i in (1, 2, 1, 2):
+                            J = p.compute_totals(of=[f'G.c{i}.y'], wrt=[f'ivc.x{i}'],
+                                                 return_format='array')
+                            assert_near_equal(J, [[6.0]], 1e-6)
+                            if linear != 'petsc':  # which does not use relevance
+                                self.assertEqual(G._get_subjac_owners(), self._owners(i))
+                        _assert_broadcasts_matched(self, p.comm)
+
+    def test_totals_that_grow_and_shrink(self):
+        for linear in ('runonce', 'lnbgs'):
+            for mode in ('fwd', 'rev'):
+                with self.subTest(linear=linear, mode=mode):
+                    p = self._build('cs', linear, mode)
+                    G = p.model.G
+                    J = p.compute_totals(of=['G.c1.y'], wrt=['ivc.x1'], return_format='array')
+                    assert_near_equal(J, [[6.0]], 1e-10)
+                    self.assertEqual(G._get_subjac_owners(), self._owners(1))
+                    J = p.compute_totals(of=['G.c1.y', 'G.c2.y'], wrt=['ivc.x1', 'ivc.x2'],
+                                         return_format='array')
+                    assert_near_equal(J, 6.0 * np.eye(2), 1e-10)
+                    self.assertEqual(G._get_subjac_owners(), self._owners(1, 2))
+                    J = p.compute_totals(of=['G.c2.y'], wrt=['ivc.x2'], return_format='array')
+                    assert_near_equal(J, [[6.0]], 1e-10)
+                    self.assertEqual(G._get_subjac_owners(), self._owners(2))
+                    J = p.compute_totals(of=['G.c1.y'], wrt=['ivc.x2'], return_format='array')
+                    assert_near_equal(J, [[0.0]], 1e-10)
+                    J = p.compute_totals(of=['G.c1.y'], wrt=['ivc.x1'], return_format='array')
+                    assert_near_equal(J, [[6.0]], 1e-10)
+                    self.assertEqual(G._get_subjac_owners(), self._owners(1))
+                    _assert_broadcasts_matched(self, p.comm)
+
+    def test_new_point_after_the_relevance_changed(self):
+        for mode in ('fwd', 'rev'):
+            with self.subTest(mode=mode):
+                p = om.Problem(reports=False)
+                model = p.model
+                ivc = model.add_subsystem('ivc', om.IndepVarComp())
+                ivc.add_output('x1', 2.0)
+                ivc.add_output('x2', 5.0)
+                G = model.add_subsystem('G', om.Group())
+                par = G.add_subsystem('par', om.ParallelGroup())
+                par.add_subsystem('s1', om.ExecComp('w = x ** 2'))
+                par.add_subsystem('s2', om.ExecComp('w = x ** 3'))
+                G.add_subsystem('c1', om.ExecComp('y = 2.0 * w'))
+                G.add_subsystem('c2', om.ExecComp('y = 2.0 * w'))
+                G.connect('par.s1.w', 'c1.w')
+                G.connect('par.s2.w', 'c2.w')
+                G.approx_totals(method='cs')
+                model.connect('ivc.x1', 'G.par.s1.x')
+                model.connect('ivc.x2', 'G.par.s2.x')
+                p.setup(mode=mode, force_alloc_complex=True)
+                p.run_model()
+                J = p.compute_totals(of=['G.c1.y'], wrt=['ivc.x1'], return_format='array')
+                assert_near_equal(J, [[8.0]], 1e-10)
+                p.set_val('ivc.x1', 3.0)
+                p.set_val('ivc.x2', 4.0)
+                p.run_model()
+                J = p.compute_totals(of=['G.c2.y'], wrt=['ivc.x2'], return_format='array')
+                assert_near_equal(J, [[96.0]], 1e-10)
+                J = p.compute_totals(of=['G.c1.y'], wrt=['ivc.x1'], return_format='array')
+                assert_near_equal(J, [[12.0]], 1e-10)
+                _assert_broadcasts_matched(self, p.comm)
 
 
 if __name__ == '__main__':

@@ -1118,6 +1118,8 @@ class Problem(object, metaclass=ProblemMetaclass):
             'reports_dir': None,  # directory where reports will be written
             'saved_errors': [],  # store setup errors here until after final_setup
             'checking': False,  # True if check_totals or check_partials is running
+            'nl_solver_linearizing': 0,  # number of nonlinear solvers (nested) that are
+                                         # currently linearizing and solving for a step
             'model_options': self.model_options,  # A dict of options passed to all systems in tree
             'allow_post_setup_reorder': self.options['allow_post_setup_reorder'],  # see option
             'singular_jac_behavior': 'warn',  # How to handle singular jac conditions

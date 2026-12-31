@@ -48,7 +48,8 @@ class Jacobian(object):
     _subjacs : dict
         Dictionary of the relevant sub-Jacobian objects keyed by absolute names.
     _irrelevant_subjacs : dict
-        Dictionary of the irrelevant sub-Jacobian objects keyed by absolute names.
+        Dictionary of the irrelevant sub-Jacobian objects keyed by absolute names.  An entry is
+        the (meta, dtype) to create the object from until it is first used.
     _under_complex_step : bool
         When True, this Jacobian is under complex step, using a complex jacobian.
     _abs_keys : dict
@@ -195,11 +196,32 @@ class Jacobian(object):
             for key, meta, dtype in rel_subjacs:
                 self._subjacs[key] = self.create_subjac(key, meta, dtype)
             for key, meta, dtype in irrelevant_subjacs:
-                self._irrelevant_subjacs[key] = self.create_subjac(key, meta, dtype)
+                # Created when it is first read or set, so that a dense subjac that is never
+                # used is never allocated.
+                self._irrelevant_subjacs[key] = (meta, dtype)
 
             self._initialized = True
 
         return self._subjacs
+
+    def _get_irrelevant_subjac(self, abs_key):
+        """
+        Return the subjac of a key that is not relevant, creating it if necessary.
+
+        Parameters
+        ----------
+        abs_key : (str, str)
+            Absolute name pair of the sub-Jacobian.
+
+        Returns
+        -------
+        Subjac
+            The subjacobian.
+        """
+        subjac = self._irrelevant_subjacs[abs_key]
+        if isinstance(subjac, tuple):
+            self._irrelevant_subjacs[abs_key] = subjac = self.create_subjac(abs_key, *subjac)
+        return subjac
 
     def _get_relevant_subjacs_info(self, system=None):
         """
@@ -313,7 +335,7 @@ class Jacobian(object):
         except KeyError:
             # key might exist in _subjacs_info but not in _subjacs because it's not relevant
             if abs_key in self._irrelevant_subjacs:
-                return self._irrelevant_subjacs[abs_key].info['val']
+                return self._get_irrelevant_subjac(abs_key).info['val']
             else:
                 raise KeyError(f'Variable name pair {key} must first be declared.')
 
@@ -338,7 +360,7 @@ class Jacobian(object):
         except KeyError:
             # key might exist in _subjacs_info but not in _subjacs because it's not relevant
             if abs_key in self._irrelevant_subjacs:
-                self._irrelevant_subjacs[abs_key].set_val(subjac)
+                self._get_irrelevant_subjac(abs_key).set_val(subjac)
             else:
                 raise KeyError(f'Variable name pair {key} must first be declared.')
         except ValueError as err:

@@ -10,6 +10,7 @@ import inspect
 
 import numpy as np
 import networkx as nx
+from scipy.sparse import issparse, csr_matrix
 
 from openmdao.core.configinfo import _ConfigInfo
 from openmdao.core.conn_graph import AllConnGraph
@@ -40,7 +41,7 @@ from openmdao.utils.class_util import overrides_method
 from openmdao.utils.jax_utils import jax
 from openmdao.core.total_jac import _TotalJacInfo
 from openmdao.utils.name_maps import LOCAL, CONTINUOUS, DISTRIBUTED
-from openmdao.jacobians.dictionary_jacobian import DictionaryJacobian
+from openmdao.jacobians.dictionary_jacobian import DictionaryJacobian, _ExtraEntries
 from openmdao.jacobians.subjac import Subjac
 from openmdao.jacobians.jacobian import GroupJacobianUpdateContext
 from openmdao.utils.indexer import idx_list_to_index_array
@@ -93,6 +94,190 @@ def _chk_scale_factor(factor):
     except ValueError:
         pass
     return factor
+
+
+def _flat_pattern(meta):
+    """
+    Return the declared sparsity pattern of a partial as flat indices into the subjac.
+
+    Parameters
+    ----------
+    meta : dict
+        Subjac metadata.
+
+    Returns
+    -------
+    ndarray or None
+        Flat (row major) indices of the declared entries, or None if the partial is declared
+        dense.
+    """
+    nrows, ncols = meta['shape']
+    if meta['diagonal']:
+        return np.arange(min(nrows, ncols), dtype=np.int64) * (ncols + 1)
+    if meta['rows'] is not None:
+        return np.asarray(meta['rows'], dtype=np.int64) * ncols + meta['cols']
+    if issparse(meta['val']):
+        coo = meta['val'].tocoo()
+        return coo.row.astype(np.int64) * ncols + coo.col
+
+
+def _is_diagonal(meta):
+    """
+    Return True if the declared sparsity pattern of a partial has no off-diagonal entry.
+
+    Parameters
+    ----------
+    meta : dict
+        Subjac metadata.
+
+    Returns
+    -------
+    bool
+        True if every declared entry is on the diagonal.
+    """
+    if meta['diagonal']:
+        return True
+    flat = _flat_pattern(meta)
+    if flat is None:
+        return meta['shape'] == (1, 1)
+    rows, cols = np.divmod(flat, meta['shape'][1])
+    return np.array_equal(rows, cols)
+
+
+def _reachable(edges, start):
+    """
+    Return the nodes that can be reached from the given nodes, not counting an empty path.
+
+    Parameters
+    ----------
+    edges : callable
+        Returns the nodes that a node has an edge to.
+    start : list
+        Nodes to start from.
+
+    Returns
+    -------
+    set
+        The nodes reached.
+    """
+    found = set()
+    stack = list(start)
+    while stack:
+        for node in edges(stack.pop()):
+            if node not in found:
+                found.add(node)
+                stack.append(node)
+    return found
+
+
+def _reach_inside(graph, start, prefix):
+    """
+    Return the nodes of a graph that a node reaches without leaving a group.
+
+    Parameters
+    ----------
+    graph : networkx.DiGraph
+        The dataflow graph.
+    start : str
+        Node to start from.
+    prefix : str
+        Pathname of the group, followed by a dot.
+
+    Returns
+    -------
+    set
+        The nodes reached.
+    """
+    found = set()
+    stack = [start] if start in graph else []
+    while stack:
+        for node in graph.successors(stack.pop()):
+            if node not in found and node.startswith(prefix):
+                found.add(node)
+                stack.append(node)
+    return found
+
+
+def _bool_csr(rows, cols, shape):
+    """
+    Return a boolean CSR matrix that is True at the given entries.
+
+    Parameters
+    ----------
+    rows : ndarray
+        Row indices.
+    cols : ndarray
+        Column indices.
+    shape : tuple
+        Shape of the matrix.
+
+    Returns
+    -------
+    csr_matrix
+        The matrix.
+    """
+    return csr_matrix((np.ones(rows.size, dtype=bool), (rows, cols)), shape=shape)
+
+
+def _reach_blocks(depends, start, budget=None):
+    """
+    Find the rows that each column of start reaches through depends, a block of columns at a time.
+
+    A row that every column of a block reaches is kept as a flag, and so is a row that depends
+    on such a row.  The columns are split in halves until the other entries reached by a block
+    stay within the budget.  So the memory used here does not grow with a pattern that is full.
+
+    Parameters
+    ----------
+    depends : csr_matrix
+        Boolean square matrix that is True at [i, k] if row i depends on row k.
+    start : csr_matrix
+        Boolean matrix that is True at [k, j] if column j reaches row k directly.
+    budget : int or None
+        Bound on the number of entries held for one block with more than one column.  By
+        default it is a multiple of the number of entries given, and at least 2**20.
+
+    Yields
+    ------
+    int
+        First column of the block.
+    csr_matrix
+        Boolean matrix that is True at [i, j] if column j of the block reaches row i, for the
+        rows that are not flagged.
+    ndarray
+        Flags of the rows that every column of the block reaches.
+    """
+    size, ncols = start.shape
+    if budget is None:
+        budget = max(2**20, 4 * (depends.nnz + start.nnz))
+    full = np.zeros(size, dtype=bool)
+    dep = depends
+    reached = new = start
+    while True:
+        isfull = full | (np.diff(reached.indptr) == ncols)
+        isfull |= dep @ isfull
+        if isfull.sum() > full.sum():
+            full = isfull
+            keep = np.flatnonzero(~full)
+            keep = _bool_csr(keep, keep, dep.shape)
+            dep = keep @ dep
+            reached = keep @ reached
+            new = keep @ new
+        elif new.nnz == 0:
+            break
+
+        # the product has at most this many entries
+        bound = np.bincount(dep.indices, minlength=size) @ np.diff(new.indptr)
+        if ncols > 1 and reached.nnz + bound > budget:
+            half = ncols // 2
+            yield from _reach_blocks(depends, start[:, :half], budget)
+            for col, reached, full in _reach_blocks(depends, start[:, half:], budget):
+                yield col + half, reached, full
+            return
+        new = (dep @ new) > reached
+        reached = reached + new
+
+    yield 0, reached, full
 
 
 class Group(System):
@@ -170,12 +355,17 @@ class Group(System):
         Cache for the system graph.
     _key_owner : dict
         The owning rank keyed by absolute jacobian key.
-    _residual_assembled_jac : AssembledJacobian or None
-        Cached assembled residual Jacobian used when descendant approximations are suspended.
     _approx_subjacs_info : dict or None
         Subjac metadata used by this group's approximation of its own derivatives.  Keys that
         are also a descendant component's own partials have private metadata here, because the
-        approximation stores semi-total derivatives in them.  Built on first use.
+        approximation stores semi-total derivatives in them.  Built during final setup, and None
+        if the approximation was declared after that.
+    _approx_extra_keys : set
+        The keys of _approx_subjacs_info whose semi-total can have entries outside the sparsity
+        that a component declares for that partial.
+    _approx_extra_patterns : dict
+        For each key of _approx_extra_keys, the pattern that such entries are kept in, or None
+        if every entry is kept (see _get_approx_extra_keys).
     """
 
     def __init__(self, **kwargs):
@@ -211,7 +401,8 @@ class Group(System):
         self._sys_graph_cache = None
         self._key_owner = None
         self._approx_subjacs_info = None
-        self._residual_assembled_jac = None
+        self._approx_extra_keys = set()
+        self._approx_extra_patterns = {}
 
         # TODO: we cannot set the solvers with property setters at the moment
         # because our lint check thinks that we are defining new attributes
@@ -2697,8 +2888,7 @@ class Group(System):
             with self._matvec_context(scope_out, scope_in, mode) as vecs:
                 d_inputs, d_outputs, d_residuals = vecs
 
-                if self._owns_approx_jac and self.pathname and \
-                        self._owns_approx_wrt is not None and isinstance(jac, DictionaryJacobian):
+                if self._owns_approx_jac and self._approx_block_active():
                     # We're approximating our jacobian, so we behave like an explicit block, the
                     # same as in _solve_linear.
                     jac._apply_approx_block(self, d_inputs, d_outputs, d_residuals, mode)
@@ -2786,8 +2976,15 @@ class Group(System):
             d_outputs = self._doutputs
             d_residuals = self._dresiduals
 
+            # The inverse of the explicit block that _apply_linear applies is a copy of unscaled
+            # values.  That is not a copy of scaled values when an implicit output has output
+            # scaling without residual scaling.  When _apply_linear applies the full dictionary
+            # instead, the copy is unchanged.
+            scaled = self._has_resid_scaling or \
+                (self._has_output_scaling and self._approx_block_active())
+
             if mode == 'fwd':
-                if self._has_resid_scaling:
+                if scaled:
                     with self._unscaled_context(outputs=[d_outputs], residuals=[d_residuals]):
                         d_outputs.set_vec(d_residuals)
                 else:
@@ -2797,7 +2994,7 @@ class Group(System):
                 d_outputs *= -1.0
 
             else:  # rev
-                if self._has_resid_scaling:
+                if scaled:
                     with self._unscaled_context(outputs=[d_outputs], residuals=[d_residuals]):
                         d_residuals.set_vec(d_outputs)
                 else:
@@ -2877,6 +3074,27 @@ class Group(System):
             if suspended:
                 self._owns_approx_jac = False
 
+    def _approx_block_active(self):
+        """
+        Return True if this approximating group's _apply_linear applies its explicit block.
+
+        That is the approximated d(output)/d(wrt) subjacs plus -1 on the output diagonal.
+        Otherwise it applies the full dictionary jacobian, as it always has, in two cases.  An
+        approximation declared after final setup has semi-totals that share the metadata of
+        the components' partials.  A nonlinear solver above us works with our components'
+        residuals, and for an implicit output those are not the residuals of an explicit block
+        unless we were just converged.
+
+        Returns
+        -------
+        bool
+            True if the explicit block is applied.
+        """
+        return self._approx_subjacs_info is not None and \
+            self._owns_approx_wrt is not None and \
+            isinstance(self._jacobian, DictionaryJacobian) and \
+            not self._problem_meta['nl_solver_linearizing']
+
     def _approx_suspended(self):
         """
         Return True if this group approximates its derivatives but that is currently switched off.
@@ -2941,31 +3159,60 @@ class Group(System):
         approximates its own derivatives those component partials are never computed, and the
         group's semi-total subjacs are only created later, so an ancestor that assembles a
         jacobian would otherwise represent the group with stale component-level structure.  Here
-        the rows of each outermost approximating subgroup are replaced, in every ancestor, by the
-        structure of an explicit block: an identity diagonal plus d(output)/d(boundary input).
-        After this, an ancestor's _subjacs_info holds that block for the subgroup rather than the
-        subgroup's component partials.  This is only done when some ancestor actually assembles a
-        jacobian, since nothing else reads it.
-        """
-        if self._owns_approx_jac:
-            return  # approximating the whole model, so no subgroup structure is used
+        the rows of each approximating subgroup are replaced, in every ancestor, by the structure of
+        an explicit block: an identity diagonal plus d(output)/d(boundary input).  After this, an
+        ancestor's _subjacs_info holds that block for the subgroup rather than the subgroup's
+        component partials.  This is only done when some ancestor actually assembles a jacobian,
+        since nothing else reads it.
 
+        A subgroup below another group that approximates (the root included) is different.
+        Derivative solves stop at that group, so from there down a jacobian is only assembled by
+        a nonlinear solver, which works with the residuals of the subgroup's components.  Those
+        ancestors keep the component partials, down from the outermost group that approximates.
+        A component's partial that the subgroup also approximates holds the approximated value,
+        that of the outermost subgroup which approximates it.
+
+        In both cases the approximated value of a partial that a component declares sparse is
+        held in that sparsity.
+        """
         graph = self._dataflow_graph
         for group in self.system_iter(recurse=True, typ=Group):
             if not group._owns_approx_jac:
                 continue
 
+            group._setup_approx_subjacs_info()
             ancestors = [self] + [self._get_subsystem(path) for path in
                                   all_ancestors(group.pathname.rpartition('.')[0])][::-1]
-            if any(anc._owns_approx_jac for anc in ancestors):
-                continue  # an enclosing group approximates, and its structure replaces this one
+            under_approx = False
+            for i, anc in enumerate(ancestors):
+                if anc._owns_approx_jac:
+                    # Above the outermost enclosing group that approximates, that group's
+                    # structure replaces this one.  From that group down, the ancestors keep
+                    # the component partials.  An ancestor's own approximation keeps the
+                    # metadata it had before this one is added.
+                    anc._setup_approx_subjacs_info()
+                    if not under_approx:
+                        ancestors = ancestors[i:]
+                        under_approx = True
             if not any(anc._get_asm_jac_solvers() for anc in ancestors):
                 continue
 
             view = group._get_semitotal_view(graph)
+            approx_info = group._get_approx_subjacs_info()
             prefix = group.pathname + '.'
             for anc in ancestors:
                 info = anc._subjacs_info
+                if under_approx:
+                    # Only the component partials that the subgroup approximates are replaced,
+                    # unless a group that encloses it approximates the same partial and has
+                    # replaced it already (system_iter gets to that group first).  No semi-total
+                    # keys are added, which would count a path twice.
+                    for key, meta in approx_info.items():
+                        comp_meta = group._subjacs_info.get(key)
+                        if comp_meta is not None and meta is not comp_meta and \
+                                info.get(key) is comp_meta:
+                            info[key] = meta
+                    continue
                 for key in [k for k in info if k[0].startswith(prefix)]:
                     del info[key]
                 info.update(view)
@@ -2994,15 +3241,7 @@ class Group(System):
         # Find what each boundary input reaches without leaving this group.  A path that leaves
         # and re-enters the group is not part of the group's own block.
         prefix = self.pathname + '.'
-        reach = {}
-        for wrt in boundary_ins:
-            reach[wrt] = found = set()
-            stack = [wrt] if wrt in graph else []
-            while stack:
-                for node in graph.successors(stack.pop()):
-                    if node not in found and node.startswith(prefix):
-                        found.add(node)
-                        stack.append(node)
+        reach = {wrt: _reach_inside(graph, wrt, prefix) for wrt in boundary_ins}
 
         view = {}
         for of, ometa in abs2meta_out.items():
@@ -3033,7 +3272,8 @@ class Group(System):
         """
         self._subjacs_info = info = {}
         self._approx_subjacs_info = None
-        self._residual_assembled_jac = None
+        self._approx_extra_keys = set()
+        self._approx_extra_patterns = {}
         conn_graph = self.get_conn_graph()
         nodes = conn_graph.nodes()
 
@@ -3103,12 +3343,22 @@ class Group(System):
 
         if self._relevance_changed():
             self._jacobian = None
+            if self._owns_approx_jac and self.pathname and self._owns_approx_wrt is not None:
+                # The approximation was set up for the old relevance.  Set it up again, or the
+                # derivatives that have become relevant would be left out.
+                self._clear_jac_caches()
+                self._key_owner = None
+                self._setup_approx_derivs()
 
         if self._jacobian is None:
             if self._owns_approx_jac:
                 # Group needs a jacobian if it's approximating derivatives.
-                self._jacobian = DictionaryJacobian(system=self,
-                                                    subjacs_info=self._get_approx_subjacs_info())
+                info = self._get_approx_subjacs_info()
+                self._jacobian = jac = DictionaryJacobian(system=self, subjacs_info=info)
+                for key, pattern in self._approx_extra_patterns.items():
+                    jac._approx_extra[key] = _ExtraEntries(info[key]['shape'],
+                                                           np.unique(_flat_pattern(info[key])),
+                                                           pattern)
                 self._get_static_wrt_matches()
 
             if self._jacobian is None:
@@ -3143,43 +3393,308 @@ class Group(System):
         """
         Return the subjac metadata used by this group's approximation of its own derivatives.
 
-        It is this group's _subjacs_info, except that a key which is also a descendant
-        component's own partial gets a private copy of the metadata.  The approximation stores a
-        semi-total derivative in it, which must not overwrite the component's partial (or be
-        overwritten by it when the component is linearized again).
-
         Returns
         -------
         dict
             Subjac metadata keyed by (of, wrt) absolute names.
         """
-        if not self.pathname:
-            # A top level approximation computes totals, and it keeps using _subjacs_info.
-            return self._subjacs_info
-
         if self._approx_subjacs_info is None:
-            from openmdao.core.component import Component
+            return self._subjacs_info
+        return self._approx_subjacs_info
 
-            comp_metas = set()
+    def _setup_approx_subjacs_info(self):
+        """
+        Build the subjac metadata used by this group's approximation of its own derivatives.
+
+        It is this group's _subjacs_info, except that a key which is also a descendant
+        component's own partial gets a private copy of the metadata.  The approximation stores a
+        semi-total derivative in it, which must not overwrite the component's partial (or be
+        overwritten by it when the component is linearized again).
+
+        The copy keeps the storage the component declared.  A semi-total that can have entries
+        outside the declared sparsity (see _get_approx_extra_keys) is noted in
+        _approx_extra_keys, with its pattern in _approx_extra_patterns.  The jacobian of the
+        approximation keeps the entries of the pattern that it finds there apart, and applies
+        them in derivative solves (see DictionaryJacobian).
+
+        This runs during final setup, before any ancestor builds an assembled jacobian from the
+        component's metadata.  A top level approximation computes totals and keeps using
+        _subjacs_info, and so does an approximation that is declared after final setup.
+        """
+        if self.pathname and self._approx_subjacs_info is None:
+            comp_info = {}
             for comp in self.system_iter(recurse=True, typ=Component):
-                comp_metas.update(id(meta) for meta in comp._subjacs_info.values())
+                comp_info.update(comp._subjacs_info)
 
             self._approx_subjacs_info = info = dict(self._subjacs_info)
             # The approximation takes derivatives with respect to every input that is not
             # connected by one of our own connections (_approx_semitotal_subjac_keys_iter), so a
             # component partial with respect to such an input is also an approximation key.
             own_conns = self._conn_abs_in2out
-            for key, meta in info.items():
-                if key[1] in own_conns or id(meta) not in comp_metas:
-                    continue
-                if key[1] in self._var_allprocs_abs2meta['input']:
-                    # a component partial that is also an approximation key
-                    meta = meta.copy()
-                    if meta.get('val') is not None:
-                        meta['val'] = meta['val'].copy()
-                    info[key] = meta
+            inputs = self._var_allprocs_abs2meta['input']
+            shared = [key for key, meta in info.items()
+                      if key[1] in inputs and key[1] not in own_conns and
+                      comp_info.get(key) is meta]
 
-        return self._approx_subjacs_info
+            self._approx_extra_patterns = self._get_approx_extra_keys(comp_info, shared)
+            self._approx_extra_keys = set(self._approx_extra_patterns)
+
+            for key in shared:
+                info[key] = meta = info[key].copy()
+                # Dense storage is allocated when a jacobian first uses it.
+                if _flat_pattern(meta) is None:
+                    meta['val'] = None
+                elif meta.get('val') is not None:
+                    meta['val'] = meta['val'].copy()
+
+    def _get_approx_extra_keys(self, comp_info, keys):
+        """
+        Find the semi-totals that have entries outside the sparsity of a component's partial.
+
+        The sparsity pattern of a semi-total is computed, element by element, from the partials
+        that the components in this group declare and the connections inside this group.  Entry
+        (i, j) of d(of)/d(wrt) can be nonzero only if a chain of declared partial entries and
+        connected elements leads from element j of wrt to element i of of.  For a residual, the
+        elements it depends on are taken to determine its own output element, which bounds the
+        pattern of the inverse of any nonsingular d(residuals)/d(outputs) with those partials.
+
+        An output with no declared partial with respect to wrt has a semi-total that no
+        component partial constrains.  It is stored dense and holds whatever the approximation
+        finds.  Such an output is taken to depend on every element of each variable of its own
+        component that it has no declared partial with respect to: the inputs of the component,
+        and its other outputs if the component is implicit.  So it depends on every element of
+        wrt only if wrt is an input of its component.  Through another variable it depends on
+        the elements of wrt that this variable depends on, and where its partials are declared
+        it follows them like any other output.
+
+        A key is returned if its pattern has an entry outside the declared sparsity.  The
+        entries of the pattern that the approximation finds nonzero are then kept.  A nonzero
+        value outside the pattern is not kept for any key, so a dependence that neither the
+        declared partials nor the rule above allow for is lost.
+
+        Parameters
+        ----------
+        comp_info : dict
+            Subjac metadata of all components in this group, keyed by (of, wrt) absolute names.
+        keys : list
+            Keys of comp_info that this group approximates as semi-totals.
+
+        Returns
+        -------
+        dict
+            The pattern of each key that has entries outside the declared sparsity, as a list
+            of (first column, end column, rows that all of these columns reach, sorted flat
+            (row major) indices of the other entries of these columns).  It is None, which
+            stands for a full pattern, if the pattern could not be computed or is too large to
+            keep.  What is kept grows with the entries only, not with the width of wrt.
+        """
+        declared = {}
+        by_wrt = defaultdict(list)
+        for key in keys:
+            flat = _flat_pattern(comp_info[key])
+            if flat is not None:  # a dense partial already holds any semi-total
+                declared[key] = np.unique(flat)
+                by_wrt[key[1]].append(key[0])
+
+        extra = {}
+        if not by_wrt and self.comm.size == 1:
+            return extra
+
+        local_outs = self._var_abs2meta['output']
+        local_ins = self._var_abs2meta['input']
+
+        # Variable level graph of the declared dependencies, to find the variables that can
+        # lie between a boundary input and the outputs whose semi-totals are stored sparse.
+        conns = self._conn_global_abs_in2out
+        edges = set((wrt, of) for (of, wrt), meta in comp_info.items()
+                    if of != wrt or not _is_diagonal(meta))
+        implicit = set(comp.pathname for comp in self.system_iter(recurse=True, typ=Component)
+                       if not comp.is_explicit())
+        # The variables whose partials this process has.  A pattern is only computed if every
+        # process that stores the semi-total can compute it, so that they all store the same.
+        proc_vars = [set(n for abs2meta in (local_outs, local_ins)
+                         for n, meta in abs2meta.items() if not meta['distributed'])]
+        if self.comm.size > 1:
+            gathered = self.comm.allgather((edges, proc_vars[0], implicit))
+            edges = set().union(*(e for e, _, _ in gathered))
+            proc_vars = [v for _, v, _ in gathered]
+            implicit = set().union(*(i for _, _, i in gathered))
+        partials = edges.copy()
+        edges.update((src, tgt) for tgt, src in conns.items())
+
+        succs = defaultdict(list)
+        preds = defaultdict(list)
+        for src, tgt in edges:
+            succs[src].append(tgt)
+            preds[tgt].append(src)
+
+        all_outs = self._var_allprocs_abs2meta['output']
+        comp_ins = defaultdict(list)
+        comp_outs = defaultdict(list)
+        for name in self._var_allprocs_abs2meta['input']:
+            comp_ins[name.rpartition('.')[0]].append(name)
+        for name in all_outs:
+            comp_outs[name.rpartition('.')[0]].append(name)
+
+        for wrt, ofs in by_wrt.items():
+
+            def undeclared_wrts(name):
+                # the variables that an output can depend on with no declared partial, if no
+                # partial constrains its semi-total
+                if name in all_outs and (wrt, name) not in partials:
+                    comp = name.rpartition('.')[0]
+                    for var in comp_ins[comp]:
+                        if (var, name) not in partials:
+                            yield var
+                    if comp in implicit:
+                        for var in comp_outs[comp]:
+                            if var != name and (var, name) not in partials:
+                                yield var
+
+            def get_succs(name):
+                yield from succs.get(name, ())
+                comp = name.rpartition('.')[0]
+                if name not in all_outs or comp in implicit:
+                    for out in comp_outs.get(comp, ()):
+                        if (out != name and (wrt, out) not in partials and
+                                (name, out) not in partials):
+                            yield out
+
+            def get_preds(name):
+                yield from preds.get(name, ())
+                yield from undeclared_wrts(name)
+
+            between = _reachable(get_succs, [wrt]).intersection(_reachable(get_preds, ofs))
+            between.update(ofs)
+
+            if not any(tgt in between for src in between for tgt in get_succs(src)):
+                continue  # each output depends on wrt through its own partial only
+
+            procs = [pvars for pvars in proc_vars if wrt in pvars]
+            if not procs or not all(between <= pvars for pvars in procs):
+                # Some of the partials are in another process, or are distributed.
+                extra.update(((of, wrt), None) for of in ofs)
+                continue
+
+            # number the elements of the outputs
+            offsets = {}
+            size = 0
+            for name in between:
+                if name in local_outs:
+                    offsets[name] = size
+                    size += local_outs[name]['size']
+            ncols = local_ins[wrt]['size']
+
+            def src_elements(name, idxs=None):
+                # the elements that the given elements of a variable between wrt and ofs are
+                if name in conns:
+                    src = conns[name]
+                    src_inds_list = local_ins[name]['src_inds_list']
+                    if src_inds_list:
+                        # chained src_indices keep the shape of the input
+                        src_inds = idx_list_to_index_array(src_inds_list).ravel()
+                        src_size = local_outs[src]['size']
+                        src_inds = np.where(src_inds < 0, src_inds + src_size, src_inds)
+                        idxs = src_inds if idxs is None else src_inds[idxs]
+                else:
+                    src = name
+                if idxs is None:
+                    idxs = np.arange(local_outs[src]['size'])
+                return idxs + offsets[src]
+
+            # depends[i, j] is True if the residual of element i has a declared partial with
+            # respect to element j (directly, or through a connected input), and start[i, j] if
+            # it has one with respect to element j of wrt.  A dense partial goes through a node
+            # of its own, which depends on each of its columns and which each of its rows
+            # depends on, so that its entries are never listed.
+            rows = []
+            cols = []
+            start_rows = []
+            start_cols = []
+            for (of, other), meta in comp_info.items():
+                if of not in between or not (other == wrt or other in between):
+                    continue
+                nr, nc = meta['shape']
+                flat = _flat_pattern(meta)
+                if flat is None:
+                    rows.append(np.arange(nr) + offsets[of])
+                    cols.append(np.full(nr, size))
+                    r = np.full(nc, size)
+                    c = np.arange(nc)
+                    size += 1
+                else:
+                    r, c = np.divmod(flat, nc)
+                    r += offsets[of]
+                if other == wrt:
+                    start_rows.append(r)
+                    start_cols.append(c)
+                else:
+                    rows.append(r)
+                    cols.append(src_elements(other, c))
+
+            for name in between:
+                # An output that no partial constrains goes through a node too, which depends
+                # on every element of the variables that it has no declared partial for.
+                found = [var for var in undeclared_wrts(name) if var == wrt or var in between]
+                if found:
+                    nr = local_outs[name]['size']
+                    rows.append(np.arange(nr) + offsets[name])
+                    cols.append(np.full(nr, size))
+                    for var in found:
+                        if var == wrt:
+                            start_rows.append(np.full(ncols, size))
+                            start_cols.append(np.arange(ncols))
+                        else:
+                            c = np.unique(src_elements(var))
+                            rows.append(np.full(c.size, size))
+                            cols.append(c)
+                    size += 1
+
+            depends = _bool_csr(np.concatenate(rows), np.concatenate(cols), (size, size))
+            start = _bool_csr(np.concatenate(start_rows), np.concatenate(start_cols),
+                              (size, ncols))
+
+            # A pattern with more entries than this, not counting the rows that are flagged,
+            # is not kept.
+            limit = max(2**20, 4 * (depends.nnz + start.nnz))
+            patterns = {(of, wrt): [] for of in ofs}
+            counts = dict.fromkeys(patterns, 0)
+            is_extra = set()
+
+            for col, reached, full in _reach_blocks(depends, start):
+                n = reached.shape[1]
+                for of in ofs:
+                    key = (of, wrt)
+                    if patterns[key] is None:
+                        continue
+                    decl = declared[key]
+                    rng = slice(offsets[of], offsets[of] + local_outs[of]['size'])
+                    block = reached[rng].tocoo()
+                    # the rows that every column of the block reaches are only flagged
+                    full_rows = np.flatnonzero(full[rng])
+                    if full_rows.size == 0 and block.nnz == 0:
+                        continue
+                    counts[key] += full_rows.size + block.nnz
+                    if counts[key] > limit:
+                        patterns[key] = None
+                        continue
+                    entries = np.sort(block.row.astype(np.int64) * ncols + (block.col + col))
+                    patterns[key].append((col, col + n, full_rows, entries))
+                    if key in is_extra:
+                        continue
+                    if full_rows.size * n + entries.size > decl.size:
+                        is_extra.add(key)
+                        continue
+                    found = [entries,
+                             (full_rows[:, np.newaxis] * ncols + np.arange(col, col + n)).ravel()]
+                    if not np.isin(np.concatenate(found), decl).all():
+                        is_extra.add(key)
+
+            for key, pattern in patterns.items():
+                if pattern is None or key in is_extra:
+                    extra[key] = pattern
+
+        return extra
 
     def _approx_subjac_keys_iter(self):
         """

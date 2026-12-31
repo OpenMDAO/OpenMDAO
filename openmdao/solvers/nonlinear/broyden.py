@@ -582,6 +582,7 @@ class BroydenSolver(NonlinearSolver):
         inv_jac = self.Gm
         d_res.set_val(0.0)
 
+        # Disable local fd
         with system._residual_jacobian_context():
             # Linearize model.
             ln_solver = self.linear_solver
@@ -633,6 +634,7 @@ class BroydenSolver(NonlinearSolver):
         """
         system = self._system()
 
+        # Disable local fd
         with system._residual_jacobian_context():
             # Linearize model.
             ln_solver = self.linear_solver
@@ -640,6 +642,11 @@ class BroydenSolver(NonlinearSolver):
             system._linearize(sub_do_ln=do_sub_ln)
 
             inv_jac = self.linear_solver._inverse()
+
+        if not isinstance(inv_jac, np.ndarray):
+            # The inverse of a sparse assembled jacobian is a sparse matrix.  The Broyden update
+            # and the conversions to and from complex need an array.
+            inv_jac = inv_jac.toarray()
 
         return inv_jac
 
