@@ -37,6 +37,12 @@ class SplineDistributionsTestCase(unittest.TestCase):
 
         assert_array_almost_equal(calculated, dist)
 
+        calculated = 2.0 + 8.0 * np.array([0., 0.14644661, 0.5, 0.85355339, 1.])
+
+        dist = sine_distribution(5, start=2.0, end=10.0)
+
+        assert_array_almost_equal(calculated, dist)
+
     def test_node_centered(self):
 
         calculated_midpoints = np.array([1., 1.3, 1.6, 1.9, 2.2, 2.5, 2.8, 3.1, 3.4, 3.7, 4.])
