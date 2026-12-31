@@ -399,7 +399,7 @@ class InterpAkima(InterpAlgorithm):
 
         bpos = np.atleast_1d((m2 * w2 + m3 * w31) / (w2 + w31))
         if compute_local_train:
-            if len(m2.shape) > 1:
+            if self.values.ndim > 1:
 
                 w2n = w2[..., np.newaxis]
                 w31n = w31[..., np.newaxis]
@@ -445,7 +445,7 @@ class InterpAkima(InterpAlgorithm):
 
         bp1pos = np.atleast_1d((m3 * w32 + m4 * w4) / (w32 + w4))
         if compute_local_train:
-            if len(m2.shape) > 1:
+            if self.values.ndim > 1:
 
                 w32n = w32[..., np.newaxis]
                 w4n = w4[..., np.newaxis]
@@ -502,6 +502,7 @@ class InterpAkima(InterpAlgorithm):
         # Propagate derivatives from sub table.
         if subtable is not None and (self._compute_d_dx or self._compute_d_dvalues):
             cd_term = 0
+            cd_term_dv = 0
 
             if self._compute_d_dx:
                 dm3 = (dval4 - dval3) / (grid[idx + 1] - grid[idx])
@@ -618,17 +619,20 @@ class InterpAkima(InterpAlgorithm):
                         if self._compute_d_dvalues:
                             db_dv[:] = dbpos_dv
                 else:
-                    for j in range(nx - 1):
-                        if self._compute_d_dx:
+                    if self._compute_d_dx:
+                        for j in range(nx - 1):
                             db[jj1, j] = dbpos[jj1, j]
-                        if self._compute_d_dvalues:
-                            db_dv[jj1, j] = dbpos_dv[jj1, j]
+                    if self._compute_d_dvalues:
+                        db_dv[jj1] = dbpos_dv[jj1]
 
             else:
                 if self._compute_d_dx:
                     db[jj1] = dbpos[jj1]
                 if self._compute_d_dvalues:
-                    db_dv[jj1] = dbpos_dv[jj1]
+                    if db_dv.ndim > 1:
+                        db_dv[jj1] = dbpos_dv[jj1]
+                    elif len(jj1[0]) > 0:
+                        db_dv[:] = dbpos_dv
 
             if delta_x > 0:
                 if self._compute_d_dx:
@@ -681,17 +685,20 @@ class InterpAkima(InterpAlgorithm):
                             dbp1_dv[:] = dbp1pos_dv
 
                 else:
-                    for j in range(nx - 1):
-                        if self._compute_d_dx:
+                    if self._compute_d_dx:
+                        for j in range(nx - 1):
                             dbp1[jj2, j] = dbp1pos[jj2, j]
-                        if self._compute_d_dvalues:
-                            dbp1_dv[jj2, j] = dbp1pos_dv[jj2, j]
+                    if self._compute_d_dvalues:
+                        dbp1_dv[jj2] = dbp1pos_dv[jj2]
 
             else:
                 if self._compute_d_dx:
                     dbp1[jj2] = dbp1pos[jj2]
                 if self._compute_d_dvalues:
-                    dbp1_dv[jj2] = dbp1pos_dv[jj2]
+                    if dbp1_dv.ndim > 1:
+                        dbp1_dv[jj2] = dbp1pos_dv[jj2]
+                    elif len(jj2[0]) > 0:
+                        dbp1_dv[:] = dbp1pos_dv
 
             if extrap == 0:
                 if self._compute_d_dx:

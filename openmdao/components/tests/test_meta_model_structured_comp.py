@@ -1267,6 +1267,31 @@ class TestMetaModelStructuredPython(unittest.TestCase):
         # Derivatives have large magniudes, so tols are high.
         assert_check_totals(totals, atol=1e3, rtol=1e-4)
 
+    def check_akima_training_derivs(self, num_inputs, points):
+        grid = np.linspace(0.0, 1.0, 5)
+        f_train = np.random.default_rng(0).random([grid.size] * num_inputs)
+
+        comp = om.MetaModelStructuredComp(method='akima', training_data_gradients=True,
+                                          extrapolate=True, vec_size=len(points))
+        for i in range(num_inputs):
+            comp.add_input(f'x{i}', np.array(points), training_data=grid)
+        comp.add_output('f', np.zeros(len(points)), training_data=f_train)
+
+        prob = om.Problem()
+        prob.model.add_subsystem('comp', comp, promotes=['*'])
+        prob.setup(force_alloc_complex=True)
+
+        self.run_and_check_derivs(prob)
+
+    def test_training_gradient_akima_2D(self):
+        self.check_akima_training_derivs(2, [0.1, 0.45, 0.9])
+
+    def test_training_gradient_akima_4D(self):
+        self.check_akima_training_derivs(4, [0.1, 0.45, 0.9])
+
+    def test_training_gradient_akima_extrapolate(self):
+        self.check_akima_training_derivs(3, [-0.2, 1.2])
+
 
 @use_tempdirs
 @unittest.skipIf(not scipy_gte_019, "only run if scipy>=0.19.")
