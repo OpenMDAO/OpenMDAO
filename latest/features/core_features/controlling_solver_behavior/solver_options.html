@@ -1417,9 +1417,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 +  |  | precon: LNBGS 0 ; 0 0
 +  |  | precon:LN: LNBGS Converged
 +  |  LN: SCIPY 0 ; 0 0
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
++  |  LN: SCIPYSolver 'LN: SCIPY' on system 'g2' failed to converge in 1 iterations.
 +  |  LS: BCHK 0 ; 5.60143795e-05 0.897344311
 +  NL: Newton 5 ; 5.60143795e-05 5.15857997e-06
 +  |  | precon:
@@ -1653,9 +1651,7 @@ top solver and the solver in ‘g2’, but not the solver in ‘sub1.sub2.g1’.
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  |  LN: LNBGSSolver 'LN: LNBGS' on system 'sub1.sub2.g1' failed to converge in 10 iterations.
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+  
++  
 +  ==
 +  g2
 +  ==
@@ -2034,10 +2030,6 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
-  change = bounded - u_data
-</pre></div>
-</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NL: NewtonSolver 'NL: Newton' on system '': residuals contain 'inf' or 'NaN' after 2 iterations.
 
 # Inputs and outputs at start of iteration 'rank0:root._solve_nonlinear|0':
@@ -2064,6 +2056,10 @@ To leave the print_level unchanged, once can pass <code class="docutils literal 
  'sub1.sub2.g1.d2.y2': array([1.])}
 
 Inputs and outputs at start of iteration have been saved to 'solver_errors.0.out'.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/openmdao/solvers/linesearch/backtracking.py:511: RuntimeWarning: invalid value encountered in subtract
+  change = bounded - u_data
 </pre></div>
 </div>
 </div>

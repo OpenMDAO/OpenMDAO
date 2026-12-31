@@ -966,7 +966,7 @@ Requirement already satisfied: requests in /home/runner/work/OpenMDAO/OpenMDAO/.
 Requirement already satisfied: scipy&gt;=1.13 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from openmdao[julia]) (1.17.0)
 Requirement already satisfied: omjlcomps&gt;=0.2.6 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from openmdao[julia]) (0.2.7)
 Requirement already satisfied: juliapkg~=0.1.10 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (0.1.28)
-Requirement already satisfied: juliacall~=0.9.13 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (0.9.37)
+Requirement already satisfied: juliacall~=0.9.13 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (0.9.38)
 Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from juliapkg~=0.1.10-&gt;omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (4.2.4)
 Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from juliapkg~=0.1.10-&gt;omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (3.2.2)
 Requirement already satisfied: tomli&lt;3.0,&gt;=2.0 in /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages (from juliapkg~=0.1.10-&gt;omjlcomps&gt;=0.2.6-&gt;openmdao[julia]) (2.5.0)
@@ -1211,11 +1211,11 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/juliacall/juliapkg.json
+[juliapkg] Found dependencies: /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/experimental/juliapkg.json
 [juliapkg] Found dependencies: /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/juliapkg/juliapkg.json
 [juliapkg] Found dependencies: /home/runner/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/lib/python3.13/site-packages/omjlcomps/juliapkg.json
-[juliapkg] Found dependencies: /home/runner/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/experimental/juliapkg.json
 [juliapkg] Locating Julia ^1.10.3
-[juliapkg] Using Julia 1.13.5 at /opt/hostedtoolcache/julia/1.13.5/x64/bin/julia
+[juliapkg] Using Julia 1.13.6 at /opt/hostedtoolcache/julia/1.13.6/x64/bin/julia
 [juliapkg] Finding libjulia and bindir:
            | using Libdl
            | print(abspath(Libdl.dlpath("libjulia")), '\0', Sys.BINDIR)
@@ -1226,12 +1226,12 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
            | [deps]
            | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
            | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
+           | MyParaboloidPackage = "a013c6e3-dc76-40b3-894d-62618f778e16"
            | OpenMDAOCore = "24d19c10-6eee-420f-95df-4537264b2753"
            | LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
-           | MyParaboloidPackage = "a013c6e3-dc76-40b3-894d-62618f778e16"
            | 
            | [compat]
-           | PythonCall = "=0.9.37"
+           | PythonCall = "=0.9.38"
            | OpenSSL_jll = "3.0.0 - 3.6"
            | OpenMDAOCore = "^0.3.2"
            | 
@@ -1261,66 +1261,60 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Resolving</span> package versions...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Adapt ─────────────────────── v4.8.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ForwardDiff ───────────────── v1.5.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MacroTools ────────────────── v0.5.17
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonWorldInvalidations ──── v1.2.2
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MacroTools ────────────────── v0.5.17
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SparseMatrixColorings ─────── v0.4.30
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffResults ───────────────── v1.1.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonWorldInvalidations ──── v1.3.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Adapt ─────────────────────── v4.8.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ConstructionBase ──────────── v1.6.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OrderedCollections ────────── v1.8.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Functors ──────────────────── v0.5.5
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Compat ────────────────────── v4.18.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ArrayInterface ────────────── v7.31.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ComponentArrays ───────────── v0.15.58
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataAPI ───────────────────── v1.16.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IteratorInterfaceExtensions ─ v1.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PrecompileTools ───────────── v1.4.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnsafePointers ────────────── v1.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataValueInterfaces ───────── v1.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CondaPkg ──────────────────── v0.2.39
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArraysCore ──────────── v1.4.5
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataStructures ────────────── v0.18.22
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ConstructionBase ──────────── v1.6.1
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> micromamba_jll ────────────── v2.3.1+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ArrayInterface ────────────── v7.31.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Functors ──────────────────── v0.5.5
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OrderedCollections ────────── v1.8.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IteratorInterfaceExtensions ─ v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Compat ────────────────────── v4.18.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataAPI ───────────────────── v1.16.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ComponentArrays ───────────── v0.15.51
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PrecompileTools ───────────── v1.4.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MicroMamba ────────────────── v0.1.15
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnsafePointers ────────────── v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataValueInterfaces ───────── v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenMDAOCore ──────────────── v0.3.3
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonSubexpressions ──────── v0.3.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArraysCore ──────────── v1.4.5
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CondaPkg ──────────────────── v0.2.38
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NaNMath ───────────────────── v1.2.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StructUtils ───────────────── v2.12.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ChainRulesCore ────────────── v1.27.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnitfulAngles ─────────────── v0.7.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArrayInterface ──────── v1.10.0
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ForwardDiff ───────────────── v1.5.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> micromamba_jll ────────────── v2.3.1+0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ChainRulesCore ────────────── v1.27.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IrrationalConstants ───────── v0.2.7
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenSpecFun_jll ───────────── v0.5.6+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SciMLPublic ───────────────── v1.3.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StructUtils ───────────────── v2.13.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArrayInterface ──────── v1.10.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NaNMath ───────────────────── v1.2.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SciMLPublic ───────────────── v1.3.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LogExpFunctions ───────────── v1.0.6
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Parsers ───────────────────── v3.0.6
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IfElse ────────────────────── v0.1.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Unitful ───────────────────── v1.29.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffRules ─────────────────── v1.18.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Scratch ───────────────────── v1.3.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonSubexpressions ──────── v0.3.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MicroMamba ────────────────── v0.1.16
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JSON ──────────────────────── v1.15.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Unitful ───────────────────── v1.30.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tables ────────────────────── v1.14.0
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JSON ──────────────────────── v1.13.4
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Preferences ───────────────── v1.6.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Parsers ───────────────────── v3.0.6
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Scratch ───────────────────── v1.3.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SpecialFunctions ──────────── v2.9.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ADTypes ───────────────────── v1.25.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> pixi_jll ──────────────────── v0.84.2+0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Static ────────────────────── v1.4.7
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Preferences ───────────────── v1.6.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenMDAOCore ──────────────── v0.3.3
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JLLWrappers ───────────────── v1.8.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TableTraits ───────────────── v1.0.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Static ────────────────────── v1.4.6
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PythonCall ────────────────── v0.9.37
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ADTypes ───────────────────── v1.25.2
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DocStringExtensions ───────── v0.10.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PythonCall ────────────────── v0.9.38
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DifferentiationInterface ──── v0.7.22
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenSpecFun_jll ───────────── v0.5.6+0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnitfulAngles ─────────────── v0.7.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IfElse ────────────────────── v0.1.1
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">  Installing</span> 1 artifacts
@@ -1332,19 +1326,19 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/julia_env/Project.toml`
   [a013c6e3] + MyParaboloidPackage v0.1.0 `~/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/experimental/MyParaboloidPackage`
   [24d19c10] + OpenMDAOCore v0.3.3
-  [6099a3de] + PythonCall v0.9.37
+  [6099a3de] + PythonCall v0.9.38
   [37e2e46d] ~ LinearAlgebra ⇒ v1.13.0
-  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.1001+0
 <span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/julia_env/Manifest.toml`
-  [47edcb42] + ADTypes v1.25.0
+  [47edcb42] + ADTypes v1.25.2
   [79e6a3ab] + Adapt v4.8.1
   [4fba245c] + ArrayInterface v7.31.0
-  [d360d2e6] + ChainRulesCore v1.27.0
+  [d360d2e6] + ChainRulesCore v1.27.1
   [bbf7d656] + CommonSubexpressions v0.3.1
-  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [f70d9fcc] + CommonWorldInvalidations v1.3.0
   [34da2185] + Compat v4.18.1
-  [b0b7db55] + ComponentArrays v0.15.51
-  [992eb4ea] + CondaPkg v0.2.38
+  [b0b7db55] + ComponentArrays v0.15.58
+  [992eb4ea] + CondaPkg v0.2.39
   [187b0558] + ConstructionBase v1.6.1
   [9a962f9c] + DataAPI v1.16.0
 <span class=" -Color -Color-Yellow">⌅</span> [864edb3b] + DataStructures v0.18.22
@@ -1359,10 +1353,10 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
   [92d709cd] + IrrationalConstants v0.2.7
   [82899510] + IteratorInterfaceExtensions v1.0.0
   [692b3bcd] + JLLWrappers v1.8.0
-  [682c06a0] + JSON v1.13.4
+  [682c06a0] + JSON v1.15.0
   [2ab3a3ac] + LogExpFunctions v1.0.6
   [1914dd2f] + MacroTools v0.5.17
-  [0b3b1443] + MicroMamba v0.1.15
+  [0b3b1443] + MicroMamba v0.1.16
   [a013c6e3] + MyParaboloidPackage v0.1.0 `~/work/OpenMDAO/OpenMDAO/openmdao/docs/_executed_book/features/experimental/MyParaboloidPackage`
   [77ba4419] + NaNMath v1.2.0
   [24d19c10] + OpenMDAOCore v0.3.3
@@ -1370,18 +1364,18 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
   [69de0a69] + Parsers v3.0.6
   [aea7be01] + PrecompileTools v1.4.0
   [21216c6a] + Preferences v1.6.1
-  [6099a3de] + PythonCall v0.9.37
-  [431bcebd] + SciMLPublic v1.3.0
+  [6099a3de] + PythonCall v0.9.38
+  [431bcebd] + SciMLPublic v1.3.2
   [6c6a2e73] + Scratch v1.3.0
   [0a514795] + SparseMatrixColorings v0.4.30
   [276daf66] + SpecialFunctions v2.9.2
-  [aedffcd0] + Static v1.4.6
+  [aedffcd0] + Static v1.4.7
   [0d7ed370] + StaticArrayInterface v1.10.0
   [1e83bf80] + StaticArraysCore v1.4.5
-  [ec057cc2] + StructUtils v2.12.1
+  [ec057cc2] + StructUtils v2.13.1
   [3783bdb8] + TableTraits v1.0.1
   [bd369af6] + Tables v1.14.0
-  [1986cc42] + Unitful v1.29.0
+  [1986cc42] + Unitful v1.30.1
   [6fb2a4bd] + UnitfulAngles v0.7.2
   [e17b2a0c] + UnsafePointers v1.0.0
   [efe28fd5] + OpenSpecFun_jll v0.5.6+0
@@ -1391,7 +1385,7 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
   [56f22d72] + Artifacts v1.11.0
   [2a0f44e3] + Base64 v1.11.0
   [ade2ca70] + Dates v1.11.0
-  [f43a241f] + Downloads v1.7.0
+  [f43a241f] + Downloads v1.7.1
   [7b1f6079] + FileWatching v1.11.0
   [b77e0a4c] + InteractiveUtils v1.11.0
   [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
@@ -1415,19 +1409,19 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
   [cf7118a7] + UUIDs v1.11.0
   [4ec0a83e] + Unicode v1.11.0
   [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
-  [deac9b47] + LibCURL_jll v8.23.0+0
-  [e37daf67] + LibGit2_jll v1.9.7+0
+  [deac9b47] + LibCURL_jll v8.24.0+0
+  [e37daf67] + LibGit2_jll v1.9.8+0
   [29816b5a] + LibSSH2_jll v1.11.104+0
   [14a3606d] + MozillaCACerts_jll v2026.12.3
   [4536629a] + OpenBLAS_jll v0.3.30+1
   [05823500] + OpenLibm_jll v0.8.7+0
-  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
-  [efcefdf7] + PCRE2_jll v10.49.1+0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.1001+0
+  [efcefdf7] + PCRE2_jll v10.50.0
   [bea87d4a] + SuiteSparse_jll v7.10.1+0
   [83775a58] + Zlib_jll v1.4.0+0
   [3161d3a3] + Zstd_jll v1.6.0+1
   [8e850b90] + libblastrampoline_jll v5.15.0+0
-  [8e850ede] + nghttp2_jll v1.70.0+0
+  [8e850ede] + nghttp2_jll v1.72.0+0
   [3f19e933] + p7zip_jll v17.8.5+0
 <span class=" -Color -Color-Bold -Color-Bold-Cyan">        Info</span> Packages marked with <span class=" -Color -Color-Yellow">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
 <span class=" -Color -Color-Bold -Color-Bold-Cyan">     Project</span> No packages added to or removed from `~/work/OpenMDAO/OpenMDAO/.pixi/envs/dev/julia_env/Project.toml`
@@ -1439,207 +1433,197 @@ We do this by first calling <code class="docutils literal notranslate"><span cla
 <span class=" -Color -Color-Bold -Color-Bold-Green">Precompiling</span> packages...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Adapt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Adapt
    0.6 s<span class=" -Color -Color-Green">  ✓ </span>DataAPI
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DataValueInterfaces
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DataValueInterfaces
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>UnsafePointers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>UnsafePointers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>CommonWorldInvalidations
+   0.7 s<span class=" -Color -Color-Green">  ✓ </span>StaticArraysCore
+   1.8 s<span class=" -Color -Color-Green">  ✓ </span>IrrationalConstants
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>StaticArraysCore
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>OrderedCollections
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>OrderedCollections
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>IfElse
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>IfElse
-   3.0 s<span class=" -Color -Color-Green">  ✓ </span>IrrationalConstants
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore
+   0.7 s<span class=" -Color -Color-Green">  ✓ </span>IteratorInterfaceExtensions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>IteratorInterfaceExtensions
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.9 s<span class=" -Color -Color-Green">  ✓ </span>DocStringExtensions
-   2.9 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.1 s<span class=" -Color -Color-Green">  ✓ </span>DocStringExtensions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.2 s<span class=" -Color -Color-Green">  ✓ </span>MacroTools
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.6 s<span class=" -Color -Color-Green">  ✓ </span>MacroTools
-   1.3 s<span class=" -Color -Color-Green">  ✓ </span>Scratch
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>Scratch
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Compat
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>Compat
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase → ConstructionBaseLinearAlgebraExt
+   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Adapt → AdaptSparseArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>Preferences
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>Preferences
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>Adapt → AdaptSparseArraysExt
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase → ConstructionBaseLinearAlgebraExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>DiffResults
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesConstructionBaseExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.0 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesChainRulesCoreExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>DiffResults
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>TableTraits
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>TableTraits
+   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore → ChainRulesCoreSparseArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.9 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface
+   3.7 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore → ChainRulesCoreSparseArraysExt
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>Compat → CompatLinearAlgebraExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>Compat → CompatLinearAlgebraExt
+   0.9 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>CommonSubexpressions
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>CommonSubexpressions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceChainRulesCoreExt
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceChainRulesCoreExt
+   1.6 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath → ChainRulesCoreExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceSparseArraysExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceSparseArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>PrecompileTools
-   2.7 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath → ChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>JLLWrappers
+   1.1 s<span class=" -Color -Color-Green">  ✓ </span>PrecompileTools
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>JLLWrappers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsStaticArraysCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsStaticArraysCoreExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.0 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsChainRulesCoreExt
-   2.1 s<span class=" -Color -Color-Green">  ✓ </span>Tables
-   1.5 s<span class=" -Color -Color-Green">  ✓ </span>SciMLPublic
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>Tables
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>CommonWorldInvalidations
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.0 s<span class=" -Color -Color-Green">  ✓ </span>micromamba_jll
+   1.6 s<span class=" -Color -Color-Green">  ✓ </span>pixi_jll
+   2.2 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsChainRulesCoreExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.0 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.6 s<span class=" -Color -Color-Green">  ✓ </span>DataStructures
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.2 s<span class=" -Color -Color-Green">  ✓ </span>DataStructures
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>OpenSpecFun_jll
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.9 s<span class=" -Color -Color-Green">  ✓ </span>pixi_jll
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>SciMLPublic
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.6 s<span class=" -Color -Color-Green">  ✓ </span>micromamba_jll
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>OpenSpecFun_jll
-   1.1 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsTablesExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.1 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesConstructionBaseExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesChainRulesCoreExt
-   3.9 s<span class=" -Color -Color-Green">  ✓ </span>Static
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsTablesExt
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: micromamba
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  12.4 s<span class=" -Color -Color-Green">  ✓ </span>Functors
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.7 s<span class=" -Color -Color-Green">  ✓ </span>MicroMamba
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.4 s<span class=" -Color -Color-Green">  ✓ </span>MicroMamba
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   9.4 s<span class=" -Color -Color-Green">  ✓ </span>Functors
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   5.8 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.5 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions → SpecialFunctionsChainRulesCoreExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   5.1 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  14.2 s<span class=" -Color -Color-Green">  ✓ </span>SparseMatrixColorings
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.2 s<span class=" -Color -Color-Green">  ✓ </span>StaticArrayInterface
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DiffRules
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>DiffRules
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseMatrixColoringsExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.6 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.9 s<span class=" -Color -Color-Green">  ✓ </span>ForwardDiff
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4.5 s<span class=" -Color -Color-Green">  ✓ </span>ComponentArrays
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceForwardDiffExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  16.5 s<span class=" -Color -Color-Green">  ✓ </span>SparseMatrixColorings
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.7 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.7 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseMatrixColoringsExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  32.7 s<span class=" -Color -Color-Green">  ✓ </span>Unitful
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   7.9 s<span class=" -Color -Color-Green">  ✓ </span>ForwardDiff
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → ConstructionBaseUnitfulExt
+   1.2 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → PrintfExt
+   1.3 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → ForwardDiffExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceForwardDiffExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → NaNMathExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.8 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceUnitfulExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  40.4 s<span class=" -Color -Color-Green">  ✓ </span>Unitful
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>UnitfulAngles
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → NaNMathExt
-   1.2 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → ConstructionBaseUnitfulExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  20.3 s<span class=" -Color -Color-Green">  ✓ </span>Static
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → ForwardDiffExt
-   1.6 s<span class=" -Color -Color-Green">  ✓ </span>Unitful → PrintfExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.1 s<span class=" -Color -Color-Green">  ✓ </span>StaticArrayInterface
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceUnitfulExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.8 s<span class=" -Color -Color-Green">  ✓ </span>ComponentArrays
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>UnitfulAngles
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>OpenMDAOCore
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.4 s<span class=" -Color -Color-Green">  ✓ </span>OpenMDAOCore
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  36.7 s<span class=" -Color -Color-Green">  ✓ </span>Parsers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>MyParaboloidPackage
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>MyParaboloidPackage
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  42.2 s<span class=" -Color -Color-Green">  ✓ </span>Parsers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  13.9 s<span class=" -Color -Color-Green">  ✓ </span>JSON
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  16.2 s<span class=" -Color -Color-Green">  ✓ </span>JSON
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>JSON → JSONSerializationExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>JSON → JSONSerializationExt
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: pixi
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.4 s<span class=" -Color -Color-Green">  ✓ </span>CondaPkg
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.5 s<span class=" -Color -Color-Green">  ✓ </span>CondaPkg
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  15.6 s<span class=" -Color -Color-Green">  ✓ </span>PythonCall
-  76 dependencies successfully precompiled in 89 seconds. 34 already precompiled.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  13.8 s<span class=" -Color -Color-Green">  ✓ </span>PythonCall
+  76 dependencies successfully precompiled in 79 seconds. 34 already precompiled.
 
   <span class=" -Color -Color-Yellow">2</span> dependencies had output during precompilation:
 <span class=" -Color -Color-Yellow">┌ </span>MicroMamba
