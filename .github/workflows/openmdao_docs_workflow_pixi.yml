@@ -194,7 +194,7 @@ jobs:
 
       # Place the built docs where the pixi docs-publish task expects them.
       - name: Download built docs
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: built-docs-artifact
           path: openmdao/docs/_executed_book/_build/html
