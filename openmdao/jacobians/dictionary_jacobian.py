@@ -1,6 +1,6 @@
 """Define the DictionaryJacobian class."""
 import numpy as np
-from scipy.sparse import issparse
+from scipy.sparse import coo_matrix, issparse
 
 from openmdao.jacobians.jacobian import Jacobian
 from openmdao.jacobians.subjac import SUBJAC_META_DEFAULTS
@@ -31,6 +31,27 @@ class DictionaryJacobian(Jacobian):
 
     def _setup(self, system):
         self._subjacs = self._get_subjacs(system)
+
+    def _get_subjacs(self, system=None):
+        """Keep remote-input approximation columns separate from local vector slices."""
+        if self._initialized:
+            return self._subjacs
+
+        subjacs = super()._get_subjacs(system)
+        self._column_subjacs = None
+        if self._has_children and system._cross_keys:
+            # An approximation column contains all local responses, even when the
+            # perturbed input has no slice in this rank's vector.
+            self._column_subjacs = subjacs.copy()
+            for key in system._cross_keys:
+                of, wrt = key
+                if of in self._output_slices and wrt not in self._input_slices:
+                    meta = self._subjacs_info[key]
+                    block_cols = slice(0, meta['shape'][1])
+                    self._column_subjacs[key] = self._subjac_from_meta(
+                        key, meta, self._output_slices[of], block_cols, True, self.dtype)
+
+        return subjacs
 
     def _apply(self, system, d_inputs, d_outputs, d_residuals, mode):
         """
@@ -79,11 +100,29 @@ class DictionaryJacobian(Jacobian):
                     wrtvec = None
 
                 if self._has_children and abs_key in system._cross_keys and abs_key in key_owners:
-                    wrtowner = key_owners[abs_key]
-                    if system.comm.rank == wrtowner:
-                        system.comm.bcast(wrtvec, root=wrtowner)
-                    else:
-                        wrtvec = system.comm.bcast(None, root=wrtowner)
+                    owner = key_owners[abs_key]
+                    if fwd:
+                        wrtvec = system.comm.bcast(wrtvec, root=system._owning_rank[other_name])
+                    update = None
+                    if system.comm.rank == owner and ofvec is not None:
+                        # Send only this block's contribution, not the accumulated vector.
+                        block = self._column_subjacs[abs_key]
+                        if block.dense:
+                            val = (block.get_val() if randgen is None
+                                   else block.get_rand_val(randgen))
+                        else:
+                            data, rows, cols = block.as_coo_info(randgen=randgen)
+                            val = coo_matrix((data, (rows, cols)), shape=block.info['shape'])
+                        if fwd:
+                            if wrtvec is not None:
+                                update = val @ wrtvec
+                        else:
+                            update = val.T @ ofvec
+                    update = system.comm.bcast(update, root=owner)
+                    target = ofvec if fwd else wrtvec
+                    if target is not None and update is not None:
+                        target += update
+                    continue
 
                 if fwd:
                     left_vec = ofvec

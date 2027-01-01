@@ -53,6 +53,9 @@ class Jacobian(object):
         A cache dict for key to absolute key.
     _col_mapper : RangeMapper
         Maps variable names to column indices and vice versa.
+    _column_subjacs : dict or None
+        Subjacobians used when setting approximated columns, including those whose input is remote.
+        None if no columns have remote inputs.
     _problem_meta : dict
         Problem metadata.
     _resolver : <Resolver>
@@ -85,6 +88,7 @@ class Jacobian(object):
         self._under_complex_step = False
         self._abs_keys = {}
         self._col_mapper = None
+        self._column_subjacs = None  # only needed for columns with remote inputs
         self._problem_meta = system._problem_meta
         self._resolver = system._resolver
         self._output_slices = _get_vec_slices(system, 'output')
@@ -111,7 +115,8 @@ class Jacobian(object):
 
             # if _subjacs is None, our system hasn't been linearized
             if self._subjacs is not None:
-                for subjac in self._subjacs.values():
+                subjacs = self._subjacs if self._column_subjacs is None else self._column_subjacs
+                for subjac in subjacs.values():
                     subjac.set_dtype(dtype)
 
     def _post_update(self):
@@ -440,7 +445,7 @@ class Jacobian(object):
 
         wrt, loc_idx = self._col_mapper.index2key_rel(icol)  # local col index into subjacs
 
-        subjacs = self._subjacs
+        subjacs = self._subjacs if self._column_subjacs is None else self._column_subjacs
 
         for of, start, end, _, _ in system._get_jac_ofs():
             key = (of, wrt)
