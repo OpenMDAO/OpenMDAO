@@ -1,6 +1,8 @@
 """Define the DictionaryJacobian class."""
+from bisect import bisect_right
+
 import numpy as np
-from scipy.sparse import issparse
+from scipy.sparse import issparse, coo_matrix
 
 from openmdao.jacobians.jacobian import Jacobian
 from openmdao.jacobians.subjac import SUBJAC_META_DEFAULTS
@@ -14,25 +16,35 @@ class DictionaryJacobian(Jacobian):
     ----------
     system : System
         Parent system to this jacobian.
+    subjacs_info : dict or None
+        Sub-Jacobian metadata to use instead of the system's own _subjacs_info.
 
     Attributes
     ----------
     _has_children : bool
         True if the system has children, False otherwise.
+    _approx_block_keys : list or None
+        Ordered subjac keys making up the explicit block of a group that approximates its own
+        derivatives.  Computed on first use.
+    _approx_extra : dict
+        The _ExtraEntries of each semi-total of an approximating group that can have entries
+        outside the sparsity its subjac is stored in.
     """
 
-    def __init__(self, system):
+    def __init__(self, system, subjacs_info=None):
         """
         Initialize all attributes.
         """
-        super().__init__(system)
+        super().__init__(system, subjacs_info)
         self._has_children = bool(system._subsystems_allprocs)
+        self._approx_block_keys = None
+        self._approx_extra = {}
         self._setup(system)
 
     def _setup(self, system):
         self._subjacs = self._get_subjacs(system)
 
-    def _apply(self, system, d_inputs, d_outputs, d_residuals, mode):
+    def _apply(self, system, d_inputs, d_outputs, d_residuals, mode, keys=None):
         """
         Compute matrix-vector product.
 
@@ -48,6 +60,8 @@ class DictionaryJacobian(Jacobian):
             residuals linear vector.
         mode : str
             'fwd' or 'rev'.
+        keys : list or None
+            If not None, only these subjac keys are applied.
         """
         fwd = mode == 'fwd'
         d_out_names = d_outputs._names
@@ -66,7 +80,10 @@ class DictionaryJacobian(Jacobian):
         key_owners = system._get_subjac_owners()
 
         with system._unscaled_context(outputs=[d_outputs], residuals=[d_residuals]):
-            for abs_key in self._get_ordered_subjac_keys(system):
+            if keys is None:
+                keys = self._get_ordered_subjac_keys(system)
+
+            for abs_key in keys:
                 res_name, other_name = abs_key
 
                 ofvec = abs_resids(res_name) if res_name in d_res_names else None
@@ -111,6 +128,216 @@ class DictionaryJacobian(Jacobian):
                                     d_outputs._abs_set_val(other_name, left_vec)
                                 elif other_name in d_inp_names:
                                     d_inputs._abs_set_val(other_name, left_vec)
+
+    def set_col(self, system, icol, column):
+        """
+        Set a column of the jacobian.
+
+        The subjacs keep the entries inside their sparsity patterns.  For the semi-totals in
+        _approx_extra, the nonzero entries outside the pattern are kept too where the semi-total
+        can have one, so the memory used follows the values found and not a pattern that may be
+        much wider.  A nonlinear solver above the group does not use them, so they are not kept
+        while one is linearizing.
+
+        Parameters
+        ----------
+        system : System
+            The system that owns this jacobian.
+        icol : int
+            Column index.
+        column : ndarray
+            Column value.
+        """
+        super().set_col(system, icol, column)
+
+        if self._approx_extra and not self._problem_meta['nl_solver_linearizing']:
+            wrt, loc_idx = self._col_mapper.index2key_rel(icol)
+            for of, start, end, _, _ in system._get_jac_ofs():
+                if (of, wrt) in self._approx_extra and (of, wrt) in self._subjacs:
+                    self._approx_extra[of, wrt].set_col(loc_idx, column[start:end])
+
+    def _apply_approx_block(self, system, d_inputs, d_outputs, d_residuals, mode):
+        """
+        Compute matrix-vector product for a group that approximates its own derivatives.
+
+        The group is an explicit block: the approximated d(output)/d(wrt) subjacs plus -1 on the
+        output diagonal, the same convention its _solve_linear uses.  Partials declared by
+        components inside the group (for example the residual partials of an implicit component,
+        or partials with respect to inputs connected inside the group) are not part of that
+        block.
+
+        Parameters
+        ----------
+        system : System
+            System that is updating this jacobian.
+        d_inputs : Vector
+            inputs linear vector.
+        d_outputs : Vector
+            outputs linear vector.
+        d_residuals : Vector
+            residuals linear vector.
+        mode : str
+            'fwd' or 'rev'.
+        """
+        if self._approx_block_keys is None:
+            wrts = system._owns_approx_wrt
+            self._approx_block_keys = [key for key in self._get_ordered_subjac_keys(system)
+                                       if key[1] in wrts]
+
+        self._apply(system, d_inputs, d_outputs, d_residuals, mode, self._approx_block_keys)
+
+        d_res_names = d_residuals._names
+        with system._unscaled_context(outputs=[d_outputs], residuals=[d_residuals]):
+            outs = d_outputs.asarray()
+            resids = d_residuals.asarray()
+            for name in d_outputs._names:
+                if name in d_res_names:
+                    slc = self._output_slices[name]
+                    if mode == 'fwd':
+                        resids[slc] -= outs[slc]
+                    else:
+                        outs[slc] -= resids[slc]
+
+            for (of, wrt), extra in self._approx_extra.items():
+                if extra.columns and of in d_res_names and wrt in d_inputs._names:
+                    res = d_residuals._abs_get_val(of)
+                    inp = d_inputs._abs_get_val(wrt)
+                    if mode == 'fwd':
+                        res += extra.get_matrix() @ inp
+                    else:
+                        inp += extra.get_matrix().T @ res
+
+
+class _ExtraEntries(object):
+    """
+    The entries of a semi-total that lie outside the sparsity its subjac is stored in.
+
+    Only the nonzero entries found when a column is approximated are kept, and only where the
+    pattern of the semi-total allows one.  So the memory used follows the values and not a
+    pattern that may be much wider, and a value that the approximation leaves where the
+    semi-total is structurally zero, like the noise of a solver, is not kept.  Nothing held
+    here grows with the number of columns alone.
+
+    Parameters
+    ----------
+    shape : tuple
+        Shape of the subjac.
+    declared : ndarray
+        Sorted flat (row major) indices of the sparsity that the subjac is stored in.
+    pattern : list or None
+        The pattern of the semi-total as (first column, end column, rows that all of these
+        columns have, sorted flat indices of their other entries) in the order of the columns,
+        or None if any entry is allowed.
+
+    Attributes
+    ----------
+    shape : tuple
+        Shape of the subjac.
+    declared : ndarray
+        Sorted flat (row major) indices of the sparsity that the subjac is stored in.
+    pattern : list or None
+        The pattern of the semi-total, or None if any entry is allowed.
+    columns : dict
+        For each column that has such entries, their (rows, values).
+    _starts : list
+        First column of each block of the pattern.
+    _matrix : coo_matrix or None
+        The entries as a matrix, built when it is first applied after a column is set.
+    """
+
+    def __init__(self, shape, declared, pattern=None):
+        """
+        Initialize all attributes.
+        """
+        self.shape = shape
+        self.declared = declared
+        self.pattern = pattern
+        self.columns = {}
+        self._starts = [] if pattern is None else [block[0] for block in pattern]
+        self._matrix = None
+
+    def _in_pattern(self, icol, rows):
+        """
+        Return which of the given rows of a column are in the pattern.
+
+        Parameters
+        ----------
+        icol : int
+            Column index.
+        rows : ndarray
+            Row indices.
+
+        Returns
+        -------
+        ndarray
+            Boolean array that is True for the rows in the pattern.
+        """
+        iblock = bisect_right(self._starts, icol) - 1
+        if iblock < 0 or icol >= self.pattern[iblock][1]:
+            return np.zeros(rows.size, dtype=bool)
+        _, _, full_rows, entries = self.pattern[iblock]
+        return _in_sorted(rows, full_rows) | _in_sorted(rows * self.shape[1] + icol, entries)
+
+    def set_col(self, icol, column):
+        """
+        Keep the nonzero entries of a column that are outside the declared sparsity.
+
+        Parameters
+        ----------
+        icol : int
+            Column index.
+        column : ndarray
+            Column value.
+        """
+        rows = np.flatnonzero(column)
+        if rows.size > 0:
+            rows = rows[~_in_sorted(rows * self.shape[1] + icol, self.declared)]
+        if rows.size > 0 and self.pattern is not None:
+            rows = rows[self._in_pattern(icol, rows)]
+        if rows.size > 0:
+            self.columns[icol] = (rows, column[rows])
+            self._matrix = None
+        elif self.columns.pop(icol, None) is not None:
+            self._matrix = None
+
+    def get_matrix(self):
+        """
+        Return the entries as a matrix.
+
+        Returns
+        -------
+        coo_matrix
+            Matrix of the shape of the subjac.
+        """
+        if self._matrix is None:
+            icols = sorted(self.columns)
+            rows = [self.columns[icol][0] for icol in icols]
+            data = np.concatenate([self.columns[icol][1] for icol in icols])
+            cols = np.repeat(icols, [r.size for r in rows])
+            self._matrix = coo_matrix((data, (np.concatenate(rows), cols)), shape=self.shape)
+        return self._matrix
+
+
+def _in_sorted(values, allowed):
+    """
+    Return which of the given values are in a sorted array.
+
+    Parameters
+    ----------
+    values : ndarray
+        Values to look up.
+    allowed : ndarray
+        Sorted array.
+
+    Returns
+    -------
+    ndarray
+        Boolean array that is True for the values found.
+    """
+    if allowed.size == 0:
+        return np.zeros(values.size, dtype=bool)
+    idxs = np.minimum(np.searchsorted(allowed, values), allowed.size - 1)
+    return allowed[idxs] == values
 
 
 def _meta_with_zero_val(meta):

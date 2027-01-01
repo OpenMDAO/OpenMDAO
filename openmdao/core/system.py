@@ -2761,6 +2761,26 @@ class System(object, metaclass=SystemMetaclass):
         return maps
 
     @contextmanager
+    def _residual_jacobian_context(self):
+        """
+        Switch off this system's approximation while its nonlinear solver uses its residuals.
+
+        Only this system's own approximation is switched off.  A descendant group that
+        approximates stays the block it is everywhere else, because its components may not
+        supply the partials, or the linear solves, that replacing it would need.  Such a group
+        can tell from the problem metadata that a nonlinear solver above it is linearizing.
+        """
+        meta = self._problem_meta
+        owns_approx = self._owns_approx_jac
+        self._owns_approx_jac = False
+        meta['nl_solver_linearizing'] += 1
+        try:
+            yield
+        finally:
+            meta['nl_solver_linearizing'] -= 1
+            self._owns_approx_jac = owns_approx
+
+    @contextmanager
     def _unscaled_context(self, outputs=(), residuals=()):
         """
         Context manager for units and scaling for vectors.
