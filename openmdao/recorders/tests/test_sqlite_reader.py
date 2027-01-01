@@ -4,6 +4,10 @@ import sys
 import os
 import unittest
 import platform
+import types
+import warnings
+import pickle
+from unittest.mock import patch
 
 from io import StringIO
 from tempfile import mkstemp
@@ -3155,6 +3159,56 @@ class DummyClass(object):
         self.assertEqual(['always_opt', 'default_shape', 'derivs_method', 'distributed', 'dummy', 'run_root_only', 'use_jit'],
                          sorted(component_options_names))
         self.assertTrue(isinstance(parab_component_options['dummy'], UnknownType))
+
+    def test_reading_removed_class_in_system_options(self):
+        module = types.ModuleType('recorded_metadata')
+        module.RecordedType = type('RecordedType', (), {'__module__': module.__name__})
+
+        with patch.dict(sys.modules, {module.__name__: module}):
+            prob = om.Problem(reports=False)
+            comp = prob.model.add_subsystem('indeps', om.IndepVarComp('x', 2.0))
+            comp.options.declare('custom', default=module.RecordedType())
+            prob.add_recorder(om.SqliteRecorder('missing_class.sql'))
+            prob.setup()
+            prob.run_model()
+            prob.record('final')
+            filename = prob.get_outputs_dir() / 'missing_class.sql'
+            prob.cleanup()
+
+            del module.RecordedType
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter('always', RuntimeWarning)
+                reader = om.CaseReader(filename)
+
+            self.assertEqual(len(caught), 1)
+            self.assertIs(caught[0].category, RuntimeWarning)
+            self.assertIn('RecordedType', str(caught[0].message))
+            self.assertIn('recorded_metadata', str(caught[0].message))
+
+            from openmdao.recorders.sqlite_reader import UnknownType
+            options = reader._system_options['indeps']['component_options']
+            self.assertIsInstance(options['custom'], UnknownType)
+            assert_near_equal(reader.get_case('final').outputs['indeps.x'], 2.0)
+
+    def test_missing_module_warning_is_not_repeated(self):
+        from openmdao.recorders.sqlite_reader import _safer_unpickle, UnknownType
+
+        module = types.ModuleType('missing_metadata')
+        module.FirstType = type('FirstType', (), {'__module__': module.__name__})
+        module.SecondType = type('SecondType', (), {'__module__': module.__name__})
+        with patch.dict(sys.modules, {module.__name__: module}):
+            data = pickle.dumps([module.FirstType(), module.SecondType()])
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter('always', RuntimeWarning)
+            result = _safer_unpickle(data, 'test metadata')
+
+        self.assertEqual(len(caught), 1)
+        self.assertIs(caught[0].category, RuntimeWarning)
+        self.assertEqual(str(caught[0].message).count("No module named 'missing_metadata'"), 1)
+        self.assertEqual(len(result), 2)
+        for value in result:
+            self.assertIsInstance(value, UnknownType)
 
     def test_voi_not_included(self):
 
