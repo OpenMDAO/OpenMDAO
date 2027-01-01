@@ -165,6 +165,17 @@ class TestKrigingSurrogate(unittest.TestCase):
         jac = surrogate.linearize(np.array([[0.5, 0.5]]))
         assert_near_equal(jac, np.array([[1, 1], [1, -1], [1, 2]]), 1e-3)
 
+    def test_integer_query(self):
+        x = np.array([[0.], [2.], [3.], [4.], [6.]])
+        y = np.array([[0.], [1.], [1.5], [.5], [-1.]])
+        surrogate = KrigingSurrogate(eval_rmse=True)
+        surrogate.train(x, y)
+
+        mean, rmse = surrogate.predict([1.])
+        int_mean, int_rmse = surrogate.predict([1])
+        assert_near_equal(int_mean, mean, 1e-12)
+        assert_near_equal(int_rmse, rmse, 1e-12)
+
     def test_cache(self):
         x = np.array([[-2., 0.], [-0.5, 1.5], [1., 3.], [8.5, 4.5],
                       [-3.5, 6.], [4., 7.5], [-5., 9.], [5.5, 10.5],
