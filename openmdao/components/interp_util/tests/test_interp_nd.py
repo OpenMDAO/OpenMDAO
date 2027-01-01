@@ -289,6 +289,17 @@ class TestInterpNDSemiPython(unittest.TestCase):
             msg = 'There are {} points in a data dimension, but method'.format(k)
             self.assertTrue(str(cm.exception).startswith(msg))
 
+            # The message must name the smallest grid that works.
+            def build(n):
+                x = np.linspace(0, 1, n)
+                X, Y = np.meshgrid(x, x, indexing='ij')
+                InterpNDSemi(np.array([X.ravel(), Y.ravel()]).T, (X + Y).ravel(), method=method)
+
+            n = int(str(cm.exception).split('requires at least ')[1].split()[0])
+            with self.assertRaises(ValueError):
+                build(n - 1)
+            build(n)
+
     def test_NaN_exception(self):
         np.random.seed(1234)
         x = np.linspace(0, 2, 5)
@@ -463,6 +474,17 @@ class TestInterpNDPython(unittest.TestCase):
 
             msg = 'There are {} points in a data dimension, but method'.format(k)
             self.assertTrue(str(cm.exception).startswith(msg))
+
+            # The message must name the smallest grid that works.
+            def build(n):
+                x = np.linspace(0, 1, n)
+                X, Y = np.meshgrid(x, x, indexing='ij')
+                InterpND(method=method, points=[x, x], values=X + Y)
+
+            n = int(str(cm.exception).split('requires at least ')[1].split()[0])
+            with self.assertRaises(ValueError):
+                build(n - 1)
+            build(n)
 
     def test_spline_single_dim(self):
         # test interpolated values
