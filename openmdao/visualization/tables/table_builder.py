@@ -517,7 +517,7 @@ class TableBuilder(object):
         if outfile is None:
             sys.stdout.write(str(self))
         else:
-            with open(outfile, 'w') as f:
+            with open(outfile, 'w', encoding='utf-8') as f:
                 f.write(str(self))
             return outfile
 
@@ -919,7 +919,7 @@ class TextTableBuilder(TableBuilder):
             sys.stdout.write('\n')
             return
 
-        with open(outfile, 'w') as f:
+        with open(outfile, 'w', encoding='utf-8') as f:
             f.write(str(self))
             f.write('\n')
 

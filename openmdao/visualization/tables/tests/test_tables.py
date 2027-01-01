@@ -334,3 +334,19 @@ Col0  Col1  Col2
 ╚═══╧═════════╧══════════════════════╝
 """
         self.check_text('box_grid', cells, 'firstrow', expected)
+
+    def test_text_outfile_non_ascii(self):
+        # the file must not depend on the locale encoding: the box_grid borders and
+        # the units are missing in the default code pages of Windows
+        cells = [["x", "\u00b5m"], ["y", "\u89d2\u5ea6"]]
+
+        for tablefmt in ('box_grid', 'text', 'github', 'rst'):
+            for method in ('display', 'write'):
+                with self.subTest(tablefmt=tablefmt, method=method):
+                    table = generate_table(cells, tablefmt=tablefmt, headers=['name', 'units'])
+                    outfile = f'{tablefmt}_{method}.txt'
+
+                    self.assertEqual(getattr(table, method)(outfile), outfile)
+
+                    with open(outfile, encoding='utf-8') as f:
+                        self.assertEqual(f.read().rstrip('\n'), str(table).rstrip('\n'))
