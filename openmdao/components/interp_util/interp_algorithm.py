@@ -95,7 +95,7 @@ class InterpAlgorithm(object):
             raise ValueError("There are %d points in a data dimension,"
                              " but method %s requires at least %d "
                              "points per dimension."
-                             "" % (n_p, self._name, k + 1))
+                             "" % (n_p, self._name, k))
 
     def vectorized(self, x):
         """
@@ -701,7 +701,7 @@ class InterpAlgorithmSemi(object):
             raise ValueError("There are %d points in a data dimension,"
                              " but method %s requires at least %d "
                              "points per dimension."
-                             "" % (n_p, self._name, k + 1))
+                             "" % (n_p, self._name, k))
 
     def vectorized(self, x):
         """
